@@ -37,7 +37,7 @@ test('Ganz ohne Bosse steht überall der Platzhalter', () => {
 });
 
 test('Nur die Basis: erst beide Bosse in zufälliger Reihenfolge, dann einer davon noch einmal', () => {
-  neuerBoss('a', { abschnitt: 1 });              // so melden sich die Bosse der Basis bis Paket 6.1 an
+  neuerBoss('a', { biom: BASIS, nummer: 1 });
   neuerBoss('b', { biom: BASIS, nummer: 2 });
   assert.deepEqual(verschiedene(alle().map((r) => r.bosse)), ['a,b,a', 'a,b,b', 'b,a,a', 'b,a,b']);
   assert.deepEqual([1, 2, 3].map((n) => bossMitNummer(n)), ['a', 'b', PLATZHALTER]);

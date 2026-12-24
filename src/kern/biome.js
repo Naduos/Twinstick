@@ -2,6 +2,7 @@
 //
 // biom('biom1', {
 //   map        (z, station) => Welt im Format aus welt.js, jedes Mal neu erzeugt. station wie in run.js
+//   ...        alles Weitere ist freiwillig: name, uebergang, tuer, auftritte und ausblick, siehe src/level/LIESMICH.md
 // })
 //
 // Die Basis ist immer der erste Abschnitt. In den zweiten und dritten kommen die angemeldeten Biome in zufälliger

@@ -122,7 +122,7 @@ Menüs meldet ein Bereich mit `menue(z, eingaben)` an. Das läuft im Startmenü 
 
 ## Biome
 
-`biom('biom1', { map })` aus `biome.js` meldet ein Biom an, `biomVon(station.biom).map(z, station)` erzeugt eine Map davon.
+`biom('biom1', { map })` aus `biome.js` meldet ein Biom an. Wie die Map aussehen muss und was es sonst mitbringen kann (Übergänge, Türen, Wellen, den Blick durch das Loch), steht in `src/level/LIESMICH.md` unter "Ein Biom bauen".
 
 - Der erste Abschnitt ist immer die Basis (`BASIS`). Sie ist nicht angemeldet, ihre Maps macht `level`.
 - In Abschnitt 2 und 3 kommen die angemeldeten Biome in zufälliger Reihenfolge. Fehlt eins, steht dort die Basis.
@@ -136,15 +136,11 @@ Menüs meldet ein Bereich mit `menue(z, eingaben)` an. Das läuft im Startmenü 
 - Aufstellen, Aufwachen, Abstand halten, Lebensbalken und die Steigerung im Lauf des Runs macht `gegner` für alle Arten.
 - `gegner/verhalten.js`: `jage` fährt zum Spieler, auch um Wände herum, `fahre` bewegt mit Frost, `wechsle` setzt den Zustand. `gegner/wegsuche.js`: `richtung`, `abstand`, `wegFrei` und `schussFrei`.
 - Ohne `art` stellt `stelleGegnerAuf` eine zufällige Art des jetzigen Bioms auf. `artenIn(biom)` nennt alle. Hat ein Biom noch keine, sind es die der Basis.
-- `artVon({ art }).auftritt` sagt, wie eine Art in Türräumen auftauchen kann. `level` benutzt dafür noch die eigene Liste `AUFTRITT` in `tuerraeume.js`, das ändert Paket 6.1.
+- `artVon({ art }).auftritt` sagt, wie eine Art in Türräumen auftauchen kann. Ein Biom kann auch eigene Arten dafür anmelden.
 
 ### Eigene Geräusche
 
 `geraeusche({ name: { laut, schichten } })` aus `klaenge.js`, Beispiele stehen oben in der Datei. Heißt eins wie eine Gegnerart, ist es ihr Schuss, mit `Tod` dahinter ihr Ende. Alles andere spielt `melde(z, 'geraeusch', { name, x, y })`.
-
-### Noch offen
-
-- `level` baut noch überall die Basis. Das ändert Paket 6.1, bis dahin kein Biom anmelden.
 
 ## Bosse
 
@@ -157,8 +153,7 @@ Menüs meldet ein Bereich mit `menue(z, eingaben)` an. Das läuft im Startmenü 
 - `z.boss` ist `null` oder `{ sorte, ids }` mit allen Teilen, die noch leben.
 - `biom: 'basis'` sagt, in welchem Biom er kommen kann. Beim Endboss steht stattdessen `endboss: true`. Gibt es mehrere, wählt der Zufall, und derselbe kommt erst wieder, wenn alle anderen möglichen schon da waren.
 - Gibt es gar keinen passenden Boss, steht dort ein einfacher Platzhalter.
-- Mit `nummer: 3` führt `dist/index.html#boss3` direkt zu ihm, beim Endboss `#endboss3`. Die Aufzüge für `#endboss` fehlen noch, sie kommen mit Paket 6.1.
-- `boss1` und `boss2` melden sich noch mit `abschnitt: 1` und `2` an. Das heißt dasselbe wie `biom: 'basis'` mit dieser `nummer` und fällt mit Paket 6.1 weg.
+- Mit `nummer: 3` führt `dist/index.html#boss3` direkt zu ihm, beim Endboss `#endboss3`.
 
 ## Verbesserungen
 

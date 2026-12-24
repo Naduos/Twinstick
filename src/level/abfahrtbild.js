@@ -86,5 +86,5 @@ export function maleNummer(ctx, z) {
   ctx.globalAlpha = Math.min(1, (NUMMER_GROSS - seit) / NUMMER_WEG);
   maleText(ctx, text, SICHT_B / 2, SICHT_H / 2 - 170, 'mint', 5);       // knapp über dem Aufzug
   const biom = abschnittsname(z);
-  if (biom) maleText(ctx, biom, SICHT_B / 2, SICHT_H / 2 - 257, 'metall', 3);
+  if (biom) maleText(ctx, biom, SICHT_B / 2, SICHT_H / 2 - 266, 'gelb', 3);
 }

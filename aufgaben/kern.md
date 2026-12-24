@@ -30,3 +30,4 @@
 - [x] Weitere Treffer eines Fächers am selben Ziel machen 25 % statt 50 % Schaden. Baut auf der Vorbereitung für neue Erweiterungen auf
 - [x] Paket 6.0: Grundlage für mehr Inhalt: drei Abschnitte und danach der Endboss, Biome und mehrere mögliche Bosse anmelden, der Zufall wählt aus. Baut auf 5.0 bis 5.4 auf
 - [x] Paket 6.2, Teil kern: Grundlage für eigene Gegner und Geräusche jedes Bioms. Baut auf 6.0 auf
+- [x] Nach Paket 6.1: Bosse nur noch über `biom` anmelden, Hinweise für Biome auf den neuen Stand bringen. Baut auf 6.1 auf

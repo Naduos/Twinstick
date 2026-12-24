@@ -15,7 +15,7 @@ import { dahinter, rechneAusblick } from '../src/boss1/bilder/hangarbild.js';
 import { biom, biomVon } from '../src/kern/biome.js';
 import { artVon, gegnerArt } from '../src/kern/gegner/arten.js';
 import { bosseIn } from '../src/kern/bosse.js';
-import { bossStation, station } from '../src/kern/run.js';
+import { STATIONEN, bossStation, station } from '../src/kern/run.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
 import { LEER } from '../src/kern/eingabe/format.js';
 import { gemalt, meldeProbebiom, probewelt } from './probebiom.mjs';
@@ -41,6 +41,20 @@ function imBiom() {
   laufe(z, 1);
   return z;
 }
+
+test('Der Name des Bioms steht nur in Level 1, 4 und 7', () => {
+  const gesehen = {};
+  for (let nummer = 1; nummer <= STATIONEN; nummer++) {
+    const z = neuesSpiel(1);
+    laufe(z, 1);
+    z.run.nummer = nummer;
+    z.welt.biom = station(z).biom;
+    const name = abschnittsname(z);
+    if (name) gesehen[nummer] = name;
+  }
+  assert.deepEqual(Object.keys(gesehen), ['1', '5', '9']);
+  assert.ok(Object.values(gesehen).includes('Probefeld'));
+});
 
 test('Das Loch zeigt das nächste Biom, aber nur wenn es als Nächstes kommt', () => {
   const z = neuesSpiel(1);
