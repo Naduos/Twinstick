@@ -163,20 +163,20 @@ offenen Hangar von einem Bildschirm Größe. Sind alle aus dem Aufzug, springt e
   die wie der Laser des Bosses funktionieren, höchstens 2 gleichzeitig mit je 20 Schaden, und heilen
   zwischendurch den Boss mit einem grünen Strahl. Jede hält 40 Leben aus und kommt 15 Sekunden nach
   ihrem Tod durch ein Rolltor wieder. Etwa jede achte lässt Heilung fallen.
-- **Laser:** Eine breite rote Bahn am Boden folgt beim Laden einem zufälligen Spieler, die letzte
-  Drittelsekunde steht sie fest. Dann geht ein Strahl bis zur Wand und macht 70 Schaden. Beim Laden summt es
+- **Laser:** Eine breite rote Bahn am Boden folgt beim Laden einem zufälligen Spieler, die letzten
+  0,3 Sekunden steht sie fest. Dann geht ein Strahl bis zur Wand und macht 70 Schaden. Beim Laden summt es
   hörbar lauter, das ist eine Ausnahme von der Regel zu den Warntönen.
 - **Bewegung:** Steht er, dreht sich nur die Kanone, der Körper nie. Er bewegt sich nur durch Sprünge.
   Animationen und Geräusche sollen Schwere und Gewicht vermitteln.
 - **Leben und Heilung:** Der Kampf dauert mit mittlerer Ausrüstung allein etwa 2 Minuten, zu zweit etwa 1,5.
   Die Heilung der Drohnen soll spürbar sein, aber nie unüberwindbar. Zahlen in `src/boss1/zahlen.js`.
 - **Sprung:** immer auf den weiter entfernten Spieler. Der Boss wird größer und verschwindet, die Drohnen mit ihm.
-  Der Umriss am Boden steht sofort fest. Darin gibt es 40 Schaden, knapp daneben wird man weggestoßen.
+  Hebt er ab, erscheint der Umriss am Boden und steht sofort fest, 0,5 Sekunden später landet er. Darin gibt es 40 Schaden, knapp daneben wird man weggestoßen.
   Danach schießt er ein- oder zweimal und springt wieder.
-- **Phase 2** beginnt bei halbem Leben: Er feuert an die Decke, und nach einem Warnkreis fallen 3 Trümmer mit je
+- **Phase 2** beginnt bei halbem Leben: Er feuert an die Decke, und nach einem Warnkreis fallen 7 Trümmer mit je
   20 Schaden. Sie versperren den Weg und halten Schüsse auf, aber nicht den Laser. Nur der Boss zerbricht sie.
-  Sind alle weg, springt er noch zweimal und feuert dann wieder an die Decke. Es sind nur noch 2 Drohnen,
-  zu zweit 3. Der Laser feuert dreimal direkt nacheinander, der Sprung ist schneller, und geheilt wird
+  Sind alle weg, springt er noch zweimal und feuert dann wieder an die Decke. Es sind so viele
+  Drohnen wie vorher, und sie kommen doppelt so schnell nach. Der Laser feuert dreimal direkt nacheinander, der Sprung ist schneller, und geheilt wird
   höchstens bis zur Hälfte.
 - **Ende:** Er springt an die obere Wand und explodiert. Durch das Loch geht es statt mit einem Aufzug
   weiter. Dahinter sieht man das nächste Biom, jedes Biom bringt dafür ein eigenes Bild mit. Kommt danach noch
