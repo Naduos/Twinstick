@@ -28,7 +28,7 @@ export function eckwand(ecken) {
 export function ellipse(mx, my, rx, ry, proViertel = 8) {
   const viertel = [];
   for (let i = 0; i < proViertel; i++) {
-    const t = i / proViertel;
+    const u = i / proViertel, t = u * (0.7854 + 0.2146 * u * u);   // so sind alle Stücke fast gleich lang
     viertel.push([(1 - t * t) / (1 + t * t), (2 * t) / (1 + t * t)]);
   }
   const punkte = [];

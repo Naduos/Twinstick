@@ -15,8 +15,8 @@ export function testraum() {
     if (Math.max(p.x, innen[j].x) < 1800) return;           // Eingang links
     welt.waende.push(eckwand([p, innen[j], aussen[j], aussen[i]]));
   });
-  welt.waende.push(eckwand([{ x: 200, y: 640 }, { x: 800, y: 320 }, { x: 800, y: 280 }, { x: 200, y: 600 }]));
-  welt.waende.push(eckwand([{ x: 200, y: 800 }, { x: 800, y: 1120 }, { x: 800, y: 1160 }, { x: 200, y: 840 }]));
+  welt.waende.push(eckwand([{ x: 200, y: 710 }, { x: 800, y: 320 }, { x: 800, y: 280 }, { x: 200, y: 670 }]));
+  welt.waende.push(eckwand([{ x: 200, y: 730 }, { x: 800, y: 1120 }, { x: 800, y: 1160 }, { x: 200, y: 770 }]));
   return welt;
 }
 
