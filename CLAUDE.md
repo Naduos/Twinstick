@@ -48,6 +48,7 @@ gibt es den Bereich `plan`.
 
 Claude reserviert Bereiche immer selbst und gibt sie selbst wieder frei, sobald
 sie nicht mehr in Benutzung sind. Die Nutzer müssen nicht daran erinnern.
+Claude darf die Pull Requests dafür selbst mergen.
 
 **Vor jeder Änderung prüfen, ob der Bereich frei ist.** Ist er reserviert, nichts
 daran ändern und den Nutzer warnen.
