@@ -10,7 +10,7 @@ import { PLAETZE, SPIELER_LEBEN } from './werte.js';
 import { halteZusammen, richteKamera } from './kamera.js';
 import { leereSlots } from './gegenstaende.js';
 import { rechneBrennen, rechneSchilde } from './wirkungen.js';
-import { ENDE_AB, alleTot, beginneRun, keineTasten, neuGedrueckt, pausiere } from './lauf.js';
+import { ENDE_AB, alleTot, beginneRun, einZeiger, keineTasten, neuGedrueckt, pausiere } from './lauf.js';
 import { gewonnen, leereBilanz, neuerRunstand } from './run.js';
 import './platzhalterboss.js';
 
@@ -22,6 +22,7 @@ export function neuesSpiel(startwert, phase = 'offen') {
     still: 0,
     gehalten: Array.from({ length: PLAETZE }, keineTasten),
     neu: Array.from({ length: PLAETZE }, keineTasten),
+    maus: { platz: 0, orte: Array(PLAETZE).fill(null) },
     pause: null,
     beitritt: false,
     wunsch: null,
@@ -92,7 +93,9 @@ export const mitMenue = () => alleSysteme().some((s) => s.menue);
 
 // was: 'menue' oder 'pause', je nachdem, welche Funktion der Bereiche gerade dran ist
 function menues(z, eingaben, was) {
-  for (const s of alleSysteme()) s[was]?.(z, eingaben);
+  const gemeinsam = was === 'menue' || z.pause?.taste;      // im Umbau-Menü hat jeder seine eigene Hälfte
+  const lesbar = gemeinsam ? einZeiger(z, eingaben) : eingaben;
+  for (const s of alleSysteme()) s[was]?.(z, lesbar);
   const { wunsch } = z;
   z.wunsch = null;
   if (wunsch === 'neuerRun') neuerRun(z, eingaben);
