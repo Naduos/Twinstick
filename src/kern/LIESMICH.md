@@ -51,7 +51,7 @@
 | `bogen: true` | fliegt über jede Einrichtung, aber nicht über Gegner und Wände. Braucht `reichweite` |
 | `durchschlag: 2` | fliegt durch 2 Gegner hindurch |
 | `abprallen: 3` | prallt 3 Mal von Wänden ab, nicht von Einrichtung |
-| `verfolgen: 5` | lenkt zum nächsten Gegner vor ihm, 2 ist leicht, 8 ist stark |
+| `verfolgen: 5` | lenkt zu dem Gegner, der am genauesten in Flugrichtung liegt, 2 ist leicht, 8 ist stark |
 | `brennen: { schaden, dauer }` | zündet Getroffene an, mit `explosion` alle im Kreis. Schaden pro Sekunde, Dauer in Schritten |
 | `frost: { anteil, dauer }` | macht Getroffene langsamer, mit `explosion` alle im Kreis. `anteil: 0.2` ist 20 % langsamer |
 | `splitter: { anzahl, anteil }` | beim Treffer fliegen Splitter weiter, jeder mit diesem Anteil vom Schaden. Mit `explosion` fliegen sie rundum |
