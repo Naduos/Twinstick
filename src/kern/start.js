@@ -1,0 +1,39 @@
+// Verbindet Eingabe, Spielregeln und Bild. Nur hier läuft echte Zeit.
+import './raumbild.js';
+import './hinweise.js';
+import { SICHT_B, SICHT_H, TAKT } from './werte.js';
+import { neuesSpiel, spielSchritt } from './spiel.js';
+import { male, passeAn } from './bild.js';
+import { horcheAufTastatur } from './eingabe/tastatur.js';
+import { leseEingaben } from './eingabe/plaetze.js';
+
+export function starteSpiel() {
+  const canvas = document.createElement('canvas');
+  document.body.append(canvas);
+  const ctx = canvas.getContext('2d');
+  horcheAufTastatur(canvas);
+
+  const z = neuesSpiel(crypto.getRandomValues(new Uint32Array(1))[0]);
+  globalThis.spiel = { z };           // zum Nachschauen in der Browser-Konsole
+
+  const aufBildschirm = (platz) => {
+    const s = z.spieler.find((p) => p.platz === platz);
+    if (!s) return null;
+    const r = canvas.getBoundingClientRect(), f = r.width / SICHT_B;
+    return { x: r.left + (s.x - z.kamera.x + SICHT_B / 2) * f, y: r.top + (s.y - z.kamera.y + SICHT_H / 2) * f };
+  };
+
+  let zuletzt = performance.now(), rest = 0;
+  function bild(jetzt) {
+    rest += Math.min(0.1, Math.max(0, (jetzt - zuletzt) / 1000));  // nach einer Pause nicht nachholen
+    zuletzt = jetzt;
+    while (rest >= TAKT) {
+      spielSchritt(z, leseEingaben(aufBildschirm));
+      rest -= TAKT;
+    }
+    passeAn(canvas);
+    male(ctx, z, rest / TAKT);
+    requestAnimationFrame(bild);
+  }
+  requestAnimationFrame(bild);
+}

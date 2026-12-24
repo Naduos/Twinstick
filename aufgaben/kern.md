@@ -1,3 +1,3 @@
 # Aufgaben: kern
 
-- [ ] Phase 1: Fundament (in Arbeit)
+- [x] Phase 1: Fundament
