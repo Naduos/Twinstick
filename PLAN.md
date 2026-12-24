@@ -81,7 +81,8 @@ unterschiedlich groß sein.
   müssen aber nicht.
 - **Ausgang:** Er liegt im Raum, der vom Start am weitesten entfernt ist.
 - **Gänge:** unterschiedlich breit. In manchen muss man hintereinander fahren, in
-  andere passen 5 Roboter nebeneinander.
+  andere passen 5 Roboter nebeneinander. Manche sind gerade, manche haben runde
+  90-Grad-Kurven, andere eckige 90-Grad-Winkel oder Kreuzungen.
 - **Einrichtung:** Räume haben Funktionen, zum Beispiel Lagerraum, Computerraum,
   Schatzraum oder Fabrikanlage. Danach richtet sich, was in ihnen steht.
 - **Türen:** In manchen Räumen schließen sich die Türen, aber erst, wenn beide
@@ -204,11 +205,11 @@ erreichen, oder beide sterben.
 | 1 | 2.0 (fertig) | `kern` | Gemeinsame Grundlage: Geschosse, Schaden (Spieler treffen sich nicht gegenseitig), wie eine Map Ausgang und Gegnerplätze angibt, Kamera folgt dem Lebenden, wenn einer tot ist | Phase 1 |
 | 2 | 2.1 | `waffen` | Standardwaffe schießt automatisch in Richtung des rechten Sticks | 2.0 |
 | 2 | 2.2 | `gegner` | Nahkämpfer, dazu die Grundlage für alle Gegner | 2.0 |
-| 2 | 2.8 | `kern` | Schräge Wände: Bisher kann der Kern nur rechteckige Wände, runde und trichterförmige Räume brauchen mehr | 2.0 |
+| 2 | 2.8 | `kern` | Schräge Wände: Bisher kann der Kern nur rechteckige Wände, runde und trichterförmige Räume und gekurvte Gänge brauchen mehr | 2.0 |
 | 2 | 2.7 | `roboter` | Leben, Lebensanzeige, Tod, Wiederkommen mit halben Leben, Niederlage | 2.0 |
 | 3 | 2.3 | `gegner` | Fernkämpfer | 2.0, 2.2 |
 | 3 | 2.4 | `gegner` | Explodierer, die Explosion verletzt auch andere Gegner | 2.0, 2.2 |
-| 3 | 2.5 | `level` | Map-Generator für die Basis: 30 Räume in allen Formen, Gänge, Hauptweg und Abzweigungen, der Ausgang ist immer erreichbar | 2.0, 2.8 |
+| 3 | 2.5 | `level` | Map-Generator für die Basis: 30 Räume in allen Formen, Gänge mit Kurven, Winkeln und Kreuzungen, Hauptweg und Abzweigungen, der Ausgang ist immer erreichbar | 2.0, 2.8 |
 | 4 | 2.6 | `level` | Ausgang: Stehen beide dort (oder der letzte Lebende), geht es auf eine neu generierte Map | 2.0, 2.5 |
 | 4 | 2.9 | `level` | Raumfunktionen und Einrichtung | 2.5 |
 | 4 | 2.10 | `level` | Räume, deren Türen sich schließen und in denen dann Gegner auftauchen | 2.0, 2.2, 2.5 |
