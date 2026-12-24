@@ -83,24 +83,27 @@ lassen, man muss sich also absprechen.
 **Woher Funde kommen:** Pro Level etwa 20 für beide zusammen, 5 aus Truhen und 15 von
 Gegnern. Zähe Gegner lassen öfter etwas fallen als schwache. Normale Kisten sind leer.
 Vier Fünftel der Funde sind Erweiterungen, ein Fünftel Tools. Hat ein Level mehr Gegner, sinkt die
-Chance pro Gegner, es werden aber etwas mehr Funde: in Level 6 etwa 25 statt 20.
+Chance pro Gegner, es werden aber etwas mehr Funde: in Level 6 etwa 25 statt 20, in Level 9 etwa 28.
 
 **Truhen:** Sie sind verriegelt, bis alle Wellen im Schatzraum besiegt sind. Dann öffnet
 man sie mit der Aufheben-Taste.
 
 **Chancen:** Seltenes ist am Anfang deutlich seltener und wird mit jedem Level gleichmäßig
-wahrscheinlicher. Legendäres gibt es erst ab dem zweiten Abschnitt, also ab Level 4. Nach Level 6
-bleiben die Chancen gleich.
+wahrscheinlicher. Legendäres gibt es erst ab dem zweiten Abschnitt, also ab Level 4. Bis
+Level 9 steigen die Chancen genauso weiter. In Truhen gibt es ab Level 8 nichts Häufiges mehr.
 
 | Quelle | Level | häufig | selten | meisterlich | legendär |
 |---|---|---|---|---|---|
 | Gegner | 1 | 88 % | 11 % | 1 % | 0 % |
 | Gegner | 6 | 45 % | 35 % | 15 % | 5 % |
+| Gegner | 9 | 17 % | 49 % | 23 % | 10 % |
 | Truhen | 1 | 70 % | 26 % | 4 % | 0 % |
 | Truhen | 6 | 20 % | 40 % | 28 % | 12 % |
+| Truhen | 9 | 0 % | 34 % | 42 % | 24 % |
 
 **Bosse:** Ein besiegter Boss lässt zwei Erweiterungen fallen, nie Tools. Beim ersten Boss ist jede zu
-70 % selten und zu 30 % meisterlich, nichts ist legendär. Der letzte Boss des Runs lässt vorerst
+70 % selten und zu 30 % meisterlich, nichts ist legendär. Beim zweiten sind es 40 % selten, 50 % meisterlich und
+10 % legendär, beim dritten 10 %, 60 % und 30 %. Der letzte Boss des Runs lässt vorerst
 nichts fallen, weil der Run dann gewonnen ist. Tauchen in einem
 Bosskampf normale Gegner auf, lassen sie nur Heilung fallen, keine anderen Funde. Das gilt für alle Bosse.
 
@@ -249,6 +252,8 @@ einen dazu.
   hell. Dabei läuft alles weiter, aber die Spieler nehmen keinen Schaden.
 - **Lampen am Aufzug:** eine pro lebendem Spieler. Sie sind rot, solange im letzten Raum
   Gegner leben, danach leuchtet jede, sobald ihr Spieler im Aufzug steht.
+- **Abschnitte:** Am Anfang von Level 1, 4 und 7 steht kurz groß "Abschnitt 1", 2 oder 3 über der Levelnummer. Der
+  Name des Bioms steht nirgends. Beim Endboss steht in Pausemenü, Endscreen und Rekorden "Endboss".
 - **Levelnummer:** am Levelanfang kurz groß in der Mitte, danach klein unter der Minimap.
   Die Level zählen durch, von 1 bis 9. In der Arena steht dort der Name des Bosses.
 - Ganz am Schluss kommt zusätzlich zu den drei Bossen ein Endboss. Es gibt zwei mögliche, einen von
@@ -662,7 +667,7 @@ Zum Schluss spielt ihr zusammen.
 |---|---|---|---|---|
 | 1 | 6.0 (fertig) | `kern` | Gemeinsame Grundlage: drei Abschnitte und danach der Endboss, Biome und mehrere mögliche Bosse anmelden, der Zufall wählt aus. Solange ein Biom fehlt, kommt an seiner Stelle die Basis | 5.0 bis 5.4 |
 | 2 | 6.1 | `level`, `boss1`, `boss2` | Die Basis wird das erste Biom mit zwei möglichen Bossen. Aufzüge, Türräume und Wellen gehen in jedem Biom, das Loch führt ins Freie | 6.0 |
-| 2 | 6.2 | `gegner`, `funde`, `klang`, `anzeige` | Gegner und Funde steigen bis Level 9. Jedes Biom kann eigene Gegner und Geräusche mitbringen, ohne gemeinsame Dateien zu ändern. Anzeigen für drei Abschnitte und Endboss | 6.0 |
+| 2 | 6.2 (fertig) | `gegner`, `funde`, `klang`, `anzeige` | Gegner und Funde steigen bis Level 9. Jedes Biom kann eigene Gegner und Geräusche mitbringen, ohne gemeinsame Dateien zu ändern. Anzeigen für drei Abschnitte und Endboss | 6.0 |
 | 3 | 6.3 | `biom1` | Biom von Robert: Kartengenerator, Einrichtung und Grafik | 6.1 |
 | 3 | 6.4 | `biom2` | Biom von Naduos: Kartengenerator, Einrichtung und Grafik | 6.1 |
 | 4 | 6.5 | `biom1` | Biom von Robert: eigene Gegner | 6.2, 6.3 |

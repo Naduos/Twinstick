@@ -137,7 +137,6 @@ Menüs meldet ein Bereich mit `menue(z, eingaben)` an. Das läuft im Startmenü 
 - `gegner/verhalten.js`: `jage` fährt zum Spieler, auch um Wände herum, `fahre` bewegt mit Frost, `wechsle` setzt den Zustand. `gegner/wegsuche.js`: `richtung`, `abstand`, `wegFrei` und `schussFrei`.
 - Ohne `art` stellt `stelleGegnerAuf` eine zufällige Art des jetzigen Bioms auf. `artenIn(biom)` nennt alle. Hat ein Biom noch keine, sind es die der Basis.
 - `artVon({ art }).auftritt` sagt, wie eine Art in Türräumen auftauchen kann. `level` benutzt dafür noch die eigene Liste `AUFTRITT` in `tuerraeume.js`, das ändert Paket 6.1.
-- `dist/index.html#gegner-<name>` stellt nur diese eine Art auf.
 
 ### Eigene Geräusche
 
