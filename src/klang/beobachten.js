@@ -1,0 +1,130 @@
+// Merkt, was im Spiel neu passiert ist, und meldet dafür ein Geräusch: ton(name, { x, y, hoehe, wer }).
+// Liest z nur und ändert nichts, gehört also nicht zu den Spielregeln.
+//   x, y    wo es passiert, ohne Ort kommt es aus der Mitte
+//   hoehe   1 ist normal, 2 doppelt so hoch
+//   wer     gleiche Geräusche von verschiedenen "wer" klingen auch gleichzeitig beide
+import { TOENE } from './toene.js';
+
+const SPIELERHOEHE = [1, 0.8];        // Spieler 2 schießt tiefer
+const GROESSE = { schwach: 1.15, mittel: 1, zaeh: 0.82 };          // zähe Gegner klingen tiefer
+const HAELT = { leicht: 1.25, mittel: 1, schwer: 0.75 };
+const AUFTRITT = { teleport: 'teleport', luke: 'luke', decke: 'landung' };
+
+const knallName = (radius) => (radius < 117 ? 'knallKlein' : radius < 143 ? 'knallMittel' : 'knallGross');
+
+// Piept genau dann, wenn das Blinken angeht, also immer schneller. rest: Schritte bis zum Knall
+export const piept = (rest) => rest > 0 && (rest > 21 ? rest % 10 === 4 : rest % 6 === 2);
+
+export function neuerBeobachter(ton) {
+  let bekannt = new Map(), phase = null, abgelegt = new Set(), menue = null;
+
+  // Alles aus der Liste, was beim letzten Mal noch nicht da war. Beim allerersten Mal ist nichts neu.
+  function neu(name, liste, schluessel) {
+    const vorher = bekannt.get(name);
+    bekannt.set(name, new Set(liste.map(schluessel)));
+    return vorher ? liste.filter((o) => !vorher.has(schluessel(o))) : [];
+  }
+
+  function schuesse(z) {
+    for (const g of neu('geschosse', z.geschosse, (o) => o.id)) {
+      if (g.team === 'spieler') {
+        const s = z.spieler.find((p) => p.id === g.von), name = g.aussehen === 'rakete' || g.aussehen === 'granate' ? g.aussehen : 'schuss';
+        ton(name, { x: g.x, y: g.y, hoehe: SPIELERHOEHE[s?.platz] ?? 1, wer: g.von });
+      } else {
+        const a = z.gegner.find((o) => o.id === g.von);
+        ton(TOENE[a?.art] ? a.art : 'einzelschuetze', { x: g.x, y: g.y, hoehe: GROESSE[a?.staerke] ?? 1, wer: g.von });
+      }
+    }
+  }
+
+  function explosionen(z) {
+    const knalle = [...z.knalle, ...(z.explosionen ?? []).filter((e) => e.knall)];
+    for (const k of neu('knalle', knalle, (o) => `${o.id ?? o.von}/${o.ab}`)) ton(knallName(k.radius), k);
+    for (const d of z.einrichtung) if (d.knalltAb != null && piept(d.knalltAb - z.schritt)) ton('piepen', d);
+    for (const g of z.gegner) if (g.art === 'explodierer' && g.zustand === 'zuenden' && piept(g.bis - z.schritt)) ton('piepen', g);
+  }
+
+  function gegner(z) {
+    for (const [zustand, name] of [['schlagen', 'schlag'], ['springen', 'sprung']]) {
+      for (const g of neu(zustand, z.gegner.filter((o) => o.zustand === zustand), (o) => o.id)) ton(name, { x: g.x, y: g.y, hoehe: GROESSE[g.staerke] ?? 1, wer: g.id });
+    }
+    for (const a of neu('auftritte', (z.auftritte ?? []).filter((o) => o.da), (o) => `${o.ab}/${o.x}/${o.y}`)) ton(AUFTRITT[a.wie] ?? 'teleport', a);
+  }
+
+  function spieler(z) {
+    const mit = (feld) => z.spieler.filter((s) => s[feld]);
+    for (const s of neu('schild', mit('schild'), (o) => `${o.id}/${o.schild.bis}`)) ton('schildAn', s);
+    for (const s of neu('sprint', mit('sprint'), (o) => o.id)) ton('sprint', s);
+    for (const s of neu('repariert', mit('repariert'), (o) => `${o.id}/${o.repariert.ab}`)) ton('reparatur', s);
+    for (const s of neu('geheilt', mit('geheilt'), (o) => `${o.id}/${o.geheilt.am}`)) ton('heilung', s);
+  }
+
+  function funde(z) {
+    for (const f of neu('funde', z.funde ?? [], (o) => o.id)) if (!abgelegt.has(f.gegenstand.id)) ton('fundFaellt', f);
+    abgelegt.clear();
+    for (const d of neu('truhen', z.einrichtung.filter((o) => o.art === 'truheOffen'), (o) => o.id)) ton('truhe', d);
+  }
+
+  function level(z) {
+    const raum = (id) => z.welt.raeume.find((r) => r.id === id), mitte = (r) => ({ x: r.x + r.b / 2, y: r.y + r.h / 2 });
+    const tueren = (z.tuerraeume ?? []).flatMap((t) => t.tueren.map((tuer, i) => ({ zu: tuer.zu, raum: t.raum, i })));
+    for (const t of neu('tueren', tueren, (o) => `${o.raum}/${o.i}/${o.zu}`)) ton(t.zu ? 'tuerZu' : 'tuerAuf', mitte(raum(t.raum).tueren[t.i]));
+    for (const t of neu('frei', (z.tuerraeume ?? []).filter((o) => o.zustand === 'frei'), (o) => o.raum)) ton('raumGeschafft', mitte(raum(t.raum)));
+    if (neu('abfahrt', z.level?.abfahrt == null ? [] : [z.level.abfahrt], (n) => n).length) ton('aufzug');
+  }
+
+  // Das Umbau-Menü läuft in der Pause, darum wird es pro Bild verglichen.
+  function umbau(z) {
+    const vorher = menue, u = z.umbau;
+    menue = u ? { bei: u.bei, seiten: u.seiten.map((s) => s && { wahl: `${s.slot}/${s.stelle}`, fertig: s.fertig }) } : null;
+    if (!vorher || !menue) {
+      if (vorher || menue) ton(menue ? 'menueAuf' : 'menueZu');
+      return;
+    }
+    if (menue.bei !== vorher.bei) { ton('geben'); return; }          // dabei springt auch die Auswahl
+    menue.seiten.forEach((s, wer) => {
+      const a = vorher.seiten[wer];
+      if (!s || !a) return;
+      if (s.fertig && !a.fertig) ton('menueFertig', { wer });
+      else if (s.wahl !== a.wahl) ton('menueWahl', { wer });
+    });
+  }
+
+  return {
+    // Einmal pro Rechenschritt, nach allen Bereichen und bevor die Geschosse fliegen.
+    // Sonst wären Schüsse direkt vor einer Wand schon wieder weg.
+    schritt(z) { schuesse(z); explosionen(z); gegner(z); spieler(z); funde(z); level(z); },
+
+    // Einmal pro Bild: Start, Niederlage und Umbau-Menü, denn dann läuft kein Schritt.
+    bild(z) {
+      if (phase !== null && phase !== z.phase) {
+        if (z.phase === 'laeuft') ton('runBeginnt');
+        if (z.phase === 'verloren') ton('runVerloren');
+      }
+      phase = z.phase;
+      umbau(z);
+    },
+
+    bei: {
+      neueWelt() { bekannt = new Map(); abgelegt = new Set(); },   // ein neues Level ist kein Ereignis für alles darin
+      spielerDabei(z, { spieler: s }) { if (z.phase === 'start') ton('dabei', { hoehe: SPIELERHOEHE[s.platz] }); },
+      getroffen(z, { ziel }) {
+        if (ziel.team === 'spieler') ton('spielerGetroffen', { x: ziel.x, y: ziel.y, wer: ziel.id });
+        else ton('gegnerGetroffen', ziel);
+      },
+      gestorben(z, { ziel }) {
+        if (ziel.team === 'spieler') ton('spielerZerstoert', { x: ziel.x, y: ziel.y, wer: ziel.id });
+        else if (ziel.art !== 'explodierer') ton('gegnerZerstoert', { x: ziel.x, y: ziel.y, hoehe: GROESSE[ziel.staerke] ?? 1 });
+      },
+      geschossAnWand(z, { geschoss: g }) { if (!g.explosion) ton('wand', g); },
+      einrichtungZerstoert(z, { ding: d }) { if (!d.explosiv) ton('bruch', { x: d.x, y: d.y, hoehe: HAELT[d.haelt] ?? 1 }); },
+      schildGetroffen(z, { ziel }) { ton('schildGetroffen', ziel); },
+      schildWeg(z, { ziel }) { ton('schildWeg', ziel); },
+      einbauen(z, { spieler: s }) { ton('einbau', s); },
+      ausbauen(z, { spieler: s, platz }) { if (platz !== undefined) ton('ausbau', s); },   // ein ganzes Tool meldet toolAusgebaut
+      umstecken(z, { spieler: s }) { ton('umstecken', s); },
+      legeFund(z, { gegenstand }) { if (menue) abgelegt.add(gegenstand.id); },             // er lag vor dem Menü schon da
+      toolAusgebaut(z, { spieler: s, gegenstand }) { abgelegt.add(gegenstand.id); ton('ablegen', s); },
+    },
+  };
+}

@@ -1,0 +1,53 @@
+// Spielt fertige Geräusche im Browser ab.
+// Browser erlauben Ton erst nach einer Taste oder einem Klick. Ein Controller zählt dabei nicht überall.
+import { TOENE } from './toene.js';
+import { RATE, rechneKlang } from './rechnen.js';
+
+const GESAMT = 0.6;                   // Lautstärke von allem zusammen, später im Startmenü und Pausemenü einstellbar
+const STIMMEN = 32;                   // so viele Geräusche klingen höchstens gleichzeitig
+const ABWEICHUNG = 0.05;              // jedes Mal bis zu 5 % höher oder tiefer, damit nichts eintönig wird
+
+let ctx = null, ausgang = null, laufend = 0, nr = 0;
+const puffer = new Map();
+
+function starte() {
+  ctx = new AudioContext();
+  ausgang = ctx.createGain();
+  ausgang.gain.value = GESAMT;
+  const bremse = ctx.createDynamicsCompressor();       // viele Explosionen auf einmal übersteuern so nicht
+  ausgang.connect(bremse).connect(ctx.destination);
+  // Alle Geräusche nach und nach im Voraus rechnen, damit das Spiel später nicht stockt.
+  const offen = Object.keys(TOENE);
+  const weiter = () => { if (offen.length) { hole(offen.shift()); setTimeout(weiter, 30); } };
+  weiter();
+}
+
+function hole(name) {
+  if (!puffer.has(name)) {
+    const kurve = rechneKlang(TOENE[name]), b = ctx.createBuffer(1, kurve.length, RATE);
+    b.copyToChannel(kurve, 0);
+    puffer.set(name, b);
+  }
+  return puffer.get(name);
+}
+
+export function horcheAufErlaubnis() {
+  const wecke = () => { if (!ctx) starte(); if (ctx.state !== 'running') ctx.resume().catch(() => {}); };
+  for (const e of ['keydown', 'pointerdown']) addEventListener(e, wecke);
+  starte();                           // manche Browser erlauben es sofort
+}
+
+export const tonLaeuft = () => ctx?.state === 'running';
+
+export function spiele({ name, laut, seite, hoehe }) {
+  if (!tonLaeuft() || laufend >= STIMMEN) return;
+  const quelle = ctx.createBufferSource(), staerke = ctx.createGain(), ort = ctx.createStereoPanner();
+  quelle.buffer = hole(name);
+  quelle.playbackRate.value = hoehe * (1 + ABWEICHUNG * Math.sin(++nr * 2.4));
+  staerke.gain.value = laut;
+  ort.pan.value = seite;
+  quelle.connect(staerke).connect(ort).connect(ausgang);
+  quelle.onended = () => { laufend--; ort.disconnect(); };
+  laufend++;
+  quelle.start();
+}

@@ -1,0 +1,77 @@
+// Alle Geräusche. laut: 0.08 ist leise im Hintergrund, 0.4 ist eine große Explosion.
+// Was eine Schicht kann, steht in rechnen.js.
+const eck = (von, bis, d, k, g, mehr) => ({ w: 'eck', f: [von, bis], d, k, g, ...mehr });
+const rausch = (von, bis, d, k, g, mehr) => ({ w: 'rausch', f: [von, bis], d, k, g, ...mehr });
+// Kurze Töne nacheinander: [[Hertz, Dauer], ...], der letzte klingt aus
+const melodie = (toene, g = 0.4) => {
+  let t = 0;
+  return toene.map(([hz, d], i) => { const s = eck(hz, hz, d, i === toene.length - 1 ? 1.8 : 1, g, { t }); t += d; return s; });
+};
+
+export const TOENE = {
+  // Schüsse der Spieler
+  schuss: { laut: 0.08, schichten: [eck(880, 160, 0.11, 3, 0.5), rausch(9000, 3000, 0.04, 3, 0.4)] },
+  rakete: { laut: 0.24, schichten: [rausch(2500, 9000, 0.5, 1.6, 0.6, { a: 0.03 }), eck(110, 330, 0.4, 1.5, 0.35)] },
+  granate: { laut: 0.24, schichten: [eck(300, 75, 0.17, 2, 0.6), rausch(2600, 800, 0.1, 3, 0.6), eck(220, 520, 0.24, 1.2, 0.18, { t: 0.08 })] },
+
+  // Schüsse der Gegner
+  einzelschuetze: { laut: 0.14, schichten: [eck(420, 95, 0.17, 2.5, 0.55)] },
+  salvenschuetze: { laut: 0.12, schichten: [eck(620, 210, 0.08, 2.5, 0.5), rausch(6000, 2500, 0.04, 3, 0.25)] },
+  faecherschuetze: { laut: 0.16, schichten: [eck(330, 80, 0.22, 2, 0.5), rausch(5000, 1400, 0.16, 2.4, 0.5)] },
+  scharfschuetze: { laut: 0.24, schichten: [eck(1500, 90, 0.32, 2.4, 0.5), rausch(11000, 2200, 0.2, 2.6, 0.6)] },
+
+  // Nahkampf
+  schlag: { laut: 0.18, schichten: [rausch(1600, 5200, 0.09, 0.8, 0.4, { a: 0.03 }), eck(170, 60, 0.12, 2, 0.6, { t: 0.05 })] },
+  sprung: { laut: 0.16, schichten: [eck(130, 560, 0.2, 1.3, 0.45), rausch(2200, 6500, 0.18, 1.6, 0.3)] },
+
+  // Explosionen, piepen warnt vorher
+  piepen: { laut: 0.14, schichten: [eck(1180, 1180, 0.045, 0.6, 0.4)] },
+  knallKlein: { laut: 0.28, schichten: [rausch(8500, 800, 0.38, 2.4, 1), eck(190, 50, 0.22, 2, 0.5)] },
+  knallMittel: { laut: 0.34, schichten: [rausch(7000, 500, 0.55, 2.2, 1), eck(150, 35, 0.3, 2, 0.5)] },
+  knallGross: { laut: 0.42, schichten: [rausch(5000, 220, 1.15, 1.8, 1), eck(110, 25, 0.8, 1.6, 0.6), rausch(9000, 900, 0.4, 2, 0.5, { t: 0.13 })] },
+
+  // Treffer und Tod
+  gegnerGetroffen: { laut: 0.07, schichten: [rausch(5200, 2400, 0.05, 2, 0.5), eck(520, 330, 0.05, 2, 0.35)] },
+  gegnerZerstoert: { laut: 0.2, schichten: [rausch(6500, 900, 0.28, 2.2, 0.8), eck(360, 55, 0.24, 1.6, 0.45)] },
+  spielerGetroffen: { laut: 0.24, schichten: [eck(230, 70, 0.2, 1.8, 0.6), rausch(3500, 1200, 0.13, 2, 0.6)] },
+  spielerZerstoert: { laut: 0.4, schichten: [rausch(6000, 300, 0.9, 1.9, 1), eck(440, 40, 0.95, 1.2, 0.5)] },
+  wand: { laut: 0.045, schichten: [rausch(7500, 3000, 0.035, 2.5, 0.5)] },
+  bruch: { laut: 0.18, schichten: [rausch(4200, 1300, 0.12, 2.2, 0.8), rausch(2600, 700, 0.16, 2.4, 0.6, { t: 0.07 }), eck(140, 60, 0.12, 2, 0.35)] },
+
+  // Tools
+  schildAn: { laut: 0.18, schichten: [eck(220, 660, 0.26, 0.9, 0.4, { a: 0.02 }), eck(330, 990, 0.32, 1.4, 0.25, { t: 0.05 })] },
+  schildGetroffen: { laut: 0.14, schichten: [eck(980, 720, 0.09, 2, 0.4), eck(1470, 1080, 0.07, 2.4, 0.2)] },
+  schildWeg: { laut: 0.16, schichten: [eck(660, 150, 0.3, 1.4, 0.4), rausch(8000, 3000, 0.12, 2.5, 0.3)] },
+  sprint: { laut: 0.2, schichten: [rausch(1800, 8500, 0.26, 1.5, 0.6, { a: 0.015 }), eck(150, 420, 0.2, 1.5, 0.35)] },
+  reparatur: { laut: 0.15, schichten: melodie([[392, 0.06], [494, 0.06], [587, 0.06], [784, 0.2]]) },
+
+  // Funde
+  fundFaellt: { laut: 0.16, schichten: [eck(700, 420, 0.07, 1.6, 0.4), eck(560, 340, 0.06, 1.8, 0.3, { t: 0.09 }), eck(880, 880, 0.16, 2, 0.22, { t: 0.15 })] },
+  einbau: { laut: 0.17, schichten: melodie([[330, 0.08], [494, 0.08], [659, 0.28]]) },
+  ablegen: { laut: 0.15, schichten: [eck(494, 494, 0.07, 1, 0.4), eck(330, 220, 0.16, 1.8, 0.4, { t: 0.07 })] },
+  truhe: { laut: 0.2, schichten: [rausch(1500, 3200, 0.14, 1, 0.4), ...melodie([[262, 0.09], [392, 0.09], [523, 0.09], [784, 0.34]]).map((s) => ({ ...s, t: s.t + 0.12 }))] },
+  heilung: { laut: 0.16, schichten: melodie([[523, 0.07], [784, 0.2]]) },
+
+  // Umbau-Menü, dazu kommen einbau und ablegen von oben
+  menueAuf: { laut: 0.13, schichten: melodie([[330, 0.05], [440, 0.14]]) },
+  menueZu: { laut: 0.13, schichten: melodie([[440, 0.05], [330, 0.14]]) },
+  menueWahl: { laut: 0.07, schichten: [eck(660, 660, 0.035, 1, 0.4)] },
+  menueFertig: { laut: 0.13, schichten: melodie([[587, 0.05], [784, 0.14]]) },
+  geben: { laut: 0.14, schichten: melodie([[440, 0.06], [587, 0.06], [440, 0.06], [587, 0.14]]) },
+  ausbau: { laut: 0.18, schichten: [rausch(6500, 1500, 0.14, 2, 0.6), eck(494, 165, 0.2, 1.6, 0.4)] },
+  umstecken: { laut: 0.14, schichten: [eck(392, 520, 0.07, 1.2, 0.4), eck(520, 392, 0.12, 1.6, 0.4, { t: 0.09 })] },
+
+  // Level
+  tuerZu: { laut: 0.24, schichten: [eck(70, 120, 0.24, 0.6, 0.3), rausch(1800, 500, 0.2, 2.5, 0.9, { t: 0.24 }), eck(90, 40, 0.18, 2, 0.6, { t: 0.24 })] },
+  tuerAuf: { laut: 0.18, schichten: [rausch(2600, 1200, 0.07, 2, 0.6), eck(120, 75, 0.28, 0.8, 0.35, { t: 0.05 })] },
+  teleport: { laut: 0.15, schichten: [eck(1400, 260, 0.13, 1, 0.35), eck(260, 1100, 0.2, 1.6, 0.3, { t: 0.12 })] },
+  luke: { laut: 0.16, schichten: [rausch(1600, 700, 0.12, 1.6, 0.6), eck(95, 190, 0.2, 1.2, 0.4, { t: 0.04 })] },
+  landung: { laut: 0.24, schichten: [eck(120, 35, 0.24, 2, 0.7), rausch(2400, 500, 0.2, 2.6, 0.7)] },
+  raumGeschafft: { laut: 0.18, schichten: melodie([[392, 0.1], [523, 0.1], [659, 0.1], [1047, 0.4]]) },
+  aufzug: { laut: 0.2, schichten: [rausch(1800, 500, 0.16, 2.5, 0.8, { t: 0.3 }), eck(55, 105, 1.5, 0.7, 0.3, { t: 0.4, a: 0.3 }), eck(880, 880, 0.12, 1.6, 0.25)] },
+
+  // Ablauf
+  dabei: { laut: 0.17, schichten: melodie([[440, 0.08], [880, 0.22]]) },
+  runBeginnt: { laut: 0.22, schichten: melodie([[196, 0.12], [294, 0.12], [392, 0.12], [587, 0.45]]) },
+  runVerloren: { laut: 0.22, schichten: melodie([[330, 0.2], [262, 0.2], [196, 0.2], [98, 0.7]]) },
+};
