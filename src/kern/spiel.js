@@ -1,16 +1,21 @@
 // Der Spielzustand z ist reines JSON und ändert sich nur in spielSchritt().
 // Gleicher Startwert + gleiche Eingaben = genau gleiches Spiel (wichtig für online).
 import { alleSysteme, melde } from './systeme.js';
-import { neuerZufall } from './zufall.js';
-import { leererRaum, platzFuerNeuen, setzeWelt, wechsleWelt } from './welt.js';
+import { neuerZufall, zufall } from './zufall.js';
+import { leererRaum, platzFuerNeuen, setzeWelt, startplatz, wechsleWelt } from './welt.js';
 import { bewegeGeschosse } from './geschosse.js';
 import { lebende, neueId } from './schaden.js';
-import { SPIELER_LEBEN } from './werte.js';
+import { PLAETZE, SPIELER_LEBEN } from './werte.js';
 import { halteZusammen, richteKamera } from './kamera.js';
+import { VERLOREN_AB, alleTot, neuGedrueckt } from './lauf.js';
 
-export function neuesSpiel(startwert) {
+// phase: siehe lauf.js
+export function neuesSpiel(startwert, phase = 'offen') {
   const z = {
     schritt: 0,
+    phase,
+    still: 0,
+    gehalten: Array.from({ length: PLAETZE }, () => ({ a: false, start: false })),
     zufall: neuerZufall(startwert),
     naechsteId: 1,
     welt: null,
@@ -28,7 +33,7 @@ export function neuesSpiel(startwert) {
 }
 
 function fuegeSpielerHinzu(z, platz) {
-  const { x, y } = platzFuerNeuen(z, platz);
+  const { x, y } = z.schritt ? platzFuerNeuen(z, platz) : startplatz(z, platz);
   const s = {
     platz, x, y, altX: x, altY: y, radius: 26,
     id: neueId(z), team: 'spieler', leben: SPIELER_LEBEN, maxLeben: SPIELER_LEBEN, tot: false, schonBis: 0,
@@ -48,17 +53,42 @@ function merkePositionen(z) {
   }
 }
 
-// eingaben: [Platz 1, Platz 2], ein Eintrag ist null, wenn dort niemand spielt.
-export function spielSchritt(z, eingaben) {
-  z.schritt++;
-  wechsleWelt(z);
-  merkePositionen(z);
+function nimmAuf(z, eingaben) {
   eingaben.forEach((e, platz) => {
     if (e && !z.spieler.some((s) => s.platz === platz)) fuegeSpielerHinzu(z, platz);
   });
+}
+
+// Neue Map, volles Leben, alles auf Anfang. z bleibt dasselbe Objekt.
+function neuerRun(z, eingaben) {
+  const { gehalten } = z, frisch = neuesSpiel(Math.floor(zufall(z.zufall) * 4294967296), 'laeuft');
+  for (const k of Object.keys(z)) delete z[k];
+  Object.assign(z, frisch, { gehalten });
+  nimmAuf(z, eingaben);
+}
+
+// eingaben: [Platz 1, Platz 2], ein Eintrag ist null, wenn dort niemand spielt.
+export function spielSchritt(z, eingaben) {
+  const neu = neuGedrueckt(z, eingaben);
+  if (z.phase === 'start') {
+    nimmAuf(z, eingaben);
+    if (neu.start && z.spieler.length) z.phase = 'laeuft';
+    return;
+  }
+  if (z.phase === 'verloren') {
+    merkePositionen(z);
+    z.still++;
+    if (neu.a && z.still >= VERLOREN_AB) neuerRun(z, eingaben);
+    return;
+  }
+  z.schritt++;
+  wechsleWelt(z);
+  merkePositionen(z);
+  if (z.phase === 'offen') nimmAuf(z, eingaben);
   for (const s of alleSysteme()) s.schritt?.(z, eingaben);
   halteZusammen(z);
   richteKamera(z);
   bewegeGeschosse(z);
   z.gegner = lebende(z.gegner);
+  if (alleTot(z)) z.phase = 'verloren';
 }

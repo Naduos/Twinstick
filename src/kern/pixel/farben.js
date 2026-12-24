@@ -17,6 +17,8 @@ export const REIHEN = {
   feuer: ['#3a0d08', '#8a2208', '#d9500e', '#ff9420', '#ffd65a', '#fff8d8'],
   rauch: ['#0a0c0e', '#14181a', '#20262a', '#30383a', '#454e4e', '#606a66'],
 };
+// Für Lebensbalken: von fast leer (0) bis voll (5)
+export const LEBENSREIHE = ['#ce242e', '#e05a28', '#ef9030', '#f4bd42', '#b4c244', '#5dbf4a'];
 export const UMRISS = '#05070b';
 export const SPIELERREIHE = ['blau', 'orange'];      // passend zu FARBEN in werte.js
 

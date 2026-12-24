@@ -34,6 +34,15 @@
 | `gestorben` | `ziel, von` | Leben ist auf 0 |
 | `geschossAnWand` | `geschoss` | eine Wand hat ein Geschoss gestoppt |
 
+## Start und Niederlage
+
+`z.phase` sagt, was gerade ist, Genaueres steht in `lauf.js`:
+
+- `'start'`: Startbildschirm, es läuft noch nichts.
+- `'laeuft'`: mitten im Run. Niemand kann einsteigen.
+- `'verloren'`: alle sind tot. Kein `schritt` läuft mehr, `z.schritt` bleibt stehen und `z.still` zählt weiter. A oder Leertaste baut danach alles neu auf, mit neuer Map. Alle `start` und `neuerSpieler` laufen dann noch einmal.
+- `'offen'`: nur für Tests. `neuesSpiel(1)` hat keinen Startbildschirm, und jeder kann jederzeit dazukommen.
+
 ## Map
 
 `setzeWelt(z, welt)` gilt ab dem nächsten Schritt, auch aus `start(z)` heraus. In `start(z)` ist `z.welt` noch leer.
@@ -54,6 +63,8 @@ Alles ist Pixelgrafik in 2D. Ein Bildpunkt ist `PIXEL` groß, das sind 480 x 270
 - `pixel/figur.js`: Eine Figur besteht aus flachen Teilen (Kasten, Kreis, Ring, Linie, Vieleck). Licht und Umriss kommen automatisch dazu. Alle Felder stehen oben in der Datei.
 - `pixel/bilder.js`: `gedreht(name, groesse, richtung, teile)` für alles, was sich dreht, `figur(name, b, h, teile)` für alles andere. Danach `maleFigur(ctx, bild, x, y, schatten)`. `maleSchein(...)` ist ein Lichtschein.
 - Der `name` muss für jedes Aussehen anders sein, zum Beispiel mit Stärke und Zustand darin. Unter dem Namen wird das fertige Bild gemerkt.
+- `pixel/schrift.js`: `maleText(ctx, text, x, y, reihe, gross)` für Schrift, die Mitte liegt bei (x, y).
+- `LEBENSREIHE` in `farben.js`: Rot über Gelb bis Grün für Lebensbalken.
 - `pixel/explosion.js`: `maleExplosion(ctx, x, y, radius, alter)`.
 - Boden, Wände und Wandlampen malt der Kern selbst nach `welt.waende`. Dafür muss `level` nichts tun.
 
