@@ -8,3 +8,4 @@
 - [x] Dieselben Lichter an der Standardwaffe. Baut auf 3.1 auf
 - [x] Animationen der Tools und Rückstoß der Standardwaffe am Roboter. Baut auf 3.1 auf
 - [x] Großes Bild des Roboters für das Umbau-Menü. Baut auf 3.1 auf
+- [ ] Paket 4.2: Wrack als großes Bild für den Endscreen (in Arbeit). Baut auf 4.0 auf
