@@ -1,12 +1,9 @@
-// Einfache Platten für die Aufzüge, damit man Start und Ausgang erkennt.
-const FARBEN = { start: '#41566f', ausgang: '#5dffa0' };
+import { SICHT_B, SICHT_H } from '../kern/werte.js';
+import { maleEinrichtung } from './bilder/index.js';
 
-export function maleAufzuege(ctx, z) {
+export function maleAufzuege(ctx, z, bild) {
   for (const a of z.welt.aufzuege ?? []) {
-    ctx.fillStyle = '#182231';
-    ctx.fillRect(a.x + 8, a.y + 8, a.b - 16, a.h - 16);
-    ctx.strokeStyle = FARBEN[a.zweck];
-    ctx.lineWidth = 6;
-    ctx.strokeRect(a.x + 16, a.y + 16, a.b - 32, a.h - 32);
+    if (a.x > bild.links + SICHT_B || a.x + a.b < bild.links || a.y > bild.oben + SICHT_H || a.y + a.h < bild.oben) continue;
+    maleEinrichtung(ctx, a.zweck === 'ausgang' ? 'aufzug' : 'aufzugStart', a.x + a.b / 2, a.y + a.h / 2);
   }
 }
