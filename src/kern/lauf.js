@@ -2,7 +2,7 @@
 //   'start'      Startbildschirm: Wer A oder die Leertaste drückt, ist dabei. Start oder Enter beginnt den Run.
 //   'laeuft'     mitten im Run, niemand kann mehr einsteigen
 //   'verloren'   alle sind tot, alles steht still. z.still zählt die Schritte seitdem
-//   'offen'      ohne Startbildschirm, jeder kann jederzeit dazukommen (nur für Tests)
+//   'offen'      nur für Tests: kein Startbildschirm, jeder kann jederzeit dazukommen, keine Niederlage
 import { PLAETZE } from './werte.js';
 import { lebende } from './schaden.js';
 

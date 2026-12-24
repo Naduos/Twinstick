@@ -41,7 +41,7 @@
 - `'start'`: Startbildschirm, es läuft noch nichts.
 - `'laeuft'`: mitten im Run. Niemand kann einsteigen.
 - `'verloren'`: alle sind tot. Kein `schritt` läuft mehr, `z.schritt` bleibt stehen und `z.still` zählt weiter. A oder Leertaste baut danach alles neu auf, mit neuer Map. Alle `start` und `neuerSpieler` laufen dann noch einmal.
-- `'offen'`: nur für Tests. `neuesSpiel(1)` hat keinen Startbildschirm, und jeder kann jederzeit dazukommen.
+- `'offen'`: nur für Tests. `neuesSpiel(1)` hat keinen Startbildschirm, jeder kann jederzeit dazukommen, und es gibt keine Niederlage.
 
 ## Map
 

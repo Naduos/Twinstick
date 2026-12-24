@@ -90,5 +90,5 @@ export function spielSchritt(z, eingaben) {
   richteKamera(z);
   bewegeGeschosse(z);
   z.gegner = lebende(z.gegner);
-  if (alleTot(z)) z.phase = 'verloren';
+  if (z.phase === 'laeuft' && alleTot(z)) z.phase = 'verloren';
 }
