@@ -9,12 +9,14 @@ import { maleWarnkreise, zuende } from './explodierer.js';
 import { maleExplosionen, plane, rechneExplosionen } from './explosionen.js';
 import { maleGegner } from './bild.js';
 import { bewegeGegner } from './verhalten.js';
+import { zweiterDabei } from './steigerung.js';
 import { stelleAuf, stelleTestAuf, testlauf } from './aufstellen.js';
 
 system({
   name: 'gegner',
   reihenfolge: 30,                    // nach "roboter" und "waffen"
   start(z) { z.gegnerZiele = []; z.gegnerWelle = 0; z.explosionen = []; },
+  neuerSpieler: zweiterDabei,
   bei: {
     neueWelt(z) {
       z.gegnerZiele = [];

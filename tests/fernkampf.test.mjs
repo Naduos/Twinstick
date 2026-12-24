@@ -17,6 +17,7 @@ function spiel(waende = [], start = { x: 1280, y: 720 }) {
   const z = neuesSpiel(1), welt = leererRaum();
   welt.start = start;
   welt.waende.push(...waende);
+  z.run.nummer = 0;                    // bleibt so Level 1
   setzeWelt(z, welt);
   spielSchritt(z, [LEER, null]);
   return z;

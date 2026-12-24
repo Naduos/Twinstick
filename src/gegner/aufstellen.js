@@ -2,10 +2,11 @@ import { neuerGegner } from '../kern/schaden.js';
 import { waehle } from '../kern/zufall.js';
 import { alleArten, artVon } from './arten.js';
 import { STAERKEN } from './staerken.js';
+import { werteJetzt } from './steigerung.js';
 
 // Ohne art oder staerke entscheidet der Zufall.
 export function stelleAuf(z, { x, y, art = waehle(z.zufall, alleArten()), staerke = waehle(z.zufall, Object.keys(STAERKEN)) }) {
-  const werte = (artVon({ art }).staerken ?? STAERKEN)[staerke];
+  const werte = werteJetzt(z, (artVon({ art }).staerken ?? STAERKEN)[staerke]);
   const g = neuerGegner(z, { ...werte, art, staerke, x, y, wach: false, frei: false, blick: { x: 0, y: 1 }, zustand: '', bis: 0 });
   artVon(g).neu(z, g);
   return g;

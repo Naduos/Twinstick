@@ -1,5 +1,6 @@
 // Malt Bodenluken und wie Gegner auftauchen. Unten liegt am Boden, oben über den Robotern.
 import { PIXEL, figur, figurAus, maleFigur, maleSchein } from '../kern/pixel/bilder.js';
+import { station } from '../kern/run.js';
 import { SICHT_B, SICHT_H } from '../kern/werte.js';
 import { NACHSPIEL, WARNUNG } from './auftritte.js';
 import { LUKE, blitz, fallend, fallschatten, lichtkreis, luke, staub } from './bilder/auftritte.js';
@@ -14,13 +15,14 @@ const kreis = (a) => Math.round(a.radius / PIXEL) + 4;                // etwas g
 const da = (z, bild, wie) => z.auftritte.filter((a) => a.wie === wie && alterVon(z, a) >= 0 && imBild(bild, a));
 
 export function maleLuken(ctx, z, bild) {
+  const violett = station(z).abschnitt > 1;
   const offen = da(z, bild, 'luke').filter((a) => !a.da);
   for (const l of (z.welt.tuerraeume ?? []).flatMap((t) => t.luken)) {
     if (!imBild(bild, l)) continue;
     const a = offen.find((o) => o.x === l.x && o.y === l.y), alter = a ? alterVon(z, a) : 0;
     const auf = Math.round(Math.min(1, alter / KLAPPEN) * 6) / 6, hoch = Math.round(Math.max(0, (alter - KLAPPEN) / (WARNUNG - KLAPPEN)) * 8) / 8;
     const r = a ? Math.round(a.radius / PIXEL) : 0;
-    maleFigur(ctx, figur(`luke/${auf}/${hoch}/${r}`, LUKE, LUKE, () => luke(auf, hoch, r)), l.x, l.y);
+    maleFigur(ctx, figur(`luke/${auf}/${hoch}/${r}/${violett}`, LUKE, LUKE, () => luke(auf, hoch, r, violett)), l.x, l.y);
     if (a && alter % 20 < 10) maleSchein(ctx, l.x, l.y, 34, 'rot', 0.45);
   }
 }
