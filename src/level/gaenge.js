@@ -10,6 +10,8 @@ import { tuerBereich, viertel } from './raeume.js';
 // Breite in Feldern: 2 = nur hintereinander, 7 = fünf Roboter nebeneinander
 export const BREITEN = [2, 2, 3, 3, 4, 5, 6, 7, 7];
 
+export const LAENGSTER = 34;       // Felder, gut ein Bildschirm
+
 // Ein Anschluss ist die Stelle, an der ein Gang beginnt: das Quadrat (x, y, w) direkt hinter
 // dem Stummel, der durch die Wand führt. d = Richtung nach außen.
 function anschluss(plan, kante, laengs, d, w, erlaubt) {
@@ -91,12 +93,12 @@ export function sucheWeg(plan, a, b, eckenPreis) {
       if (k + rest(x, y) !== e) continue;
       if (x === b.x && y === b.y && d !== b.d) {
         const punkte = ecken(n, vorher, breite, x0, y0);
-        return beruehrtSichSelbst(punkte, w) ? null : punkte;
+        return laenge(punkte) > LAENGSTER || beruehrtSichSelbst(punkte, w) ? null : punkte;
       }
       for (const nd of [d, (d + 1) % 4, (d + 3) % 4]) {
         const r = RICHTUNGEN[nd];
         // Nach einer Ecke erst ein Stück geradeaus, damit Kurven Platz haben.
-        const mindestens = nd === d ? 1 : w + 4;
+        const mindestens = nd === d ? 1 : w + 2;
         let nx = x, ny = y, ok = true;
         for (let i = 0; i < mindestens && ok; i++) {
           nx += r.x; ny += r.y;
@@ -134,6 +136,9 @@ function ecken(n, vorher, breite, x0, y0) {
   return weg.filter((p, i) => i === 0 || i === weg.length - 1 || p.d !== weg[i + 1].d);
 }
 
+// Länge samt der beiden Stummel an den Enden
+const laenge = (punkte) => 2 * ABSTAND + punkte.slice(1).reduce((s, p, i) => s + Math.abs(p.x - punkte[i].x) + Math.abs(p.y - punkte[i].y), 0);
+
 function beruehrtSichSelbst(punkte, w) {
   const stuecke = punkte.slice(1).map((p, i) => rechteck(punkte[i], p, w));
   const nah = (r, s) => r.x < s.x + s.b + ABSTAND && s.x < r.x + r.b + ABSTAND && r.y < s.y + s.h + ABSTAND && s.y < r.y + r.h + ABSTAND;
@@ -149,7 +154,7 @@ const rechteck = (p, q, w) => ({
 export function baueGang(q, plan, a, b, punkte) {
   const w = a.w, id = plan.gaenge.length;
   const rund = zufall(q) < 0.5;                     // ein Gang hat entweder runde Kurven oder eckige Winkel
-  const gang = { id, w, stuecke: [], kurven: [], winkel: 0, kreuzungen: 0, enden: [a, b].map((e) => (e.raum === undefined ? { gang: e.gang } : { raum: e.raum })) };
+  const gang = { id, w, laenge: laenge(punkte), stuecke: [], kurven: [], winkel: 0, kreuzungen: 0, enden: [a, b].map((e) => (e.raum === undefined ? { gang: e.gang } : { raum: e.raum })) };
   plan.gaenge.push(gang);
   const oeffne = (r) => { fuelle(plan.offen, r.x, r.y, r.b, r.h, 1); gang.stuecke.push(r); };
 
