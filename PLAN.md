@@ -63,7 +63,7 @@ Panzerung, Reparatur und Schild wirkt. Weitschuss gibt es nicht mehr. Weitere ko
 
 - **Streuschuss** (Projektil): schießt einen Fächer aus 3, 5, 7 oder 9 Schüssen, je nach Seltenheit. Mit höherer Stufe
   wird er etwas breiter, die Schüsse liegen trotzdem enger. Trifft ein Fächer denselben Gegner mehrmals, macht der
-  erste Treffer vollen Schaden, jeder weitere halben. Mit Doppelschuss kommt der ganze Fächer zweimal hintereinander.
+  erste Treffer vollen Schaden, jeder weitere 25 %. Mit Doppelschuss kommt der ganze Fächer zweimal hintereinander.
   Von selbst zielt nur der mittlere Schuss leicht mit, mit eingebautem Zielsucher lenken alle.
 - **Splitter** (Projektil): Beim Treffer fliegen 2 bis 5 Splitter mit je 30 % Schaden weiter.
 - **Kettenblitz** (Projektil): springt auf 1 bis 4 Gegner daneben über, mit 40 % Schaden.

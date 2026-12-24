@@ -258,7 +258,7 @@ test('Neue Erweiterungen in Tools: Größe, Langzeit und Streuschuss', () => {
   nah(werteVon(neu('granatwerfer', 'groesse')).explosionsradius, 202.8);
   nah(werteVon(neu('schildgenerator', 'langzeit')).dauer, 7);
   assert.deepEqual(alleSorten().filter((sorte) => beschreibung({ sorte }).art !== 'erweiterung' && passtHinein({ sorte: 'langzeit' }, { sorte })), ['schildgenerator']);
-  for (const [sorte, schaden] of [['raketenwerfer', 120], ['granatwerfer', 90]]) {
+  for (const [sorte, schaden] of [['raketenwerfer', 90], ['granatwerfer', 67.5]]) {
     s.slots.schulterL = neu(sorte, 'streuschuss');
     z.gegner = [];
     const g = gegner(z, 125, 0, 1000);
