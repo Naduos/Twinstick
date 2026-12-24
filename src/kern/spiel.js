@@ -9,7 +9,7 @@ import { lebende, neueId } from './schaden.js';
 import { PLAETZE, SPIELER_LEBEN } from './werte.js';
 import { halteZusammen, richteKamera } from './kamera.js';
 import { leereSlots } from './gegenstaende.js';
-import { rechneBrennen, rechneSchilde } from './wirkungen.js';
+import { rechneBlitze, rechneBrennen, rechneFrost, rechneSchilde } from './wirkungen.js';
 import { ENDE_AB, alleTot, beginneRun, einZeiger, keineTasten, neuGedrueckt, pausiere } from './lauf.js';
 import { gewonnen, leereBilanz, neuerRunstand } from './run.js';
 import './platzhalterboss.js';
@@ -25,6 +25,7 @@ export function neuesSpiel(startwert, phase = 'offen') {
     maus: { platz: 0, orte: Array(PLAETZE).fill(null) },
     pause: null,
     beitritt: false,
+    online: null,
     wunsch: null,
     run: neuerRunstand(),
     boss: null,
@@ -79,9 +80,9 @@ function nimmAuf(z, eingaben) {
 
 // Neue Map, volles Leben, alles auf Anfang. z bleibt dasselbe Objekt.
 function neuAnfangen(z, phase) {
-  const { gehalten } = z, frisch = neuesSpiel(Math.floor(zufall(z.zufall) * 4294967296), phase);
+  const { gehalten, online } = z, frisch = neuesSpiel(Math.floor(zufall(z.zufall) * 4294967296), phase);
   for (const k of Object.keys(z)) delete z[k];
-  Object.assign(z, frisch, { gehalten });
+  Object.assign(z, frisch, { gehalten, online });
 }
 
 function neuerRun(z, eingaben) {
@@ -137,6 +138,8 @@ export function spielSchritt(z, eingaben) {
   bewegeGeschosse(z);
   rechneEinrichtung(z);
   rechneBrennen(z);
+  rechneFrost(z);
+  rechneBlitze(z);
   rechneSchilde(z);
   z.gegner = lebende(z.gegner);
   if (z.phase !== 'laeuft') return;

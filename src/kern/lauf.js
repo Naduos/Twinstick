@@ -7,6 +7,9 @@
 //   'gewonnen'   der letzte Boss ist besiegt, sonst wie 'verloren'
 //   'offen'      nur für Tests: kein Startbildschirm, jeder kann jederzeit dazukommen, keine Niederlage
 //
+// z.online ist null, wenn nicht online gespielt wird, sonst ein Objekt. Es bleibt bei "Neuer Run" und "Ins Menü" erhalten,
+// Bereiche dürfen sich darin etwas für das ganze Online-Spiel merken.
+//
 // Bedient wird das alles von dem Bereich, der menue(z, eingaben) anmeldet. Gibt es keinen, zum Beispiel in Tests,
 // gilt die einfache Fassung: gleich Beitritt, Start beginnt, und A startet nach dem Ende neu.
 //

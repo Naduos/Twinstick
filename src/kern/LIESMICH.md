@@ -36,6 +36,7 @@
 | `geschossAnWand` | `geschoss` | eine Wand oder Einrichtung hat ein Geschoss gestoppt |
 | `einrichtungZerstoert` | `ding, von` | Einrichtung ist kaputt, Explosives erst beim Knall |
 | `bossBesiegt` | `sorte, x, y, von, letzter` | alle Teile eines Bosses sind besiegt. `letzter`: damit ist der Run gewonnen |
+| `blitz` | `x, y` | ein Kettenblitz ist übergesprungen |
 | `neueVerbesserung` | `spieler, sorte` | ein Spieler hat eine Verbesserungskarte bekommen |
 
 ## Besondere Geschosse, Schild und Brennen
@@ -50,10 +51,15 @@
 | `abprallen: 3` | prallt 3 Mal von Wänden ab, nicht von Einrichtung |
 | `verfolgen: 5` | lenkt zum nächsten Gegner vor ihm, 2 ist leicht, 8 ist stark |
 | `brennen: { schaden, dauer }` | zündet Getroffene an, mit `explosion` alle im Kreis. Schaden pro Sekunde, Dauer in Schritten |
-| `aussehen: 'rakete'` | Bild, es gibt `schuss`, `rakete` und `granate`. Neue mit `geschossbild(...)` aus `geschossbild.js` |
+| `frost: { anteil, dauer }` | macht Getroffene langsamer, mit `explosion` alle im Kreis. `anteil: 0.2` ist 20 % langsamer |
+| `splitter: { anzahl, anteil }` | beim Treffer fliegen Splitter weiter, jeder mit diesem Anteil vom Schaden. Mit `explosion` fliegen sie rundum |
+| `blitz: { anzahl, anteil }` | springt vom Getroffenen auf so viele andere über, höchstens 240 weit |
+| `gruppe: neueId(z)` | gleiche Zahl für alle Geschosse eines Fächers: Am selben Ziel macht nur das erste vollen Schaden, jedes weitere halben |
+| `aussehen: 'rakete'` | Bild, es gibt `schuss`, `rakete`, `granate` und `splitter`. Neue mit `geschossbild(...)` aus `geschossbild.js` |
 
 - `gibSchild(z, ziel, { leben, dauer })` aus `schaden.js` gibt einen Schild rundum. Gemalt wird er vom Kern. Ereignisse: `schildGetroffen` (`ziel, menge, von`) und `schildWeg` (`ziel`).
 - `zuendeAn(z, ziel, { schaden, dauer }, von)` aus `wirkungen.js` zündet etwas ohne Geschoss an.
+- Frost wirkt nur auf Gegner mit `friert: true` in `neuerGegner(...)`. Ihr Bereich rechnet beim Fahren selbst `tempo * tempofaktor(z, g)` aus `wirkungen.js`. Bosse haben `friert` nicht.
 - `explodiere(z, { x, y, radius, schaden, von, nurGegner })` aus `einrichtung.js` macht eine Explosion mit Bild. Bei Waffen der Spieler immer `nurGegner: true`.
 
 ## Gegenstände und Slots
@@ -169,6 +175,8 @@ Verschickt werden nur die Eingaben, beide Computer rechnen dasselbe Spiel. Die R
 - `sitzung.js`: `beginneOnline({ leitung, platz })` und `beendeOnline()`. Dort steht auch, was eine `leitung` können muss. Mit `behalten: true` geht ein laufendes Spiel mit einer neuen Leitung weiter.
 - `onlineStand()` aus `sitzung.js` ist zum Anzeigen da: `wartet` sind die Sekunden, die das Spiel schon steht, `getrennt` sagt, ob die Verbindung weg ist, `gegangen`, ob der andere sie selbst beendet hat. Ohne Online-Spiel ist es `null`.
 - `raum.js` verbindet Menü und Verbindung. `anzeige` ruft `erstelleRaum()`, `trittRaumBei(code)` und `verlasseRaum()` auf und liest `raumstand()`. `online` meldet sich mit `meldeVerbinderAn(...)` an. Geht vor dem Start Spieler 2, steht der Raum bei Spieler 1 wieder auf `wartet`, mit demselben Code. Geht Spieler 1, bekommt Spieler 2 den Fehler `raumZu`.
+- `z.online` ist `null` oder in einem Online-Spiel ein Objekt, das bei "Neuer Run" und "Ins Menü" erhalten bleibt. Das dürfen auch Spielregeln lesen.
+- `eingabe/tippen.js`: Buchstaben tippen, mit Strg+V einfügen und `kopiere(text)`. Das bleibt auf dem eigenen Computer.
 - Nichts davon in Spielregeln benutzen, es gehört nicht zu `z`. Nur Menüpunkte und Malen dürfen es lesen und aufrufen.
 - Online ist ein Menü auf beiden Computern offen. Was nur einen Computer betrifft, zum Beispiel die Lautstärke, muss durch `einstellungen.js` gehen. Das ändert nur etwas, wo gedrückt wurde.
 - Ist ein Fenster verdeckt oder minimiert, rechnet der Browser dort nicht weiter, und der andere wartet.
