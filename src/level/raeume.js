@@ -126,7 +126,7 @@ export function raumWaende(r) {
 // Zufälliger Raum neben einer Stelle, oder null, wenn kein Platz ist.
 export function sucheRaumplatz(q, plan, r, von, richtung) {
   for (let versuch = 0; versuch < 8; versuch++) {
-    const luft = zufallGanz(q, 9, 18), seitlich = zufallGanz(q, -14, 14);
+    const luft = zufallGanz(q, 5, 12), seitlich = zufallGanz(q, -16, 16);
     const mx = von.x + von.b / 2 + richtung.x * (von.b / 2 + r.b / 2 + luft) + richtung.y * seitlich;
     const my = von.y + von.h / 2 + richtung.y * (von.h / 2 + r.h / 2 + luft) + richtung.x * seitlich;
     r.x = Math.round(mx - r.b / 2); r.y = Math.round(my - r.h / 2);
