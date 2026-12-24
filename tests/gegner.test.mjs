@@ -134,3 +134,15 @@ test('80 Gegner in einer großen Map bleiben schnell genug', () => {
   console.log(`Rechenzeit: im Schnitt ${schnitt.toFixed(2)} ms, höchstens ${schlimmster.toFixed(1)} ms`);
   assert.ok(schnitt < 8);
 });
+
+test('Hohe Einrichtung hält den Schlag auf, über niedrige schlägt er hinweg', () => {
+  for (const [hoch, leben] of [[true, 100], [false, 85]]) {
+    const z = spiel();
+    setzeWelt(z, { ...z.welt, startplaetze: [M, M], einrichtung: [{ art: 'x', x: 1280, y: 681, b: 100, h: 16, hoch }] });
+    warte(z, 1);
+    const g = auf(z, { art: 'schlaeger', staerke: 'mittel', x: 1280, y: 645 });
+    Object.assign(g, { wach: true, zustand: 'ausholen', bis: z.schritt + 1, blick: { x: 0, y: 1 } });
+    warte(z, 2);
+    assert.equal(z.spieler[0].leben, leben, `hoch: ${hoch}`);
+  }
+});
