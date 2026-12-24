@@ -36,7 +36,7 @@ export function starteSpiel() {
     zuletzt = jetzt;
     while (rest >= TAKT) {
       spielSchritt(z, leseEingaben(aufBildschirm, z.phase !== 'laeuft'));
-      vibriereBeiTreffer(z);
+      vibriereBeiTreffer();
       rest -= TAKT;
     }
     passeAn(canvas);
