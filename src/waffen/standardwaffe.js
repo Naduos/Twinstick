@@ -2,7 +2,7 @@ import { FARBEN, SICHT_B } from '../kern/werte.js';
 import { schiesse } from '../kern/geschosse.js';
 import { zufall } from '../kern/zufall.js';
 
-const MUENDUNG = 38;                  // Abstand vom Mittelpunkt des Roboters bis zum Rohrende
+export const MUENDUNG = 38;           // Abstand vom Mittelpunkt des Roboters bis zum Rohrende
 
 // Die Werte stehen beim Spieler, damit Erweiterungen sie später verändern können.
 export const neueStandardwaffe = () => ({
