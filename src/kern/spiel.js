@@ -32,6 +32,7 @@ export function neuesSpiel(startwert, phase = 'offen') {
     welt: null,
     naechsteWelt: null,
     kamera: { x: 0, y: 0, altX: 0, altY: 0 },
+    beben: null,
     spieler: [],
     gegner: [],
     geschosse: [],

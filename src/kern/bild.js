@@ -2,6 +2,7 @@
 // 40 Roboter, 50 Geschosse und Effekte, 100 Anzeige (fest: true = Bildschirm statt Welt).
 import { SICHT_B, SICHT_H } from './werte.js';
 import { alleSysteme } from './systeme.js';
+import { bebenJetzt } from './kamera.js';
 
 const mische = (alt, neu, t) => (alt === undefined ? neu : alt + (neu - alt) * t);
 
@@ -20,7 +21,9 @@ export function male(ctx, z, t) {
   const f = ctx.canvas.width / SICHT_B;
   const pos = (o) => ({ x: mische(o.altX, o.x, t), y: mische(o.altY, o.y, t) });
   if (z.phase === 'start' || z.phase === 'verloren' || z.phase === 'gewonnen' || z.pause) t = 0;       // alles steht still
-  const k = pos(z.kamera);
+  const k = pos(z.kamera), stark = bebenJetzt(z, z.schritt + t);
+  k.x += Math.sin((z.schritt + t) * 1.9) * stark * 0.6;
+  k.y += Math.cos((z.schritt + t) * 2.3) * stark;
   const bild = { pos, links: k.x - SICHT_B / 2, oben: k.y - SICHT_H / 2, zeit: (z.schritt + t) / 60 };
   const ebenen = alleSysteme().flatMap((s) => s.zeichnen ?? []).sort((a, b) => a.ebene - b.ebene);
   ctx.setTransform(1, 0, 0, 1, 0, 0);

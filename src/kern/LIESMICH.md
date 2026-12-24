@@ -117,6 +117,7 @@ Menüs meldet ein Bereich mit `menue(z, eingaben)` an. Das läuft im Startmenü 
 - Ein Boss ist ein normaler Gegner aus `neuerGegner(...)` mit eigener `art`. Bewegen und malen macht sein Bereich.
 - Den großen Lebensbalken mit Namen malt der Kern für alle Bosse (`bossbalken.js`). Mit `phasen: [0.5]` zeigt er, wo die nächste Phase beginnt. Bis `schonBis` nicht mehr auf `UNVERWUNDBAR` steht, bleibt er weg.
 - `welt.bildrand = { x, y, b, h }` hält die Kamera in einem Teil der Welt fest, zum Beispiel in einer Arena von einem Bildschirm.
+- `bebe(z, stark, dauer)` aus `kamera.js` lässt das Bild beben, wenn etwas Schweres landet oder explodiert.
 - `z.boss` ist `null` oder `{ sorte, ids }` mit allen Teilen, die noch leben.
 - Hat ein Abschnitt noch keinen Boss, steht dort ein einfacher Platzhalter.
 - `dist/index.html#boss1` und `#boss2` führen direkt in die Arena des Abschnitts.

@@ -26,6 +26,13 @@ export function halteZusammen(z) {
   }
 }
 
+// Lässt das Bild kurz beben, zum Beispiel wenn etwas Schweres landet. stark in Pixeln, dauer in Schritten.
+// Nur fürs Bild, die Kamera selbst bleibt stehen. Ein schwächeres Beben unterbricht kein stärkeres.
+export function bebe(z, stark, dauer) {
+  if (stark >= bebenJetzt(z, z.schritt)) z.beben = { ab: z.schritt, stark, dauer };
+}
+export const bebenJetzt = (z, schritt) => (z.beben ? z.beben.stark * Math.max(0, 1 - (schritt - z.beben.ab) / z.beben.dauer) : 0);
+
 const klemme = (mitte, sicht, ab, lang) =>
   ab + (lang <= sicht ? lang / 2 : Math.max(sicht / 2, Math.min(lang - sicht / 2, mitte - ab)));
 

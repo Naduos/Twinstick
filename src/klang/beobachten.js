@@ -64,6 +64,21 @@ export function neuerBeobachter(ton) {
     if (neu('stoerungAus', eins(b?.stoerungBis), (n) => n).length) ton('stoerungAus');
   }
 
+  // Erster Boss
+  function kerkermeister(z) {
+    const b = z.kerkermeister, seit = b ? z.schritt - b.seit : 0, boss = z.gegner.find((g) => g.id === b?.id);
+    const einmal = (name, wann, ort = b?.ort) => { if (neu(name, wann ? [b.seit] : [], (n) => n).length) ton(name, ort); };
+    const amBoden = !!boss && boss.x > 0;                       // in der Luft liegt er weit weg
+    einmal('kerkerDucken', b?.zustand === 'springt' || b?.zustand === 'stirbt');
+    einmal('kerkerAbsprung', ['springt', 'stirbt'].includes(b?.zustand) && !amBoden);
+    einmal('kerkerLandung', b?.zustand === 'steht' || (b?.zustand === 'stirbt' && seit >= 80));
+    einmal('kerkerDecke', b?.zustand === 'decke' && seit >= 50);
+    if (neu('kerkerLaden', (b?.laser ?? []).filter((o) => !o.zweite), (o) => o.ab).length) ton('kerkerLaden', b.ort);
+    if (neu('kerkerLaser', (b?.laser ?? []).filter((o) => z.schritt >= o.feuerAb), (o) => o.feuerAb).length) ton('kerkerLaser', b.ort);
+    for (const d of neu('truemmerFall', z.einrichtung.filter((o) => o.truemmer), (o) => o.id)) ton('truemmerFall', d);
+    for (const g of neu('drohnenheilung', z.gegner.filter((o) => o.heilt), (o) => o.id)) ton('drohnenheilung', g);
+  }
+
   function spieler(z) {
     const mit = (feld) => z.spieler.filter((s) => s[feld]);
     for (const s of neu('schild', mit('schild'), (o) => `${o.id}/${o.schild.bis}`)) ton('schildAn', s);
@@ -135,7 +150,7 @@ export function neuerBeobachter(ton) {
   return {
     // Einmal pro Rechenschritt, nach allen Bereichen und bevor die Geschosse fliegen.
     // Sonst wären Schüsse direkt vor einer Wand schon wieder weg.
-    schritt(z) { schuesse(z); explosionen(z); gegner(z); zentrale(z); spieler(z); funde(z); level(z); },
+    schritt(z) { schuesse(z); explosionen(z); gegner(z); zentrale(z); kerkermeister(z); spieler(z); funde(z); level(z); },
 
     // Einmal pro Bild: Start, Ende und alle Menüs, denn dann läuft kein Schritt.
     bild(z) {
