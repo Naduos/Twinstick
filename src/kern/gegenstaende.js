@@ -19,7 +19,7 @@ import { neueId } from './schaden.js';
 
 export const KEYWORDS = {
   projektil: 'Projektil', schaden: 'Schaden', cooldown: 'Cooldown',
-  reichweite: 'Reichweite', explosion: 'Explosion', dauer: 'Dauer', leben: 'Leben',
+  reichweite: 'Reichweite', explosion: 'Explosion', flaeche: 'Fläche', dauer: 'Dauer', leben: 'Leben',
 };
 
 // slots: so viele Erweiterungen passen hinein. faktor: so viel besser sind die Werte. farbe: Reihe aus farben.js

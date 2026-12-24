@@ -24,3 +24,4 @@
 - [x] Paket 5.0: Grundlage für online: Eingaben vom anderen Computer, auf beide warten, auseinanderlaufende Spielstände angleichen, Einstellungen nur für den eigenen Computer, Testverbindung ohne Internet. Baut auf Phase 4 auf
 - [x] Vorarbeit für Paket 5.1: Geht einer vor dem Start aus dem Raum, bleibt er für Spieler 1 mit demselben Code offen. Baut auf 5.0 auf
 - [x] Vorarbeit für Paket 5.2: Buchstaben tippen, einfügen und kopieren, `z.online` für die Menüs. Baut auf 5.0 auf
+- [x] Vorbereitung für neue Erweiterungen: Fächer mit halbem Schaden für weitere Treffer, Splitter, Kettenblitz, Frost, Keyword Fläche. Baut auf 3.0 auf

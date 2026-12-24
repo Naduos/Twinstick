@@ -9,7 +9,7 @@ import { lebende, neueId } from './schaden.js';
 import { PLAETZE, SPIELER_LEBEN } from './werte.js';
 import { halteZusammen, richteKamera } from './kamera.js';
 import { leereSlots } from './gegenstaende.js';
-import { rechneBrennen, rechneSchilde } from './wirkungen.js';
+import { rechneBlitze, rechneBrennen, rechneFrost, rechneSchilde } from './wirkungen.js';
 import { ENDE_AB, alleTot, beginneRun, einZeiger, keineTasten, neuGedrueckt, pausiere } from './lauf.js';
 import { gewonnen, leereBilanz, neuerRunstand } from './run.js';
 import './platzhalterboss.js';
@@ -138,6 +138,8 @@ export function spielSchritt(z, eingaben) {
   bewegeGeschosse(z);
   rechneEinrichtung(z);
   rechneBrennen(z);
+  rechneFrost(z);
+  rechneBlitze(z);
   rechneSchilde(z);
   z.gegner = lebende(z.gegner);
   if (z.phase !== 'laeuft') return;

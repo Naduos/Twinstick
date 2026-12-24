@@ -15,6 +15,9 @@ const PROBEN = [
   ['Abprallen', { tempo: 800, schaden: 10, abprallen: 4 }],
   ['Verfolgen', { tempo: 500, schaden: 10, verfolgen: 6 }],
   ['Brennen', { tempo: 700, schaden: 5, brennen: { schaden: 8, dauer: 240 } }],
+  ['Splitter', { tempo: 700, schaden: 10, splitter: { anzahl: 4, anteil: 0.3 } }],
+  ['Kettenblitz', { tempo: 700, schaden: 10, blitz: { anzahl: 3, anteil: 0.4 } }],
+  ['Frost', { tempo: 700, schaden: 5, frost: { anteil: 0.35, dauer: 120 } }],
 ];
 const NAEHE = 80;
 const nahe = (s, f) => !s.tot && (s.x - f.x) ** 2 + (s.y - f.y) ** 2 < NAEHE ** 2;
