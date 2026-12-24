@@ -261,9 +261,10 @@ test('Neue Erweiterungen in Tools: Größe, Langzeit und Streuschuss', () => {
   for (const [sorte, schaden] of [['raketenwerfer', 120], ['granatwerfer', 90]]) {
     s.slots.schulterL = neu(sorte, 'streuschuss');
     z.gegner = [];
-    const g = gegner(z, sorte === 'granatwerfer' ? 125 : 300, 0, 1000);
+    const g = gegner(z, 125, 0, 1000);
+    g.radius = 45;                                              // so groß, dass alle drei treffen
     lauf(z, 1, L);
-    lauf(z, 12);
+    lauf(z, 1);
     assert.equal(new Set(z.geschosse.map((o) => o.gruppe)).size, 1, sorte);
     assert.equal(z.geschosse.length, 3, sorte);
     lauf(z, 80);
