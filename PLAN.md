@@ -131,8 +131,31 @@ breit wie der Balken. Beim Laden füllen sie sich von links nach rechts, ohne Za
 **Leben der Bosse:** Bei allen Bossen steht oben in der Mitte ein großer Lebensbalken mit dem Namen
 des Bosses. Hat der Boss Phasen, sieht man am Balken, wo die nächste beginnt. Zu zweit hat jeder Boss
 60 % mehr Leben als allein. Beides gilt für alle Bosse und muss vor einem Bosspaket nicht mehr
-gefragt werden. Der Balken wird einmal gemeinsam für alle Bosse gebaut, vorab zu 4.5 im Bereich `kern`.
-Kein Boss malt einen eigenen.
+gefragt werden. Den Balken malt der Bereich `kern` für alle Bosse, kein Boss malt einen eigenen.
+
+**Mögliche Bosse:** Der Kerkermeister und die Zentrale sind beide mögliche Bosse für das Ende von
+Abschnitt 1. Vorerst steht der Kerkermeister am Ende von Abschnitt 1 und die Zentrale am Ende von
+Abschnitt 2. Später hat jedes Biom zwei mögliche Bosse, und welcher kommt, ist Zufall.
+
+**Erster Boss, Der Kerkermeister:** Ein Kampfbot mit einer großen Laserkanone auf dem Rücken, in einem
+offenen Hangar von einem Bildschirm Größe. Sind alle aus dem Aufzug, springt er von oben herein.
+
+- **Drohnen** aus blankem Metall umkreisen ihn, allein 4, zu zweit 7. Sie schießen auf die Spieler und heilen
+  zwischendurch den Boss mit einem grünen Strahl. Jede hält 40 Leben aus und kommt 15 Sekunden nach
+  ihrem Tod durch ein Rolltor wieder. Etwa jede achte lässt Heilung fallen.
+- **Laser:** Eine breite rote Bahn am Boden folgt beim Laden einem zufälligen Spieler, die letzte halbe
+  Sekunde steht sie fest. Dann geht ein Strahl bis zur Wand und macht 70 Schaden. Beim Laden summt es
+  hörbar lauter, das ist eine Ausnahme von der Regel zu den Warntönen.
+- **Sprung:** immer auf den weiter entfernten Spieler. Der Boss wird größer und verschwindet, die Drohnen mit ihm.
+  Der Umriss am Boden steht sofort fest. Darin gibt es 40 Schaden, knapp daneben wird man weggestoßen.
+  Danach schießt er ein- oder zweimal und springt wieder.
+- **Phase 2** beginnt bei halbem Leben: Er feuert an die Decke, und nach einem Warnkreis fallen 3 Trümmer mit je
+  20 Schaden. Sie versperren den Weg und halten Schüsse auf, aber nicht den Laser. Nur der Boss zerbricht sie.
+  Sind alle weg, springt er noch zweimal und feuert dann wieder an die Decke. Es sind nur noch 2 Drohnen,
+  zu zweit 3. Der Laser feuert zweimal kurz nacheinander, der Sprung ist schneller, und geheilt wird
+  höchstens bis zur Hälfte.
+- **Ende:** Er springt an die obere Wand und explodiert. Durch das Loch geht es statt mit einem Aufzug
+  weiter, dahinter liegt vorerst ein dunkler Gang.
 
 **Zweiter Boss, Die Zentrale:** Ein riesiges Computerhirn in einem Glastank, fest in der Mitte der
 Sendehalle. Die Halle ist achteckig, mit Monitoren an den Wänden und einem Boden aus Leuchtplatten.
@@ -542,6 +565,8 @@ Aufteilung: Erst baut ein Claude 4.0. Danach nimmt einer 4.1 und 4.4, der andere
 - **Spur 1:** `waffen` (mehr Tools und Erweiterungen), `funde`
 - **Spur 2:** `level` (dritter Abschnitt, mehr Biome und Endboss-Arenen), `gegner`, weitere
   Bosse und der Endboss
+- Jedes Biom bekommt zwei mögliche Bosse, die zufällig ausgewählt werden.
+- Das Loch in der Wand nach dem Kerkermeister führt dann ins Freie, statt in einen dunklen Gang.
 - Weitere Verbesserungskarten (`ablauf`), in Phase 4 gibt es nur vier.
 - **Vorher klären:** Welche Biome, Gegner und Bosse soll es geben?
 
