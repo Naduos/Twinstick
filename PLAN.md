@@ -69,8 +69,13 @@ einen dazu.
 - Jeder Abschnitt besteht aus 3 bis 4 kürzeren Einzelleveln und endet mit einem
   Bosskampf.
 - Nach jedem Abschnitt kann man seinen Kampfroboter verbessern.
-- Ein Einzellevel ist geschafft, wenn beide Spieler am Ausgang stehen. Ist einer
-  tot, reicht der andere.
+- Ein Einzellevel ist geschafft, wenn beide Spieler im Aufzug am Ausgang stehen und
+  im letzten Raum kein Gegner mehr lebt. Ist einer tot, reicht der andere.
+- **Abfahrt:** Die Aufzugtür geht zu, das Bild wird dunkel und im neuen Level wieder
+  hell. Dabei läuft alles weiter, aber die Spieler nehmen keinen Schaden.
+- **Lampen am Aufzug:** eine pro lebendem Spieler. Sie sind rot, solange im letzten Raum
+  Gegner leben, danach leuchtet jede, sobald ihr Spieler im Aufzug steht.
+- **Levelnummer:** am Levelanfang kurz groß in der Mitte, danach klein unter der Minimap.
 - Ganz am Schluss kommt zusätzlich zu den drei Bossen ein Endboss in einer von
   mehreren Arenen.
 
@@ -265,7 +270,7 @@ erreichen, oder beide sterben.
 | 3 | 2.3 (fertig) | `gegner` | Fernkämpfer | 2.0, 2.2 |
 | 3 | 2.4 (fertig) | `gegner` | Explodierer, die Explosion verletzt auch andere Gegner | 2.0, 2.2 |
 | 3 | 2.5 (fertig) | `level` | Map-Generator für die Basis: 18 bis 22 Räume in allen Formen, Gänge mit Kurven, Winkeln und Kreuzungen, Hauptweg und Abzweigungen, Aufzüge an Start und Ausgang, der Ausgang ist immer erreichbar | 2.0, 2.8 |
-| 4 | 2.6 | `level` | Ausgang: Stehen beide dort (oder der letzte Lebende), geht es auf eine neu generierte Map | 2.0, 2.5 |
+| 4 | 2.6 (fertig) | `level` | Ausgang: Stehen beide dort (oder der letzte Lebende), geht es auf eine neu generierte Map | 2.0, 2.5 |
 | 4 | 2.9 | `level` | Raumtypen mit passender Einrichtung, Gefängnis als Start | 2.5, 2.12 |
 | 4 | 2.10 | `level` | 2 bis 4 Räume pro Level, deren Türen sich schließen und in denen dann Gegner auftauchen | 2.0, 2.2, 2.5 |
 | 4 | 2.11 (fertig) | `anzeige` | Minimap | 2.5 |
