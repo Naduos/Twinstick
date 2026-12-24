@@ -36,3 +36,4 @@
 - [x] Feste Reihenfolge der Biome: Abschnitt 2 ist `biom1`, Abschnitt 3 `biom2`. Vorarbeit für 6.3 und 6.4, baut auf 6.0 auf
 - [x] Gebiete einer Map dürfen jede Form haben: gemeinsame Prüfung, ob jemand in einem Gebiet ist. Vorarbeit für 6.3 und 6.4, baut auf 6.1 auf
 - [x] Entwicklermenü: Startpunkt, Ausrüstung und Testhilfen zum Testen, nur an einem PC. Baut auf 6.0 auf
+- [ ] (in Arbeit) Grundlage für den Strahl: Ein Schuss trifft sofort alles auf seinem Weg bis zur Wand. Erweiterungen können Keywords mitbringen und zusammen gerechnet werden. Baut auf 3.0 auf
