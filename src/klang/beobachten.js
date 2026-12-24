@@ -16,7 +16,7 @@ const knallName = (radius) => (radius < 117 ? 'knallKlein' : radius < 143 ? 'kna
 export const piept = (rest) => rest > 0 && (rest > 21 ? rest % 10 === 4 : rest % 6 === 2);
 
 export function neuerBeobachter(ton) {
-  let bekannt = new Map(), phase = null, abgelegt = new Set();
+  let bekannt = new Map(), phase = null, abgelegt = new Set(), menue = null;
 
   // Alles aus der Liste, was beim letzten Mal noch nicht da war. Beim allerersten Mal ist nichts neu.
   function neu(name, liste, schluessel) {
@@ -73,18 +73,36 @@ export function neuerBeobachter(ton) {
     if (neu('abfahrt', z.level?.abfahrt == null ? [] : [z.level.abfahrt], (n) => n).length) ton('aufzug');
   }
 
+  // Das Umbau-Menü läuft in der Pause, darum wird es pro Bild verglichen.
+  function umbau(z) {
+    const vorher = menue, u = z.umbau;
+    menue = u ? { bei: u.bei, seiten: u.seiten.map((s) => s && { wahl: `${s.slot}/${s.stelle}`, fertig: s.fertig }) } : null;
+    if (!vorher || !menue) {
+      if (vorher || menue) ton(menue ? 'menueAuf' : 'menueZu');
+      return;
+    }
+    if (menue.bei !== vorher.bei) { ton('geben'); return; }          // dabei springt auch die Auswahl
+    menue.seiten.forEach((s, wer) => {
+      const a = vorher.seiten[wer];
+      if (!s || !a) return;
+      if (s.fertig && !a.fertig) ton('menueFertig', { wer });
+      else if (s.wahl !== a.wahl) ton('menueWahl', { wer });
+    });
+  }
+
   return {
     // Einmal pro Rechenschritt, nach allen Bereichen und bevor die Geschosse fliegen.
     // Sonst wären Schüsse direkt vor einer Wand schon wieder weg.
     schritt(z) { schuesse(z); explosionen(z); gegner(z); spieler(z); funde(z); level(z); },
 
-    // Einmal pro Bild: Start und Niederlage, denn dann läuft kein Schritt.
+    // Einmal pro Bild: Start, Niederlage und Umbau-Menü, denn dann läuft kein Schritt.
     bild(z) {
       if (phase !== null && phase !== z.phase) {
         if (z.phase === 'laeuft') ton('runBeginnt');
         if (z.phase === 'verloren') ton('runVerloren');
       }
       phase = z.phase;
+      umbau(z);
     },
 
     bei: {
@@ -103,6 +121,9 @@ export function neuerBeobachter(ton) {
       schildGetroffen(z, { ziel }) { ton('schildGetroffen', ziel); },
       schildWeg(z, { ziel }) { ton('schildWeg', ziel); },
       einbauen(z, { spieler: s }) { ton('einbau', s); },
+      ausbauen(z, { spieler: s, platz }) { if (platz !== undefined) ton('ausbau', s); },   // ein ganzes Tool meldet toolAusgebaut
+      umstecken(z, { spieler: s }) { ton('umstecken', s); },
+      legeFund(z, { gegenstand }) { if (menue) abgelegt.add(gegenstand.id); },             // er lag vor dem Menü schon da
       toolAusgebaut(z, { spieler: s, gegenstand }) { abgelegt.add(gegenstand.id); ton('ablegen', s); },
     },
   };

@@ -52,6 +52,15 @@ export const TOENE = {
   truhe: { laut: 0.2, schichten: [rausch(1500, 3200, 0.14, 1, 0.4), ...melodie([[262, 0.09], [392, 0.09], [523, 0.09], [784, 0.34]]).map((s) => ({ ...s, t: s.t + 0.12 }))] },
   heilung: { laut: 0.16, schichten: melodie([[523, 0.07], [784, 0.2]]) },
 
+  // Umbau-Menü, dazu kommen einbau und ablegen von oben
+  menueAuf: { laut: 0.13, schichten: melodie([[330, 0.05], [440, 0.14]]) },
+  menueZu: { laut: 0.13, schichten: melodie([[440, 0.05], [330, 0.14]]) },
+  menueWahl: { laut: 0.07, schichten: [eck(660, 660, 0.035, 1, 0.4)] },
+  menueFertig: { laut: 0.13, schichten: melodie([[587, 0.05], [784, 0.14]]) },
+  geben: { laut: 0.14, schichten: melodie([[440, 0.06], [587, 0.06], [440, 0.06], [587, 0.14]]) },
+  ausbau: { laut: 0.18, schichten: [rausch(6500, 1500, 0.14, 2, 0.6), eck(494, 165, 0.2, 1.6, 0.4)] },
+  umstecken: { laut: 0.14, schichten: [eck(392, 520, 0.07, 1.2, 0.4), eck(520, 392, 0.12, 1.6, 0.4, { t: 0.09 })] },
+
   // Level
   tuerZu: { laut: 0.24, schichten: [eck(70, 120, 0.24, 0.6, 0.3), rausch(1800, 500, 0.2, 2.5, 0.9, { t: 0.24 }), eck(90, 40, 0.18, 2, 0.6, { t: 0.24 })] },
   tuerAuf: { laut: 0.18, schichten: [rausch(2600, 1200, 0.07, 2, 0.6), eck(120, 75, 0.28, 0.8, 0.35, { t: 0.05 })] },

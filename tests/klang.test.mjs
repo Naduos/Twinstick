@@ -4,6 +4,7 @@ import '../src/roboter/index.js';
 import '../src/waffen/index.js';
 import '../src/gegner/index.js';
 import '../src/level/index.js';
+import '../src/anzeige/index.js';
 import '../src/funde/index.js';
 import { system } from '../src/kern/systeme.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
@@ -88,6 +89,26 @@ test('Ablegen klingt nur einmal, ein Fund vom Gegner fällt hörbar', () => {
   melde(z, 'legeFund', { gegenstand: neuerGegenstand(z, 'sprint'), x: s.x, y: s.y });
   laufe(z, 2);
   assert.equal(gehoert.filter((g) => g.name === 'fundFaellt').length, 1);
+});
+
+test('Umbau-Menü: auf, Auswahl, umstecken, ausbauen, fertig, zu, und der liegen gelassene Fund fällt nicht noch einmal', () => {
+  const z = spiel(), [s] = z.spieler, tippe = (e) => { laufe(z, 1, e); b.bild(z); laufe(z, 1); b.bild(z); };
+  s.slots.standardwaffe.erweiterungen.push(neuerGegenstand(z, 'schnellfeuer'));
+  melde(z, 'einbauen', { spieler: s, slot: 'schulterL', gegenstand: neuerGegenstand(z, 'sprint') });
+  b.bild(z);
+  melde(z, 'umbauen', { spieler: s, gegenstand: neuerGegenstand(z, 'raketenwerfer'), x: s.x, y: s.y });
+  b.bild(z);
+  assert.ok(z.pause && namen().has('menueAuf'));
+  tippe({ bewegen: { x: 0, y: 1 } });
+  tippe({ schulterL: true });
+  melde(z, 'ausbauen', { spieler: s, slot: 'standardwaffe', platz: 0 });
+  tippe({ fertig: true });
+  laufe(z, 3);
+  b.bild(z);
+  assert.equal(z.umbau, null);
+  for (const n of ['menueWahl', 'umstecken', 'ausbau', 'menueZu']) assert.ok(namen().has(n), n);
+  assert.equal(z.funde.filter((f) => f.gegenstand.sorte === 'raketenwerfer').length, 1);
+  assert.ok(!namen().has('fundFaellt'));
 });
 
 test('Türen, auftauchende Gegner, geschaffter Raum und Aufzug', () => {
