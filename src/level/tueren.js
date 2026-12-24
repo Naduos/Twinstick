@@ -19,7 +19,7 @@ const innerhalb = (r, o, rand = 0) => o.x >= r.x + rand && o.x <= r.x + r.b - ra
 
 // Eine geschlossene Tür sind zwei hauchdünne Wände an ihren beiden Seiten. So hält sie alles auf wie eine
 // Wand, aber der Boden wird nicht als Wand gemalt. Kurze Stücke, damit der Kern keine Wandlampen daran hängt.
-function tuerwaende(t, tuer) {
+export function tuerwaende(t, tuer) {
   const quer = t.seite % 2, lang = quer ? t.b : t.h, teile = Math.ceil(lang / STUECK), waende = [];
   for (const tief of [(FELD - DICK) / 2, (FELD + DICK) / 2]) {
     for (let i = 0; i < teile; i++) {

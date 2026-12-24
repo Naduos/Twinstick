@@ -5,21 +5,22 @@ import { flaeche, mischeFormen, neuerRaum, raumWaende, setzeRaum, sucheRaumplatz
 import { baueGang, gangAnschluesse, kurvenWaende, raumAnschluesse, sucheWeg, zufallsbreite } from './gaenge.js';
 import { setzeAufzug } from './aufzug.js';
 import { messeWege } from './wege.js';
-import { verteileGegner } from './gegnerplaetze.js';
+import { mehrGegner, verteileGegner } from './gegnerplaetze.js';
 import { planeTuerraeume } from './tuerraeume.js';
 import { richteEin } from './einrichten.js';
 import { gefaengnisraum } from './raumtypen/gefaengnis.js';
 
+// level: das wievielte Level des Runs, davon hängt die Zahl der Gegner ab.
 // gefaengnis: true für das erste Level eines Runs. Es beginnt in Zellen statt im Aufzug.
-export function neueBasis(q, { gefaengnis = false } = {}) {
+export function neueBasis(q, { gefaengnis = false, level = 1 } = {}) {
   for (let versuch = 0; versuch < 300; versuch++) {
-    const welt = versuche(q, gefaengnis);
+    const welt = versuche(q, gefaengnis, mehrGegner(level));
     if (welt) return welt;
   }
   throw new Error('Keine Map gefunden');
 }
 
-function versuche(q, gefaengnis) {
+function versuche(q, gefaengnis, mehr) {
   const plan = neuerPlan(), formen = mischeFormen(q, zufallGanz(q, 18, 22));
   const haupt = zufallGanz(q, 9, 12);               // so viele Räume hat die erste Kette
   const erster = gefaengnis ? gefaengnisraum(q) : neuerRaum(q, formen[0]);
@@ -50,9 +51,9 @@ function versuche(q, gefaengnis) {
   for (const r of welt.raeume) r.hauptweg = weg.some((p) => p.x > r.x && p.y > r.y && p.x < r.x + r.b && p.y < r.y + r.h);
   if (welt.raeume.filter((r) => r.hauptweg).length < 7 || !abwechslung(welt)) return null;
   if (!richteEin(q, welt, gefaengnis) || !allesErreichbar(welt)) return null;
-  welt.tuerraeume = planeTuerraeume(q, welt);
+  welt.tuerraeume = planeTuerraeume(q, welt, mehr);
   if (!welt.tuerraeume) return null;
-  welt.gegnerplaetze = verteileGegner(q, welt);
+  welt.gegnerplaetze = verteileGegner(q, welt, mehr);
   return welt;
 }
 
