@@ -11,7 +11,6 @@ import { neueBiomMap } from '../src/level/biome.js';
 import { WERTE } from '../src/biom2/gegner/werte.js';
 import { HELFER, IM_DORF, UEBERALL } from '../src/biom2/gegner/verteilen.js';
 import { HOECHSTENS } from '../src/biom2/gegner/pilzmutter.js';
-import { KOMMT_DURCH } from '../src/biom2/gegner/blattwaechter.js';
 import { artVon, artenIn } from '../src/kern/gegner/arten.js';
 import { schiesse } from '../src/kern/geschosse.js';
 import { verletze } from '../src/kern/schaden.js';
@@ -49,8 +48,8 @@ function stelle(z, art, x, y = 1500, staerke = 'mittel') {
 }
 const schaden = (z) => { const [s] = z.spieler; const weg = s.maxLeben - s.leben; s.leben = s.maxLeben; return weg; };
 
-test('Es gibt genau die 12 gewählten Arten, die Kleinen kommen nie von allein', () => {
-  assert.equal(UEBERALL.length, 12);
+test('Es gibt genau die 11 gewählten Arten, die Kleinen kommen nie von allein', () => {
+  assert.equal(UEBERALL.length, 11);
   assert.deepEqual(artenIn('biom2').toSorted(), UEBERALL.toSorted());
 });
 
@@ -159,25 +158,6 @@ test('Der Wurzler ist unter der Erde unverwundbar und danach verwundbar', () => 
   assert.ok(g.radius > radius && verletze(z, g, 50));
 });
 
-test('Die Blätter des Wächters halten Schüsse von vorne ab, von hinten nicht', () => {
-  for (const [von, richtung, anteil] of [[1660, 1, KOMMT_DURCH], [1960, -1, 1]]) {
-    const z = feld(), g = stelle(z, 'blattwaechter', 1800);
-    laufe(z, 2);
-    g.blick = { x: -1, y: 0 }; g.zustand = 'pause'; g.bis = 1e9;
-    z.spieler[0].x = von;
-    schiesse(z, { x: von, y: 1500, richtung: { x: richtung, y: 0 }, team: 'spieler', schaden: 100, tempo: 900, von: z.spieler[0].id });
-    laufe(z, 20);
-    assert.equal(g.maxLeben - g.leben, 100 * anteil);
-  }
-});
-
-test('Der Wächter stellt sich zwischen den Spieler und einen anderen Gegner', () => {
-  const z = feld(), o = stelle(z, 'bluetenauge', 1950), g = stelle(z, 'blattwaechter', 1950, 1650);
-  o.bis = 1e9;
-  laufe(z, 150);
-  assert.ok(g.x < o.x - 30 && Math.abs(g.y - o.y) < 30, `${g.x} ${g.y}`);
-});
-
 test('Die Leuchtmotte fliegt über Einrichtung, aber nicht durch Wände', () => {
   const z = feld(), g = stelle(z, 'leuchtmotte', 1980);
   z.einrichtung = [{ id: 1, art: 'teich', x: 1800, y: 1500, b: 60, h: 1200, hoch: false }];
@@ -247,19 +227,7 @@ test('Der Strahl des Blütenauges reicht weit, kommt aber nie ohne Warnung', () 
     if (s.leben < 100) getroffen = i;
   }
   assert.ok(getroffen, 'auf 610 trifft er noch');
-  assert.ok(gewarnt >= 45, `nur ${gewarnt} Schritte Warnung`);
-});
-
-test('Von vorne bekommt der Wächter 80 % weniger Schaden, egal womit', () => {
-  for (const [x, durch] of [[1600, 10], [2000, 50]]) {
-    const z = feld(), g = stelle(z, 'blattwaechter', 1800);
-    laufe(z, 2);
-    g.blick = { x: -1, y: 0 }; g.leben = g.maxLeben = 40;
-    z.spieler[0].x = x;
-    verletze(z, g, 50, z.spieler[0].id);
-    assert.equal(g.leben, Math.max(0, 40 - durch));
-    assert.equal(!!g.tot, durch > 40);
-  }
+  assert.ok(gewarnt >= 80, `nur ${gewarnt} Schritte Warnung`);
 });
 
 test('Pilzlinge sind die Schnellsten, aber die Schwächsten', () => {

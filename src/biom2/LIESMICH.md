@@ -22,7 +22,7 @@ schließen sich mit Ranken, dort kommen die Gegner in Wellen.
 ## Gefahren
 
 - **Sporenpilz** (gelb, nur er ist gelb): alle 8 Sekunden eine Giftwolke, 1 Sekunde Warnung,
-  4 Sekunden lang 6 Schaden pro Sekunde. Zerschossen kommt keine mehr. Werte oben in `sporen.js`.
+  4 Sekunden lang 6 Schaden pro Sekunde. Unzerstörbar. Werte oben in `sporen.js`.
 - **Schnapper**: warnt gut eine halbe Sekunde, 15 Schaden, 2 Sekunden Pause, unzerstörbar.
   Werte oben in `schnapper.js`.
 - Die Giftwolke trifft Spieler und Gegner, der Schnapper greift nur Spieler an und zeigt vorher eine rote Fläche. Explodierende Pilze gibt es auf Wunsch von Nadu nicht.
@@ -38,7 +38,9 @@ schließen sich mit Ranken, dort kommen die Gegner in Wellen.
 
 ## Gegner
 
-Zwölf Arten in `gegner/`, jede in einer eigenen Datei. Alle Werte stehen in `gegner/werte.js`.
+Elf Arten in `gegner/`, jede in einer eigenen Datei. Alle Werte stehen in `gegner/werte.js`.
+Das Biom kommt immer in Level 7 bis 9, die Leben sind darauf abgestimmt. Startet man mit `#biom2` direkt
+darin, hat man noch die Waffe vom Anfang, dann wirken die Gegner viel zäher als im echten Run.
 
 | Art | Was sie tut |
 | --- | --- |
@@ -51,12 +53,11 @@ Zwölf Arten in `gegner/`, jede in einer eigenen Datei. Alle Werte stehen in `ge
 | Rankenpeitscher | zieht Getroffene heran |
 | Wurzler | gräbt sich ein, ist dann unverwundbar, und kommt unter dem Spieler hoch |
 | Blütenauge | steht still, schwenkt nach einer Warnung einen Strahl fast über den ganzen Bildschirm |
-| Blattwächter | stellt sich zwischen Spieler und Gegner, bekommt von vorne 80 % weniger Schaden |
 | Leuchtmotte | fliegt über Einrichtung hinweg und schießt |
 | Giftschlange | hinterlässt Gift, auch ihr Körper ist verwundbar |
 
 - **Wo:** Pilzwesen kommen überall vor, im `dorf` leben nur sie (`IM_DORF`, `UEBERALL` in `verteilen.js`).
-  Mutter, Schamane und Blattwächter sind etwa halb so häufig.
+  Mutter und Schamane sind etwa halb so häufig.
 - **Lichtungen:** Die meisten sieht man, ein Viertel ist als Pilz oder Pflanze getarnt und erwacht,
   wenn jemand nah kommt oder sie trifft (`art.js`).
 - **Ranken-Räume:** Pilze und Pflanzen wachsen aus dem Boden, Tiere springen aus dem Dickicht (`auftritt.js`).

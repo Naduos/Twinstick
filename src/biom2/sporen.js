@@ -1,5 +1,5 @@
 // Sporenpilze stoßen von allein im Takt eine Giftwolke aus. Vorher blähen sie sich eine Sekunde lang auf.
-// Zerschießt man sie, kommt keine mehr. ding.takt verschiebt jeden Pilz, damit nicht alle zugleich ausstoßen.
+// Sie sind unzerstörbar. ding.takt verschiebt jeden Pilz, damit nicht alle zugleich ausstoßen.
 // z.giftwolken = [{ id, x, y, radius, ab, bis }]
 import { SICHT_B, SICHT_H } from '../kern/werte.js';
 import { kreiseTreffen } from '../kern/kollision.js';

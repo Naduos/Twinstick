@@ -9,9 +9,9 @@ import { FLACH, RUND, imKreis, kreis, vieleck } from '../formteile.js';
 import { art } from './art.js';
 import { augen, maleKoerper, schrittbild, stacheln, tonVon } from './bild.js';
 
-const REICHT = 330, BREIT = 20;                      // Länge der Ranke und halbe Breite der Bahn
-const ZIELT = 40, FEST = 16, SCHLAG = 9, ZIEHT = 24, PAUSE = 55;      // Schritte. FEST: so lange vorher dreht er sich nicht mehr mit
-const ZUG = 9;                                       // Pixel pro Schritt
+const REICHT = 500, BREIT = 20;                      // Länge der Ranke und halbe Breite der Bahn
+const ZIELT = 40, FEST = 16, SCHLAG = 9, ZIEHT = 32, PAUSE = 55;      // Schritte. FEST: so lange vorher dreht er sich nicht mehr mit
+const ZUG = 10;                                      // Pixel pro Schritt
 
 function freieLaenge(z, g) {
   for (let d = g.radius; d < REICHT; d += 12) if (schussHaelt(z, g.x + g.blick.x * d, g.y + g.blick.y * d, 4)) return d;

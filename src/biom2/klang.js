@@ -16,16 +16,15 @@ export const meldeGeraeuscheAn = () => geraeusche({
   graben: { laut: 0.15, schichten: [rausch(800, 220, 0.45, 1.5, 0.8)] },
   beben: { laut: 0.16, schichten: [rausch(240, 420, 0.65, 0.9, 0.9), eck(46, 62, 0.65, 0.9, 0.4)] },
   ausbruch: { laut: 0.26, schichten: [rausch(1800, 200, 0.3, 2.2, 0.9), eck(150, 42, 0.22, 2, 0.6)] },
-  augeOeffnet: { laut: 0.12, schichten: [eck(180, 760, 0.75, 1, 0.35)] },
-  augenstrahl: { laut: 0.12, schichten: [eck(330, 300, 2.3, 0.7, 0.3), eck(496, 452, 2.3, 0.7, 0.16)] },
-  blattschild: { laut: 0.09, schichten: [rausch(2400, 900, 0.07, 2.4, 0.8)] },
+  augeOeffnet: { laut: 0.12, schichten: [eck(180, 760, 1.2, 1, 0.35)] },
+  augenstrahl: { laut: 0.12, schichten: [eck(330, 300, 2.8, 0.7, 0.3), eck(496, 452, 2.8, 0.7, 0.16)] },
   erwacht: { laut: 0.14, schichten: [rausch(600, 2600, 0.22, 1.4, 0.7), eck(120, 260, 0.2, 1.4, 0.3)] },
   haustuer: { laut: 0.12, schichten: [eck(70, 130, 0.5, 1, 0.45), rausch(300, 900, 0.4, 1.2, 0.4)] },
   erde: { laut: 0.16, schichten: [rausch(1300, 220, 0.3, 2, 0.9), eck(120, 55, 0.18, 2, 0.4)] },
   dickicht: { laut: 0.14, schichten: [rausch(4200, 900, 0.22, 1.8, 0.8)] },
   ...Object.fromEntries([['pilzkrieger', 1], ['sporenwerfer', 1.1], ['pilzschamane', 1.25], ['pilzmutter', 0.6], ['pilzling', 1.8], ['teilpilz', 0.95], ['teilpilzKlein', 1.5]].map(([n, h]) =>
     [`${n}Tod`, { laut: 0.18, schichten: [rausch(1900 * h, 240 * h, 0.24, 2.2, 0.8), eck(260 * h, 70 * h, 0.2, 2, 0.45)] }])),
-  ...Object.fromEntries([['dornenschleuder', 0.9], ['rankenpeitscher', 1], ['wurzler', 0.75], ['bluetenauge', 1.2], ['blattwaechter', 0.85]].map(([n, h]) =>
+  ...Object.fromEntries([['dornenschleuder', 0.9], ['rankenpeitscher', 1], ['wurzler', 0.75], ['bluetenauge', 1.2]].map(([n, h]) =>
     [`${n}Tod`, { laut: 0.18, schichten: [rausch(4600 * h, 700 * h, 0.26, 2, 0.85), eck(180 * h, 60 * h, 0.16, 2, 0.35)] }])),
   leuchtmotteTod: { laut: 0.15, schichten: [eck(1500, 260, 0.26, 1.8, 0.4), rausch(6000, 2200, 0.14, 2.2, 0.5)] },
   giftschlangeTod: { laut: 0.17, schichten: [rausch(7200, 2400, 0.34, 1.6, 0.7), eck(420, 90, 0.24, 1.8, 0.35)] },
