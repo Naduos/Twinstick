@@ -8,6 +8,8 @@
 - 2 XInput-Controller, zusätzlich Tastatur und Maus
 - Man kann auch allein spielen
 - Grafik: 2D von oben
+- Grafikstil: düstere Pixelgrafik mit groben Pixeln und wenigen Farben, nicht
+  comicartig. Alles wird in 2D gezeichnet, es gibt keine 3D-Modelle.
 - Die Roboter bewegen sich direkt und flink
 - Bewegen und Schießen gehen stufenlos in 360 Grad
 - Phasen und Bereiche wie unten
@@ -76,7 +78,7 @@ unterschiedlich groß sein.
 
 **Maps der Basis:**
 
-- **Räume:** 30 pro Level, von einem halben Bildschirm bis zu zwei Bildschirmen groß.
+- **Räume:** 18 bis 22 pro Level, von einem halben Bildschirm bis zu zwei Bildschirmen groß.
 - **Raumformen:** rechteckig, L-förmig, rund, elliptisch und trichterförmig.
 - **Wege:** Es gibt einen Hauptweg. Abzweigungen können zum Hauptweg zurückführen,
   müssen aber nicht.
@@ -84,11 +86,19 @@ unterschiedlich groß sein.
 - **Gänge:** unterschiedlich breit. In manchen muss man hintereinander fahren, in
   andere passen 5 Roboter nebeneinander. Manche sind gerade, manche haben runde
   90-Grad-Kurven, andere eckige 90-Grad-Winkel oder Kreuzungen.
-- **Einrichtung:** Räume haben Funktionen, zum Beispiel Lagerraum, Computerraum,
-  Schatzraum oder Fabrikanlage. Danach richtet sich, was in ihnen steht.
-- **Türen:** In manchen Räumen schließen sich die Türen, aber erst, wenn beide
+- **Start:** Das erste Level beginnt immer in einem Gefängnis. Die Spieler starten in
+  verschiedenen Zellen, die bereits geöffnet sind. Gegner kommen erst ab dem
+  zweiten Raum.
+- **Raumtypen:** Gefängnis, Lagerraum, Computerraum, Schatzraum, Fabrikanlage,
+  Kommandozentrale, Waffenlager und Aussichtsplattform. Danach richtet sich, was in
+  den Räumen steht.
+- **Einrichtung:** Ein Teil ist zerstörbar und hat eigene Lebenspunkte. Manches
+  explodiert und macht Schaden um sich herum.
+- **Türen:** In 2 bis 4 Räumen pro Level schließen sich die Türen, aber erst, wenn beide
   Spieler drin sind. Erst dann tauchen die Gegner auf. Die weiterführende Tür ist
-  von Anfang an zu, damit man nicht einzeln hindurchgehen kann.
+  von Anfang an zu, damit man nicht einzeln hindurchgehen kann. Lebt nur noch einer
+  oder spielt man allein, reicht dieser eine. Sind alle Gegner besiegt, gehen die
+  Türen auf.
 
 **Minimap:** Sie liegt oben rechts und zeigt nur Räume, in denen man schon war. Die
 Verbindungen aus diesen Räumen heraus sieht man in dunkel, die nächsten Räume aber
@@ -134,10 +144,10 @@ vorbereitet. Man findet sich über einen Raumcode.
 
 - [ ] Was kann man nach einem Abschnitt am Roboter verbessern, und womit bezahlt
   man? (planen wir später)
-- [ ] Wie lange dauert ein Run? (30 Räume pro Level machen ihn deutlich länger)
-- [ ] Türen: Wie viele Räume pro Level haben sie? Schließen sie auch, wenn nur noch
-  ein Spieler lebt oder man allein spielt?
-- [ ] Welche Raumfunktionen kommen zuerst? Kann man die Einrichtung zerstören?
+- [ ] Wie lange dauert ein Run?
+- [ ] Womit beginnen die Level nach dem ersten, und ist auch dort der erste Raum ohne
+  Gegner?
+- [ ] Verletzt explodierende Einrichtung auch die Spieler?
 - [ ] Bleibt nach einem Run etwas erhalten?
 - [ ] Werden auch Boss- und Endboss-Arenen generiert, oder sind sie fest gebaut?
 - [ ] Welche Keywords gibt es?
@@ -197,7 +207,8 @@ erreichen, oder beide sterben.
 - **Spur 1:** `waffen` (Standardwaffe), `gegner` (erste drei Gegner)
 - **Spur 2:** `level` (Map-Generator für die Basis, der Ausgang ist immer
   erreichbar), `roboter` (Leben, Tod)
-- **Vorher klären:** die Fragen zu Türen und Raumfunktionen (vor 2.9 und 2.10)
+- **Vorher klären:** womit spätere Level beginnen (vor 2.5) und ob
+  explodierende Einrichtung auch Spieler verletzt (vor 2.12)
 
 #### Einzelpakete für Phase 2 (Vorschlag)
 
@@ -207,21 +218,23 @@ erreichen, oder beide sterben.
 | 2 | 2.1 (fertig) | `waffen` | Standardwaffe schießt dauerhaft in Richtung des rechten Sticks | 2.0 |
 | 2 | 2.2 | `gegner` | Nahkämpfer, dazu die Grundlage für alle Gegner | 2.0 |
 | 2 | 2.8 | `kern` | Schräge Wände: Bisher kann der Kern nur rechteckige Wände, runde und trichterförmige Räume und gekurvte Gänge brauchen mehr | 2.0 |
+| 2 | 2.12 | `kern` | Grundlage für die Einrichtung: Dinge mit Lebenspunkten, die man zerschießen kann und die explodieren können, dazu ein eigener Startplatz pro Spieler | 2.0 |
 | 2 | 2.7 | `roboter` | Leben, Lebensanzeige, Tod, Wiederkommen mit halben Leben, Niederlage | 2.0 |
 | 3 | 2.3 | `gegner` | Fernkämpfer | 2.0, 2.2 |
 | 3 | 2.4 | `gegner` | Explodierer, die Explosion verletzt auch andere Gegner | 2.0, 2.2 |
-| 3 | 2.5 | `level` | Map-Generator für die Basis: 30 Räume in allen Formen, Gänge mit Kurven, Winkeln und Kreuzungen, Hauptweg und Abzweigungen, der Ausgang ist immer erreichbar | 2.0, 2.8 |
+| 3 | 2.5 | `level` | Map-Generator für die Basis: 18 bis 22 Räume in allen Formen, Gänge mit Kurven, Winkeln und Kreuzungen, Hauptweg und Abzweigungen, der Ausgang ist immer erreichbar | 2.0, 2.8 |
 | 4 | 2.6 | `level` | Ausgang: Stehen beide dort (oder der letzte Lebende), geht es auf eine neu generierte Map | 2.0, 2.5 |
-| 4 | 2.9 | `level` | Raumfunktionen und Einrichtung | 2.5 |
-| 4 | 2.10 | `level` | Räume, deren Türen sich schließen und in denen dann Gegner auftauchen | 2.0, 2.2, 2.5 |
+| 4 | 2.9 | `level` | Raumtypen mit passender Einrichtung, Gefängnis als Start | 2.5, 2.12 |
+| 4 | 2.10 | `level` | 2 bis 4 Räume pro Level, deren Türen sich schließen und in denen dann Gegner auftauchen | 2.0, 2.2, 2.5 |
 | 4 | 2.11 | `anzeige` | Minimap | 2.5 |
 
 Pakete im selben Schritt hängen nicht voneinander ab. Gleichzeitig gehen sie aber
 nur, wenn sie in verschiedenen Bereichen liegen. 2.3 und 2.4 kommen also
-nacheinander, egal welches zuerst. Dasselbe gilt für 2.6, 2.9 und 2.10.
+nacheinander, egal welches zuerst. Dasselbe gilt für 2.8 und 2.12
+sowie für 2.6, 2.9 und 2.10.
 
 Aufteilung: Erst baut ein Claude 2.0. Danach nimmt einer 2.1, 2.2, 2.3 und 2.4,
-der andere 2.8, 2.5, 2.6, 2.7, 2.9, 2.10 und 2.11. Zum Schluss spielt ihr zusammen.
+der andere 2.8, 2.12, 2.5, 2.6, 2.7, 2.9, 2.10 und 2.11. Zum Schluss spielt ihr zusammen.
 
 ### Phase 3: Ausrüstung
 
@@ -277,4 +290,4 @@ mit wenig Inhalt.
   `anzeige`
 - **Spur 2:** Grafik, Effekte und Sound für `level`, `gegner` und `bosse`
 - Schwierigkeit gemeinsam testen und anpassen.
-- **Vorher klären:** Wie genau soll der düstere Sci-Fi-Stil aussehen?
+- Der Grafikstil steht fest, siehe "Beschlossen".
