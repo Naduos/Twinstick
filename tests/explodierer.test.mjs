@@ -1,0 +1,89 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import '../src/roboter/index.js';
+import '../src/gegner/index.js';
+import { melde } from '../src/kern/systeme.js';
+import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
+import { leererRaum, setzeWelt } from '../src/kern/welt.js';
+import { verletze } from '../src/kern/schaden.js';
+import { LEER } from '../src/kern/eingabe/format.js';
+import { EXPLODIERER } from '../src/gegner/staerken.js';
+
+function spiel(waende = [], start = { x: 1280, y: 720 }) {
+  const z = neuesSpiel(1), welt = leererRaum();
+  welt.start = start;
+  welt.waende.push(...waende);
+  setzeWelt(z, welt);
+  spielSchritt(z, [LEER, null]);
+  return z;
+}
+const auf = (z, d) => { melde(z, 'stelleGegnerAuf', { art: 'explodierer', staerke: 'mittel', ...d }); return z.gegner.at(-1); };
+const warte = (z, n, e = LEER) => { for (let i = 0; i < n; i++) spielSchritt(z, [e, null]); };
+const bisZuenden = (z, g) => { let n = 0; while (g.zustand !== 'zuenden' && n++ < 400) warte(z, 1); assert.equal(g.zustand, 'zuenden'); };
+
+test('Werte wie beschlossen', () => {
+  assert.deepEqual(Object.values(EXPLODIERER).map((s) => [s.leben, s.schaden, s.tempo, s.reichweite / 52]),
+    [[20, 20, 300, 2], [35, 30, 260, 2.5], [70, 45, 190, 3]]);
+});
+
+test('Bleibt stehen, wartet 0,7 Sekunden und trifft einen stehenden Spieler', () => {
+  for (const staerke of Object.keys(EXPLODIERER)) {
+    const z = spiel(), g = auf(z, { staerke, x: 1280, y: 450 });
+    bisZuenden(z, g);
+    const { x, y } = g;
+    warte(z, 41);
+    assert.deepEqual([g.x, g.y, z.spieler[0].leben, g.tot], [x, y, 100, false]);
+    warte(z, 1);
+    assert.equal(z.spieler[0].leben, 100 - EXPLODIERER[staerke].schaden);
+    assert.equal(z.gegner.length, 0);
+    warte(z, 60);
+    assert.equal(z.explosionen.length, 0);
+  }
+});
+
+test('Wer wegfährt, wird nicht getroffen, er explodiert trotzdem', () => {
+  for (const staerke of Object.keys(EXPLODIERER)) {
+    const z = spiel(), g = auf(z, { staerke, x: 1280, y: 450 });
+    bisZuenden(z, g);
+    warte(z, 45, { ...LEER, bewegen: { x: 0, y: 1 } });
+    assert.deepEqual([z.gegner.length, z.explosionen.length, z.spieler[0].leben], [0, 1, 100], staerke);
+  }
+});
+
+test('Abgeschossen explodiert er sofort und verletzt auch andere Gegner gleich stark', () => {
+  const z = spiel(), g = auf(z, { x: 800, y: 400 });
+  const nah = auf(z, { art: 'schlaeger', staerke: 'zaeh', x: 850, y: 400 });
+  const rand = auf(z, { art: 'schlaeger', staerke: 'zaeh', x: 800, y: 545 });
+  const fern = auf(z, { art: 'schlaeger', staerke: 'zaeh', x: 800, y: 200 });
+  verletze(z, g, 999, z.spieler[0].id);
+  warte(z, 1);
+  assert.deepEqual([nah.leben, rand.leben, fern.leben], [70, 70, 100]);
+});
+
+test('Kettenreaktion: der nächste explodiert kurz danach', () => {
+  const z = spiel(), a = auf(z, { x: 800, y: 400, staerke: 'schwach' });
+  auf(z, { x: 880, y: 400, staerke: 'schwach' });
+  const c = auf(z, { art: 'schlaeger', staerke: 'zaeh', x: 960, y: 400 });
+  verletze(z, a, 999, z.spieler[0].id);
+  warte(z, 5);
+  assert.deepEqual([z.gegner.length, c.leben], [1, 100]);
+  warte(z, 10);
+  assert.equal(c.leben, 80);
+});
+
+test('Wände schützen', () => {
+  const z = spiel([{ x: 1200, y: 640, b: 160, h: 20 }]), g = auf(z, { x: 1280, y: 600 });
+  verletze(z, g, 999, null);
+  warte(z, 3);
+  assert.equal(z.spieler[0].leben, 100);
+});
+
+test('Explodiert auch, wenn kein Spieler mehr lebt, und bleibt nach Speichern und Laden gleich', () => {
+  let z = spiel();
+  const g = auf(z, { x: 1280, y: 450 });
+  bisZuenden(z, g);
+  z.spieler[0].tot = true;
+  z = JSON.parse(JSON.stringify(z));
+  warte(z, 42);
+  assert.deepEqual([z.gegner.length, z.explosionen.length], [0, 1]);
+});
