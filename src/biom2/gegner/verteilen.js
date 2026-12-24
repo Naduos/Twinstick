@@ -6,9 +6,9 @@ import { waehle, zufall } from '../../kern/zufall.js';
 import { NORMALE } from '../plan.js';
 
 const PILZE = ['pilzkrieger', 'sporenwerfer', 'pilzschamane', 'pilzmutter', 'teilpilz'];
-const PFLANZEN = ['dornenschleuder', 'rankenpeitscher', 'wurzler', 'bluetenauge', 'blattwaechter'];
+const PFLANZEN = ['dornenschleuder', 'rankenpeitscher', 'wurzler', 'bluetenauge'];
 const TIERE = ['leuchtmotte', 'giftschlange'];
-export const HELFER = ['pilzmutter', 'pilzschamane', 'blattwaechter'];                // halb so oft wie die anderen
+export const HELFER = ['pilzmutter', 'pilzschamane'];                // halb so oft wie die anderen
 export const IM_DORF = PILZE, UEBERALL = [...PILZE, ...PFLANZEN, ...TIERE];
 const GETARNT = 0.25, IM_HAUS = 0.6;                 // Anteile
 const VOR_TUER = 46;

@@ -63,12 +63,6 @@ export function weiche(z, g, ziel) {
   }
 }
 
-// Dreht den Blick langsam zu r, teil von 0 bis 1
-export function drehe(g, r, teil) {
-  const x = g.blick.x + (r.x - g.blick.x) * teil, y = g.blick.y + (r.y - g.blick.y) * teil, l = Math.sqrt(x * x + y * y);
-  if (l > 0.01) g.blick = { x: x / l, y: y / l };
-}
-
 // Stellt einen Kleinen neben g auf. (x, y) muss frei sein. Er ist sofort wach.
 export function stelleKleinen(z, g, name, x, y) {
   const vorher = z.gegner.length;
