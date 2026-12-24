@@ -7,10 +7,20 @@ export const DINGE = {
   pilz: { r: 8, hoch: true, haelt: 'leicht' },
   pilzBlau: { r: 7, hoch: true, haelt: 'leicht' },
   alienblume: { r: 9, hoch: true, haelt: 'leicht' },
+  farn: { r: 8, haelt: 'leicht' },
+  blattpflanze: { r: 10, haelt: 'leicht' },
+  koralle: { r: 12, hoch: true, haelt: 'leicht' },
+  schilf: { r: 10, haelt: 'leicht' },
   // mittel
   pilzgruppe: { r: 14, hoch: true, haelt: 'mittel' },
   sporenpilz: { r: 13, hoch: true, haelt: 'mittel' },            // stößt Giftwolken aus, siehe sporen.js
+  trichter: { r: 17, hoch: true, haelt: 'mittel' },
+  morchel: { r: 13, hoch: true, haelt: 'mittel' },
+  kapsel: { r: 18, hoch: true, haelt: 'mittel' },
   // schwer
+  baumstumpf: { r: 18, hoch: true, haelt: 'schwer' },
+  felsKlein: { r: 16, hoch: true, haelt: 'schwer' },
+  kristall: { r: 15, hoch: true, haelt: 'schwer' },
   alienknolle: { r: 14, hoch: true, haelt: 'schwer' },
   stamm: { b: 60, h: 15, hoch: true, haelt: 'schwer' },
   // unzerstörbar
@@ -20,8 +30,24 @@ export const DINGE = {
   schnapper: { r: 11 },                                          // Schüsse fliegen darüber, siehe schnapper.js
   mauer: { b: 48, h: 13, hoch: true },
   saeule: { r: 10, hoch: true },
-  huette: { r: 40, hoch: true },
-  feuerstelle: { r: 14 },                                        // die Flamme malt luft.js
+  farnbaum: { r: 9, hoch: true },                                 // unter den Wedeln kann man durchfahren
+  schirmpilz: { r: 31, hoch: true },
+  fels: { r: 30, hoch: true },
+  tentakel: { r: 16, hoch: true },
+  wurzel: { b: 88, h: 22 },                                      // liegt flach, Schüsse fliegen darüber
+  // Aliendorf
+  pilzhaus: { r: 40, hoch: true },
+  pilzhausKlein: { r: 26, hoch: true },
+  wabenhaus: { r: 40, hoch: true },
+  spiralhaus: { r: 40, hoch: true },
+  schrein: { r: 36, hoch: true },
+  wachauge: { r: 13, hoch: true },
+  laterne: { r: 6, hoch: true, haelt: 'leicht' },
+  wall: { r: 21, hoch: true },                                    // Pflanzenwall in drei Sorten
+  wallBluete: { r: 21, hoch: true },
+  wallDornen: { r: 21, hoch: true },
+  brutbeet: { b: 58, h: 38, haelt: 'mittel' },
+  kessel: { r: 15, hoch: true },
   pfahl: { r: 8, hoch: true, haelt: 'mittel' },
   knochen: { b: 28, h: 16, haelt: 'leicht' },
   rumpf: { b: 92, h: 40, hoch: true },

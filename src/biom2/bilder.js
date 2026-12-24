@@ -1,12 +1,10 @@
 // Pixelbilder für alles, was im Biom steht. Maße in Bildpunkten, Teile wie in kern/pixel/figur.js.
 // Gelb leuchten nur Sporenpilze, damit man sie sofort erkennt.
 import { einrichtungsbild } from '../kern/einrichtungsbild.js';
-
-const kreis = (x, y, r, farbe, ton, mehr) => ({ form: 'kreis', x, y, r, farbe, ton, ...mehr });
-const kasten = (x, y, b, h, farbe, ton, mehr) => ({ form: 'kasten', x, y, b, h, farbe, ton, ...mehr });
-const linie = (x, y, x2, y2, dick, farbe, ton, mehr) => ({ form: 'linie', x, y, x2, y2, dick, farbe, ton, ...mehr });
-const FLACH = { flach: true };
-export const imKreis = (n, tu, ab = 0) => Array.from({ length: n }, (_, i) => { const w = ab + (i / n) * 2 * Math.PI; return tu(Math.cos(w), Math.sin(w), i, w); }).flat();
+import { blaetter } from './blaetter.js';
+import { DORFBILDER } from './dorfbilder.js';
+import { FLACH, imKreis, kasten, kreis, linie } from './formteile.js';
+import { PFLANZENBILDER } from './pflanzen.js';
 
 // Pilzhut von oben: gewölbt, mit Lamellenrand und Tupfen
 export const hut = (r, farbe, ton, tupfen, mehr = {}) => [
@@ -21,14 +19,9 @@ const riese = (r, farbe) => () => [
   ...imKreis(18, (c, s) => linie(c * (r - 5), s * (r - 5), c * (r - 1.5), s * (r - 1.5), 1, farbe, 1, FLACH)),
 ];
 
-const blatt = (c, s, von, bis, dick, farbe, ton) => {
-  const nx = -s * dick, ny = c * dick, m = (von + bis) / 2;
-  return [{ form: 'vieleck', punkte: [[c * von, s * von], [c * m + nx, s * m + ny], [c * bis, s * bis], [c * m - nx, s * m - ny]], farbe, ton },
-    linie(c * von, s * von, c * (bis - 2), s * (bis - 2), 0.9, farbe, Math.max(0, ton - 1), FLACH)];
-};
-export const blaetter = (n, von, bis, dick, farbe, ton, ab = 0) => imKreis(n, (c, s, i) => blatt(c, s, von, bis - (i % 2) * 2, dick, farbe, ton), ab);
-
 const BILDER = {
+  ...DORFBILDER,
+  ...PFLANZENBILDER,
   riesenpilz: { b: 62, h: 62, teile: riese(27, 'violett'), licht: { farbe: 'violett', radius: 44 } },
   riesenpilzPink: { b: 62, h: 62, teile: riese(27, 'pink'), licht: { farbe: 'pink', radius: 44 } },
   riesenpilzBlau: { b: 68, h: 68, teile: riese(30, 'mint'), licht: { farbe: 'mint', radius: 48 } },
@@ -72,21 +65,6 @@ const BILDER = {
     ...imKreis(8, (c, s) => kreis(c * 8.4, s * 8.4, 1, 'metall', 1, FLACH)),
     kreis(-7, 6, 4, 'gruen', 2), kreis(-3, 8, 3, 'gruen', 3), kreis(6, -7, 2.4, 'pink', 3, { rund: true }),
   ] },
-  // Aliendorf: verrottete dunkle Hüte, giftgrüne Schlitzfenster wie Augen, die Tür ist ein Maul. Es soll böse aussehen.
-  huette: { b: 104, h: 104, teile: () => [
-    ...imKreis(16, (c, s, i) => ({ form: 'vieleck', punkte: [[c * 34 - s * 6, s * 34 + c * 6], [c * (45 + (i % 3) * 2), s * (45 + (i % 3) * 2)], [c * 34 + s * 6, s * 34 - c * 6]], farbe: 'violett', ton: 0 })),
-    kreis(0, 0, 39, 'violett', 0), kreis(0, -1, 36, 'violett', 1, { rund: true }),
-    ...imKreis(9, (c, s) => linie(c * 9, s * 9, c * 33 - s * 4, s * 33 + c * 4, 1.6, 'violett', 0, FLACH), 0.2),
-    ...[[-13, -19, 5], [15, -17, 3.6], [23, -1, 4.4], [-25, -3, 3.4], [2, -7, 5.4]].flatMap(([x, y, r]) => [kreis(x, y, r, 'rauch', 1, FLACH), kreis(x, y + 0.6, r - 1.6, 'rauch', 0, FLACH)]),
-    ...[-1, 1].flatMap((s) => [
-      { form: 'vieleck', punkte: [[s * 6, 17], [s * 20, 9], [s * 19, 17], [s * 10, 20]], farbe: 'gruen', ton: 1, flach: true },
-      { form: 'vieleck', punkte: [[s * 8, 17], [s * 18, 11], [s * 17.4, 16], [s * 10.5, 18.6]], farbe: 'gruen', ton: 4, flach: true },
-      kasten(s * 14, 14.5, 1.6, 4.4, 'rauch', 0, FLACH),
-    ]),
-    { form: 'vieleck', punkte: [[-15, 27], [15, 27], [11, 41], [-11, 41]], farbe: 'rauch', ton: 0, flach: true },
-    ...[-10, -5, 0, 5, 10].map((x) => ({ form: 'vieleck', punkte: [[x - 2.6, 26], [x + 2.6, 26], [x, 32]], farbe: 'metall', ton: 4, flach: true })),
-    ...[-7, -2, 3, 8].map((x) => ({ form: 'vieleck', punkte: [[x - 2.4, 42], [x + 2.4, 42], [x, 37]], farbe: 'metall', ton: 3, flach: true })),
-  ], licht: { farbe: 'gruen', radius: 34 } },
   // Spitzer Pfahl mit dem Kopf eines zerstörten Roboters
   pfahl: { b: 24, h: 30, teile: () => [
     ...[-7, 7].map((x) => ({ form: 'vieleck', punkte: [[x - 2.4, 11], [x + 2.4, 11], [x + (x > 0 ? 2.6 : -2.6), -9]], farbe: 'kiste', ton: 1 })),
@@ -97,10 +75,6 @@ const BILDER = {
     linie(-14, 0, 14, 0, 2.6, 'metall', 4), ...[-9, -3, 3, 9].flatMap((x) => [linie(x, 0, x + 3, -9, 1.8, 'metall', 4), linie(x, 0, x + 3, 9, 1.8, 'metall', 3)]),
     kreis(-14, 0, 3.8, 'metall', 4), kreis(-15, -1, 0.9, 'rauch', 0, FLACH),
   ] },
-  feuerstelle: { b: 38, h: 38, teile: () => [
-    ...imKreis(9, (c, s, i) => kreis(c * 12.5, s * 12.5, 3.6, 'metall', i % 2, { rost: 0.4 })),
-    kreis(0, 0, 10, 'rauch', 0, FLACH), linie(-6, -4, 6, 5, 3, 'kiste', 0), linie(-5, 5, 6, -4, 3, 'kiste', 1),
-  ], licht: { farbe: 'gruen', radius: 54 } },
   rumpf: { b: 104, h: 56, teile: () => [
     { form: 'vieleck', punkte: [[-46, -14], [-34, -20], [26, -20], [44, -8], [47, 2], [40, 13], [22, 20], [-30, 20], [-40, 12], [-34, 4], [-44, -3]], farbe: 'metall', ton: 2, rost: 0.35 },
     { form: 'vieleck', punkte: [[-36, -13], [24, -13], [36, -4], [36, 4], [24, 12], [-28, 12]], farbe: 'metall', ton: 3, rost: 0.4 },
