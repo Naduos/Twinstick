@@ -91,6 +91,7 @@ unterschiedlich groß sein.
 - **Gänge:** unterschiedlich breit. In manchen muss man hintereinander fahren, in
   andere passen 5 Roboter nebeneinander. Manche sind gerade, manche haben runde
   90-Grad-Kurven, andere eckige 90-Grad-Winkel oder Kreuzungen.
+  Sie sind kurz, und auch in Gängen können Gegner stehen.
 - **Start:** Das erste Level beginnt immer in einem Gefängnis. Die Spieler starten in
   verschiedenen Zellen, die bereits geöffnet sind. Gegner kommen erst ab dem
   zweiten Raum.
