@@ -64,9 +64,10 @@ Tool fällt samt Erweiterungen auf den Boden, eine alte Erweiterung ist verloren
 oder rechts kommt, wählt der Spieler, auch wenn beide leer sind. Im Umbau-Menü kann man
 Tools zwischen links und rechts umstecken, die Erweiterungen bleiben drin.
 
-**Aussehen:** Leere Slots sind flache, leere Halterungen. Jedes Tool sieht man am Roboter, ein
-kleines Licht zeigt die Farbe seiner Seltenheit. Eingebaute Erweiterungen sind kleine Punkte
-in der Farbe ihrer Seltenheit. Beim Einbauen blitzt der Slot kurz auf, mit Funken.
+**Aussehen:** Leere Slots sind flache, leere Halterungen. Jedes Tool sieht man am
+Roboter. Die Lichter haben auf allen Modulen feste Plätze: ein größeres für die Seltenheit und
+daneben eine Reihe kleiner Lichter für die Erweiterungen, jedes in der Farbe seiner Seltenheit.
+Beim Einbauen blitzt der Slot kurz auf, mit Funken.
 
 **Umbauen:** Das Umbau-Menü hat keine eigene Taste. Es öffnet sich immer, wenn man etwas
 aufhebt, auch wenn der Mitspieler es fallen gelassen hat. Solange es offen ist, pausiert
