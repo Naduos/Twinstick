@@ -337,7 +337,9 @@ Sie ist halb durchsichtig, etwa ein Sechstel des Bildschirms breit und zeigt ein
 Ausschnitt von etwa zwei Räumen in jede Richtung um die Spieler. Räume haben ihre
 echte Form und erscheinen, sobald ein Spieler darin war. Gänge sieht man dunkel bis
 zum nächsten Raum und hell, wenn man hindurchgefahren ist. Markiert sind beide
-Spieler und der Ausgang, sobald man in seinem Raum war.
+Spieler und der Ausgang, sobald man in seinem Raum war. Gegner sind kleine rote Punkte: Man
+sieht alle in dem Raum oder Gang, in dem gerade ein Spieler ist. In anderen Biomen gilt
+dasselbe für jedes Gebiet, egal welche Form es hat.
 
 **Erste Gegner:** Zum Testen drei Typen, in der Basis sind alle drei Roboter:
 Nahkampf, Fernkampf und einer, der nahe kommt und dann explodiert. Die Explosion

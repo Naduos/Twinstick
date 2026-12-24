@@ -9,6 +9,7 @@
 //   ausblick    (px, breite, hoehe): was man durch das Loch in der Wand davon sieht, das malt "boss1"
 import { BASIS, biomVon } from '../kern/biome.js';
 import { bossVon } from '../kern/bosse.js';
+import { alleGebiete, imGebiet, umriss } from '../kern/gebiete.js';
 import { artVon, artenIn } from '../kern/gegner/arten.js';
 import { mehrGegner, sucheStellen, vermehre } from './gegnerplaetze.js';
 import { neueWelle } from './tuerraeume.js';
@@ -36,6 +37,13 @@ const hilfe = (biom) => ({
   },
 });
 
+// Gegner und Wellen, die in keinem Gebiet stehen. Sollte immer leer sein, tests/gebiete.test.mjs prüft es für jedes Biom.
+export function ausserhalb(welt) {
+  const wellen = welt.tuerraeume.flatMap((t) => t.wellen.flat().map((p) => ({ p, wo: [welt.raeume.find((r) => r.id === t.raum)] })));
+  const plaetze = (welt.gegnerplaetze ?? []).map((p) => ({ p, wo: alleGebiete(welt) }));
+  return [...plaetze, ...wellen].filter(({ p, wo }) => !wo.some((g) => imGebiet(g, p))).map(({ p }) => p);
+}
+
 export function neueBiomMap(z, station) {
   const welt = biomVon(station.biom).map(z, station, hilfe(station.biom));
   const fehler = (text) => { throw new Error(`Map von "${station.biom}": ${text}`); };
@@ -44,9 +52,12 @@ export function neueBiomMap(z, station) {
   if (ausgaenge.length !== 1) fehler('In aufzuege muss genau ein Übergang mit zweck "ausgang" stehen');
   if (!kennt(ausgaenge[0].raum)) fehler('Der Ausgang braucht raum, den Bereich davor');
   for (const t of welt.tuerraeume ?? []) if (!kennt(t.raum)) fehler(`Den Türraum ${t.raum} gibt es nicht in raeume`);
-  return {
+  const fertig = {
     gaenge: [], einrichtung: [], ...welt, biom: station.biom,
-    raeume: raeume.map((r) => ({ tueren: [], ...r })),
+    raeume: raeume.map((r) => ({ tueren: [], ...(r.stuecke && umriss(r.stuecke)), ...r })),
     tuerraeume: (welt.tuerraeume ?? []).map((t) => ({ luken: [], eingang: 0, ...t })),
   };
+  const draussen = ausserhalb(fertig);               // kein Absturz, das Spiel geht damit weiter
+  if (draussen.length) console.error(`Map von "${station.biom}": ${draussen.length} Gegner stehen in keinem Gebiet, der erste bei ${draussen[0].x}, ${draussen[0].y}`);
+  return fertig;
 }

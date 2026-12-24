@@ -14,3 +14,4 @@
 - [x] Kürzere Level: 12 bis 15 Räume, 2 bis 3 Türräume, zwei Drittel der Gegner. Baut auf 4.1 auf
 - [x] Paket 6.1: Jedes Biom baut eigene Maps, Übergänge, Türräume und Wellen. Baut auf 6.0 auf
 - [x] Name des Bioms steht am Abschnittsanfang statt "Abschnitt 1" aus Paket 6.2. Baut auf 6.1 und 6.2 auf
+- [x] Gebiete in jeder Form am Ausgang, in Türräumen und beim Prüfen der Map eines Bioms. Vorarbeit für 6.3 und 6.4, baut auf 6.1 auf

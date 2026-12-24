@@ -1,6 +1,7 @@
 // In der Boss-Arena bleibt der Aufzug zu, bis der Boss besiegt ist.
 // Der Ausgang: Stehen alle Lebenden im Aufzug und ist der letzte Raum leer, geht die Tür zu,
 // das Bild wird dunkel und eine neue Map beginnt. Gegner und Geschosse laufen solange weiter.
+import { imGebiet } from '../kern/gebiete.js';
 import { lebende } from '../kern/schaden.js';
 import { station } from '../kern/run.js';
 import { setzeWelt } from '../kern/welt.js';
@@ -25,7 +26,7 @@ export function raumLeer(z, a) {
   if (inArena(a)) return z.level.aufzugAuf !== null;
   if (nochZu(z, a.raum)) return false;
   const raum = z.welt.raeume.find((r) => r.id === a.raum);
-  return !lebende(z.gegner).some((g) => [raum, a.tuer, a].some((r) => innerhalb(r, g)));
+  return !lebende(z.gegner).some((g) => [raum, a.tuer, a].some((r) => imGebiet(r, g)));
 }
 
 export const seitAbfahrt = (z) => (z.level.abfahrt === null ? null : z.schritt - z.level.abfahrt);
