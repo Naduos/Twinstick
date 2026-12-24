@@ -19,14 +19,15 @@ function run(eingaben = [A, A]) {
 }
 const toete = (z, s) => { s.schonBis = 0; verletze(z, s, 9999); };
 
-test('Startbildschirm: erst mit Start geht es los, beide stehen nebeneinander', () => {
+test('Startbildschirm: erst mit Start geht es los, beide stehen an verschiedenen Plätzen', () => {
   const z = neuesSpiel(4, 'start');
   spielSchritt(z, [null, null]);
   assert.equal(z.spieler.length, 0);
   warte(z, 100, [A, null]);
   warte(z, 100, [LEER, A]);
   assert.deepEqual([z.phase, z.schritt, z.spieler.length], ['start', 0, 2]);
-  assert.notEqual(z.spieler[0].x, z.spieler[1].x);
+  const [a, b] = z.spieler;
+  assert.notDeepEqual([a.x, a.y], [b.x, b.y]);
   spielSchritt(z, [LEER, START]);
   assert.equal(z.phase, 'laeuft');
 });

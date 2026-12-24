@@ -1,6 +1,6 @@
 // Verteilt die Raumtypen und richtet Räume und breite Gänge ein.
 import { waehle, zufall, zufallGanz } from '../kern/zufall.js';
-import { gruppe } from './gruppen.js';
+import { gruppe, reihe } from './gruppen.js';
 import { neuerEinrichter, uebernimm } from './einrichter.js';
 import { lager } from './raumtypen/lager.js';
 import { computer } from './raumtypen/computer.js';
@@ -13,6 +13,12 @@ import { gefaengnis } from './raumtypen/gefaengnis.js';
 
 const TYPEN = { lager, computer, fabrik, kommando, waffenlager, schatzraum, aussicht };
 const HAEUFIG = ['lager', 'computer', 'waffenlager'];            // dazu die Fabrik, aber nur in großen Räumen
+// Kleines für Räume, in die von den großen Gruppen kaum etwas passt, zum Beispiel schmale Trichter
+const KLEIN = {
+  lager: ['kiste'], computer: ['serverschrank', 'serverschrank'], waffenlager: ['waffenstaender'], fabrik: ['tank'],
+  kommando: ['konsole'], schatzraum: ['kiste'], aussicht: ['sessel'],
+};
+const WENIG = 8;                                                  // Dinge in einem Raum
 const BILD = 1280 * 720;
 const FABRIK_AB = 1.05 * BILD, KOMMANDO_AB = 0.75 * BILD;
 const BREITER_GANG = 200;
@@ -74,6 +80,7 @@ export function richteEin(q, welt, mitGefaengnis) {
     if (!TYPEN[r.typ]) continue;
     const e = neuerEinrichter(q, welt, r);
     TYPEN[r.typ](e);
+    for (let n = 0; n < WENIG && e.gestellt.flatMap((k) => k.dinge).length < WENIG; n++) e[n % 2 ? 'anWand' : 'frei'](reihe(KLEIN[r.typ]), 60);
     uebernimm(e);
   }
   for (const g of welt.gaenge) if (g.breite >= BREITER_GANG) richteGangEin(q, welt, g);

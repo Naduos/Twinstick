@@ -104,14 +104,17 @@ export function neuerEinrichter(q, welt, r) {
   return e;
 }
 
-// Kommt der größte Gegner noch von jeder Tür zu jeder freien Stelle?
-function allesErreichbar(welt, r, einrichtung) {
+// Wie viele freie Stellen erreicht der größte Gegner von der ersten Tür aus nicht?
+function unerreichbar(welt, r, einrichtung) {
   const S = 20, b = Math.floor(r.b / S) + 1, h = Math.floor(r.h / S) + 1, z = { welt, einrichtung };
   const frei = new Uint8Array(b * h);
-  let anzahl = 0, start = -1;
+  const { x: tx, y: ty, b: tb, h: th } = r.tueren[0], zurTuer = (x, y) => (x - tx - tb / 2) ** 2 + (y - ty - th / 2) ** 2;
+  let anzahl = 0, start = 0, nah = Infinity;
   for (let n = 0; n < frei.length; n++) {
-    if (imWeg(z, r.x + (n % b) * S, r.y + Math.floor(n / b) * S, DICK)) continue;
-    frei[n] = 1; anzahl++; start = n;
+    const x = r.x + (n % b) * S, y = r.y + Math.floor(n / b) * S;
+    if (imWeg(z, x, y, DICK)) continue;
+    frei[n] = 1; anzahl++;
+    if (zurTuer(x, y) < nah) { nah = zurTuer(x, y); start = n; }
   }
   const schlange = [start];
   frei[start] = 0;
@@ -119,13 +122,21 @@ function allesErreichbar(welt, r, einrichtung) {
     const n = schlange[i], x = n % b;
     for (const m of [x > 0 ? n - 1 : -1, x < b - 1 ? n + 1 : -1, n - b, n + b]) if (frei[m]) { frei[m] = 0; schlange.push(m); }
   }
-  return schlange.length === anzahl;
+  return anzahl - schlange.length;
 }
 
-// Trägt alles in die Map ein. Versperrt etwas den Weg, kommt es wieder weg.
+// Trägt alles in die Map ein. Was den Weg versperrt, kommt vorher weg.
 export function uebernimm(e, pruefe = true) {
-  const dinge = () => e.gestellt.flatMap((k) => k.dinge);
-  while (pruefe && e.gestellt.length && !allesErreichbar(e.welt, e.raum, dinge())) e.gestellt.pop();
-  e.welt.einrichtung.push(...dinge());
-  e.welt.foerderbaender.push(...e.gestellt.flatMap((k) => k.baender));
+  let { gestellt } = e;
+  const dinge = (liste) => liste.flatMap((k) => k.dinge);
+  if (pruefe) {
+    const vorher = unerreichbar(e.welt, e.raum, []);         // enge Ecken gibt es manchmal auch im leeren Raum
+    const passt = (liste) => unerreichbar(e.welt, e.raum, dinge(liste)) <= vorher;
+    if (!passt(gestellt)) {
+      gestellt = [];
+      for (const k of e.gestellt) if (passt([...gestellt, k])) gestellt.push(k);
+    }
+  }
+  e.welt.einrichtung.push(...dinge(gestellt));
+  e.welt.foerderbaender.push(...gestellt.flatMap((k) => k.baender));
 }

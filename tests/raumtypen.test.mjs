@@ -40,6 +40,10 @@ test('Auch das erste Level ist wiederholbar und reines JSON', () => {
   assert.deepEqual(JSON.parse(JSON.stringify(welt)), welt);
 });
 
+test('Kein Raum bleibt leer', () => {
+  jede((w, name) => { for (const r of w.raeume) assert.ok(w.einrichtung.filter((d) => in_(r, d)).length >= 4, `${name}: ${r.typ} ${r.id}`); });
+});
+
 test('Einrichtung steht nicht in der Wand und nicht in Türen, Fenster stecken in der Wand', () => {
   jede((w, name) => {
     for (const d of w.einrichtung) assert.equal(inWand({ welt: w }, d.x, d.y, 1), d.art === 'fenster', `${name}: ${d.art} ${d.x},${d.y}`);
