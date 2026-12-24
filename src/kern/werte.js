@@ -4,4 +4,6 @@ export const SICHT_B = 1280;       // sichtbarer Ausschnitt der Welt
 export const SICHT_H = 720;
 export const RAND = 48;            // so nah darf ein Spieler an den Bildschirmrand
 export const PLAETZE = 2;
+export const SPIELER_LEBEN = 100;
+export const SCHONZEIT = 30;       // Schritte, die ein Spieler nach einem Treffer geschützt ist (0,5 s)
 export const FARBEN = ['#3fd8ff', '#ff9a3c'];

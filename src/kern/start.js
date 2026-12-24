@@ -1,6 +1,8 @@
 // Verbindet Eingabe, Spielregeln und Bild. Nur hier läuft echte Zeit.
 import './raumbild.js';
 import './hinweise.js';
+import './geschossbild.js';
+import { schalteTesthilfeEin } from './testhilfe.js';
 import { SICHT_B, SICHT_H, TAKT } from './werte.js';
 import { neuesSpiel, spielSchritt } from './spiel.js';
 import { male, passeAn } from './bild.js';
@@ -8,6 +10,7 @@ import { horcheAufTastatur } from './eingabe/tastatur.js';
 import { leseEingaben } from './eingabe/plaetze.js';
 
 export function starteSpiel() {
+  if (location.hash === '#test') schalteTesthilfeEin();
   const canvas = document.createElement('canvas');
   document.body.append(canvas);
   const ctx = canvas.getContext('2d');
