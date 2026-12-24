@@ -5,8 +5,9 @@ import { lebende } from '../kern/schaden.js';
 import { abstand, linieFrei, merkeZiele, richtung, wegZumSpieler } from './wegsuche.js';
 import { artVon } from './arten.js';
 
-const aufBildschirm = (z, g) =>
-  Math.abs(g.x - z.kamera.x) < SICHT_B / 2 && Math.abs(g.y - z.kamera.y) < SICHT_H / 2;
+// rand: so viele Pixel muss er mindestens vom Bildschirmrand weg sein
+export const aufBildschirm = (z, g, rand = 0) =>
+  Math.abs(g.x - z.kamera.x) < SICHT_B / 2 - rand && Math.abs(g.y - z.kamera.y) < SICHT_H / 2 - rand;
 
 // Bewegt einen Gegner, er gleitet dabei an Wänden entlang. Gibt true zurück, wenn er eine berührt.
 export const fahre = (z, g, r, tempo) => bewegeKreis(z, g, r.x * tempo * TAKT, r.y * tempo * TAKT);

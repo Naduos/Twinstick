@@ -1,6 +1,10 @@
 import { system } from '../kern/systeme.js';
 import './schlaeger.js';
 import './springer.js';
+import './einzelschuetze.js';
+import './salvenschuetze.js';
+import './faecherschuetze.js';
+import './scharfschuetze.js';
 import { maleGegner } from './bild.js';
 import { bewegeGegner } from './verhalten.js';
 import { stelleAuf, stelleTestAuf, testlauf } from './aufstellen.js';
@@ -8,7 +12,7 @@ import { stelleAuf, stelleTestAuf, testlauf } from './aufstellen.js';
 system({
   name: 'gegner',
   reihenfolge: 30,                    // nach "roboter" und "waffen"
-  start(z) { z.gegnerZiele = []; },
+  start(z) { z.gegnerZiele = []; z.gegnerWelle = 0; },
   bei: {
     neueWelt(z) {
       z.gegnerZiele = [];

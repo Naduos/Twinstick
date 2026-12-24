@@ -5,17 +5,24 @@ import { STAERKEN } from './staerken.js';
 
 // Ohne art oder staerke entscheidet der Zufall.
 export function stelleAuf(z, { x, y, art = waehle(z.zufall, alleArten()), staerke = waehle(z.zufall, Object.keys(STAERKEN)) }) {
-  const g = neuerGegner(z, { ...STAERKEN[staerke], art, staerke, x, y, wach: false, frei: false, blick: { x: 0, y: 1 }, zustand: '', bis: 0 });
+  const werte = (artVon({ art }).staerken ?? STAERKEN)[staerke];
+  const g = neuerGegner(z, { ...werte, art, staerke, x, y, wach: false, frei: false, blick: { x: 0, y: 1 }, zustand: '', bis: 0 });
   artVon(g).neu(z, g);
   return g;
 }
 
-// Nur zum Testen: "#gegner" hinter der Adresse stellt alle Varianten auf, immer wieder neu.
-export const testlauf = () => globalThis.location?.hash === '#gegner';
+// Nur zum Testen, hinter der Adresse: "#gegner" stellt alle Arten in Wellen auf, immer zwei Arten zugleich.
+// "#gegner-scharfschuetze" stellt nur diese eine Art auf.
+const hash = () => globalThis.location?.hash ?? '';
+export const testlauf = () => hash().startsWith('#gegner');
+
+const WELLEN = [['einzelschuetze', 'salvenschuetze'], ['faecherschuetze', 'scharfschuetze'], ['schlaeger', 'springer']];
 
 export function stelleTestAuf(z) {
   const { x, y } = z.welt.start;
-  alleArten().forEach((art, zeile) => {
+  const nur = hash().slice('#gegner-'.length);
+  const arten = alleArten().includes(nur) ? [nur] : WELLEN[z.gegnerWelle++ % WELLEN.length];
+  arten.forEach((art, zeile) => {
     Object.keys(STAERKEN).forEach((staerke, spalte) => {
       stelleAuf(z, { x: x + (spalte - 1) * 260, y: y + (zeile ? 290 : -290), art, staerke });
     });

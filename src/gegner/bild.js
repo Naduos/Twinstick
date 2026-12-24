@@ -24,11 +24,14 @@ export function maleGegner(ctx, z, bild) {
     const art = artVon(g);
     if (!art) continue;
     const { x, y } = bild.pos(g);
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(Math.atan2(g.blick.y, g.blick.x));
-    art.male(ctx, z, g);
-    ctx.restore();
+    if (art.malePixel) art.malePixel(ctx, z, g, x, y);
+    else {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(Math.atan2(g.blick.y, g.blick.x));
+      art.male(ctx, z, g);
+      ctx.restore();
+    }
     if (g.leben < g.maxLeben) {                                   // Lebensbalken erst nach dem ersten Treffer
       const b = g.radius * 2;
       ctx.fillStyle = '#05070b'; ctx.fillRect(x - g.radius, y - g.radius - 16, b, 5);
