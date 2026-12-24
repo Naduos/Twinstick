@@ -8,6 +8,10 @@ eigenen Claude-Account in diesem Repo. Sprache: Deutsch, einfach erklären.
 Welche Phase gerade läuft, steht oben in `PLAN.md`.
 Die Phase ändert sich nur, wenn die Nutzer das sagen.
 
+Vor jeder neuen Phase kommt eine Planung mit den Nutzern. Dabei wird die Phase in
+Einzelpakete aufgeteilt, und die Pakete werden geplant. Vorher keinen Code für
+diese Phase schreiben.
+
 ## Steht fest
 
 - Twin-Stick-Shooter für 2 Spieler im Koop, an einem Bildschirm und online
@@ -24,7 +28,7 @@ Alles andere steht in `PLAN.md`. Offene Punkte nicht selbst entscheiden, sondern
 
 - `PLAN.md`: gemeinsamer Plan mit Beschlüssen, Ideen und offenen Punkten.
   Als beschlossen nur eintragen, was beide beschlossen haben.
-- `aufgaben/<bereich>.md`: Aufgabenliste pro Bereich (entsteht, sobald die Bereiche feststehen)
+- `aufgaben/<bereich>.md`: Aufgabenliste pro Bereich mit den Einzelpaketen (entsteht, sobald die Bereiche feststehen)
 
 Die Brüder planen zusammen an einem Platz, es gibt keine getrennten Ideendateien.
 
