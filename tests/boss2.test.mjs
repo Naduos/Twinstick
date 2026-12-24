@@ -8,6 +8,7 @@ import { LEBEN, LEBEN_ZU_ZWEIT, SCHADEN } from '../src/boss2/kampf.js';
 import { ACHTECK, BREITE, HOEHE, MITTE, PLATTEN, platteBei, plattenmitte } from '../src/boss2/halle.js';
 import { HEISS, MUSTER, WARNUNG, trifftPlatte } from '../src/boss2/muster.js';
 import { STOERT_AB, stoerbots } from '../src/boss2/stoerbot.js';
+import { LANGSAMER } from '../src/boss2/verlangsamung.js';
 import { naechsteMap } from '../src/level/naechste.js';
 import { neuerBeobachter } from '../src/klang/beobachten.js';
 import { TOENE } from '../src/klang/toene.js';
@@ -104,7 +105,7 @@ test('Von jeder Stelle der Halle schafft man es nach einer halben Schrecksekunde
   const z = imKampf(), F = 20, b = BREITE / F, h = HOEHE / F, frei = [];
   for (let n = 0; n < b * h; n++) frei.push(!imWeg(z, (n % b) * F, Math.floor(n / b) * F, 26));
   const nachbarn = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, Math.SQRT2], [1, -1, Math.SQRT2], [-1, 1, Math.SQRT2], [-1, -1, Math.SQRT2]];
-  const reicht = ((WARNUNG - 30) / 60) * 380;         // Pixel bei vollem Tempo
+  const reicht = ((WARNUNG - 30) / 60) * 380 * (1 - LANGSAMER);         // Pixel, wenn ein Störbot bremst
   let schlimmste = 0;
   for (const w of wellen) {
     const weit = frei.map((ok, n) => {
@@ -140,23 +141,24 @@ test('Genau zwei Störbots, bei 50 und bei 20 Prozent, und ab der Hälfte Phase 
   assert.deepEqual(JSON.parse(JSON.stringify(z.zentrale)), z.zentrale);
 });
 
-test('Vertauscht ist die Steuerung vom Strahl bis zum Tod des Störbots, die Eingaben selbst bleiben heil', () => {
+test('35 Prozent langsamer vom Strahl bis zum Tod des Störbots, sonst bleibt die Steuerung normal', () => {
   const z = imKampf(), rechts = { ...LEER, bewegen: { x: 1, y: 0 }, zielen: { x: 0, y: -1 }, schulterL: true }, e = [rechts, rechts];
   const [s] = z.spieler;
-  const schritt = () => { stelle(z); const { x } = s; ruhig(z); z.geschosse = []; laufe(z, 1, e); return [Math.sign(s.x - x), s.ziel.y]; };
-  assert.deepEqual(schritt(), [1, -1]);
+  const schritt = () => { stelle(z); const { x } = s; ruhig(z); z.geschosse = []; laufe(z, 1, e); return s.x - x; };
+  const voll = schritt(), fast = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} statt ${b}`);
+  assert.ok(voll > 0);
   bringeAuf(z, 0.5);
   schritt();
-  for (let i = 0; i < STOERT_AB - 5; i++) assert.deepEqual(schritt(), [1, -1]);
+  for (let i = 0; i < STOERT_AB - 5; i++) fast(schritt(), voll);
   for (let i = 0; i < 10; i++) schritt();
-  for (let i = 0; i < 5; i++) assert.deepEqual(schritt(), [-1, 1]);
+  for (let i = 0; i < 5; i++) { fast(schritt(), voll * 0.65); assert.equal(s.ziel.y, -1); }
   assert.ok(e[0] === rechts && e[1] === rechts && rechts.bewegen.x === 1);
-  // Frisch gedrückt: L1 löst rechts aus
+  // Frisch gedrückt: L1 bleibt links
   laufe(z, 1); laufe(z, 1, e);
-  assert.deepEqual([z.neu[0].schulterL, z.neu[0].schulterR], [false, true]);
+  assert.deepEqual([z.neu[0].schulterL, z.neu[0].schulterR], [true, false]);
   verletze(z, stoerbots(z)[0], 1e6, s.id);
   schritt();
-  assert.deepEqual(schritt(), [1, -1]);
+  fast(schritt(), voll);
   assert.ok(['stoerbot', 'stoerungAn', 'stoerungAus'].every((n) => gehoert.includes(n)));
 });
 
@@ -168,7 +170,7 @@ test('Der Störbot flieht, bleibt in der Halle und fährt nicht durch den Tank',
   for (let i = 0; i < 900; i++) {
     const [g] = stoerbots(z), d = Math.hypot(g.x - s.x, g.y - s.y);
     s.leben = s.maxLeben;
-    const v = { x: -(g.x - s.x) / d, y: -(g.y - s.y) / d };          // die Steuerung ist vertauscht, also jagt er ihn
+    const v = { x: (g.x - s.x) / d, y: (g.y - s.y) / d };             // er jagt ihn
     z.geschosse = [];
     laufe(z, 1, [{ ...LEER, bewegen: v }]);
     assert.ok(!inWand(z, g.x, g.y, g.radius - 1) && Math.hypot(g.x - MITTE.x, g.y - MITTE.y) > 100);

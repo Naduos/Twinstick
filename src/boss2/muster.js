@@ -4,7 +4,7 @@
 //   trifft(i, j, w, nr) => true, wenn die Platte in Welle w dazugehört. nr zählt mit, wie oft Muster kamen
 import { MITTE, PLATTE, plattenmitte } from './halle.js';
 
-export const WARNUNG = 90, HEISS = 14, AUSKLANG = 16;        // Schritte, 60 = eine Sekunde
+export const WARNUNG = 100, HEISS = 14, AUSKLANG = 16;        // Schritte, 60 = eine Sekunde
 export const TAKT = WARNUNG + HEISS + AUSKLANG;                    // von einer Welle zur nächsten
 
 const W = Math.SQRT1_2;

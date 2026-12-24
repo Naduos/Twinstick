@@ -1,7 +1,7 @@
 import { system } from '../kern/systeme.js';
 import { beendeKampf, einerWeg, rechneKampf } from './kampf.js';
 import { rechneStoerbots } from './stoerbot.js';
-import './steuerung.js';
+import './verlangsamung.js';
 import { maleMonitore, malePlatten, maleTuer } from './bilder/hallenbild.js';
 import { maleZentrale } from './bilder/zentralenbild.js';
 import { maleStoerbots, maleStoerung, maleStrahlen } from './bilder/stoerbotbild.js';
