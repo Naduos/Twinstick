@@ -1,6 +1,6 @@
 // Wie viel stärker die Gegner im Lauf des Runs werden. Alle Zahlen zum Anpassen stehen hier oben.
 import { station } from '../kern/run.js';
-import { artVon } from './arten.js';
+import { artVon } from '../kern/gegner/arten.js';
 
 export const STEIGT_BIS = 6;           // in diesem Level gelten LEBEN_AM_ENDE und SCHADEN_AM_ENDE, danach steigt es genauso weiter
 export const LEBEN_AM_ENDE = 2;        // so viel Mal so viel Leben wie im ersten Level

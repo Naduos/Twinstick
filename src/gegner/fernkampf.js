@@ -11,10 +11,10 @@
 //   waffe(r)   Teile für das Pixelbild, linie: true zeigt eine Ziellinie
 import { schiesse } from '../kern/geschosse.js';
 import { zufallGanz } from '../kern/zufall.js';
-import { gegnerArt } from './arten.js';
+import { gegnerArt } from '../kern/gegner/arten.js';
 import { FERNKAMPF } from './staerken.js';
-import { aufBildschirm, fahre, jage, wechsle } from './verhalten.js';
-import { abstand, richtung, schussFrei, wegFrei } from './wegsuche.js';
+import { aufBildschirm, fahre, jage, wechsle } from '../kern/gegner/verhalten.js';
+import { abstand, richtung, schussFrei, wegFrei } from '../kern/gegner/wegsuche.js';
 import { maleFernkaempfer } from './fernbild.js';
 
 const VORAUS = 50;         // so viele Pixel freier Weg gehören zum Zurückweichen

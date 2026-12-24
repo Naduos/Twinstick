@@ -1,10 +1,10 @@
 // Explodierer: fährt nah heran, bleibt stehen, blinkt und explodiert dann, auch wenn der Spieler schon weg ist.
 // Wird er vorher zerstört, explodiert er sofort. Die Explosion selbst steht in explosionen.js.
 import { verletze } from '../kern/schaden.js';
-import { gegnerArt } from './arten.js';
+import { gegnerArt } from '../kern/gegner/arten.js';
 import { EXPLODIERER } from './staerken.js';
-import { jage, wechsle } from './verhalten.js';
-import { richtung } from './wegsuche.js';
+import { jage, wechsle } from '../kern/gegner/verhalten.js';
+import { richtung } from '../kern/gegner/wegsuche.js';
 import { maleWarnkreis } from '../kern/pixel/explosion.js';
 import { maleExplodierer } from './explodiererbild.js';
 
@@ -34,6 +34,7 @@ export function maleWarnkreise(ctx, z, bild) {
 
 gegnerArt({
   name: 'explodierer',
+  auftritt: ['luke', 'decke'],
   staerken: EXPLODIERER,
   neu(z, g) { wechsle(z, g, 'jagen'); },
   handle(z, g, lage) {

@@ -1,8 +1,8 @@
 // Was alle Gegner gemeinsam haben: aufwachen, Ziel suchen, hinfahren, Abstand halten.
-import { SICHT_B, SICHT_H, TAKT } from '../kern/werte.js';
-import { bewegeKreis } from '../kern/kollision.js';
-import { lebende } from '../kern/schaden.js';
-import { tempofaktor } from '../kern/wirkungen.js';
+import { SICHT_B, SICHT_H, TAKT } from '../werte.js';
+import { bewegeKreis } from '../kollision.js';
+import { lebende } from '../schaden.js';
+import { tempofaktor } from '../wirkungen.js';
 import { abstand, wegFrei, merkeZiele, richtung, wegZumSpieler } from './wegsuche.js';
 import { artVon } from './arten.js';
 

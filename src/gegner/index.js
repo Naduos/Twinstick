@@ -8,7 +8,7 @@ import './scharfschuetze.js';
 import { maleWarnkreise, zuende } from './explodierer.js';
 import { maleExplosionen, plane, rechneExplosionen } from './explosionen.js';
 import { maleGegner } from './bild.js';
-import { bewegeGegner } from './verhalten.js';
+import { bewegeGegner } from '../kern/gegner/verhalten.js';
 import { zweiterDabei, zweiterWeg } from './steigerung.js';
 import { stelleAuf, stelleTestAuf, testlauf } from './aufstellen.js';
 
