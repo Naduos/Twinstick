@@ -5,11 +5,14 @@
 //   zurueck     was B, Esc und die rechte Maustaste tun
 //   quer        die Punkte stehen nebeneinander
 //   flaeche     die Punkte stehen in Zeilen und Spalten
-// Die Seiten für online stehen in onlineseiten.js.
+//   klein       nur bei einem Punkt: kleine Schrift
+// Auf Seiten mit flaeche rufen L1 und R1 seitlich auf. Die Seiten für online stehen in onlineseiten.js, die des
+// Entwicklermenüs in ../entwickler/seiten.js.
 import { LAUTSTAERKE_MAX, lautstaerke, schalteVollbild, setzeLautstaerke, setzeVibration, vibration } from '../../kern/einstellungen.js';
-import { beginneRun, insMenueBitte, neuerRunBitte, oeffneBeitritt, weiter } from '../../kern/lauf.js';
+import { insMenueBitte, neuerRunBitte, oeffneBeitritt, weiter } from '../../kern/lauf.js';
 import { abbruchStand } from '../../kern/netz/abbruch.js';
 import { mitVerbinder } from '../../kern/netz/raum.js';
+import { ENTWICKLERSEITEN, starteRun } from '../entwickler/seiten.js';
 import { kopiereCode } from './raum.js';
 import { ONLINESEITEN, zuOnline } from './onlineseiten.js';
 
@@ -37,16 +40,18 @@ const zeile = (text, y, mehr) => ({ text, x: 90, y: y - 14, b: 300, h: 28, ...me
 
 export const SEITEN = {
   ...ONLINESEITEN,
+  ...ENTWICKLERSEITEN,
   haupt: {
     punkte: () => [
       ['Spielen', (z, m) => { oeffneBeitritt(z); m.seite = 'beitritt'; }],
       ...(mitVerbinder() ? [['Online', zuOnline]] : []),
       ['Rekorde', zu('rekorde')],
       ['Einstellungen', zu('einstellungen')],
-    ].map(([text, tun], i, alle) => (alle.length > 3 ? punkt(text, 240, 102 + i * 26, 164, tun) : punkt(text, 240, 112 + i * 28, 164, tun))),
+      ['Entwickler', zu('entwickler')],
+    ].map(([text, tun], i, alle) => (alle.length > 3 ? punkt(text, 240, 100 + i * 26, 164, tun) : punkt(text, 240, 112 + i * 28, 164, tun))),
   },
   beitritt: {
-    punkte: () => [punkt('Run starten', 240, 150, 150, (z) => { if (z.spieler.length) beginneRun(z); }, { nurStart: true })],
+    punkte: () => [punkt('Run starten', 240, 150, 150, (z, m) => { if (z.spieler.length) starteRun(z, m); }, { nurStart: true })],
     zurueck: insMenueBitte,
   },
   rekorde: { punkte: () => [], zurueck },
@@ -59,13 +64,14 @@ export const SEITEN = {
     zurueck,
   },
   pause: {
-    punkte: () => [
+    punkte: (z) => [
       ['Weiter', weiter],
       ['Einstellungen', zu('einstellungen')],
       ['Neuer Run', zu('nachfrage', 'neuerRun')],
       ['Ins Menü', zu('nachfrage', 'menue')],
       ...(fehltMitspieler() ? [['Code kopieren', kopiereCode]] : []),
-    ].map(([text, tun], i, alle) => (alle.length > 4 ? punkt(text, 240, 86 + i * 25, 170, tun) : punkt(text, 240, 100 + i * 29, 170, tun))),
+      ...(z.online ? [] : [['Entwickler', zu('entwickler')]]),
+    ].map(([text, tun], i, alle) => (alle.length > 4 ? punkt(text, 240, (z.online ? 86 : 92) + i * 25, 170, tun) : punkt(text, 240, 100 + i * 29, 170, tun))),
     zurueck: weiter,
   },
   nachfrage: {

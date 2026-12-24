@@ -225,6 +225,12 @@ Ausprobieren ohne Internet: `dist/index.html#onlinetest` zeigt zwei Spiele neben
 
 ## Testen
 
+Das Entwicklermenü (Punkt "Entwickler" im Startmenü und im Pausemenü, nicht online) startet in jedem Biom, Level und Boss, gibt jedem Spieler eine Ausrüstung und hat Testhilfen. Die Regeln stehen in `entwickler.js`, das Menü in `src/anzeige/entwickler/`.
+
+- Neue Biome, Bosse, Tools, Erweiterungen und Karten erscheinen darin von selbst, sobald sie angemeldet sind. Es zeigt für Biome und Bosse nur neutrale Namen, das soll so bleiben.
+- `z.entwickler` ist `null`, solange nichts davon benutzt wird. Sonst zählt der Run nicht für Rekorde.
+- Zum Springen meldet es `springe`, dann baut `level` die Map für die Station nach `z.run.nummer`.
+
 `dist/index.html#test` stellt Zielpuppen und Einrichtung auf. Die rote schießt. Die Kisten halten von links nach rechts 2, 5, 10 Schüsse und unendlich viele aus. Der Raum hat runde und schräge Wände zum Ausprobieren. L1 oder Q schießt reihum mit allen besonderen Geschossen, R1 oder E gibt einen Schild. Am Fundstück unten hält A oder F das Spiel an und lässt es weiterlaufen.
 
 ## Befehle
