@@ -3,6 +3,7 @@
 //   x, y    wo es passiert, ohne Ort kommt es aus der Mitte
 //   hoehe   1 ist normal, 2 doppelt so hoch
 //   wer     gleiche Geräusche von verschiedenen "wer" klingen auch gleichzeitig beide
+import { lautstaerke, vibration, vollbild } from '../kern/einstellungen.js';
 import { TOENE } from './toene.js';
 
 const SPIELERHOEHE = [1, 0.8];        // Spieler 2 schießt tiefer
@@ -18,7 +19,7 @@ const knallName = (radius) => (radius < 117 ? 'knallKlein' : radius < 143 ? 'kna
 export const piept = (rest) => rest > 0 && (rest > 21 ? rest % 10 === 4 : rest % 6 === 2);
 
 export function neuerBeobachter(ton) {
-  let bekannt = new Map(), phase = null, abgelegt = new Set(), menue = null, wahl = null;
+  let bekannt = new Map(), phase = null, abgelegt = new Set(), menue = null, wahl = null, seite = null, regler = null;
 
   // Alles aus der Liste, was beim letzten Mal noch nicht da war. Beim allerersten Mal ist nichts neu.
   function neu(name, liste, schluessel) {
@@ -108,25 +109,42 @@ export function neuerBeobachter(ton) {
     });
   }
 
+  // Startmenü, Pausemenü und Endscreen
+  function menues(z) {
+    const vorher = seite, a = regler;
+    seite = z.menue ? { name: z.menue.seite, wahl: z.menue.wahl } : null;
+    regler = { laut: lautstaerke(), schalter: `${vibration()}/${vollbild()}` };
+    if (z.phase === 'laeuft' && !seite !== !vorher) ton(seite ? 'menueAuf' : 'menueZu');           // Pause an und aus
+    if (!seite || !vorher) return;
+    if (seite.name !== vorher.name) ton('menueFertig');
+    else if (seite.wahl !== vorher.wahl) ton('menueWahl');
+    if (regler.laut !== a.laut) ton('testton');
+    if (regler.schalter !== a.schalter) ton('menueFertig');
+  }
+
   return {
     // Einmal pro Rechenschritt, nach allen Bereichen und bevor die Geschosse fliegen.
     // Sonst wären Schüsse direkt vor einer Wand schon wieder weg.
     schritt(z) { schuesse(z); explosionen(z); gegner(z); spieler(z); funde(z); level(z); },
 
-    // Einmal pro Bild: Start, Niederlage, Umbau-Menü und Kartenwahl, denn dann läuft kein Schritt.
+    // Einmal pro Bild: Start, Ende und alle Menüs, denn dann läuft kein Schritt.
     bild(z) {
       if (phase !== null && phase !== z.phase) {
         if (z.phase === 'laeuft') ton('runBeginnt');
         if (z.phase === 'verloren') ton('runVerloren');
+        if (z.phase === 'gewonnen') ton('runGewonnen');
       }
       phase = z.phase;
       umbau(z);
       kartenwahl(z);
+      menues(z);
     },
 
     bei: {
       neueWelt() { bekannt = new Map(); abgelegt = new Set(); },   // ein neues Level ist kein Ereignis für alles darin
       spielerDabei(z, { spieler: s }) { if (z.phase === 'start') ton('dabei', { hoehe: SPIELERHOEHE[s.platz] }); },
+      gitterStoss(z, { spieler: s }) { ton('gitterStoss', { wer: s.id }); },
+      gitterBruch(z, { spieler: s }) { ton('gitterBruch', { wer: s.id }); },
       getroffen(z, { ziel }) {
         if (ziel.team === 'spieler') ton('spielerGetroffen', { x: ziel.x, y: ziel.y, wer: ziel.id });
         else ton('gegnerGetroffen', ziel);

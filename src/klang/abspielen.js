@@ -1,9 +1,10 @@
 // Spielt fertige Geräusche im Browser ab.
 // Browser erlauben Ton erst nach einer Taste oder einem Klick. Ein Controller zählt dabei nicht überall.
+import { LAUTSTAERKE_MAX, lautstaerke } from '../kern/einstellungen.js';
 import { TOENE } from './toene.js';
 import { RATE, rechneKlang } from './rechnen.js';
 
-const GESAMT = 0.6;                   // Lautstärke von allem zusammen, später im Startmenü und Pausemenü einstellbar
+const GESAMT = 0.6;                   // Lautstärke von allem zusammen, wenn der Regler im Menü ganz oben steht
 const STIMMEN = 32;                   // so viele Geräusche klingen höchstens gleichzeitig
 const ABWEICHUNG = 0.05;              // jedes Mal bis zu 5 % höher oder tiefer, damit nichts eintönig wird
 
@@ -13,7 +14,6 @@ const puffer = new Map();
 function starte() {
   ctx = new AudioContext();
   ausgang = ctx.createGain();
-  ausgang.gain.value = GESAMT;
   const bremse = ctx.createDynamicsCompressor();       // viele Explosionen auf einmal übersteuern so nicht
   ausgang.connect(bremse).connect(ctx.destination);
   // Alle Geräusche nach und nach im Voraus rechnen, damit das Spiel später nicht stockt.
@@ -41,6 +41,7 @@ export const tonLaeuft = () => ctx?.state === 'running';
 
 export function spiele({ name, laut, seite, hoehe }) {
   if (!tonLaeuft() || laufend >= STIMMEN) return;
+  ausgang.gain.value = (GESAMT * lautstaerke()) / LAUTSTAERKE_MAX;
   const quelle = ctx.createBufferSource(), staerke = ctx.createGain(), ort = ctx.createStereoPanner();
   quelle.buffer = hole(name);
   quelle.playbackRate.value = hoehe * (1 + ABWEICHUNG * Math.sin(++nr * 2.4));
