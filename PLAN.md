@@ -178,7 +178,8 @@ offenen Hangar von einem Bildschirm Größe. Sind alle aus dem Aufzug, springt e
   zu zweit 3. Der Laser feuert dreimal direkt nacheinander, der Sprung ist schneller, und geheilt wird
   höchstens bis zur Hälfte.
 - **Ende:** Er springt an die obere Wand und explodiert. Durch das Loch geht es statt mit einem Aufzug
-  weiter, dahinter liegt vorerst ein dunkler Gang.
+  weiter. Dahinter sieht man das nächste Biom, jedes Biom bringt dafür ein eigenes Bild mit. Kommt danach noch
+  einmal die Basis, liegt dort ein dunkler Gang.
 
 **Zweiter Boss, Die Zentrale:** Ein riesiges Computerhirn in einem Glastank, fest in der Mitte der
 Sendehalle. Die Halle ist achteckig, mit Monitoren an den Wänden und einem Boden aus Leuchtplatten.
@@ -248,12 +249,15 @@ einen dazu.
   wird, fragt das Spiel nach. Ein abgebrochener Run zählt für keinen Rekord.
 - Ein Einzellevel ist geschafft, wenn beide Spieler im Aufzug am Ausgang stehen und
   im letzten Raum kein Gegner mehr lebt. Ist einer tot, reicht der andere.
+- **Andere Biome:** Der Übergang ins nächste Level muss kein Aufzug sein, es kann auch ein Durchgang oder
+  ein Tor sein. Wie er aussieht und wie man im Biom ankommt, entscheidet jedes Biom selbst. Hinein müssen
+  überall alle Lebenden, und im letzten Bereich davor darf kein Gegner mehr leben.
 - **Abfahrt:** Die Aufzugtür geht zu, das Bild wird dunkel und im neuen Level wieder
   hell. Dabei läuft alles weiter, aber die Spieler nehmen keinen Schaden.
 - **Lampen am Aufzug:** eine pro lebendem Spieler. Sie sind rot, solange im letzten Raum
   Gegner leben, danach leuchtet jede, sobald ihr Spieler im Aufzug steht.
 - **Abschnitte:** Am Anfang von Level 1, 4 und 7 steht kurz groß "Abschnitt 1", 2 oder 3 über der Levelnummer. Der
-  Name des Bioms steht nirgends. Beim Endboss steht in Pausemenü, Endscreen und Rekorden "Endboss".
+  Name des Bioms steht nirgends. Noch offen: Robert möchte dort den Namen des Bioms sehen, in der Basis "Die Basis". Beim Endboss steht in Pausemenü, Endscreen und Rekorden "Endboss".
 - **Levelnummer:** am Levelanfang kurz groß in der Mitte, danach klein unter der Minimap.
   Die Level zählen durch, von 1 bis 9. In der Arena steht dort der Name des Bosses.
 - Ganz am Schluss kommt zusätzlich zu den drei Bossen ein Endboss. Es gibt zwei mögliche, einen von
@@ -320,6 +324,8 @@ unterschiedlich groß sein.
 - **Auftauchen:** Schützen kommen per Teleport mit Lichtkreis, Schläger aus festen Bodenluken,
   Springer von der Decke und Explodierer aus Luken oder von der Decke. Man sieht es etwa eine
   Sekunde vorher. Nur eine Landung von der Decke macht Schaden (10), sonst wird man weggeschoben.
+- **In anderen Biomen:** Jedes Biom entscheidet selbst, wie viele Türräume es hat und wo, auch gar keine. Seine
+  Gegner können auf eigene Art auftauchen, mit etwa einer Sekunde Warnung.
 
 **Minimap:** Sie liegt oben rechts und zeigt nur Räume, in denen man schon war. Die
 Verbindungen aus diesen Räumen heraus sieht man in dunkel, die nächsten Räume aber
@@ -666,7 +672,7 @@ Zum Schluss spielt ihr zusammen.
 | Schritt | Paket | Bereich | Inhalt | Baut auf |
 |---|---|---|---|---|
 | 1 | 6.0 (fertig) | `kern` | Gemeinsame Grundlage: drei Abschnitte und danach der Endboss, Biome und mehrere mögliche Bosse anmelden, der Zufall wählt aus. Solange ein Biom fehlt, kommt an seiner Stelle die Basis | 5.0 bis 5.4 |
-| 2 | 6.1 | `level`, `boss1`, `boss2` | Die Basis wird das erste Biom mit zwei möglichen Bossen. Aufzüge, Türräume und Wellen gehen in jedem Biom, das Loch führt ins Freie | 6.0 |
+| 2 | 6.1 (fertig) | `level`, `boss1`, `boss2` | Die Basis wird das erste Biom mit zwei möglichen Bossen. Aufzüge, Türräume und Wellen gehen in jedem Biom, das Loch führt ins Freie | 6.0 |
 | 2 | 6.2 (fertig) | `gegner`, `funde`, `klang`, `anzeige` | Gegner und Funde steigen bis Level 9. Jedes Biom kann eigene Gegner und Geräusche mitbringen, ohne gemeinsame Dateien zu ändern. Anzeigen für drei Abschnitte und Endboss | 6.0 |
 | 3 | 6.3 | `biom1` | Biom von Robert: Kartengenerator, Einrichtung und Grafik | 6.1 |
 | 3 | 6.4 | `biom2` | Biom von Naduos: Kartengenerator, Einrichtung und Grafik | 6.1 |

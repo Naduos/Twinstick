@@ -1,7 +1,7 @@
 // Was ein Biom zu seinen Leveln mitbringen kann. Alles steht direkt in der Anmeldung biom('biom1', { ... }), jedes Feld
 // außer map ist freiwillig. Was fehlt, sieht aus wie in der Basis. Wie es benutzt wird, steht in LIESMICH.md.
 //
-//   name        steht am Anfang des Abschnitts groß über der Levelnummer
+//   name        ob er am Anfang des Abschnitts zu sehen ist, ist noch offen, siehe PLAN.md
 //   map         (z, station, hilfe) => Welt. In z.welt steht dabei noch die alte Map. hilfe siehe unten
 //   uebergang   { boden(ctx, z, a), oben(ctx, z, a, { zu, lampen }) }: malt Ankunft und Ausgang statt der Aufzüge
 //   tuer        (ctx, t, zu, wieWeit): malt eine Tür der Türräume

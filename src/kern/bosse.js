@@ -12,7 +12,6 @@
 //
 // Der Kern stellt ihn auf, sobald die Arena da ist, und merkt, wann alle Teile besiegt sind.
 // Bewegen und malen muss ihn sein eigener Bereich, den Lebensbalken malt bossbalken.js für alle.
-import { BASIS } from './biome.js';
 import { naechsteStation } from './run.js';
 
 const bosse = new Map();
@@ -24,8 +23,7 @@ export const PLATZHALTER = 'platzhalter';         // steht dort, wo es noch gar 
 
 export function boss(sorte, b) {
   if (bosse.has(sorte)) throw new Error(`Boss "${sorte}" gibt es schon`);
-  // Bis Paket 6.1 melden sich die zwei Bosse der Basis noch mit abschnitt: 1 und 2 an.
-  const { biom = b.abschnitt ? BASIS : null, nummer = b.abschnitt, endboss = false } = b;
+  const { biom = null, nummer, endboss = false } = b;
   if (sorte !== PLATZHALTER && !biom === !endboss) throw new Error(`Boss "${sorte}" braucht entweder biom oder endboss`);
   bosse.set(sorte, { ...b, biom, nummer, endboss });
 }
