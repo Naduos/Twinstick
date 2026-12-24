@@ -39,6 +39,17 @@ test('Gänge sind verschieden breit, mit Kurven, Winkeln und Kreuzungen', () => 
   });
 });
 
+test('Kein Gang ist viel länger als ein Bildschirm', () => {
+  jede((w, nr) => { for (const g of w.gaenge) assert.ok(g.laenge <= 1360, `${nr}: Gang ${g.id} ist ${g.laenge} lang`); });
+});
+
+test('Auch in manchen Gängen stehen Gegner, aber höchstens 2', () => {
+  jede((w, nr) => {
+    const anzahl = w.gaenge.map((g) => w.gegnerplaetze.filter((p) => p.gang === g.id).length);
+    assert.ok(anzahl.some((n) => n > 0) && anzahl.some((n) => n === 0) && Math.max(...anzahl) <= 2, `${nr}: ${anzahl}`);
+  });
+});
+
 test('Räume überlappen sich nicht', () => {
   jede((w, nr) => {
     w.raeume.forEach((a, i) => w.raeume.slice(i + 1).forEach((b) =>

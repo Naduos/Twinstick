@@ -57,7 +57,7 @@ const abwechslung = ({ gaenge }) =>
 function neuerRaumMitGang(q, plan, form, aufKette, naechsteRichtung) {
   for (let versuch = 0; versuch < 40; versuch++) {
     let w = zufallsbreite(q);
-    const abzweig = !aufKette && zufall(q) < 0.5;
+    const abzweig = !aufKette && zufall(q) < 0.6;
     let von, start = null;
     if (abzweig) {
       // Gegenüber einer Abzweigung weiterbauen ergibt eine Kreuzung mit vier Wegen.
@@ -105,7 +105,7 @@ function rundweg(q, plan) {
 function verbinde(q, plan, von, nach) {
   if (!von.length || !nach.length) return false;
   // Aus zufälligen Paaren zuerst die nahen nehmen, sonst laufen Gänge oft außen herum.
-  const paare = Array.from({ length: 6 }, () => [waehle(q, von), waehle(q, nach)]);
+  const paare = Array.from({ length: 16 }, () => [waehle(q, von), waehle(q, nach)]);
   const weite = ([a, b]) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
   paare.sort((p, r) => weite(p) - weite(r));
   for (const [a, b] of paare.slice(0, 3)) {
@@ -148,7 +148,7 @@ function baueWelt(plan) {
       tueren: r.tueren.map((t) => ({ ...px(tuerRechteck(r, t)), seite: t.seite, ...(t.aufzug ? { aufzug: t.aufzug } : { gang: t.gang }) })),
     })),
     gaenge: plan.gaenge.map((g) => ({
-      id: g.id, breite: g.w * FELD, enden: g.enden, stuecke: g.stuecke.map(px),
+      id: g.id, breite: g.w * FELD, laenge: g.laenge * FELD, enden: g.enden, stuecke: g.stuecke.map(px),
       kurven: g.kurven.length, winkel: g.winkel, kreuzungen: g.kreuzungen,
     })),
     aufzuege,
