@@ -4,8 +4,12 @@
 //   schulterL/R       L1 und R1 (Tastatur: Q und E)
 //   aufheben          Funde aufheben: A (Tastatur: F)
 //   a, start          A und Start (Tastatur: Leertaste und Enter), für Menüs
+//   fertig, ablegen, geben   B, X und Y (Tastatur: Enter, R und G), für das Umbau-Menü
+//   klick, rechtsklick       linke und rechte Maustaste
+//   zeiger            Mauszeiger {x, y} auf dem Bildschirm wie in SICHT_B und SICHT_H, null ohne Maus
 export const LEER = Object.freeze({
   bewegen: { x: 0, y: 0 }, zielen: { x: 0, y: 0 }, feuern: false, schulterL: false, schulterR: false, aufheben: false, a: false, start: false,
+  fertig: false, ablegen: false, geben: false, klick: false, rechtsklick: false, zeiger: null,
 });
 
 const TOTZONE = 0.18;

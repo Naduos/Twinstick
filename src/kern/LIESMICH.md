@@ -67,9 +67,11 @@ Alles dazu steht in `gegenstaende.js`, die Felder stehen oben in der Datei.
 
 ## Tasten und Pause
 
-- `z.neu[s.platz].aufheben` ist nur in dem Schritt `true`, in dem die Taste neu gedrückt wird. Das gibt es auch für `schulterL`, `schulterR`, `a` und `start`. Gehaltene Tasten stehen in `eingaben`.
+- `z.neu[s.platz].aufheben` ist nur in dem Schritt `true`, in dem die Taste neu gedrückt wird. Das gibt es auch für `schulterL`, `schulterR`, `a`, `start`, `fertig`, `ablegen`, `geben`, `klick` und `rechtsklick`. Gehaltene Tasten stehen in `eingaben`.
 - `maleTaste(ctx, 'aufheben', s.platz, x, y)` aus `pixel/tasten.js` malt die Taste klein, passend zu Controller oder Tastatur.
 - `haltAn(z, s.platz)` aus `lauf.js` hält das Spiel für beide an, `weiter(z)` lässt es weiterlaufen. Solange läuft `pause(z, eingaben)` statt `schritt`, und `z.pause.platz` sagt, wer angehalten hat.
+
+- `eingaben[platz].zeiger` ist der Mauszeiger auf dem Bildschirm, mit Controller `null`.
 
 ## Einrichtung
 
@@ -113,6 +115,7 @@ Alles ist Pixelgrafik in 2D. Ein Bildpunkt ist `PIXEL` groß, das sind 480 x 270
 - `pixel/figur.js`: Eine Figur besteht aus flachen Teilen (Kasten, Kreis, Ring, Linie, Vieleck). Licht und Umriss kommen automatisch dazu. Alle Felder stehen oben in der Datei.
 - `pixel/bilder.js`: `gedreht(name, groesse, richtung, teile)` für alles, was sich dreht, `figur(name, b, h, teile)` für alles andere. Danach `maleFigur(ctx, bild, x, y, schatten)`. `maleSchein(...)` ist ein Lichtschein.
 - Der `name` muss für jedes Aussehen anders sein, zum Beispiel mit Stärke und Zustand darin. Unter dem Namen wird das fertige Bild gemerkt.
+- `maleGross(ctx, bild, x, y, 3)` malt ein Bild größer, `maleRoboterbild(ctx, z, s, x, y, 3)` aus `pixel/roboterbild.js` einen ganzen Roboter, beides für Menüs.
 - `pixel/schrift.js`: `maleText(ctx, text, x, y, reihe, gross)` für Schrift, die Mitte liegt bei (x, y).
 - `LEBENSREIHE` in `farben.js`: Rot über Gelb bis Grün für Lebensbalken.
 - `pixel/explosion.js`: `maleExplosion(ctx, x, y, radius, alter)` und `maleWarnkreis(ctx, x, y, radius)`.

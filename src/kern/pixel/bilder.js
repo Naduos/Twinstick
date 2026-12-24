@@ -61,6 +61,9 @@ export function maleFigur(ctx, f, x, y, hoehe = 0) {
   setze(ctx, f.bild, x, y, f.b, f.h);
 }
 
+// Dasselbe Bild größer, zum Beispiel für Menüs. gross ist eine ganze Zahl.
+export const maleGross = (ctx, f, x, y, gross) => setze(ctx, f.bild, x, y, f.b * gross, f.h * gross);
+
 // Lichtschein um Lampen und Schüsse, radius in Bildpunkten.
 export function maleSchein(ctx, x, y, radius, farbe, staerke = 0.35) {
   const s = merke(`schein/${radius}/${farbe}`, () => {
