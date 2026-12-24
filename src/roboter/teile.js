@@ -1,4 +1,6 @@
 // Aussehen des Spieler-Roboters in Bildpunkten, nach rechts zeigend.
+import { halterungen, toolteile, waffenpunkte } from './slotteile.js';
+
 const wrack = (teile) => teile.map((t) => ({ ...t, ton: Math.max(0, t.ton - 2), flach: false, farbe: t.flach ? 'kette' : t.farbe }));
 
 // lauf: 0 bis 2, bewegt die Glieder der Ketten
@@ -16,15 +18,14 @@ export function fahrwerk(farbe, lauf, tot) {
   return tot ? wrack(teile) : teile;
 }
 
-export function oberkoerper(farbe, tot) {
+// slots: Ausrüstung des Spielers, ohne sie sind alle Halterungen leer
+export function oberkoerper(farbe, tot, slots = null) {
   const teile = [
-    { form: 'kasten', x: -6.5, y: 0, b: 5, h: 8, ecke: 1, farbe: 'metall', ton: 2 },              // Rückenslot
+    ...halterungen(farbe),
+    ...toolteile(slots),
     { form: 'kasten', x: 9.5, y: 0, b: 9, h: 3, farbe: 'metall', ton: 3 },                        // Standardwaffe
     { form: 'kasten', x: 13.5, y: 0, b: 2.4, h: 4.2, farbe: 'metall', ton: 2 },
-    { form: 'kasten', x: -0.5, y: -7.5, b: 9, h: 5.4, ecke: 1.2, farbe: 'metall', ton: 3, rost: 0.2 },   // Schulterslots
-    { form: 'kasten', x: -0.5, y: 7.5, b: 9, h: 5.4, ecke: 1.2, farbe: 'metall', ton: 3, rost: 0.2 },
-    { form: 'kasten', x: -0.5, y: -7.5, b: 4.2, h: 1.6, farbe, ton: 3, flach: true },
-    { form: 'kasten', x: -0.5, y: 7.5, b: 4.2, h: 1.6, farbe, ton: 3, flach: true },
+    ...waffenpunkte(slots),
     { form: 'kreis', r: 6.2, farbe: 'metall', ton: 3, rund: true },
     { form: 'kasten', x: 3, y: 0, b: 4, h: 4.6, ecke: 1, farbe: 'metall', ton: 1 },
     { form: 'kreis', x: 0.4, r: 2.9, farbe, ton: 3, flach: true },
