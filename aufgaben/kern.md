@@ -11,3 +11,4 @@
 - [x] Vorarbeit für Paket 2.7: Startbildschirm, Niederlage und neuer Run, Pixelschrift, Vibration. Baut auf 2.0 und der Pixelgrafik auf
 - [x] Kamera schwenkt in Laufrichtung voraus. Baut auf 2.0 auf
 - [x] Paket 2.12: Einrichtung, die man zerschießen kann und die explodieren kann, eigener Startplatz pro Spieler. Baut auf 2.0 auf
+- [x] Einrichtung außerhalb des Bildes nicht malen, damit das Spiel flüssig bleibt. Baut auf 2.12 auf
