@@ -1,7 +1,7 @@
 // Pixelbilder der Fernkämpfer. Rumpf und Ketten sind gleich, die Waffe kommt aus der Datei der Art.
 import { PIXEL, gedreht, maleFigur, maleSchein } from '../kern/pixel/bilder.js';
 import { SICHT_B, SICHT_H } from '../kern/werte.js';
-import { inWand } from '../kern/kollision.js';
+import { schussHaelt } from './wegsuche.js';
 import { REIHEN } from '../kern/pixel/farben.js';
 
 const TON = { schwach: 3, mittel: 2, zaeh: 1 };      // je zäher, desto dunkler
@@ -25,7 +25,7 @@ function maleLinie(ctx, z, g, x, y, fest) {
   const dick = fest ? PIXEL * 2 : PIXEL;
   for (let weg = g.radius; ; weg += PIXEL) {
     const px = x + g.blick.x * weg, py = y + g.blick.y * weg;
-    if (Math.abs(px - z.kamera.x) > SICHT_B / 2 || Math.abs(py - z.kamera.y) > SICHT_H / 2 || inWand(z, px, py, 1)) return;
+    if (Math.abs(px - z.kamera.x) > SICHT_B / 2 || Math.abs(py - z.kamera.y) > SICHT_H / 2 || schussHaelt(z, px, py, 1)) return;
     ctx.fillRect(Math.round(px / PIXEL) * PIXEL - dick / 2, Math.round(py / PIXEL) * PIXEL - dick / 2, dick, dick);
   }
 }
