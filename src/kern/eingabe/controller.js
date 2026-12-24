@@ -1,5 +1,5 @@
-import { stick } from './format.js';
-import { bitdo, rechterStick, schultertasten, startTaste } from './belegung.js';
+import { LEER, stick } from './format.js';
+import { knoepfe, rechterStick, schultertasten, startTaste } from './belegung.js';
 
 let gesperrt = false;
 export const controllerGesperrt = () => gesperrt;
@@ -16,15 +16,20 @@ export function alleController() {
 
 export function leseController(pad) {
   const achse = rechterStick(pad);
-  const schulter = schultertasten(pad);
+  const schulter = schultertasten(pad), knopf = knoepfe(pad);
   const zielen = stick(pad.axes[achse.x] ?? 0, pad.axes[achse.y] ?? 0);
+  const gedrueckt = (nr) => !!pad.buttons[nr]?.pressed;
   return {
+    ...LEER,
     bewegen: stick(pad.axes[0] ?? 0, pad.axes[1] ?? 0),
     zielen,
     feuern: zielen.x !== 0 || zielen.y !== 0,
     schulterL: !!pad.buttons[schulter.links]?.pressed,
     schulterR: !!pad.buttons[schulter.rechts]?.pressed,
-    aufheben: bitdo(pad) ? !!pad.buttons[0]?.pressed : mitspielenGedrueckt(pad),
+    aufheben: knopf.a.some(gedrueckt),
+    fertig: gedrueckt(knopf.b),
+    ablegen: gedrueckt(knopf.x),
+    geben: gedrueckt(knopf.y),
     a: mitspielenGedrueckt(pad),
     start: !!pad.buttons[startTaste(pad)]?.pressed,
   };

@@ -1,24 +1,36 @@
+import { SICHT_B, SICHT_H } from '../werte.js';
 import { einheit } from './format.js';
 
 const tasten = new Set();
-const maus = { x: 0, y: 0, links: false };
+const maus = { x: 0, y: 0, links: false, rechts: false };
+let flaeche = null;                   // das Bild des Spiels, darauf bezieht sich der Mauszeiger
 
 export function horcheAufTastatur(canvas) {
+  flaeche = canvas;
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault();
     tasten.add(e.code);
   });
   addEventListener('keyup', (e) => tasten.delete(e.code));
-  addEventListener('blur', () => { tasten.clear(); maus.links = false; });
+  addEventListener('blur', () => { tasten.clear(); maus.links = maus.rechts = false; });
   addEventListener('mousemove', (e) => { maus.x = e.clientX; maus.y = e.clientY; });
-  addEventListener('mousedown', (e) => { if (e.button === 0) maus.links = true; });
-  addEventListener('mouseup', (e) => { if (e.button === 0) maus.links = false; });
+  const merke = (an) => (e) => {
+    if (e.button === 0) maus.links = an;
+    if (e.button === 2) maus.rechts = an;
+  };
+  addEventListener('mousedown', merke(true));
+  addEventListener('mouseup', merke(false));
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 }
 
 export const leertaste = () => tasten.has('Space');
 export const eingabetaste = () => tasten.has('Enter') || tasten.has('NumpadEnter');
+
+function zeiger() {
+  const r = flaeche.getBoundingClientRect();
+  return { x: Math.round(((maus.x - r.left) / r.width) * SICHT_B), y: Math.round(((maus.y - r.top) / r.height) * SICHT_H) };
+}
 
 // roboter: Position des Roboters auf dem Bildschirm in Pixeln (oder null)
 export function leseTastatur(roboter) {
@@ -32,5 +44,11 @@ export function leseTastatur(roboter) {
     aufheben: tasten.has('KeyF'),
     a: leertaste(),
     start: eingabetaste(),
+    fertig: eingabetaste(),
+    ablegen: tasten.has('KeyR'),
+    geben: tasten.has('KeyG'),
+    klick: maus.links,
+    rechtsklick: maus.rechts,
+    zeiger: zeiger(),
   };
 }

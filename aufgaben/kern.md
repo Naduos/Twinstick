@@ -15,4 +15,4 @@
 - [x] Vibration wird stärker, je mehr Schaden ein Treffer macht. Baut auf 2.7 auf
 - [x] Einrichtung außerhalb des Bildes nicht malen, damit das Spiel flüssig bleibt. Baut auf 2.12 auf
 - [x] Vorarbeit für Paket 3.4: Keyword Leben, Geschosse mit Brennen und Explosion zünden alle im Kreis an, Animationen für Tools beschrieben. Baut auf 3.0 auf
-- [ ] Vorarbeit für Paket 3.5: Tasten B, X und Y (Tastatur Enter, R, G), Mauszeiger und Klicks, großes Roboterbild für Menüs. Baut auf 3.0 auf (in Arbeit)
+- [x] Vorarbeit für Paket 3.5: Tasten B, X und Y (Tastatur Enter, R, G), Mauszeiger und Klicks, großes Roboterbild für Menüs. Baut auf 3.0 auf

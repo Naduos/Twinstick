@@ -30,4 +30,19 @@ export function schultertasten(pad) {
   return bitdo(pad) ? { links: 6, rechts: 7 } : { links: 4, rechts: 5 };
 }
 
+// Nummern von A, B, X und Y. Ist ein Controller ohne Standardbelegung nicht sicher erkannt, gilt weiter
+// 0 oder 1 als A, und Y gibt es dort nicht.
+const KNOEPFE = { a: [0], b: 1, x: 2, y: 3 };
+const KNOEPFE_BITDO = { a: [0], b: 1, x: 3, y: 4 };
+const KNOEPFE_SONY = { a: [1], b: 2, x: 0, y: 3 };         // Kreuz, Kreis, Quadrat, Dreieck
+const KNOEPFE_UNSICHER = { a: [0, 1], b: 2, x: 3, y: -1 };
+
+export function knoepfe(pad) {
+  if (pad.mapping === 'standard') return KNOEPFE;
+  if (bitdo(pad)) return KNOEPFE_BITDO;
+  if (/xbox|x-box|xinput|045e/i.test(pad.id)) return KNOEPFE;
+  if (/sony|054c|dualshock|dualsense|playstation/i.test(pad.id)) return KNOEPFE_SONY;
+  return KNOEPFE_UNSICHER;
+}
+
 export const startTaste = (pad) => (bitdo(pad) ? 11 : 9);

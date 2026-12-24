@@ -13,7 +13,7 @@ import { lebende } from './schaden.js';
 
 export const VERLOREN_AB = 60;        // Schritte bis zur Schrift, damit man die letzte Explosion noch sieht
 
-const TASTEN = ['a', 'start', 'aufheben', 'schulterL', 'schulterR'];
+const TASTEN = ['a', 'start', 'aufheben', 'schulterL', 'schulterR', 'fertig', 'ablegen', 'geben', 'klick', 'rechtsklick'];
 export const keineTasten = () => Object.fromEntries(TASTEN.map((t) => [t, false]));
 
 // Welche Tasten sind gerade neu gedrückt worden? Eine gehaltene Taste zählt nur einmal.
