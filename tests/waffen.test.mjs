@@ -5,6 +5,10 @@ import '../src/waffen/index.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
 import { neuerGegner } from '../src/kern/schaden.js';
 import { LEER, stick } from '../src/kern/eingabe/format.js';
+import { alleSorten, beschreibung, freiePlaetze, neuerGegenstand, passtHinein, werteVon } from '../src/kern/gegenstaende.js';
+import { baue } from '../src/kern/pixel/figur.js';
+import { neuesFeuer } from '../src/waffen/standardwaffe.js';
+import { aussehenVon } from '../src/waffen/schussbild.js';
 
 const ziele = (w) => ({ ...LEER, zielen: stick(Math.cos(w), Math.sin(w)) });
 
@@ -53,4 +57,102 @@ test('Tote Roboter schießen nicht', () => {
   z.geschosse = [];
   for (let i = 0; i < 60; i++) spielSchritt(z, [LEER, null]);
   assert.equal(z.geschosse.length, 0);
+});
+
+const nah = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} statt ${b}`);
+function mit(...liste) {
+  const z = neuesSpiel(1);
+  spielSchritt(z, [ziele(0), null]);
+  const s = z.spieler[0];
+  s.slots.standardwaffe.erweiterungen = liste.map(([sorte, stufe]) => neuerGegenstand(z, sorte, stufe));
+  s.feuer = neuesFeuer();
+  z.geschosse = [];
+  return { z, s, waffe: s.slots.standardwaffe };
+}
+// Schritt und Geschoss von jedem Schuss
+function schuesse(z, n) {
+  const alle = new Map();
+  for (let i = 0; i < n; i++) {
+    spielSchritt(z, [ziele(0), null]);
+    for (const g of z.geschosse) if (!alle.has(g.id)) alle.set(g.id, { i, ...g });
+  }
+  return [...alle.values()];
+}
+
+test('Die Standardwaffe steckt mit 3 freien Plätzen im Slot, alles ist reines JSON', () => {
+  const { z, waffe } = mit();
+  assert.equal(freiePlaetze(waffe), 3);
+  schuesse(z, 30);
+  assert.deepEqual(JSON.parse(JSON.stringify(z)), z);
+});
+
+test('Genau die sieben Erweiterungen, alle passen und haben ein Bild', () => {
+  const { z, waffe } = mit();
+  assert.deepEqual(alleSorten('erweiterung').sort(), ['brennen', 'doppelschuss', 'durchschlag', 'mehrSchaden', 'schnellfeuer', 'weitschuss', 'zielsucher']);
+  for (const sorte of alleSorten('erweiterung')) {
+    const e = neuerGegenstand(z, sorte);
+    assert.ok(passtHinein(e, waffe), sorte);
+    assert.ok(baue(18, 18, beschreibung(e).teile()).farben.some(Boolean), sorte);
+  }
+});
+
+test('Mehr Schaden und Weitschuss: 40 %, legendär 70 %, gleiche addieren sich', () => {
+  const { waffe } = mit(['mehrSchaden', 'haeufig'], ['mehrSchaden', 'legendaer'], ['weitschuss', 'haeufig']);
+  nah(werteVon(waffe).schaden, 21);
+  nah(werteVon(waffe).reichweite, 896);
+});
+
+test('Schnellfeuer schießt genau 40 % öfter', () => {
+  assert.equal(schuesse(mit(['schnellfeuer', 'haeufig']).z, 600).length, 42);
+});
+
+test('Doppelschuss: zwei Schüsse kurz hintereinander auf einer Linie, zusammen 50 % mehr Schaden', () => {
+  const alle = schuesse(mit(['doppelschuss', 'haeufig']).z, 20);
+  assert.equal(alle.length, 2);
+  assert.equal(alle[1].i - alle[0].i, 4);
+  assert.deepEqual(alle[0].richtung, alle[1].richtung);
+  for (const g of alle) nah(g.schaden, 7.5);
+  const [g] = schuesse(mit(['doppelschuss', 'legendaer'], ['doppelschuss', 'haeufig']).z, 1);
+  nah(g.schaden * 3, 23.75);
+});
+
+test('Auch volle Waffen mit 6 legendären Plätzen verlieren keinen Schuss', () => {
+  const drei = (sorte) => Array.from({ length: 3 }, () => [sorte, 'legendaer']);
+  const n = schuesse(mit(...drei('schnellfeuer'), ...drei('doppelschuss')).z, 600).length;
+  assert.ok(Math.abs(n - 3 * 3.1 * 4 * 10) <= 4, `${n}`);
+});
+
+test('Durchschlag trifft je Seltenheit 1 bis 4 Gegner mehr', () => {
+  ['haeufig', 'selten', 'meisterlich', 'legendaer'].forEach((stufe, i) => {
+    const { z, s } = mit(['durchschlag', stufe]);
+    const reihe = Array.from({ length: 6 }, (_, k) => neuerGegner(z, { art: 'x', x: s.x + 120 + k * 70, y: s.y, radius: 28, leben: 100 }));
+    for (let k = 0; k < 19; k++) spielSchritt(z, [ziele(0), null]);
+    for (let k = 0; k < 40; k++) { s.tot = true; spielSchritt(z, [ziele(0), null]); }
+    assert.equal(reihe.filter((g) => g.leben < 100).length, i + 2, stufe);
+  });
+});
+
+test('Brennen macht 5 Schaden pro Sekunde, 3 Sekunden lang', () => {
+  const { z, s } = mit(['brennen', 'haeufig']);
+  const g = neuerGegner(z, { art: 'x', x: s.x + 100, y: s.y, radius: 28, leben: 100 });
+  spielSchritt(z, [ziele(0), null]);
+  s.tot = true;
+  for (let i = 0; i < 300; i++) spielSchritt(z, [LEER, null]);
+  nah(g.leben, 75);
+});
+
+test('Zielsucher lenkt zum Gegner, der sonst knapp verfehlt wird', () => {
+  const trifft = (...e) => {
+    const { z, s } = mit(...e);
+    const g = neuerGegner(z, { art: 'x', x: s.x + 420, y: s.y + 75, radius: 28, leben: 100 });
+    for (let i = 0; i < 120; i++) spielSchritt(z, [ziele(0), null]);
+    return g.leben < 100;
+  };
+  assert.deepEqual([trifft(), trifft(['zielsucher', 'haeufig'])], [false, true]);
+});
+
+test('Eingebaute Erweiterungen verändern das Aussehen der Schüsse', () => {
+  const bild = (...sorten) => aussehenVon(mit(...sorten.map((n) => [n, 'haeufig'])).waffe);
+  const namen = [bild(), bild('mehrSchaden'), bild('mehrSchaden', 'mehrSchaden'), bild('weitschuss'), bild('durchschlag'), bild('brennen'), bild('zielsucher')];
+  assert.equal(new Set(namen).size, namen.length);
 });

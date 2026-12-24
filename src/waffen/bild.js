@@ -7,8 +7,8 @@ const DAUER = 4;                      // Schritte
 
 export function maleMuendungsfeuer(ctx, z, bild) {
   for (const s of z.spieler) {
-    const w = s.standardwaffe, alter = z.schritt - (w.bereitAb - w.pause);
-    if (s.tot || !w.bereitAb || alter < 0 || alter >= DAUER) continue;
+    const { zuletzt } = s.feuer, alter = z.schritt - zuletzt;
+    if (s.tot || zuletzt === null || alter >= DAUER) continue;
     const { x, y } = bild.pos(s), farbe = SPIELERREIHE[s.platz], l = alter < 2 ? 9 : 5;
     const mx = x + s.ziel.x * MUENDUNG, my = y + s.ziel.y * MUENDUNG;
     maleSchein(ctx, mx, my, 16, farbe, 0.5);
