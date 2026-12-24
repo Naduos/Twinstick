@@ -10,3 +10,4 @@
 - [x] Die Standardwaffe zielt von sich aus leicht mit, so stark wie ein häufiger Zielsucher. Eingebaute Zielsucher kommen dazu. Baut auf 3.2 auf
 - [x] Die Standardwaffe schießt nur, solange der rechte Stick ausgelenkt ist, dann automatisch weiter. Mit der Maus: linke Maustaste halten. Baut auf 3.2 auf
 - [x] Reichweite ist kein Wert mehr: Alle Waffen schießen bis zum Bildschirmrand, die Erweiterung Weitschuss fällt weg. Baut auf 3.2 und 3.4 auf
+- [ ] Sechs neue Erweiterungen (aus Phase 6 vorgezogen): Streuschuss, Splitter, Kettenblitz, Frost, Langzeit und Größe, mit Grafik (in Arbeit). Baut auf 3.2, 3.4 und der Vorbereitung in `kern` auf
