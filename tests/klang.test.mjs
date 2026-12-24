@@ -61,7 +61,7 @@ test('Die Standardwaffe klingt pro Schuss einmal, auch direkt vor einer Wand', (
   z.einrichtung = [];
   for (let i = 0; i < 400; i++) bewegeKreis(z, s, 0, -4);      // Rohr nach oben, dicht an die Wand
   gehoert.length = 0;
-  laufe(z, 60);
+  laufe(z, 60, { feuern: true });
   assert.ok(gehoert.some((g) => g.name === 'wand'));
   const n = gehoert.filter((g) => g.name === 'schuss').length;
   assert.ok(n >= 3 && n <= 4, `${n} Schüsse`);
