@@ -22,6 +22,11 @@ Andere Bereiche importieren hier nichts.
 - `startbild.js`, `tafeln.js`, `endscreen.js` malen die Seiten, `bausteine.js` hat Rahmen, Menüpunkte und Tastenzeile.
 - `szene/`: die beiden Zellen im Startmenü und der Ausbruch. Der Ablauf steht oben in `szene.js`. Dabei kommen die Ereignisse `gitterStoss` und `gitterBruch` mit `{ spieler }`, `klang` macht daraus Geräusche.
 
+### Entwicklermenü (`entwickler/`)
+
+- `seiten.js`: die drei Seiten mit allen Feldern, `bild.js` malt sie, `sets.js` sind die fertigen Ausrüstungen. Was gilt und gemerkt wird, steht in `src/kern/entwickler.js`.
+- Links und rechts wechseln hier das Feld, A, L1 und R1 (Q und E) ändern den Wert.
+
 ### Online
 
 - `onlineseiten.js`: Erstellen, Code eingeben, Suchen, Fehler und der gemeinsame Raum. `onlinebild.js` malt sie.
