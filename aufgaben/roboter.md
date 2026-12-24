@@ -7,3 +7,4 @@
 - [x] Lichter für Seltenheit und Erweiterungen mit festen Plätzen auf den Modulen. Baut auf 3.1 auf
 - [x] Dieselben Lichter an der Standardwaffe. Baut auf 3.1 auf
 - [x] Animationen der Tools und Rückstoß der Standardwaffe am Roboter. Baut auf 3.1 auf
+- [ ] Großes Bild des Roboters für das Umbau-Menü. Baut auf 3.1 auf (in Arbeit)
