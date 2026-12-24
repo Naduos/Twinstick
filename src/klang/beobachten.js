@@ -11,7 +11,7 @@ const GROESSE = { schwach: 1.15, mittel: 1, zaeh: 0.82 };          // zähe Gegn
 const HAELT = { leicht: 1.25, mittel: 1, schwer: 0.75 };
 const AUFTRITT = { teleport: 'teleport', luke: 'luke', decke: 'landung' };
 
-const EIGENER_KLANG = ['rakete', 'granate', 'drohne'];          // alle anderen Geschosse der Spieler klingen wie die Standardwaffe
+const EIGENER_KLANG = ['rakete', 'granate', 'drohne', 'splitter'];          // alle anderen Geschosse der Spieler klingen wie die Standardwaffe
 
 const knallName = (radius) => (radius < 117 ? 'knallKlein' : radius < 143 ? 'knallMittel' : 'knallGross');
 
@@ -183,6 +183,7 @@ export function neuerBeobachter(ton) {
       },
       geschossAnWand(z, { geschoss: g }) { if (!g.explosion) ton('wand', g); },
       einrichtungZerstoert(z, { ding: d }) { if (!d.explosiv) ton('bruch', { x: d.x, y: d.y, hoehe: HAELT[d.haelt] ?? 1 }); },
+      blitz(z, ort) { ton('blitz', ort); },
       schildGetroffen(z, { ziel }) { ton('schildGetroffen', ziel); },
       schildWeg(z, { ziel }) { ton('schildWeg', ziel); },
       einbauen(z, { spieler: s }) { ton('einbau', s); },
