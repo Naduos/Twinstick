@@ -25,6 +25,7 @@ export function neuesSpiel(startwert, phase = 'offen') {
     maus: { platz: 0, orte: Array(PLAETZE).fill(null) },
     pause: null,
     beitritt: false,
+    online: null,
     wunsch: null,
     run: neuerRunstand(),
     boss: null,
@@ -79,9 +80,9 @@ function nimmAuf(z, eingaben) {
 
 // Neue Map, volles Leben, alles auf Anfang. z bleibt dasselbe Objekt.
 function neuAnfangen(z, phase) {
-  const { gehalten } = z, frisch = neuesSpiel(Math.floor(zufall(z.zufall) * 4294967296), phase);
+  const { gehalten, online } = z, frisch = neuesSpiel(Math.floor(zufall(z.zufall) * 4294967296), phase);
   for (const k of Object.keys(z)) delete z[k];
-  Object.assign(z, frisch, { gehalten });
+  Object.assign(z, frisch, { gehalten, online });
 }
 
 function neuerRun(z, eingaben) {

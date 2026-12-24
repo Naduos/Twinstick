@@ -205,7 +205,11 @@ test('Raum: vor dem Start bleibt er für Spieler 1 offen, mitten im Run bleibt e
   erstelleRaum();
   melde.verbunden(leitung());
   assert.equal(raumstand().zustand, 'verbunden');
+  assert.ok(z.online);
+  oeffneBeitritt(z); spielSchritt(z, [LEER, LEER]);
+  assert.equal(z.spieler.length, 2);
   melde.code('ABCD');
+  assert.deepEqual([z.online, z.beitritt, z.spieler.length], [null, false, 0], 'alle sitzen wieder in ihren Zellen');
   assert.deepEqual(raumstand(), { zustand: 'wartet', code: 'ABCD', grund: null });
   assert.equal(onlineStand(), null);
 
