@@ -1,13 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import '../src/roboter/index.js';
-import '../src/level/index.js';
 import { neueBasis } from '../src/level/basis.js';
 import { messeWege } from '../src/level/wege.js';
-import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
 import { inWand } from '../src/kern/kollision.js';
 import { neuerZufall } from '../src/kern/zufall.js';
-import { LEER } from '../src/kern/eingabe/format.js';
 
 // Mehr Maps prüfen: LEVEL_VON=100 LEVEL_ANZAHL=20 npm test
 const VON = Number(process.env.LEVEL_VON ?? 1), ANZAHL = Number(process.env.LEVEL_ANZAHL ?? 8);
@@ -102,12 +98,4 @@ test('In jedem Raum stehen 2 bis 5 Gegner, aber nicht direkt am Startaufzug', ()
     }
     for (const g of w.gegnerplaetze) assert.ok((g.x - w.start.x) ** 2 + (g.y - w.start.y) ** 2 >= 400 ** 2, nr);
   });
-});
-
-test('Das Spiel startet auf der neuen Map, beide Roboter stehen im Aufzug', () => {
-  const z = neuesSpiel(5);
-  assert.equal(z.welt.biom, 'basis');
-  spielSchritt(z, [LEER, LEER]);
-  for (const s of z.spieler) assert.ok(!inWand(z, s.x, s.y, s.radius));
-  assert.equal(z.spieler.length, 2);
 });

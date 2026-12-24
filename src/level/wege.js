@@ -1,5 +1,5 @@
 // Prüft die fertige Map: Wohin kommt ein Roboter, und wie weit ist es?
-import { inWand } from '../kern/kollision.js';
+import { imWeg } from '../kern/kollision.js';
 
 const SCHRITT = 20;                // Abstand der Messpunkte in Pixeln
 const RADIUS = 14;                 // kleiner als ein Roboter, damit die Messpunkte auch in engen Kurven liegen
@@ -8,7 +8,7 @@ const RADIUS = 14;                 // kleiner als ein Roboter, damit die Messpun
 export function messeWege(welt, schritt = SCHRITT, radius = RADIUS) {
   const breite = Math.round(welt.breite / schritt) + 1, hoehe = Math.round(welt.hoehe / schritt) + 1;
   const weit = new Int32Array(breite * hoehe).fill(-1), vorher = new Int32Array(breite * hoehe).fill(-1);
-  const z = { welt }, frei = (x, y) => !inWand(z, x, y, radius);
+  const z = { welt, einrichtung: welt.einrichtung }, frei = (x, y) => !imWeg(z, x, y, radius);
   const n = Math.round(welt.start.y / schritt) * breite + Math.round(welt.start.x / schritt);
   const schlange = [n];
   weit[n] = 0;

@@ -6,22 +6,25 @@ import { baueGang, gangAnschluesse, kurvenWaende, raumAnschluesse, sucheWeg, zuf
 import { setzeAufzug } from './aufzug.js';
 import { messeWege } from './wege.js';
 import { verteileGegner } from './gegnerplaetze.js';
+import { richteEin } from './einrichten.js';
+import { gefaengnisraum } from './raumtypen/gefaengnis.js';
 
-export function neueBasis(q) {
+// gefaengnis: true für das erste Level eines Runs. Es beginnt in Zellen statt im Aufzug.
+export function neueBasis(q, { gefaengnis = false } = {}) {
   for (let versuch = 0; versuch < 300; versuch++) {
-    const welt = versuche(q);
+    const welt = versuche(q, gefaengnis);
     if (welt) return welt;
   }
   throw new Error('Keine Map gefunden');
 }
 
-function versuche(q) {
+function versuche(q, gefaengnis) {
   const plan = neuerPlan(), formen = mischeFormen(q, zufallGanz(q, 18, 22));
   const haupt = zufallGanz(q, 9, 12);               // so viele Räume hat die erste Kette
-  const erster = neuerRaum(q, formen[0]);
+  const erster = gefaengnis ? gefaengnisraum(q) : neuerRaum(q, formen[0]);
   erster.x = erster.y = GROESSE / 2 - 15;
   setzeRaum(plan, erster);
-  if (!setzeAufzug(q, plan, erster, 'start')) return null;
+  if (!gefaengnis && !setzeAufzug(q, plan, erster, 'start')) return null;
 
   let richtung = zufallGanz(q, 0, 3);
   for (let i = 1; i < formen.length; i++) {
@@ -37,7 +40,7 @@ function versuche(q) {
   if (letzter === 0 || !setzeAufzug(q, plan, plan.raeume[letzter], 'ausgang')) return null;
 
   const welt = baueWelt(plan);
-  const ausgang = welt.aufzuege[1];
+  const ausgang = welt.aufzuege.at(-1);
   welt.ausgang = { x: ausgang.x + ausgang.b / 2, y: ausgang.y + ausgang.h / 2, radius: 90 };
   const { naechster, wegZu } = messeWege(welt);
   const ziel = naechster(ausgang, welt.ausgang.x, welt.ausgang.y);
@@ -45,8 +48,16 @@ function versuche(q) {
   const weg = wegZu(ziel);
   for (const r of welt.raeume) r.hauptweg = weg.some((p) => p.x > r.x && p.y > r.y && p.x < r.x + r.b && p.y < r.y + r.h);
   if (welt.raeume.filter((r) => r.hauptweg).length < 7 || !abwechslung(welt)) return null;
+  if (!richteEin(q, welt, gefaengnis) || !allesErreichbar(welt)) return null;
   welt.gegnerplaetze = verteileGegner(q, welt);
   return welt;
+}
+
+// Auch mit Einrichtung muss man in jeden Raum, jeden Gang und zum Ausgang kommen.
+function allesErreichbar(welt) {
+  const { naechster } = messeWege(welt, 20, 26);
+  return [...welt.raeume.flatMap((r) => r.tueren), ...welt.gaenge.flatMap((g) => g.stuecke), welt.aufzuege.at(-1)]
+    .every((r) => naechster(r, r.x + r.b / 2, r.y + r.h / 2) >= 0);
 }
 
 // Jede Map soll alles einmal zeigen: Kurve, Winkel, Kreuzung, schmal und breit.
@@ -133,7 +144,7 @@ function baueWelt(plan) {
     ecken: w.ecken.map((p) => ({ x: p.x - x0 * FELD, y: p.y - y0 * FELD })),
   });
   const aufzuege = plan.aufzuege.map((a) => ({ zweck: a.zweck, raum: a.raum, seite: a.seite, ...px(a.kabine), tuer: px(a.tuer) }));
-  const [start] = aufzuege;
+  const start = aufzuege.find((a) => a.zweck === 'start') ?? px(plan.raeume[0]);
   return {
     biom: 'basis',
     breite: (x1 - x0) * FELD, hoehe: (y1 - y0) * FELD,

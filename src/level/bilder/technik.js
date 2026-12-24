@@ -68,12 +68,12 @@ export const TECHNIK = {
     ...[0.5, 2.6, 4.7].map((w) => ({ form: 'linie', x: 0, y: 0, x2: Math.cos(w) * 12, y2: Math.sin(w) * 12, dick: 2.4, farbe: 'metall', ton: 3 })),
     { form: 'kreis', r: 3.4, farbe: 'metall', ton: 3 },
   ], licht: { farbe: 'mint', radius: 24 } },
-  foerderband: { b: 48, h: 26, teile: () => [                        // nahtlos aneinanderreihen, alle 48 Bildpunkte
+  foerderband: { b: 48, h: 26, teile: (lauf = 0) => [                // nahtlos aneinanderreihen, alle 48 Bildpunkte. lauf: 0 bis 7
     { form: 'kasten', b: 50, h: 18, farbe: 'kette', ton: 1, flach: true },
-    ...[-20, -12, -4, 4, 12, 20].map((x) => ({ form: 'kasten', x, b: 1.2, h: 18, farbe: 'kette', ton: 3, flach: true })),
-    { form: 'kasten', y: -10, b: 50, h: 3, farbe: 'metall', ton: 3 },
-    { form: 'kasten', y: 10, b: 50, h: 3, farbe: 'metall', ton: 2 },
-    ...[-16, 0, 16].flatMap((x) => [-10, 10].map((y) => ({ form: 'kasten', x, y, b: 3, h: 1.4, farbe: 'gelb', ton: 3, flach: true }))),
+    ...[-20, -12, -4, 4, 12, 20].map((x) => ({ form: 'kasten', x: x - 4 + ((lauf + 4) % 8), b: 1.2, h: 18, farbe: 'kette', ton: 3, flach: true })),
+    { form: 'kasten', y: -10.05, b: 50, h: 3, farbe: 'metall', ton: 3 },         // krumme Maße, damit gedreht nichts springt
+    { form: 'kasten', y: 10.05, b: 50, h: 3, farbe: 'metall', ton: 2 },
+    ...[-16, 0, 16].flatMap((x) => [-10, 10].map((y) => ({ form: 'kasten', x, y, b: 2.9, h: 1.4, farbe: 'gelb', ton: 3, flach: true }))),
   ] },
   presse: { b: 46, h: 46, teile: () => [
     { form: 'kasten', b: 42, h: 42, ecke: 3, farbe: 'metall', ton: 1, rost: 0.4 },
