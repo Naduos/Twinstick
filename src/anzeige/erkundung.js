@@ -21,6 +21,12 @@ export function erkunde(z) {
   }
 }
 
+// Alle lebenden Gegner in Räumen, in denen gerade ein lebender Spieler ist
+export function gegnerInSicht(z) {
+  const raeume = z.welt.raeume.filter((r) => lebende(z.spieler).some((s) => drin(r, s)));
+  return lebende(z.gegner).filter((g) => raeume.some((r) => drin(r, g)));
+}
+
 // 'hell' = ganz durchgefahren, 'dunkel' = bekannt, null = noch nicht zu sehen.
 // Bekannt ist ein Gang, wenn er aus einem besuchten Raum führt, aus einem befahrenen
 // Gang abzweigt oder wenn schon jemand darin war.

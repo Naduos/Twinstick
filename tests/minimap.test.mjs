@@ -4,11 +4,12 @@ import '../src/roboter/index.js';
 import '../src/level/index.js';
 import '../src/anzeige/index.js';
 import { neueBasis } from '../src/level/basis.js';
+import { neuerGegner } from '../src/kern/schaden.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
 import { setzeWelt } from '../src/kern/welt.js';
 import { neuerZufall } from '../src/kern/zufall.js';
 import { LEER } from '../src/kern/eingabe/format.js';
-import { gangZustand } from '../src/anzeige/erkundung.js';
+import { gangZustand, gegnerInSicht } from '../src/anzeige/erkundung.js';
 import { MASS, kartenfarben, neueKarte } from '../src/anzeige/karte.js';
 
 const maps = [1, 2, 3, 4, 5, 6].map((n) => neueBasis(neuerZufall(n)));
@@ -85,6 +86,23 @@ test('Unbesuchte Räume und der Ausgang bleiben verborgen, bis man dort war', ()
     assert.equal(farbeBei({ raeume: w.raeume.map((q) => q.id).filter((n) => n !== ausgang.raum), gaenge: {} }, mitte(ausgang)), null);
     assert.ok(farbeBei({ raeume: [ausgang.raum], gaenge: {} }, mitte(ausgang)));
   }
+});
+
+test('Gegner sieht man nur in Räumen, in denen gerade ein lebender Spieler ist', () => {
+  const { z, stelle } = spiel(2);
+  const [a, b] = z.welt.raeume.filter((r) => r.form === 'rechteck');
+  z.gegner = [];
+  const [ga, gb] = [a, b].map((r) => neuerGegner(z, { art: 'puppe', ...mitte(r), radius: 28, leben: 100 }));
+  const zuSehen = () => gegnerInSicht(z).map((g) => g.id);
+  assert.deepEqual(zuSehen(), []);
+  stelle(0, mitte(a));
+  assert.deepEqual(zuSehen(), [ga.id]);
+  stelle(1, mitte(b));
+  assert.deepEqual(zuSehen(), [ga.id, gb.id]);
+  z.spieler[0].tot = true;
+  assert.deepEqual(zuSehen(), [gb.id]);
+  gb.tot = true;
+  assert.deepEqual(zuSehen(), []);
 });
 
 test('Eine neue Map beginnt wieder leer', () => {
