@@ -12,4 +12,4 @@
 - [x] Kamera schwenkt in Laufrichtung voraus. Baut auf 2.0 auf
 - [x] Paket 2.12: Einrichtung, die man zerschießen kann und die explodieren kann, eigener Startplatz pro Spieler. Baut auf 2.0 auf
 - [x] Paket 3.0: Grundlage für die Ausrüstung: Gegenstände, Seltenheit, Slots, Tasten, Pause, neue Fähigkeiten für Geschosse, Schild. Baut auf 2.0 und 2.12 auf
-- [ ] Vibration wird stärker, je mehr Schaden ein Treffer macht (in Arbeit). Baut auf 2.7 auf
+- [x] Vibration wird stärker, je mehr Schaden ein Treffer macht. Baut auf 2.7 auf
