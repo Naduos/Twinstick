@@ -2,7 +2,9 @@
 //
 // boss('walze', {
 //   name       steht über seinem Lebensbalken und oben rechts
-//   abschnitt  am Ende dieses Abschnitts kommt er, 1 oder 2
+//   biom       in diesem Biom kann er kommen, 'basis' für die Basis. Gibt es dort mehrere, wählt der Zufall
+//   endboss    true statt biom: Er kann ganz am Schluss kommen
+//   nummer     3: "#boss3" hinter der Adresse führt direkt zu ihm, beim Endboss "#endboss3". Freiwillig
 //   phasen     [0.5]: bei diesen Anteilen der Leben beginnt eine neue Phase. Freiwillig, gibt Marken am Lebensbalken
 //   arena      (z) => Welt im Format aus welt.js, jedes Mal neu gebaut
 //   aufstellen (z) => Gegner von neuerGegner(...), oder eine Liste, wenn der Boss aus mehreren Teilen besteht
@@ -10,18 +12,22 @@
 //
 // Der Kern stellt ihn auf, sobald die Arena da ist, und merkt, wann alle Teile besiegt sind.
 // Bewegen und malen muss ihn sein eigener Bereich, den Lebensbalken malt bossbalken.js für alle.
+import { BASIS } from './biome.js';
+import { naechsteStation } from './run.js';
+
 const bosse = new Map();
 
 // Für schonBis: Bis der Kampf beginnt, trifft ihn nichts, und der Lebensbalken bleibt weg.
 export const UNVERWUNDBAR = Number.MAX_SAFE_INTEGER;
 
-export const PLATZHALTER = 'platzhalter';
+export const PLATZHALTER = 'platzhalter';         // steht dort, wo es noch gar keinen passenden Boss gibt
 
 export function boss(sorte, b) {
   if (bosse.has(sorte)) throw new Error(`Boss "${sorte}" gibt es schon`);
-  const anderer = sorte !== PLATZHALTER && [...bosse].find(([, a]) => a.abschnitt === b.abschnitt);
-  if (anderer) throw new Error(`Abschnitt ${b.abschnitt} hat schon den Boss "${anderer[0]}"`);
-  bosse.set(sorte, b);
+  // Bis Paket 6.1 melden sich die zwei Bosse der Basis noch mit abschnitt: 1 und 2 an.
+  const { biom = b.abschnitt ? BASIS : null, nummer = b.abschnitt, endboss = false } = b;
+  if (sorte !== PLATZHALTER && !biom === !endboss) throw new Error(`Boss "${sorte}" braucht entweder biom oder endboss`);
+  bosse.set(sorte, { ...b, biom, nummer, endboss });
 }
 
 export function bossVon(sorte) {
@@ -30,12 +36,14 @@ export function bossVon(sorte) {
   return b;
 }
 
-// Solange der echte Boss eines Abschnitts fehlt, steht dort der Platzhalter.
-export const bossFuer = (abschnitt) => [...bosse.keys()].find((s) => bosse.get(s).abschnitt === abschnitt) ?? PLATZHALTER;
+const sorten = (passt) => [...bosse].filter(([, b]) => passt(b)).map(([sorte]) => sorte);
+export const bosseIn = (biom) => sorten((b) => b.biom === biom);
+export const endbosse = () => sorten((b) => b.endboss);
+export const bossMitNummer = (nummer, endboss = false) => sorten((b) => b.nummer === nummer && b.endboss === endboss)[0] ?? PLATZHALTER;
 
-// Die Arena für einen Abschnitt, fertig für setzeWelt(z, ...)
-export function neueArena(z, abschnitt) {
-  const sorte = bossFuer(abschnitt);
+// Die Arena für den Boss, der als Nächstes dran ist, fertig für setzeWelt(z, ...)
+export function neueArena(z) {
+  const { endboss, abschnitt } = naechsteStation(z), sorte = endboss ? z.run.endboss : z.run.bosse[abschnitt - 1];
   return { ...bossVon(sorte).arena(z), boss: sorte };
 }
 

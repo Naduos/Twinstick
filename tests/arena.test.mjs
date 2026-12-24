@@ -34,7 +34,7 @@ function inDerArena(abschnitt) {
 }
 const besiege = (z) => { for (const g of [...z.gegner]) verletze(z, g, 1e6, z.spieler[0].id); };
 
-test('Ein ganzer Run: drei Level, Boss, drei Level, Boss, Sieg', () => {
+test('Ein ganzer Run: dreimal drei Level und ein Boss, dann Sieg', () => {
   const z = neuesSpiel(1), namen = [];
   laufe(z, 1);
   z.phase = 'laeuft';
@@ -50,7 +50,7 @@ test('Ein ganzer Run: drei Level, Boss, drei Level, Boss, Sieg', () => {
     inAufzug(z);
     laufe(z, DUNKEL + 2);
   }
-  assert.deepEqual(namen, ['Level 1', 'Level 2', 'Level 3', 'Platzhalter', 'Level 4', 'Level 5', 'Level 6', 'Platzhalter']);
+  assert.deepEqual(namen, ['Level 1', 'Level 2', 'Level 3', 'Platzhalter', 'Level 4', 'Level 5', 'Level 6', 'Platzhalter', 'Level 7', 'Level 8', 'Level 9', 'Platzhalter']);
   assert.equal(z.run.gilt, true);
   laufe(z, SIEG_NACH + 1);
   assert.equal(z.phase, 'gewonnen');
@@ -85,7 +85,7 @@ test('Der neue Aufzug ist zu, bis der Boss besiegt ist, und fährt erst, wenn be
 });
 
 test('Beim letzten Boss gibt es keinen Aufzug weiter', () => {
-  const z = inDerArena(2);
+  const z = inDerArena(3);
   assert.deepEqual(z.welt.aufzuege.map((a) => a.zweck), ['start']);
   assert.equal(z.welt.ausgang, null);
 });

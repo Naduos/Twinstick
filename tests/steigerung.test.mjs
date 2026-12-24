@@ -22,8 +22,8 @@ function anStation(nummer, eingaben = [LEER, null]) {
   return z;
 }
 
-test('Leben steigen gleichmäßig auf das Doppelte, Schaden auf 120 %, ab Level 4 ist der Panzer violett', () => {
-  for (const nummer of [1, 2, 3, 5, 6, 7]) {
+test('Leben steigen bis Level 6 gleichmäßig auf das Doppelte, Schaden auf 120 %, danach genauso weiter, ab Level 4 ist der Panzer violett', () => {
+  for (const nummer of [1, 2, 3, 5, 6, 7, 9, 11]) {
     const z = anStation(nummer), { levelImRun: l } = stationVon(nummer);
     for (const [art, leben, schaden] of [['schlaeger', 50, 15], ['scharfschuetze', 35, 12], ['explodierer', 35, 30]]) {
       const g = auf(z, { art, staerke: 'mittel' });

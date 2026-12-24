@@ -80,7 +80,7 @@ test('Ein Wrack außerhalb des Bildes: Der Tote steht beim anderen auf', () => {
 
 test('Nach dem letzten Boss gibt es keine Karten', () => {
   const z = run();
-  inArena(z, 2);
+  inArena(z, 3);
   toeteBoss(z);
   warte(z, KARTEN_NACH + 5);
   assert.equal(z.kartenwahl, null);

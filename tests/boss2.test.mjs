@@ -29,7 +29,7 @@ function arena(zwei = true) {
   const z = neuesSpiel(1);
   spielSchritt(z, [LEER, zwei ? LEER : null]);
   z.phase = 'laeuft';
-  z.run.nummer = bossStation(2) - 1;
+  z.run.nummer = bossStation(3) - 1;
   setzeWelt(z, naechsteMap(z));
   laufe(z, 1);
   return z;
