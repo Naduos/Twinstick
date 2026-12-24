@@ -3,6 +3,8 @@
 //   x, y    wo es passiert, ohne Ort kommt es aus der Mitte
 //   hoehe   1 ist normal, 2 doppelt so hoch
 //   wer     gleiche Geräusche von verschiedenen "wer" klingen auch gleichzeitig beide
+import { TOENE } from './toene.js';
+
 const SPIELERHOEHE = [1, 0.8];        // Spieler 2 schießt tiefer
 const GROESSE = { schwach: 1.15, mittel: 1, zaeh: 0.82 };          // zähe Gegner klingen tiefer
 const HAELT = { leicht: 1.25, mittel: 1, schwer: 0.75 };
@@ -30,7 +32,7 @@ export function neuerBeobachter(ton) {
         ton(name, { x: g.x, y: g.y, hoehe: SPIELERHOEHE[s?.platz] ?? 1, wer: g.von });
       } else {
         const a = z.gegner.find((o) => o.id === g.von);
-        ton(a?.art ?? 'einzelschuetze', { x: g.x, y: g.y, hoehe: GROESSE[a?.staerke] ?? 1, wer: g.von });
+        ton(TOENE[a?.art] ? a.art : 'einzelschuetze', { x: g.x, y: g.y, hoehe: GROESSE[a?.staerke] ?? 1, wer: g.von });
       }
     }
   }

@@ -12,6 +12,7 @@ import { alleArten } from '../src/gegner/arten.js';
 import { melde } from '../src/kern/systeme.js';
 import { neuerGegner, verletze } from '../src/kern/schaden.js';
 import { bewegeKreis } from '../src/kern/kollision.js';
+import { schiesse } from '../src/kern/geschosse.js';
 import { explodiere } from '../src/kern/einrichtung.js';
 import { neuerBeobachter, piept } from '../src/klang/beobachten.js';
 import { mische, ortung } from '../src/klang/mischen.js';
@@ -41,6 +42,14 @@ test('Jeder Schütze hat ein eigenes Schussgeräusch', () => {
   const schuetzen = alleArten().filter((a) => a.endsWith('schuetze'));
   assert.equal(schuetzen.length, 4);
   for (const a of schuetzen) assert.ok(TOENE[a], a);
+});
+
+test('Eine Gegnerart ohne eigenes Geräusch klingt wie der Einzelschütze', () => {
+  const z = spiel(), [s] = z.spieler;
+  const g = neuerGegner(z, { art: 'unbekannt', x: s.x, y: s.y, radius: 18, leben: 5 });
+  schiesse(z, { x: s.x, y: s.y, richtung: { x: 1, y: 0 }, team: 'gegner', tempo: 100, von: g.id });
+  laufe(z, 1);
+  assert.ok(namen().has('einzelschuetze'));
 });
 
 test('Die Standardwaffe klingt pro Schuss einmal, auch direkt vor einer Wand', () => {
