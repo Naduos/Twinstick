@@ -6,4 +6,5 @@ export const RAND = 48;            // so nah darf ein Spieler an den Bildschirmr
 export const PLAETZE = 2;
 export const SPIELER_LEBEN = 100;
 export const SCHONZEIT = 30;       // Schritte, die ein Spieler nach einem Treffer geschützt ist (0,5 s)
+export const EXPLOSIONSDAUER = 36;   // Schritte, die man eine Explosion sieht
 export const FARBEN = ['#3fd8ff', '#ff9a3c'];

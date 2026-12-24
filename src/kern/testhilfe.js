@@ -1,10 +1,13 @@
 // Nur zum Testen: hinter die Adresse "#test" schreiben, z. B. dist/index.html#test
 // Stellt Zielpuppen auf. Die rote schießt jede Sekunde auf den nächsten Spieler.
+// Dazu Kisten, Pritschen und Fässer zum Zerschießen und eigene Startplätze.
 // Dazu ein runder Raum rechts und ein Trichter links, um schräge Wände auszuprobieren.
 import { system } from './systeme.js';
 import { schiesse } from './geschosse.js';
 import { lebende, neuerGegner } from './schaden.js';
 import { leererRaum, setzeWelt } from './welt.js';
+import { EXPLOSIVFASS } from './einrichtung.js';
+import { einrichtungsbild } from './einrichtungsbild.js';
 import { eckwand, ellipse } from './formen.js';
 
 export function testraum() {
@@ -17,10 +20,36 @@ export function testraum() {
   });
   welt.waende.push(eckwand([{ x: 200, y: 710 }, { x: 800, y: 320 }, { x: 800, y: 280 }, { x: 200, y: 670 }]));
   welt.waende.push(eckwand([{ x: 200, y: 730 }, { x: 800, y: 1120 }, { x: 800, y: 1160 }, { x: 200, y: 770 }]));
+  welt.startplaetze = [{ x: 1080, y: 900 }, { x: 1480, y: 900 }];
+  const kiste = (x, y, haelt) => ({ art: 'testkiste', x, y, b: 56, h: 56, hoch: true, haelt });
+  const fass = (x, y) => ({ art: 'testfass', x, y, radius: 21, hoch: true, haelt: 'leicht', explosiv: EXPLOSIVFASS });
+  welt.einrichtung = [
+    kiste(1000, 700, 'leicht'), kiste(1070, 700, 'mittel'), kiste(1140, 700, 'schwer'), kiste(1210, 700),
+    { art: 'testpritsche', x: 1300, y: 960, b: 108, h: 50, viertel: 1, haelt: 'mittel' },
+    fass(1400, 700), fass(1500, 720), fass(1600, 690), kiste(1470, 640, 'schwer'),
+  ];
   return welt;
 }
 
+function meldeTestbilderAn() {
+  einrichtungsbild('testkiste', { b: 24, h: 24, teile: () => [
+    { form: 'kasten', b: 20, h: 20, farbe: 'kiste', ton: 3, rost: 0.4 },
+    { form: 'kasten', x: -7, b: 3, h: 21, farbe: 'metall', ton: 2 },
+    { form: 'kasten', x: 7, b: 3, h: 21, farbe: 'metall', ton: 2 },
+  ] });
+  einrichtungsbild('testfass', { b: 18, h: 18, teile: () => [
+    { form: 'kreis', r: 7.6, farbe: 'rot', ton: 2 },
+    { form: 'kreis', r: 5.8, farbe: 'rot', ton: 3, rost: 0.2 },
+    { form: 'vieleck', punkte: [[0, -4], [4, 3], [-4, 3]], farbe: 'gelb', ton: 4, flach: true },
+  ] });
+  einrichtungsbild('testpritsche', { b: 22, h: 44, teile: () => [
+    { form: 'kasten', b: 18, h: 40, ecke: 1, farbe: 'metall', ton: 2, rost: 0.5 },
+    { form: 'kasten', y: 1, b: 14, h: 35, ecke: 2, farbe: 'oliv', ton: 2 },
+  ] });
+}
+
 export function schalteTesthilfeEin() {
+  meldeTestbilderAn();
   system({
     name: 'testhilfe',
     reihenfolge: 500,

@@ -3,6 +3,7 @@
 import { alleSysteme, melde } from './systeme.js';
 import { neuerZufall, zufall } from './zufall.js';
 import { leererRaum, platzFuerNeuen, setzeWelt, startplatz, wechsleWelt } from './welt.js';
+import { rechneEinrichtung } from './einrichtung.js';
 import { bewegeGeschosse } from './geschosse.js';
 import { lebende, neueId } from './schaden.js';
 import { PLAETZE, SPIELER_LEBEN } from './werte.js';
@@ -24,6 +25,9 @@ export function neuesSpiel(startwert, phase = 'offen') {
     spieler: [],
     gegner: [],
     geschosse: [],
+    einrichtung: [],
+    truemmer: [],
+    knalle: [],
   };
   setzeWelt(z, leererRaum());
   for (const s of alleSysteme()) s.start?.(z);   // "level" kann hier eine eigene Map setzen
@@ -89,6 +93,7 @@ export function spielSchritt(z, eingaben) {
   halteZusammen(z);
   richteKamera(z);
   bewegeGeschosse(z);
+  rechneEinrichtung(z);
   z.gegner = lebende(z.gegner);
   if (z.phase === 'laeuft' && alleTot(z)) z.phase = 'verloren';
 }
