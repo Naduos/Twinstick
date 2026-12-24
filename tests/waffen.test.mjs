@@ -86,12 +86,12 @@ test('Die Standardwaffe steckt mit 3 freien Plätzen im Slot, alles ist reines J
   assert.deepEqual(JSON.parse(JSON.stringify(z)), z);
 });
 
-test('Genau die sieben Erweiterungen, alle passen und haben ein Bild', () => {
+test('Genau die sieben Erweiterungen passen in die Standardwaffe und haben ein Bild', () => {
   const { z, waffe } = mit();
-  assert.deepEqual(alleSorten('erweiterung').sort(), ['brennen', 'doppelschuss', 'durchschlag', 'mehrSchaden', 'schnellfeuer', 'weitschuss', 'zielsucher']);
+  const passende = alleSorten('erweiterung').filter((sorte) => passtHinein({ sorte }, waffe));
+  assert.deepEqual(passende.sort(), ['brennen', 'doppelschuss', 'durchschlag', 'mehrSchaden', 'schnellfeuer', 'weitschuss', 'zielsucher']);
   for (const sorte of alleSorten('erweiterung')) {
     const e = neuerGegenstand(z, sorte);
-    assert.ok(passtHinein(e, waffe), sorte);
     assert.ok(baue(18, 18, beschreibung(e).teile()).farben.some(Boolean), sorte);
   }
 });

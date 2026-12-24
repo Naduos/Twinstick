@@ -24,7 +24,8 @@ export const LEISTEN = {
 };
 
 // Setzt die Lichter in ein fertiges Bild { b, h, farben }, das um winkel gedreht ist.
-export function setzeLichter(bild, slots, winkel) {
+// zurueck: Rückstoß der Standardwaffe, ihre Lichter gehen mit.
+export function setzeLichter(bild, slots, winkel, zurueck = 0) {
   const { b, h, farben } = bild, cos = Math.cos(winkel), sin = Math.sin(winkel);
   const punkt = ([x, y], stufe, gross) => {
     const { farbe: name } = SELTENHEITEN[stufe], farbe = REIHEN[name], hell = name === 'metall' ? 5 : 4;   // Grau geht sonst im Metall unter
@@ -35,8 +36,9 @@ export function setzeLichter(bild, slots, winkel) {
   for (const [slot, { gross, klein }] of Object.entries(LICHTER)) {
     const g = slots[slot];
     if (!g) continue;
-    punkt(gross, g.seltenheit, true);
-    g.erweiterungen.slice(0, klein.length).forEach((e, i) => punkt(klein[i], e.seltenheit, false));
+    const mit = ([x, y]) => [slot === 'standardwaffe' ? x - zurueck : x, y];
+    punkt(mit(gross), g.seltenheit, true);
+    g.erweiterungen.slice(0, klein.length).forEach((e, i) => punkt(mit(klein[i]), e.seltenheit, false));
   }
   return bild;
 }

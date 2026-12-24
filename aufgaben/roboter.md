@@ -6,4 +6,4 @@
 - [x] Paket 3.1: Slots einbauen, ausbauen, tauschen und umstecken, Tools sieht man am Roboter. Baut auf 3.0 auf
 - [x] Lichter für Seltenheit und Erweiterungen mit festen Plätzen auf den Modulen. Baut auf 3.1 auf
 - [x] Dieselben Lichter an der Standardwaffe. Baut auf 3.1 auf
-- [ ] Animationen der Tools und Rückstoß der Standardwaffe am Roboter. Baut auf 3.1 auf (in Arbeit)
+- [x] Animationen der Tools und Rückstoß der Standardwaffe am Roboter. Baut auf 3.1 auf

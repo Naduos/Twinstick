@@ -1,4 +1,4 @@
-# waffen: Standardwaffe und Erweiterungen
+# waffen: Standardwaffe, Tools und Erweiterungen
 
 - `standardwaffe.js` meldet die Waffe an. Sie steckt als Gegenstand in `s.slots.standardwaffe` und hat 3 Plätze (`plaetze`). Was sie gerade tut, steht in `s.feuer`.
 - Alle Werte kommen aus `werteVon(...)`. Ein neuer Wert muss auch bei der Waffe stehen, sonst wirkt eine Erweiterung nicht darauf.
@@ -14,5 +14,36 @@
 | Durchschlag, Gegner | Projektil | 1 | 2 | 3 | 4 |
 | Brennen, pro Sekunde, 3 Sekunden lang | Projektil | 5 | 6,25 | 7,5 | 8,75 |
 | Zielsucher, `verfolgen` | Projektil | 2 | 2,5 | 3 | 3,5 |
+| Verstärkung: Panzerung, Reparatur, Schild | Leben | +40 % | +50 % | +60 % | +70 % |
 
-Ausprobieren: `dist/index.html#waffen`. L1 (Q) wählt die Erweiterung, A (F) die Seltenheit, R1 (E) baut ein. Ist die Waffe voll, leert R1 sie wieder.
+## Tools
+
+Jedes Tool hat eine eigene Datei in `tools/`, dazu eine Zeile in `tools/index.js`. Werte auf Stufe häufig, die Seltenheit erhöht nur die fett gedruckten.
+
+| Tool | Keywords | Wirkung | Cooldown |
+|---|---|---|---|
+| Raketenwerfer | Projektil, Schaden, Cooldown, Explosion | **60 Schaden**, Kreis 104, fliegt bis zum Bildschirmrand | 4 s |
+| Granatwerfer | Projektil, Schaden, Cooldown, Reichweite, Explosion | **45 Schaden**, Kreis 156, bis 640 weit. Halten schiebt den Zielkreis vor, Loslassen wirft | 5 s |
+| Schildgenerator | Cooldown, Reichweite, Dauer, Leben | **Schild 35** für 5 s, auch für den Mitspieler bis 320 Abstand | 12 s |
+| Sprint | Schaden, Cooldown, Reichweite | 208 weit in Fahrtrichtung, unverwundbar, **25 Schaden** beim Rammen | 4 s |
+| Panzerung | Leben | **+50 maximale Leben**, heilt beim Einbauen um so viel | |
+| Reparatur | Leben | nach je 5 getöteten Gegnern **20 Leben** | |
+
+- Schulter-Tools lösen pro Drücken einmal aus und melden sich mit `schultertool(...)` aus `tools/schulter.js` an. Schaden von Rakete und Granate steckt ganz in der Explosion.
+- Der Cooldown heißt `schussrate`, also Benutzungen pro Sekunde, damit Schnellfeuer darauf wirkt.
+
+### Für die Anzeige: was im Gegenstand steht
+
+| Feld | Bedeutung |
+|---|---|
+| `g.bereitAb` | ab diesem `z.schritt` ist das Schulter-Tool wieder bereit. Fehlt es, war es noch nie benutzt und ist bereit |
+| `g.benutztAm` | Schritt, in dem es zuletzt benutzt wurde |
+| `g.gezaehlt` | Reparatur: getötete Gegner seit der letzten Heilung, fehlt am Anfang. Voll bei `werteVon(g).gegner` |
+
+Restzeit in Schritten: `Math.max(0, (g.bereitAb ?? 0) - z.schritt)`. Ganze Ladezeit: `g.bereitAb - g.benutztAm`. 60 Schritte sind eine Sekunde.
+
+## Ausprobieren
+
+`dist/index.html#tools`: L1 (Q) und R1 (E) benutzen die Tools, A (F) wechselt die Ausrüstung, Start (Enter) steckt reihum eine Erweiterung hinein, am Ende ist alles legendär.
+
+`dist/index.html#waffen`: L1 (Q) wählt die Erweiterung, A (F) die Seltenheit, R1 (E) baut ein. Ist die Waffe voll, leert R1 sie wieder.

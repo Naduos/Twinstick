@@ -2,7 +2,7 @@ import { PIXEL, figurAus, gedreht, maleFigur, maleSchein } from '../kern/pixel/b
 import { SPIELERREIHE } from '../kern/pixel/farben.js';
 import { maleExplosion } from '../kern/pixel/explosion.js';
 import { geschuetzt } from './leben.js';
-import { slotname } from './slotteile.js';
+import { animationen, slotname } from './slotteile.js';
 import { fahrwerk, oberkoerperbild } from './teile.js';
 
 const DREHUNG = Math.PI / 32;          // Winkel zwischen zwei Bildern: 64 pro Umdrehung
@@ -14,10 +14,11 @@ function maleEinen(ctx, z, s, bild) {
   const lauf = s.tot ? 0 : ((-weg % 3) + 3) % 3;
   const n = Math.round(Math.atan2(s.ziel.y, s.ziel.x) / DREHUNG);
   const blass = z.phase !== 'start' && geschuetzt(z, s) && Math.floor(z.schritt / BLINKEN) % 2 === 1;
+  const bilder = s.tot ? {} : animationen(z, s);
   if (blass) ctx.globalAlpha = 0.3;
   maleFigur(ctx, gedreht(`fahrwerk/${wie}/${lauf}`, 30, s.fahrt, () => fahrwerk(farbe, lauf, s.tot)), x, y, 3);
   if (!s.tot && !blass) maleSchein(ctx, x, y, 22, farbe, 0.16);
-  maleFigur(ctx, figurAus(`oberkoerper/${wie}/${slotname(s.slots)}/${n}`, () => oberkoerperbild(farbe, s.tot, s.slots, n * DREHUNG)), x, y, 1);
+  maleFigur(ctx, figurAus(`oberkoerper/${wie}/${slotname(s.slots, bilder)}/${n}`, () => oberkoerperbild(farbe, s.tot, s.slots, n * DREHUNG, bilder)), x, y, 1);
   ctx.globalAlpha = 1;
 }
 

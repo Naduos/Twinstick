@@ -6,24 +6,17 @@
 import { system } from '../kern/systeme.js';
 import { SICHT_B } from '../kern/werte.js';
 import { leererRaum, setzeWelt } from '../kern/welt.js';
-import { neuerGegner } from '../kern/schaden.js';
 import { SELTENHEITEN, alleSorten, beschreibung, freiePlaetze, neuerGegenstand, passtHinein } from '../kern/gegenstaende.js';
-import { PIXEL, figur, maleFigur } from '../kern/pixel/bilder.js';
-import { LEBENSREIHE } from '../kern/pixel/farben.js';
+import { figur, maleFigur } from '../kern/pixel/bilder.js';
 import { maleText } from '../kern/pixel/schrift.js';
 import { BESCHRIFTUNG } from '../kern/pixel/tasten.js';
+import { malePuppen, merkePuppe, rechnePuppen, stelleAuf } from './puppen.js';
 
-const STUFEN = Object.keys(SELTENHEITEN), LEBEN = 100, PAUSE = 90;
+const STUFEN = Object.keys(SELTENHEITEN);
 // Drei hintereinander für den Durchschlag, eine weit weg für den Weitschuss, eine fährt für den Zielsucher.
 const PUPPEN = [[320, 0], [400, 0], [480, 0], [-560, 0], [-250, -150], [0, 260], [0, -270, true]];
-const TEMPO = 2;
 
 const erweiterungen = () => alleSorten('erweiterung').filter((sorte) => passtHinein({ sorte }, { sorte: 'standardwaffe' }));
-
-function stelleAuf(z, nr) {
-  const [dx, dy, faehrt] = PUPPEN[nr], { x, y } = z.welt.start;
-  neuerGegner(z, { art: 'waffenpuppe', nr, faehrt: faehrt ? TEMPO : 0, x: x + dx, y: y + dy, radius: 26, leben: LEBEN });
-}
 
 function bediene(z, s) {
   const neu = z.neu[s.platz], t = s.waffentest, waffe = s.slots.standardwaffe;
@@ -35,24 +28,6 @@ function bediene(z, s) {
 }
 
 const bildVon = (sorte) => figur(`gegenstand/${sorte}`, 18, 18, beschreibung({ sorte }).teile);
-
-const puppe = () => figur('waffenpuppe', 24, 24, () => [
-  { form: 'kreis', r: 9.6, farbe: 'kiste', ton: 3, rost: 0.3 },
-  { form: 'ring', r: 6.4, dick: 1.8, farbe: 'rot', ton: 3, flach: true },
-  { form: 'kreis', r: 2.4, farbe: 'rot', ton: 4, flach: true },
-]);
-
-function malePuppen(ctx, z, bild) {
-  for (const g of z.gegner) {
-    if (g.art !== 'waffenpuppe') continue;
-    const { x, y } = bild.pos(g), anteil = g.leben / g.maxLeben, b = 20 * PIXEL;
-    maleFigur(ctx, puppe(), x, y, 2);
-    ctx.fillStyle = '#05070b';
-    ctx.fillRect(x - b / 2 - PIXEL, y - 48, b + 2 * PIXEL, 4 * PIXEL);
-    ctx.fillStyle = LEBENSREIHE[Math.min(5, Math.floor(anteil * 6))];
-    ctx.fillRect(x - b / 2, y - 48 + PIXEL, b * anteil, 2 * PIXEL);
-  }
-}
 
 function maleAuswahl(ctx, z, bild) {
   for (const s of z.spieler) {
@@ -83,18 +58,12 @@ export function schalteWaffentestEin() {
     start(z) { z.puppenZurueck = []; setzeWelt(z, leererRaum()); },
     neuerSpieler(z, s) { s.waffentest = { sorte: 0, stufe: 0 }; },
     bei: {
-      neueWelt(z) { PUPPEN.forEach((_, nr) => stelleAuf(z, nr)); },
-      gestorben(z, { ziel }) { if (ziel.art === 'waffenpuppe') z.puppenZurueck.push({ nr: ziel.nr, ab: z.schritt + PAUSE }); },
+      neueWelt(z) { PUPPEN.forEach((_, nr) => stelleAuf(z, PUPPEN, nr)); },
+      gestorben: merkePuppe,
     },
     schritt(z) {
       for (const s of z.spieler) if (!s.tot) bediene(z, s);
-      for (const p of z.puppenZurueck) if (z.schritt >= p.ab) stelleAuf(z, p.nr);
-      z.puppenZurueck = z.puppenZurueck.filter((p) => z.schritt < p.ab);
-      for (const g of z.gegner) {
-        if (!g.faehrt) continue;
-        g.x += g.faehrt;
-        if (Math.abs(g.x - z.welt.start.x) > 300) g.faehrt = g.x > z.welt.start.x ? -TEMPO : TEMPO;
-      }
+      rechnePuppen(z, PUPPEN);
     },
     zeichnen: [
       { ebene: 30, male: malePuppen },
