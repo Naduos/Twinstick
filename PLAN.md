@@ -146,6 +146,10 @@ offenen Hangar von einem Bildschirm Größe. Sind alle aus dem Aufzug, springt e
 - **Laser:** Eine breite rote Bahn am Boden folgt beim Laden einem zufälligen Spieler, die letzte halbe
   Sekunde steht sie fest. Dann geht ein Strahl bis zur Wand und macht 70 Schaden. Beim Laden summt es
   hörbar lauter, das ist eine Ausnahme von der Regel zu den Warntönen.
+- **Bewegung:** Steht er, dreht sich nur die Kanone, der Körper nie. Er bewegt sich nur durch Sprünge.
+  Animationen und Geräusche sollen Schwere und Gewicht vermitteln.
+- **Leben und Heilung:** Der Kampf dauert mit mittlerer Ausrüstung allein etwa 2 Minuten, zu zweit etwa 1,5.
+  Die Heilung der Drohnen soll spürbar sein, aber nie unüberwindbar. Zahlen in `src/boss1/zahlen.js`.
 - **Sprung:** immer auf den weiter entfernten Spieler. Der Boss wird größer und verschwindet, die Drohnen mit ihm.
   Der Umriss am Boden steht sofort fest. Darin gibt es 40 Schaden, knapp daneben wird man weggestoßen.
   Danach schießt er ein- oder zweimal und springt wieder.
@@ -537,7 +541,7 @@ zum Sieg.
 | 2 | 4.2 (fertig) | `anzeige`, `klang`, `roboter` | Richtiges Startmenü, Pausemenü und Endscreen für Sieg und Niederlage, Rekorde anzeigen, Lautstärke einstellen | 4.0 |
 | 2 | 4.3 (fertig) | `gegner`, `funde` | Gegner bekommen im Lauf des Runs mehr Leben und minimal mehr Schaden. Funde von Bossen. Die neuen Fundchancen sind schon fertig (vorgezogen) | 4.0 |
 | 3 | 4.4 (fertig) | `ablauf`, `klang` | Nach dem Boss volle Leben für beide und die Wahl aus drei Verbesserungskarten, dazu die Karten selbst | 4.0, 4.1 |
-| 3 | 4.5 | `boss1` | Erster Boss mit Arena, Grafik und Geräuschen | 4.0, 4.1 |
+| 3 | 4.5 (fertig) | `boss1` | Erster Boss mit Arena, Grafik und Geräuschen | 4.0, 4.1 |
 | 3 | 4.6 (fertig) | `boss2` | Zweiter Boss "Die Zentrale" mit Arena, Grafik und Geräuschen. Lebensbalken und Leben zu zweit wie bei allen Bossen, siehe "Leben der Bosse" und "Bosse" | 4.0, 4.1 |
 
 Pakete im selben Schritt hängen nicht voneinander ab und liegen in verschiedenen
