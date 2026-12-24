@@ -5,7 +5,7 @@
 3. Nur eigene Dateien und `src/kern/` importieren, sonst bricht der Bau ab.
 4. Mit anderen Bereichen über `melde(z, 'ereignis', daten)` und `bei: {...}` sprechen.
 
-## Regeln, damit online später klappt
+## Regeln, damit online klappt
 
 - Der ganze Spielstand steht in `z` und ist reines JSON. Eigene Listen anlegen, z. B. `z.gegner = []` in `start(z)`.
 - `z` nur in `schritt`, `neuerSpieler`, `start` und `bei` ändern, nie beim Malen.
@@ -160,6 +160,20 @@ Alles ist Pixelgrafik in 2D. Ein Bildpunkt ist `PIXEL` groß, das sind 480 x 270
 - `LEBENSREIHE` in `farben.js`: Rot über Gelb bis Grün für Lebensbalken.
 - `pixel/explosion.js`: `maleExplosion(ctx, x, y, radius, alter)` und `maleWarnkreis(ctx, x, y, radius)`.
 - Boden, Wände und Wandlampen malt der Kern selbst nach `welt.waende`. Dafür muss `level` nichts tun.
+
+## Online
+
+Verschickt werden nur die Eingaben, beide Computer rechnen dasselbe Spiel. Die Regeln oben sind dafür Pflicht. Alles steht in `src/kern/netz/`:
+
+- `gleichlauf.js` wartet auf die Eingaben von beiden, passt die Verzögerung an die Leitung an und vergleicht jede Sekunde die Spielstände. Sind sie verschieden, gilt der von Spieler 1.
+- `sitzung.js`: `beginneOnline({ leitung, platz })` und `beendeOnline()`. Dort steht auch, was eine `leitung` können muss. Mit `behalten: true` geht ein laufendes Spiel mit einer neuen Leitung weiter.
+- `onlineStand()` aus `sitzung.js` ist zum Anzeigen da: `wartet` sind die Sekunden, die das Spiel schon steht, `getrennt` sagt, ob die Verbindung weg ist. Ohne Online-Spiel ist es `null`.
+- `raum.js` verbindet Menü und Verbindung. `anzeige` ruft `erstelleRaum()`, `trittRaumBei(code)` und `verlasseRaum()` auf und liest `raumstand()`. `online` meldet sich mit `meldeVerbinderAn(...)` an.
+- Nichts davon in Spielregeln benutzen, es gehört nicht zu `z`. Nur Menüpunkte und Malen dürfen es lesen und aufrufen.
+- Online ist ein Menü auf beiden Computern offen. Was nur einen Computer betrifft, zum Beispiel die Lautstärke, muss durch `einstellungen.js` gehen. Das ändert nur etwas, wo gedrückt wurde.
+- Ist ein Fenster verdeckt oder minimiert, rechnet der Browser dort nicht weiter, und der andere wartet.
+
+Ausprobieren ohne Internet: `dist/index.html#onlinetest` zeigt zwei Spiele nebeneinander, die verbunden sind. Unten stellt man Laufzeit und Schwankung ein. Die blau umrandete Hälfte bekommt Tastatur und Controller, ein Klick wechselt. `#raumtest` ist dasselbe ohne automatische Verbindung, für das Menü, der Code ist `TEST`.
 
 ## Testen
 

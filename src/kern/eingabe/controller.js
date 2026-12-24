@@ -4,10 +4,14 @@ import { knoepfe, rechterStick, schultertasten, startTaste } from './belegung.js
 let gesperrt = false;
 export const controllerGesperrt = () => gesperrt;
 
+// Nur für die Testseite: Jede Hälfte bekommt nur ihre eigenen Controller.
+let auswahl = (pads) => pads;
+export const waehleController = (fn) => { auswahl = fn; };
+
 export function alleController() {
   if (gesperrt) return [];
   try {
-    return [...(navigator.getGamepads?.() ?? [])].filter((p) => p?.connected);
+    return auswahl([...(navigator.getGamepads?.() ?? [])].filter((p) => p?.connected));
   } catch {                           // z. B. in der Vorschau einer App verboten
     gesperrt = true;
     return [];
