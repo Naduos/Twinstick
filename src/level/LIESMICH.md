@@ -28,3 +28,16 @@ Zusätzlich zum Format aus `src/kern/welt.js`, alles in Pixeln, Rechtecke als `{
 - `aufzug.js`, `gegnerplaetze.js`, `wege.js` (misst Entfernungen), `bild.js`
 
 Passt etwas nicht, zum Beispiel kein Platz für den Aufzug, verwirft `neueBasis` die Map und baut eine neue.
+
+## Bilder
+
+`bilder/index.js` enthält fertige Pixelbilder. `maleEinrichtung(ctx, 'fass', x, y, viertel)` malt eines mit der Mitte bei `(x, y)`, `viertel` dreht um je 90 Grad. `groesseVon('fass')` gibt die Größe in der Welt, zum Beispiel für die Kollision. Bisher benutzt das Spiel nur die beiden Aufzüge.
+
+- Lager, Waffenlager, Schatzraum: `kiste`, `kisteGross`, `fass`, `explosivfass`, `regal`, `waffenstaender`, `munition`, `truhe`, `truheOffen`, `heilung`
+- Computerraum, Kommandozentrale: `konsole`, `serverschrank`, `kartentisch`, `sessel`
+- Fabrikanlage: `generator`, `tank`, `foerderband`, `presse`
+- Aussichtsplattform: `fenster`, `fernrohr`
+- Gefängnis: `gitter`, `zellentuerOffen`, `pritsche`
+- Überall: `tuer`, `tuerOffen`, `aufzug`, `aufzugStart`, `truemmer`
+
+`gitter` und `foerderband` kann man alle 128 Pixel nahtlos aneinanderreihen.
