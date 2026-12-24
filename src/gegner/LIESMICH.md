@@ -20,18 +20,20 @@ Gegner stehen still, bis sie auf dem Bildschirm sind. Danach jagen sie den näch
 
 ## Frost
 
-Alle Gegner haben `friert: true`. Wer mit `fahre(...)` aus `verhalten.js` fährt, wird durch Frost von selbst langsamer.
+Alle Gegner haben `friert: true`. Wer mit `fahre(...)` aus `src/kern/gegner/verhalten.js` fährt, wird durch Frost von selbst langsamer.
 
 ## Neue Gegnerart
 
-1. Eigene Datei anlegen und dort `gegnerArt({ name, neu, handle, malePixel })` aufrufen. Vorlage: `schlaeger.js`
+1. Eigene Datei anlegen und dort `gegnerArt({ name, neu, handle, malePixel })` aufrufen. Vorlage: `schlaeger.js`. `gegnerArt` kommt aus `src/kern/gegner/arten.js`.
 2. In `index.js` importieren.
 
 Fernkämpfer rufen stattdessen `fernkaempfer({...})` aus `fernkampf.js` auf. Vorlage: `einzelschuetze.js`
 
 Die Explosionen des Explodierers stehen in `z.explosionen` und werden in `explosionen.js` gerechnet.
 
-Aufwachen, Zielsuche, Wege und Abstand zueinander erledigt `verhalten.js`.
+Aufwachen, Zielsuche, Wege und Abstand zueinander erledigen `verhalten.js` und `wegsuche.js` in `src/kern/gegner/`.
+
+Gegner anderer Biome liegen in deren Bereichen, siehe "Eigene Gegner eines Bioms" in `src/kern/LIESMICH.md`. Dieser Bereich stellt sie auf, bewegt sie und macht sie stärker.
 
 ## Testen
 

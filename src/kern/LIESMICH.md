@@ -38,6 +38,7 @@
 | `geschossAnWand` | `geschoss` | eine Wand oder Einrichtung hat ein Geschoss gestoppt |
 | `einrichtungZerstoert` | `ding, von` | Einrichtung ist kaputt, Explosives erst beim Knall |
 | `bossBesiegt` | `sorte, x, y, von, letzter` | alle Teile eines Bosses sind besiegt. `letzter`: damit ist der Run gewonnen |
+| `geraeusch` | `name, x, y, hoehe, wer` | selbst auslösen: spielt ein Geräusch, nur `name` ist Pflicht |
 | `blitz` | `x, y` | ein Kettenblitz ist übergesprungen |
 | `neueVerbesserung` | `spieler, sorte` | ein Spieler hat eine Verbesserungskarte bekommen |
 
@@ -126,6 +127,24 @@ Menüs meldet ein Bereich mit `menue(z, eingaben)` an. Das läuft im Startmenü 
 - Der erste Abschnitt ist immer die Basis (`BASIS`). Sie ist nicht angemeldet, ihre Maps macht `level`.
 - In Abschnitt 2 und 3 kommen die angemeldeten Biome in zufälliger Reihenfolge. Fehlt eins, steht dort die Basis.
 - Ein Biom ohne eigenen Boss bekommt einen aus der Basis.
+- Ein Biom bringt alles in seinem eigenen Bereich mit und ändert dafür keine Datei in `gegner`, `klang` oder `level`.
+
+### Eigene Gegner eines Bioms
+
+`gegnerArt({ name, biom: 'biom1', auftritt, staerken, neu, handle, malePixel })` aus `gegner/arten.js`, die Felder stehen oben in der Datei. Vorlage: `src/gegner/schlaeger.js`.
+
+- Aufstellen, Aufwachen, Abstand halten, Lebensbalken und die Steigerung im Lauf des Runs macht `gegner` für alle Arten.
+- `gegner/verhalten.js`: `jage` fährt zum Spieler, auch um Wände herum, `fahre` bewegt mit Frost, `wechsle` setzt den Zustand. `gegner/wegsuche.js`: `richtung`, `abstand`, `wegFrei` und `schussFrei`.
+- Ohne `art` stellt `stelleGegnerAuf` eine zufällige Art des jetzigen Bioms auf. `artenIn(biom)` nennt alle. Hat ein Biom noch keine, sind es die der Basis.
+- `artVon({ art }).auftritt` sagt, wie eine Art in Türräumen auftauchen kann. `level` benutzt dafür noch die eigene Liste `AUFTRITT` in `tuerraeume.js`, das ändert Paket 6.1.
+- `dist/index.html#gegner-<name>` stellt nur diese eine Art auf.
+
+### Eigene Geräusche
+
+`geraeusche({ name: { laut, schichten } })` aus `klaenge.js`, Beispiele stehen oben in der Datei. Heißt eins wie eine Gegnerart, ist es ihr Schuss, mit `Tod` dahinter ihr Ende. Alles andere spielt `melde(z, 'geraeusch', { name, x, y })`.
+
+### Noch offen
+
 - `level` baut noch überall die Basis. Das ändert Paket 6.1, bis dahin kein Biom anmelden.
 
 ## Bosse

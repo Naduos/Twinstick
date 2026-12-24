@@ -8,7 +8,7 @@ import { AUFTRITT } from '../src/level/tuerraeume.js';
 import { LANDESCHADEN, WARNUNG, beginneWelle } from '../src/level/auftritte.js';
 import { PAUSE, raumVon } from '../src/level/tueren.js';
 import { messeWege } from '../src/level/wege.js';
-import { alleArten } from '../src/gegner/arten.js';
+import { alleArten } from '../src/kern/gegner/arten.js';
 import { STAERKEN } from '../src/gegner/staerken.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
 import { imWeg, inWand } from '../src/kern/kollision.js';

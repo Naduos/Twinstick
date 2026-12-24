@@ -11,7 +11,7 @@ import { system } from '../src/kern/systeme.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
 import { oeffneBeitritt } from '../src/kern/lauf.js';
 import { neuerGegenstand } from '../src/kern/gegenstaende.js';
-import { alleArten } from '../src/gegner/arten.js';
+import { alleArten } from '../src/kern/gegner/arten.js';
 import { melde } from '../src/kern/systeme.js';
 import { neuerGegner, verletze } from '../src/kern/schaden.js';
 import { bewegeKreis } from '../src/kern/kollision.js';
@@ -21,10 +21,10 @@ import { neuerBeobachter, piept } from '../src/klang/beobachten.js';
 import { mische, ortung } from '../src/klang/mischen.js';
 import { RATE, lautheit, rechneKlang } from '../src/klang/rechnen.js';
 import { setzeLautstaerke, setzeVibration, vibration } from '../src/kern/einstellungen.js';
-import { TOENE } from '../src/klang/toene.js';
+import { TOENE, tonVon } from '../src/klang/toene.js';
 
 const gehoert = [];
-const b = neuerBeobachter((name, wie) => { assert.ok(TOENE[name], `"${name}" fehlt in toene.js`); gehoert.push({ name, ...wie }); });
+const b = neuerBeobachter((name, wie) => { assert.ok(tonVon(name), `"${name}" fehlt in toene.js`); gehoert.push({ name, ...wie }); });
 system({ name: 'horcher', reihenfolge: 1000, bei: b.bei, schritt: b.schritt });
 
 const eingabe = (mehr = {}) => ({ bewegen: { x: 0, y: 0 }, zielen: { x: 0, y: 0 }, ...mehr });

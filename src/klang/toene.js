@@ -1,12 +1,6 @@
-// Alle Geräusche. laut: 0.08 ist leise im Hintergrund, 0.4 ist eine große Explosion.
+// Alle gemeinsamen Geräusche. Was nur in einem Biom vorkommt, meldet es selbst an, siehe kern/klaenge.js. laut: 0.08 ist leise im Hintergrund, 0.4 ist eine große Explosion.
 // Was eine Schicht kann, steht in rechnen.js.
-const eck = (von, bis, d, k, g, mehr) => ({ w: 'eck', f: [von, bis], d, k, g, ...mehr });
-const rausch = (von, bis, d, k, g, mehr) => ({ w: 'rausch', f: [von, bis], d, k, g, ...mehr });
-// Kurze Töne nacheinander: [[Hertz, Dauer], ...], der letzte klingt aus
-const melodie = (toene, g = 0.4) => {
-  let t = 0;
-  return toene.map(([hz, d], i) => { const s = eck(hz, hz, d, i === toene.length - 1 ? 1.8 : 1, g, { t }); t += d; return s; });
-};
+import { eck, eigeneNamen, eigenesGeraeusch, melodie, rausch } from '../kern/klaenge.js';
 
 export const TOENE = {
   // Schüsse der Spieler
@@ -118,3 +112,7 @@ export const TOENE = {
   runGewonnen: { laut: 0.24, schichten: melodie([[392, 0.12], [523, 0.12], [659, 0.12], [784, 0.2], [659, 0.1], [1047, 0.7]]) },
   runVerloren: { laut: 0.22, schichten: melodie([[330, 0.2], [262, 0.2], [196, 0.2], [98, 0.7]]) },
 };
+
+// Gemeinsame Geräusche gehen vor, alles andere kommt aus den Bereichen.
+export const tonVon = (name) => TOENE[name] ?? eigenesGeraeusch(name);
+export const alleToene = () => [...Object.keys(TOENE), ...eigeneNamen()];

@@ -1,4 +1,4 @@
-import { artVon } from './arten.js';
+import { artVon } from '../kern/gegner/arten.js';
 import { PIXEL } from '../kern/pixel/bilder.js';
 import { REIHEN, UMRISS } from '../kern/pixel/farben.js';
 

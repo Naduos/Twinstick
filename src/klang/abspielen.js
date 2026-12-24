@@ -1,7 +1,7 @@
 // Spielt fertige Geräusche im Browser ab.
 // Browser erlauben Ton erst nach einer Taste oder einem Klick. Ein Controller zählt dabei nicht überall.
 import { LAUTSTAERKE_MAX, lautstaerke } from '../kern/einstellungen.js';
-import { TOENE } from './toene.js';
+import { alleToene, tonVon } from './toene.js';
 import { RATE, rechneKlang } from './rechnen.js';
 
 const GESAMT = 0.6;                   // Lautstärke von allem zusammen, wenn der Regler im Menü ganz oben steht
@@ -17,14 +17,15 @@ function starte() {
   const bremse = ctx.createDynamicsCompressor();       // viele Explosionen auf einmal übersteuern so nicht
   ausgang.connect(bremse).connect(ctx.destination);
   // Alle Geräusche nach und nach im Voraus rechnen, damit das Spiel später nicht stockt.
-  const offen = Object.keys(TOENE);
-  const weiter = () => { if (offen.length) { hole(offen.shift()); setTimeout(weiter, 30); } };
-  weiter();
+  // Erst im nächsten Moment, dann haben sich alle Bereiche angemeldet.
+  let offen = null;
+  const weiter = () => { offen ??= alleToene(); if (offen.length) { hole(offen.shift()); setTimeout(weiter, 30); } };
+  setTimeout(weiter, 0);
 }
 
 function hole(name) {
   if (!puffer.has(name)) {
-    const kurve = rechneKlang(TOENE[name]), b = ctx.createBuffer(1, kurve.length, RATE);
+    const kurve = rechneKlang(tonVon(name)), b = ctx.createBuffer(1, kurve.length, RATE);
     b.copyToChannel(kurve, 0);
     puffer.set(name, b);
   }
