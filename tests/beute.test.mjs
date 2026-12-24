@@ -12,9 +12,9 @@ import { neuerGegner, verletze } from '../src/kern/schaden.js';
 import { imWeg } from '../src/kern/kollision.js';
 import { schiesse } from '../src/kern/geschosse.js';
 import { beschreibung } from '../src/kern/gegenstaende.js';
-import { STATIONEN, stationVon } from '../src/kern/run.js';
+import { STATIONEN, bossStation, stationVon } from '../src/kern/run.js';
 import { melde } from '../src/kern/systeme.js';
-import { BOSS_FUNDE, LEGENDAER_AB, LETZTES_LEVEL, NORMAL_VIELE, SELTEN, VOM_GEGNER, anteile, neueBeute, wenigerBeiVielen } from '../src/funde/beute.js';
+import { BOSS_FUNDE, LEGENDAER_AB, NORMAL_VIELE, SELTEN, STEIGT_BIS, VOM_GEGNER, anteile, neueBeute, wenigerBeiVielen } from '../src/funde/beute.js';
 import { kannOeffnen, truheVor, verriegelt } from '../src/funde/truhen.js';
 import { WERKZEUGKISTEN } from '../src/funde/werkzeugkiste.js';
 
@@ -94,9 +94,13 @@ test('Gegner eines Levels lassen im Schnitt etwa 15 Funde fallen, zähe am häuf
   assert.ok(je.schwach < je.mittel && je.mittel < je.zaeh, JSON.stringify(je));
 });
 
-test('Seltenheit: Anteile stimmen im ersten und letzten Level, dazwischen wird Seltenes häufiger', () => {
+test('Seltenheit: Anteile stimmen in Level 1, 6 und 9, dazwischen wird Seltenes häufiger', () => {
+  const LEVEL_9 = {
+    gegner: { haeufig: 17.2, selten: 49.4, meisterlich: 23.4, legendaer: 10 },
+    truhe: { haeufig: 0, selten: 33.6, meisterlich: 42.4, legendaer: 24 },
+  };
   for (const quelle of ['gegner', 'truhe']) {
-    for (const [stand, nummer] of [['anfang', 1], ['ende', LETZTES_LEVEL], ['ende', LETZTES_LEVEL + 3]]) {
+    for (const [soll, nummer] of [[SELTEN[quelle].anfang, 1], [SELTEN[quelle].ende, STEIGT_BIS], [LEVEL_9[quelle], 9]]) {
       const z = neuesSpiel(1), zahl = {}, N = 6000;
       z.run.nummer = stationVonLevel(nummer);
       let tools = 0;
@@ -106,16 +110,18 @@ test('Seltenheit: Anteile stimmen im ersten und letzten Level, dazwischen wird S
         assert.ok(beschreibung(g).art !== 'standardwaffe');
         if (beschreibung(g).art !== 'erweiterung') tools++;
       }
-      for (const [s, p] of Object.entries(SELTEN[quelle][stand])) {
+      for (const [s, p] of Object.entries(soll)) {
         if (p === 0) assert.equal(zahl[s], undefined, `${quelle} ${s}`);
         else assert.ok(Math.abs((zahl[s] / N) * 100 - p) < 2.5, `${quelle} ${nummer} ${s} ${zahl[s]}`);
       }
       assert.ok(Math.abs(tools / N - 1 / 5) < 0.03);
     }
-    for (let n = 1; n < LETZTES_LEVEL; n++) {
+    for (let n = 1; n < 9; n++) {
       const a = anteile(quelle, n), b = anteile(quelle, n + 1);
       assert.ok(Math.abs(Object.values(a).reduce((x, y) => x + y) - 1) < 1e-9);
-      assert.ok(b.haeufig < a.haeufig && b.selten > a.selten && b.meisterlich > a.meisterlich);
+      assert.ok(b.meisterlich > a.meisterlich && Object.values(b).every((x) => x >= 0));
+      if (quelle === 'gegner' || n < 7) assert.ok(b.haeufig < a.haeufig && b.selten > a.selten);
+      else assert.ok(b.haeufig < 1e-9);
       if (n < LEGENDAER_AB) assert.equal(a.legendaer, 0);
       assert.ok(n + 1 < LEGENDAER_AB || b.legendaer > a.legendaer);
     }
@@ -190,6 +196,20 @@ test('Der erste Boss lässt zwei Erweiterungen fallen, 70 % selten und 30 % meis
   z.funde = [];
   melde(z, 'bossBesiegt', { sorte: 'x', x: 300, y: 300, von: null, letzter: true });
   assert.equal(z.funde.length, 0);
+});
+
+test('Der zweite und dritte Boss lassen Besseres fallen, auch Legendäres', () => {
+  for (const [abschnitt, soll] of [[2, { selten: 0.4, meisterlich: 0.5, legendaer: 0.1 }], [3, { selten: 0.1, meisterlich: 0.6, legendaer: 0.3 }]]) {
+    const z = neuesSpiel(2), zahl = {}, N = 3000;
+    z.run.nummer = bossStation(abschnitt);
+    for (let i = 0; i < N; i++) {
+      z.funde = [];
+      melde(z, 'bossBesiegt', { sorte: 'x', x: 300, y: 300, von: null, letzter: false });
+      for (const { gegenstand: g } of z.funde) zahl[g.seltenheit] = (zahl[g.seltenheit] ?? 0) + 1;
+    }
+    assert.deepEqual(Object.keys(zahl).sort(), Object.keys(soll).sort());
+    for (const [s, anteil] of Object.entries(soll)) assert.ok(Math.abs(zahl[s] / (2 * N) - anteil) < 0.03, `${abschnitt} ${s}`);
+  }
 });
 
 test('Normale Gegner im Bosskampf lassen nur Heilung fallen', () => {

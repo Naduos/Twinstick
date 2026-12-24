@@ -11,12 +11,17 @@ export const VOM_GEGNER = { schwach: 0.145, mittel: 0.236, zaeh: 0.38 };
 export const NORMAL_VIELE = 60;
 export const MEHR_BEI_DOPPELT = 1 / 3;
 
-// Was ein besiegter Boss fallen lässt, außer dem letzten: nur Erweiterungen, nichts Legendäres
+// Was ein besiegter Boss fallen lässt, außer dem letzten: nur Erweiterungen, mit jedem Abschnitt bessere
 export const BOSS_FUNDE = 2;
-export const VOM_BOSS = { selten: 0.7, meisterlich: 0.3 };
+export const VOM_BOSS = [               // Boss am Ende von Abschnitt 1, 2 und 3
+  { selten: 0.7, meisterlich: 0.3 },
+  { selten: 0.4, meisterlich: 0.5, legendaer: 0.1 },
+  { selten: 0.1, meisterlich: 0.6, legendaer: 0.3 },
+];
 
-// Seltenheit in Prozent, im ersten und im letzten Level des Runs. Dazwischen steigt sie gleichmäßig, danach bleibt sie so.
-export const LETZTES_LEVEL = 6;
+// Seltenheit in Prozent, in Level 1 und Level 6. Dazwischen steigt sie gleichmäßig und danach bis Level 9 genauso weiter.
+// Reicht häufig dafür nicht mehr aus, wird selten weniger: Truhen in Level 9 haben 0, 34, 42 und 24 %.
+export const STEIGT_BIS = 6;
 export const LEGENDAER_AB = 4;         // erstes Level im zweiten Abschnitt, vorher gibt es nichts Legendäres
 export const SELTEN = {
   gegner: {
@@ -33,12 +38,13 @@ export const ANTEIL_TOOLS = 1 / 5;     // der Rest sind Erweiterungen
 // Anteile der Seltenheiten in einem Level, zusammen 1
 export function anteile(quelle, level) {
   const { anfang, ende } = SELTEN[quelle];
-  const bei = (s, ab) => {             // steigt von Level "ab" bis zum letzten
-    const weg = Math.max(0, Math.min(1, (level - ab) / (LETZTES_LEVEL - ab)));
+  const bei = (s, ab) => {             // steigt ab Level "ab"
+    const weg = Math.max(0, (level - ab) / (STEIGT_BIS - ab));
     return (anfang[s] + (ende[s] - anfang[s]) * weg) / 100;
   };
-  const selten = bei('selten', 1), meisterlich = bei('meisterlich', 1), legendaer = bei('legendaer', LEGENDAER_AB - 1);
-  return { haeufig: 1 - selten - meisterlich - legendaer, selten, meisterlich, legendaer };
+  const meisterlich = bei('meisterlich', 1), legendaer = bei('legendaer', LEGENDAER_AB - 1);
+  const selten = Math.min(bei('selten', 1), 1 - meisterlich - legendaer);
+  return { haeufig: Math.max(0, 1 - selten - meisterlich - legendaer), selten, meisterlich, legendaer };
 }
 
 function seltenheit(z, verteilung) {
@@ -79,5 +85,6 @@ export function beuteVomGegner(z, { ziel }) {
 export function beuteVomBoss(z, { x, y, letzter }) {
   const sorten = alleSorten('erweiterung');
   if (letzter || !sorten.length) return;
-  for (let i = 0; i < BOSS_FUNDE; i++) legeHin(z, { gegenstand: neuerGegenstand(z, waehle(z.zufall, sorten), seltenheit(z, VOM_BOSS)), x, y });
+  const verteilung = VOM_BOSS[station(z).abschnitt - 1];
+  for (let i = 0; i < BOSS_FUNDE; i++) legeHin(z, { gegenstand: neuerGegenstand(z, waehle(z.zufall, sorten), seltenheit(z, verteilung)), x, y });
 }

@@ -1,5 +1,6 @@
 import './abbruch/index.js';
 import { system } from '../kern/systeme.js';
+import { maleAbschnitt } from './abschnitt.js';
 import { maleDu } from './eigenerRoboter.js';
 import { erkunde, neueErkundung } from './erkundung.js';
 import './menues/index.js';
@@ -22,6 +23,7 @@ system({
     { ebene: 80, male: maleDu },
     { ebene: 90, fest: true, male: maleMinimap },
     { ebene: 90, fest: true, male: maleSchulterfelder },
+    { ebene: 90, fest: true, male: maleAbschnitt },
     { ebene: 95, fest: true, male: maleMenue },
   ],
 });
