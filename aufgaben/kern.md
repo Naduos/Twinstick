@@ -6,3 +6,4 @@
 - [x] Rechter Stick zielt bei allen Controllern in 360 Grad, nicht über L2
 - [x] L1 und R1 stimmen auch beim 8BitDo über Bluetooth
 - [x] Paket 2.0: Geschosse, Schaden, Ausgang und Gegnerplätze der Map, Kamera folgt dem Lebenden. Baut auf Phase 1 auf
+- [ ] Paket 2.8: Schräge und runde Wände (in Arbeit). Baut auf 2.0 auf
