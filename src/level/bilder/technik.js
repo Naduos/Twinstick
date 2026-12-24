@@ -39,8 +39,8 @@ export const TECHNIK = {
   ], licht: { farbe: 'blau', radius: 42 } },
   sessel: { b: 20, h: 20, teile: () => [
     { form: 'kreis', r: 7.5, farbe: 'kette', ton: 2 },
-    { form: 'kasten', y: 0.5, b: 11, h: 10, ecke: 2, farbe: 'rot', ton: 1 },
-    { form: 'kasten', y: 5.8, b: 13, h: 3.6, ecke: 1.4, farbe: 'rot', ton: 2 },
+    { form: 'kasten', y: 0.5, b: 11, h: 10, ecke: 2, farbe: 'oliv', ton: 2 },
+    { form: 'kasten', y: 5.8, b: 13, h: 3.6, ecke: 1.4, farbe: 'oliv', ton: 3 },
     { form: 'kasten', x: -6.4, y: 0.5, b: 2, h: 8, farbe: 'metall', ton: 3 },
     { form: 'kasten', x: 6.4, y: 0.5, b: 2, h: 8, farbe: 'metall', ton: 3 },
   ] },
