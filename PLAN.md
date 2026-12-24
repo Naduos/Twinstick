@@ -33,17 +33,31 @@ Standardwaffe. Schultern und Rücken sind am Anfang leer.
 | Rücken | 1 | passive Fähigkeiten |
 
 **Keywords:** Waffen und Tools haben Keywords wie Projektil, Cooldown oder Damage.
-Sie beschreiben, wie die Waffe oder das Tool funktioniert. Die ersten sechs sind
-Projektil, Schaden, Cooldown, Reichweite, Explosion und Dauer.
+Sie beschreiben, wie die Waffe oder das Tool funktioniert. Bisher gibt es
+Projektil, Schaden, Cooldown, Reichweite, Explosion, Dauer und Leben.
 
-**Erste Tools:** Für die Schultern Raketenwerfer, Schildgenerator, Granatwerfer und
-ein kurzer schneller Sprint. Für den Rücken Panzerung (mehr maximale Leben) und
-Reparatur (langsame Heilung).
+**Erste Tools:** Die Zahlen gelten auf Stufe häufig. Schulter-Tools lösen pro Drücken einmal aus.
+
+- **Raketenwerfer:** eine starke Rakete geradeaus, 60 Schaden mit mittlerer Explosion, alle 4 Sekunden.
+- **Granatwerfer:** Hält man die Taste, wandert ein Zielkreis nach vorn. Beim Loslassen fliegt die
+  Granate dorthin, über Einrichtung hinweg. 45 Schaden, großer Kreis, alle 5 Sekunden.
+- **Schildgenerator:** Man selbst und der Mitspieler in der Nähe bekommen je einen Schild, der 35
+  Schaden abfängt. Er hält 5 Sekunden, alle 12 Sekunden.
+- **Sprint:** kurzer Satz in Fahrtrichtung, dabei unverwundbar. Jeder gerammte Gegner bekommt 25
+  Schaden, alle 4 Sekunden.
+- **Panzerung:** 50 maximale Leben mehr. Beim Einbauen heilt sie um so viel, beim Ausbauen gehen sie
+  wieder verloren, mindestens 1 bleibt.
+- **Reparatur:** heilt nach je 5 getöteten Gegnern auf einmal 20 Leben. Es zählen die Gegner beider Spieler.
+
+Explosionen zünden Gegner nur mit der Erweiterung Brennen an, dann aber alle im Kreis. Jedes Tool hat
+ein eigenes Bild mit Animation am Roboter, dasselbe Bild liegt am Boden.
 
 **Erweiterungen:** Sie werden in Waffen und Tools installiert und wirken auf deren
 Keywords. Beispiel: Bei Projektil entsteht ein Doppelschuss. Einbauen kann man sie
 nur, wo das Keyword passt. Dieselbe Erweiterung darf mehrfach in einer Waffe stecken,
-die Wirkung addiert sich. Am Anfang gibt es etwa 12 verschiedene.
+die Wirkung addiert sich. Alle Erweiterungen gelten für die Standardwaffe
+und für Tools. Am Anfang gibt es 8: die sieben aus 3.2 und Verstärkung, die mit dem Keyword Leben auf
+Panzerung, Reparatur und Schild wirkt. Weitere kommen später.
 
 Erweiterungen kann man wieder aus einem Slot entfernen, aber dann sind sie
 verloren.
@@ -353,8 +367,7 @@ der andere 2.8, 2.12, 2.5, 2.6, 2.7, 2.9, 2.10 und 2.11. Zum Schluss spielt ihr 
   Erweiterungen)
 - **Spur 2:** `funde` (Drops, Kisten, Seltenheit, Einsammeln, Fallenlassen,
   Heilung), `anzeige` (Leben, Slots, Einbauen)
-- **Vorher klären:** nichts mehr offen. Welche 12 Erweiterungen es genau werden,
-  klären die Rückfragen vor 3.2 und 3.4.
+- **Vorher klären:** nichts mehr offen.
 
 #### Einzelpakete für Phase 3
 
@@ -364,7 +377,7 @@ der andere 2.8, 2.12, 2.5, 2.6, 2.7, 2.9, 2.10 und 2.11. Zum Schluss spielt ihr 
 | 2 | 3.1 (fertig) | `roboter` | Slots: Einbauen, Ausbauen und Tauschen. Die Tools sieht man am Roboter | 3.0 |
 | 2 | 3.2 (fertig) | `waffen` | Standardwaffe mit Keywords und Slots, dazu die ersten sieben Erweiterungen: Mehr Schaden, Schnellfeuer, Weitschuss, Doppelschuss, Durchschlag, Brennen und Zielsucher. Werte stehen in `src/waffen/LIESMICH.md` | 3.0, 2.1 |
 | 3 | 3.3 (fertig) | `funde` | Funde am Boden: Beschriftung, Aufheben, Fallenlassen und Tauschen. Heilgegenstände, die in den Leveln liegen oder von Gegnern fallen | 3.0, 3.1, 2.2, 2.5, 2.7 |
-| 3 | 3.4 | `waffen` | Alle Tools: Raketenwerfer, Granatwerfer, Schildgenerator, Sprint, Panzerung und Reparatur. Dazu die übrigen etwa 5 Erweiterungen, auch für Explosion und Dauer | 3.0, 3.1, 3.2 |
+| 3 | 3.4 (fertig) | `waffen` | Alle Tools: Raketenwerfer, Granatwerfer, Schildgenerator, Sprint, Panzerung und Reparatur, mit Bildern und Animationen. Dazu die Erweiterung Verstärkung. Werte stehen in `src/waffen/LIESMICH.md` | 3.0, 3.1, 3.2 |
 | 4 | 3.5 | `anzeige` | Slots und Cooldowns im Spiel, Auswahl beim Aufheben, Umbau-Menü | 3.0, 3.1, 3.3 |
 | 4 | 3.6 | `funde` | Gegner lassen Gegenstände fallen, Truhen und Kisten öffnen, beides mit Seltenheit | 3.2, 3.3, 2.9 |
 
