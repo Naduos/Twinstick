@@ -21,8 +21,8 @@ export function neueBasis(q, { gefaengnis = false, level = 1 } = {}) {
 }
 
 function versuche(q, gefaengnis, mehr) {
-  const plan = neuerPlan(), formen = mischeFormen(q, zufallGanz(q, 18, 22));
-  const haupt = zufallGanz(q, 9, 12);               // so viele Räume hat die erste Kette
+  const plan = neuerPlan(), formen = mischeFormen(q, zufallGanz(q, 12, 15));
+  const haupt = zufallGanz(q, 6, 8);                // so viele Räume hat die erste Kette
   const erster = gefaengnis ? gefaengnisraum(q) : neuerRaum(q, formen[0]);
   erster.x = erster.y = GROESSE / 2 - 15;
   setzeRaum(plan, erster);
@@ -32,11 +32,11 @@ function versuche(q, gefaengnis, mehr) {
   for (let i = 1; i < formen.length; i++) {
     if (!neuerRaumMitGang(q, plan, formen[i], i < haupt, () => (richtung = i < haupt && zufall(q) < 0.5 ? richtung : zufallGanz(q, 0, 3)))) return null;
   }
-  for (let n = zufallGanz(q, 2, 4), v = 0; n > 0 && v < 25; v++) if (rundweg(q, plan)) n--;
+  for (let n = zufallGanz(q, 1, 3), v = 0; n > 0 && v < 25; v++) if (rundweg(q, plan)) n--;
 
   // Ausgang an den Raum mit dem weitesten Weg
   const vorher = baueWelt(plan), wege = messeWege(vorher);
-  const weite = vorher.raeume.map((r) => { const k = wege.naechster(r, r.x + r.b / 2, r.y + r.h / 2); return k < 0 ? -1 : wege.weit[k]; });
+  const weite = raumWeiten(vorher, wege);
   if (weite.includes(-1)) return null;
   const letzter = weite.indexOf(Math.max(...weite));
   if (letzter === 0 || !setzeAufzug(q, plan, plan.raeume[letzter], 'ausgang')) return null;
@@ -49,13 +49,22 @@ function versuche(q, gefaengnis, mehr) {
   if (ziel < 0) return null;
   const weg = wegZu(ziel);
   for (const r of welt.raeume) r.hauptweg = weg.some((p) => p.x > r.x && p.y > r.y && p.x < r.x + r.b && p.y < r.y + r.h);
-  if (welt.raeume.filter((r) => r.hauptweg).length < 7 || !abwechslung(welt)) return null;
+  if (welt.raeume.filter((r) => r.hauptweg).length < 5 || !abwechslung(welt)) return null;
   if (!richteEin(q, welt, gefaengnis) || !allesErreichbar(welt)) return null;
+  // Durch Umwege um die Einrichtung kann ein anderer Raum weiter weg sein als der Ausgang.
+  const danach = raumWeiten(welt, messeWege(welt));
+  if (danach[letzter] < Math.max(...danach)) return null;
   welt.tuerraeume = planeTuerraeume(q, welt, mehr);
   if (!welt.tuerraeume) return null;
   welt.gegnerplaetze = verteileGegner(q, welt, mehr);
   return welt;
 }
+
+// Wie weit ist es vom Start bis zur Mitte jedes Raums? -1 heißt: nicht erreichbar.
+const raumWeiten = (welt, { weit, naechster }) => welt.raeume.map((r) => {
+  const k = naechster(r, r.x + r.b / 2, r.y + r.h / 2);
+  return k < 0 ? -1 : weit[k];
+});
 
 // Auch mit Einrichtung muss man in jeden Raum, jeden Gang und zum Ausgang kommen.
 function allesErreichbar(welt) {

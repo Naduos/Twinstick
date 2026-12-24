@@ -43,7 +43,7 @@ Wer eine Arena baut, muss Folgendes beachten:
 
 ## Türräume
 
-2 bis 4 Räume pro Level: immer der Schatzraum und der letzte Raum, dazu bis zu 2 zufällige. Der erste Raum ist nie einer. Dort steht in `gegnerplaetze` niemand.
+2 bis 3 Räume pro Level: immer der Schatzraum und der letzte Raum, dazu manchmal ein zufälliger. Der erste Raum ist nie einer. Dort steht in `gegnerplaetze` niemand.
 
 - Der Spielstand steht in `z.tuerraeume` und `z.auftritte`, die Felder oben in `tueren.js` und `auftritte.js`.
 - Solange ein Raum wartet, ist genau eine Tür offen. Kommt jemand von einer anderen Seite, wechselt sie, aber nur, wenn niemand im Raum ist.

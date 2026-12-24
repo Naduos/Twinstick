@@ -6,7 +6,7 @@ import { waehle, zufall, zufallGanz } from '../kern/zufall.js';
 import { RADIUS, abstand } from './boden.js';
 
 export const HEILT = 25;
-export const PRO_LEVEL = 3;            // so viele liegen in Räumen, jede in einem anderen
+export const PRO_LEVEL = 2;            // so viele liegen in Räumen, jede in einem anderen
 export const VOM_GEGNER = 1 / 18;      // Chance pro Gegner, wenn er keine eigene heilungschance hat
 const FELD = 40, ROBOTER = 26;
 

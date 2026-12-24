@@ -17,9 +17,9 @@ test('Gleicher Startwert ergibt genau dieselbe Map', () => {
   assert.deepEqual(JSON.parse(JSON.stringify(maps[0].welt)), maps[0].welt);
 });
 
-test('18 bis 22 Räume in allen fünf Formen, halber bis zwei Bildschirme groß', () => {
+test('12 bis 15 Räume in allen fünf Formen, halber bis zwei Bildschirme groß', () => {
   jede((w, nr) => {
-    assert.ok(w.raeume.length >= 18 && w.raeume.length <= 22, nr);
+    assert.ok(w.raeume.length >= 12 && w.raeume.length <= 15, nr);
     assert.deepEqual([...new Set(w.raeume.map((r) => r.form))].sort(), ['ellipse', 'l', 'rechteck', 'rund', 'trichter'], nr);
     for (const r of w.raeume) assert.ok(r.flaeche >= BILD / 2 - 1 && r.flaeche <= BILD * 2 + 1, `${nr}: ${r.flaeche}`);
   });

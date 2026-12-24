@@ -19,7 +19,7 @@ function waehleRaeume(q, welt) {
   const immer = welt.raeume.filter((r) => r.typ === 'schatzraum' || r.id === welt.aufzuege.at(-1).raum);
   // Im ersten Raum stehen die Gegner schon, wenn der Aufzug ankommt.
   let offen = welt.raeume.filter((r) => r.id !== 0 && !immer.includes(r));
-  for (let n = zufallGanz(q, 0, 2); n > 0; n--) {
+  for (let n = zufallGanz(q, 0, 1); n > 0; n--) {
     const r = waehle(q, offen);
     immer.push(r);
     offen = offen.filter((o) => o !== r);

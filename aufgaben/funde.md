@@ -8,3 +8,4 @@
 - [x] Paket 4.3: Der erste Boss lässt zwei Erweiterungen fallen, mehr Gegner bringen etwas mehr Funde. Baut auf 4.0 auf
 - [x] Normale Gegner im Bosskampf lassen nur Heilung fallen. Baut auf 4.3 auf
 - [x] Ein Gegner darf eine eigene Chance auf Heilung haben. Baut auf 4.3 auf
+- [x] Kürzere Level: weiter etwa 20 Funde, aber zwei Drittel der Heilung. Baut auf 4.3 auf

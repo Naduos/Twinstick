@@ -7,7 +7,7 @@ import { waehle, zufallGanz } from '../kern/zufall.js';
 import { abstand } from './boden.js';
 import { erreichbar, raeumeOhneStart } from './heilung.js';
 
-export const WERKZEUGKISTEN = 2;       // pro Level, jede in einem anderen Raum
+export const WERKZEUGKISTEN = 1;       // pro Level, jede in einem anderen Raum
 const B = 60, H = 42, ABSEITS = 110;   // ABSEITS: Abstand zu Heilung und wartenden Gegnern
 
 export const werkzeugkiste = (z, x, y) => ({
