@@ -8,7 +8,6 @@ import { lebende, neuerGegner } from './schaden.js';
 import { system } from './systeme.js';
 import { leererRaum, setzeWelt } from './welt.js';
 import { figur, maleFigur } from './pixel/bilder.js';
-import { maleText } from './pixel/schrift.js';
 
 const ART = 'platzhalterboss', LEBEN = 600;
 
@@ -45,7 +44,6 @@ system({
           { form: 'kreis', r: 7, farbe: 'rot', ton: 2 },
           { form: 'kreis', r: 3, farbe: 'rot', ton: 5, flach: true },
         ]), x, y, 3);
-        maleText(ctx, `Platzhalter: ${Math.ceil(g.leben)}`, x, y - 90, 'rot');
       }
     },
   }],

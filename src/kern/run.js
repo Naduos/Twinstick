@@ -53,7 +53,7 @@ export function geheWeiter(z) {
 
 export const gewonnen = (z) => z.run.siegAm !== null && z.schritt >= z.run.siegAm + SIEG_NACH;
 
-// z.boss = null oder { sorte, ids }: ids sind alle Teile des Bosses, die noch leben.
+// z.boss = null oder { sorte, ids, weg }: ids sind alle Teile des Bosses, die noch leben, weg die vollen Leben der besiegten.
 system({
   name: 'run',
   reihenfolge: 0,
@@ -71,6 +71,7 @@ system({
       if (s) s.bilanz.besiegt++;
       if (!z.boss?.ids.includes(ziel.id)) return;
       z.boss.ids = z.boss.ids.filter((id) => id !== ziel.id);
+      z.boss.weg += ziel.maxLeben;
       if (z.boss.ids.length) return;
       const { letzte } = station(z);
       if (letzte) z.run.siegAm = z.schritt;
