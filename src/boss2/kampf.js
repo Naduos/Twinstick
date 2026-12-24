@@ -16,9 +16,10 @@ import { lebende, neueId, neuerGegner, verletze } from '../kern/schaden.js';
 import { BOSSRADIUS, HOEHE, MITTE, WAND, arena, platteBei } from './halle.js';
 import { MUSTER, trifftPlatte, zustandVon } from './muster.js';
 import { rufeStoerbot } from './stoerbot.js';
+import { gibTestausruestung } from './testausruestung.js';
 
 export const ART = 'zentrale';
-export const LEBEN = 9000, LEBEN_ZU_ZWEIT = 1.6;
+export const LEBEN = 18000, LEBEN_ZU_ZWEIT = 1.6;
 export const PHASE_2 = 0.5;                  // unter diesem Anteil der Leben
 export const STOERBOT_BEI = [0.5, 0.2];
 export const SCHADEN = { platte: 25, geschoss: 15 };
@@ -27,9 +28,9 @@ const ANFANG = 90;                           // Schritte vom Schließen der Tür
 const TUER = 'sendehalle';
 
 export const PHASEN = [
-  { schuesse: ['salve', 'kreis', 'salve', 'spirale'], schusspause: 70, muster: ['schachbrett', 'ringe'], bodenpause: 170,
+  { schuesse: ['salve', 'kreis', 'salve', 'spirale'], schusspause: 90, muster: ['schachbrett', 'ringe'], bodenpause: 190,
     salven: 3, kreise: 3, proKreis: 16, arme: 3 },
-  { schuesse: ['salve', 'spirale', 'kreis'], schusspause: 40, muster: ['tortenstuecke', 'schachbrett', 'streifen', 'ringe'], bodenpause: 90,
+  { schuesse: ['salve', 'spirale', 'kreis'], schusspause: 60, muster: ['tortenstuecke', 'schachbrett', 'streifen', 'ringe'], bodenpause: 110,
     salven: 4, kreise: 4, proKreis: 20, arme: 4 },
 ];
 const phaseVon = (b) => PHASEN[b.phase - 1];
@@ -132,6 +133,7 @@ export function beginneKampf(z, b, g) {
   g.schonBis = 0;
   if (z.spieler.length > 1) g.leben = g.maxLeben = LEBEN * LEBEN_ZU_ZWEIT;
   schliesseTuer(z);
+  if (globalThis.location?.hash === '#boss2') gibTestausruestung(z);
 }
 
 export function rechneKampf(z) {
