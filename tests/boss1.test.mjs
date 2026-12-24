@@ -19,7 +19,7 @@ import { inWand } from '../src/kern/kollision.js';
 import { bossStation } from '../src/kern/run.js';
 import { verletze } from '../src/kern/schaden.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
-import { system } from '../src/kern/systeme.js';
+import { melde, system } from '../src/kern/systeme.js';
 import { setzeWelt } from '../src/kern/welt.js';
 
 const gehoert = [], treffer = [];
@@ -266,4 +266,29 @@ test('Ein schwaches Beben unterbricht kein starkes', () => {
   bebe(z, 5, 100);
   assert.equal(bebenJetzt(z, z.schritt + 15), 6);
   assert.equal(bebenJetzt(z, z.schritt + 40), 0);
+});
+
+// Wie der Kern, wenn einer nach einem Online-Abbruch allein weiterspielt
+function gehtWeg(z, platz) {
+  const spieler = z.spieler.find((s) => s.platz === platz);
+  z.spieler = z.spieler.filter((s) => s !== spieler);
+  z.abwesend = { spieler };
+  melde(z, 'spielerWeg', { spieler });
+  return spieler;
+}
+
+test('Online-Abbruch: Wer allein weiterspielt, kämpft sofort wie allein', () => {
+  const z = imKampf();
+  bringeAuf(z, 0.8);
+  gehtWeg(z, 1);
+  assert.equal(boss(z).maxLeben, LEBEN);
+  assert.ok(Math.abs(boss(z).leben - LEBEN * 0.8) < 1);
+  zaeheDrohnen(z);
+  bis(z, () => drohnen(z).length === DROHNEN.allein);
+  laufe(z, 600);
+  assert.equal(drohnen(z).length, DROHNEN.allein);
+
+  const vorher = ankunft();
+  gehtWeg(vorher, 1);
+  assert.equal(boss(vorher).maxLeben, LEBEN);
 });
