@@ -6,6 +6,7 @@ import { baueGang, gangAnschluesse, kurvenWaende, raumAnschluesse, sucheWeg, zuf
 import { setzeAufzug } from './aufzug.js';
 import { messeWege } from './wege.js';
 import { verteileGegner } from './gegnerplaetze.js';
+import { planeTuerraeume } from './tuerraeume.js';
 import { richteEin } from './einrichten.js';
 import { gefaengnisraum } from './raumtypen/gefaengnis.js';
 
@@ -49,6 +50,8 @@ function versuche(q, gefaengnis) {
   for (const r of welt.raeume) r.hauptweg = weg.some((p) => p.x > r.x && p.y > r.y && p.x < r.x + r.b && p.y < r.y + r.h);
   if (welt.raeume.filter((r) => r.hauptweg).length < 7 || !abwechslung(welt)) return null;
   if (!richteEin(q, welt, gefaengnis) || !allesErreichbar(welt)) return null;
+  welt.tuerraeume = planeTuerraeume(q, welt);
+  if (!welt.tuerraeume) return null;
   welt.gegnerplaetze = verteileGegner(q, welt);
   return welt;
 }

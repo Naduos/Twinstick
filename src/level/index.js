@@ -5,6 +5,10 @@ import { maleAusgang, maleDunkel, maleNummer } from './abfahrtbild.js';
 import { neueBasis } from './basis.js';
 import { maleAufzuege } from './bild.js';
 import { maleBaender, schiebeAufBaendern } from './foerderband.js';
+import { rechneAuftritte } from './auftritte.js';
+import { maleAuftritteOben, maleAuftritteUnten, maleLuken } from './auftrittbild.js';
+import { pruefeTueren } from './tueren.js';
+import { maleTueren } from './tuerbild.js';
 import { EINRICHTUNG } from './bilder/index.js';
 import { DINGE } from './dinge.js';
 import { einrichtungsbild } from '../kern/einrichtungsbild.js';
@@ -15,15 +19,20 @@ system({
   name: 'level',
   start(z) {
     z.level = { nummer: 0, seit: 0, abfahrt: null };
+    z.tuerraeume = []; z.auftritte = [];
     if (globalThis.location?.hash === '#gegner') return;    // der Gegnertest braucht den leeren Raum
     setzeWelt(z, neueBasis(z.zufall, { gefaengnis: true }));
   },
   bei: { neueWelt: beginneNaechstes },
-  schritt(z) { schiebeAufBaendern(z); pruefeAbfahrt(z); },
+  schritt(z) { schiebeAufBaendern(z); pruefeTueren(z); rechneAuftritte(z); pruefeAbfahrt(z); },
   zeichnen: [
     { ebene: 5, male: maleAufzuege },
     { ebene: 6, male: maleBaender },
+    { ebene: 7, male: maleLuken },
     { ebene: 12, male: maleAusgang },
+    { ebene: 14, male: maleTueren },
+    { ebene: 21, male: maleAuftritteUnten },           // am Boden, unter den Gegnern
+    { ebene: 41, male: maleAuftritteOben },
     { ebene: 85, fest: true, male: maleDunkel },
     { ebene: 90, fest: true, male: maleNummer },
   ],

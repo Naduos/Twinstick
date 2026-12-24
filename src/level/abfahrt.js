@@ -2,6 +2,7 @@
 // das Bild wird dunkel und eine neue Map beginnt. Gegner und Geschosse laufen solange weiter.
 import { lebende } from '../kern/schaden.js';
 import { setzeWelt } from '../kern/welt.js';
+import { nochZu, stelleTuerenAuf } from './tueren.js';
 import { neueBasis } from './basis.js';
 
 // Schritte seit der Abfahrt, 60 pro Sekunde. Zusammen mit HELL etwa 2 Sekunden.
@@ -15,8 +16,10 @@ const innerhalb = (r, o, rand = 0) => o.x >= r.x + rand && o.x <= r.x + r.b - ra
 // Ganz in der Kabine, sonst würde die Tür den Roboter einklemmen.
 export const imAufzug = (a, s) => innerhalb(a, s, s.radius);
 
-// Auch wer schon in der Tür oder im Aufzug steht, zählt zum letzten Raum.
+// Vor dem Kampf im letzten Raum ist er auch nicht leer. Wer schon
+// in der Tür oder im Aufzug steht, zählt dazu.
 export function raumLeer(z, a) {
+  if (nochZu(z, a.raum)) return false;
   const raum = z.welt.raeume.find((r) => r.id === a.raum);
   return !lebende(z.gegner).some((g) => [raum, a.tuer, a].some((r) => innerhalb(r, g)));
 }
@@ -37,6 +40,7 @@ export function pruefeAbfahrt(z) {
 }
 
 export function beginneNaechstes(z) {
+  stelleTuerenAuf(z);
   z.level.nummer++;
   z.level.seit = z.schritt;
   z.level.abfahrt = null;

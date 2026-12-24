@@ -12,11 +12,12 @@ const zwei = [LEER, LEER];
 const stelle = (o, x, y) => { o.x = o.altX = x; o.y = o.altY = y; };
 const mitte = (r) => [r.x + r.b / 2, r.y + r.h / 2];
 
-// Beide Spieler stehen im Aufzug, es gibt keine Gegner.
+// Beide Spieler stehen im Aufzug, es gibt keine Gegner, und der Kampf im letzten Raum ist vorbei.
 function spiel(eingaben = zwei) {
   const z = neuesSpiel(1);
   spielSchritt(z, eingaben);
   const a = ausgangsaufzug(z), [x, y] = mitte(a);
+  for (const t of z.tuerraeume) t.zustand = 'frei';
   z.spieler.forEach((s, i) => stelle(s, x + (i ? 40 : -40), y));
   return { z, a, x, y };
 }
