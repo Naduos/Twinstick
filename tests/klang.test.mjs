@@ -6,6 +6,7 @@ import '../src/gegner/index.js';
 import '../src/level/index.js';
 import '../src/anzeige/index.js';
 import '../src/funde/index.js';
+import '../src/ablauf/index.js';
 import { system } from '../src/kern/systeme.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
 import { neuerGegenstand } from '../src/kern/gegenstaende.js';
