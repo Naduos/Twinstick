@@ -128,8 +128,8 @@ unterschiedlich groß sein.
   leichte Dinge halten 2 Schüsse aus, mittlere 5 und schwere 10. Manche Waffen, zum
   Beispiel Raketenwerfer, zählen als mehrere Schüsse. Nur Schüsse der Spieler und
   Explosionen beschädigen Einrichtung. Hohe Dinge halten Schüsse auf, über niedrige
-  fliegen sie hinweg. Man sieht Treffer am Aufblitzen und Schäden an Rissen. Trümmer
-  bleiben bis zum nächsten Level liegen, man kann darüberfahren.
+  fliegen sie hinweg. Dasselbe gilt für den Schlag des Schlägers. Man sieht Treffer am
+  Aufblitzen und Schäden an Rissen. Trümmer bleiben bis zum nächsten Level liegen, man kann darüberfahren.
 - **Explosive Einrichtung:** Sie blinkt kurz und explodiert dann, auch wenn der
   Mitspieler sie zerschossen hat. Der Schaden ist im ganzen Kreis gleich und trifft auch
   die Spieler, ein Explosivfass macht 30. Nur Wände schützen davor. Jede Explosion
