@@ -17,6 +17,7 @@ import { leseEigene, leseEingaben, setzeAufPlatz1 } from './eingabe/plaetze.js';
 import { LEER } from './eingabe/format.js';
 import { vibriereBeiTreffer } from './eingabe/vibration.js';
 import { onlineStand, rechneOnline, setzeSpiel } from './netz/sitzung.js';
+import { rechneStehend } from './netz/abbruch.js';
 import { starteTesthaelfte, starteTestseite } from './netz/testverbindung.js';
 
 export function starteSpiel() {
@@ -71,7 +72,9 @@ export function starteSpiel() {
   function bild(jetzt) {
     const sekunden = Math.max(0, (jetzt - zuletzt) / 1000), vorher = z.phase, online = onlineStand();
     zuletzt = jetzt;
-    const t = online ? rechneOnline(sekunden, () => leseEigene(online.platz, aufBildschirm)) : rechneHier(sekunden);
+    const eigene = () => leseEigene(online.platz, aufBildschirm);
+    const t = online ? rechneOnline(sekunden, eigene) : rechneHier(sekunden);
+    if (online) rechneStehend(sekunden, () => eigene().eingabe);
     if (vorher === 'laeuft' && (z.phase === 'verloren' || z.phase === 'gewonnen')) werteAus(z, !location.hash);     // Testräume zählen nicht
     vibriereBeiTreffer();
     passeAn(canvas);

@@ -3,18 +3,18 @@
 // Nachrichten, bis die Leitung steht:
 //   Gastgeber -> { art: 'raum', voll, fassung, lage }   sobald jemand auftaucht
 //   Gast      -> { art: 'bitte', fassung, nr }          ich möchte mitspielen, mein Kanal mit dieser Nummer ist schon da
-//   Gastgeber -> { art: 'los' }                         du bist drin, mein Kanal ist auch da
+//   Gastgeber -> { art: 'los', lage }                   du bist drin, mein Kanal ist auch da
 //   Gastgeber -> { art: 'voll' }                        ein anderer war schneller
 //
 // Was ein Raum gerade tut, steht in r.art:
 //   'offen'   ich bin Gastgeber. Am Anfang ist das immer Spieler 1
 //   'sucht'   ich bin Gast
 //   'bleibt'  mitten im Run ist die Leitung weg. Beide halten den Raum mit demselben Code offen, dafür sagt lage() vom
-//             Kern { platz, allein }: welcher Spieler hier sitzt und ob er schon allein weiterspielt. Wer wessen Gast wird,
-//             entscheidet wirdGast. Ein neues Fenster kommt einfach mit 'sucht' dazu. Danach sind beide wieder 'offen' und 'sucht'
+//             Kern, was hier los ist. Wer wessen Gast wird, entscheidet wirdGast, beides steht in src/kern/netz/lage.js. Ein neues Fenster kommt einfach mit 'sucht' dazu. Danach sind beide wieder 'offen' und 'sucht'
 import { neuerCode } from './code.js';
 import { vergleiche } from './fassung.js';
 import { neueLeitung } from './leitung.js';
+import { platzBei, wirdGast } from '../kern/netz/lage.js';
 
 const APP = 'twinstick-koop';
 const VERMITTLER = 8;                // so viele werden gleichzeitig benutzt, falls einige ausfallen
@@ -66,7 +66,7 @@ export function neuerVerbinder({ tritt, sockets, fassung, suchzeit = 30000, ruhe
     imAbschied.get(code)?.();
     const r = {
       code, melde, art, zu: false, zimmer: null, lage: null, partner: null, leitung: null, steht: false,
-      platz: 1, gescheitert: false, belegt: false, frist: 0, warten: 0, gruesse: 0, versuch: 0,
+      gescheitert: false, belegt: false, frist: 0, warten: 0, gruesse: 0, versuch: 0,
     };
     raum = r;
     if (globalThis.navigator?.onLine === false) { scheitere(r, 'keinNetz'); return r; }
@@ -98,13 +98,6 @@ export function neuerVerbinder({ tritt, sockets, fassung, suchzeit = 30000, ruhe
   }
 
   const begruesseAlle = (r) => { for (const wer of Object.keys(r.zimmer.getPeers())) begruesse(r, wer); };
-
-  // Zwei halten denselben Raum offen: Wer noch wartet, kommt zu dem, der schon allein spielt, sonst Spieler 2 zu Spieler 1.
-  // Spielen beide allein, behält jeder seinen Run.
-  function wirdGast(meine, andere) {
-    if (!andere || meine.allein || meine.platz === andere.platz) return false;
-    return andere.allein || meine.platz === 1;
-  }
 
   // zuEnde(gegangen, stand) kommt, wenn die Leitung weg ist, stand sagt, ob sie schon stand.
   // Hat der Kern dabei bleibe(...) gerufen, bleibt der Raum einfach offen.
@@ -154,8 +147,7 @@ export function neuerVerbinder({ tritt, sockets, fassung, suchzeit = 30000, ruhe
         if (!zurueck) scheitere(r, grund);
         return;
       }
-      const nr = neueNummer(), platz = daten.lage ? 1 - daten.lage.platz : 1;
-      r.platz = platz;
+      const nr = neueNummer();
       verbinde(r, wer, nr, () => r.sende({ art: 'bitte', fassung, nr }, wer), (gegangen, stand) => {
         if (stand) scheitere(r, gegangen ? 'raumZu' : 'abgebrochen');
       });
@@ -170,7 +162,7 @@ export function neuerVerbinder({ tritt, sockets, fassung, suchzeit = 30000, ruhe
       r.leitung?.abgerissen();                  // Er hat schon gemerkt, dass die alte Leitung weg ist, ich noch nicht
       if (r.zu) return;
       verbinde(r, wer, daten.nr, () => {
-        r.sende({ art: 'los' }, wer);
+        r.sende({ art: 'los', lage: r.lage?.() ?? null }, wer);
         steht(r, 'offen', { gast: false });
       }, () => r.melde.code(r.code));           // wieder Platz
     },
@@ -181,7 +173,7 @@ export function neuerVerbinder({ tritt, sockets, fassung, suchzeit = 30000, ruhe
     },
     los(r, daten, wer) {
       if (wer !== r.partner || r.steht || r.art === 'offen') return;
-      steht(r, 'sucht', { gast: true, platz: r.platz });
+      steht(r, 'sucht', { gast: true, platz: platzBei(daten.lage) });
     },
   };
 

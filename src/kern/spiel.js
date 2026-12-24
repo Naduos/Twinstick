@@ -11,6 +11,8 @@ import { halteZusammen, richteKamera } from './kamera.js';
 import { leereSlots } from './gegenstaende.js';
 import { rechneBlitze, rechneBrennen, rechneFrost, rechneSchilde } from './wirkungen.js';
 import { ENDE_AB, alleTot, beginneRun, einZeiger, keineTasten, neuGedrueckt, pausiere } from './lauf.js';
+import { holeZurueck } from './abwesend.js';
+import { LEER } from './eingabe/format.js';
 import { gewonnen, leereBilanz, neuerRunstand } from './run.js';
 import './platzhalterboss.js';
 
@@ -26,6 +28,8 @@ export function neuesSpiel(startwert, phase = 'offen') {
     pause: null,
     beitritt: false,
     online: null,
+    abwesend: null,
+    countdown: 0,
     wunsch: null,
     run: neuerRunstand(),
     boss: null,
@@ -86,9 +90,14 @@ function neuAnfangen(z, phase) {
 }
 
 function neuerRun(z, eingaben) {
+  const { abwesend } = z;
+  if (abwesend) { eingaben = [...eingaben]; eingaben[abwesend.platz] = abwesend.da ? LEER : null; }      // wer zuschaut, ist jetzt dabei
   neuAnfangen(z, 'laeuft');
   nimmAuf(z, eingaben);
 }
+
+// Bricht den Run ab und geht ins Startmenü, zum Beispiel wenn das Spiel wegen eines Abbruchs steht
+export const zumStart = (z) => neuAnfangen(z, 'start');
 
 export const mitMenue = () => alleSysteme().some((s) => s.menue);
 
@@ -121,6 +130,11 @@ export function spielSchritt(z, eingaben) {
     else if (neu.a) neuerRun(z, eingaben);
     return;
   }
+  if (z.countdown > 0) {
+    merkePositionen(z);
+    z.countdown--;
+    return;
+  }
   if (pausiere(z)) return;
   if (z.pause) {
     merkePositionen(z);
@@ -129,6 +143,7 @@ export function spielSchritt(z, eingaben) {
     return;
   }
   z.schritt++;
+  if (z.naechsteWelt && holeZurueck(z)) eingaben = eingaben.map((e) => e ?? LEER);
   wechsleWelt(z);
   merkePositionen(z);
   if (z.phase === 'offen') nimmAuf(z, eingaben);
