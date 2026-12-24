@@ -2,7 +2,7 @@
 import { verletze } from '../kern/schaden.js';
 import { gegnerArt } from './arten.js';
 import { jage, wechsle } from './verhalten.js';
-import { abstand, linieFrei, richtung } from './wegsuche.js';
+import { abstand, richtung, schussFrei } from './wegsuche.js';
 import { maleKoerper, maleSchlagflaeche } from './nahbild.js';
 import { schlaeger } from './bilder/schlaeger.js';
 
@@ -17,7 +17,7 @@ function schlage(z, g, spieler) {
     if (abstand(g, s) > g.radius + s.radius + ARMLAENGE) continue;
     const r = richtung(g, s);
     if (r.x * g.blick.x + r.y * g.blick.y < 0.35) continue;      // nur nach vorn, etwa 140 Grad breit
-    if (linieFrei(z, g, s, 4)) verletze(z, s, g.schaden, g.id);
+    if (schussFrei(z, g, s, 4)) verletze(z, s, g.schaden, g.id);
   }
 }
 
