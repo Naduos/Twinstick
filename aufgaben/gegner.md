@@ -9,4 +9,4 @@
 - [x] Paket 4.3: Gegner bekommen im Lauf des Runs mehr Leben und etwas mehr Schaden, zu zweit 30 % mehr Leben, ab Level 4 violett. Baut auf 4.0 auf
 - [x] Explodierer haben ein pulsierendes rotes Licht. Baut auf 2.4 und 4.3 auf
 - [x] Frost macht Gegner langsamer. Baut auf 2.2 und der Vorbereitung in `kern` auf
-- [ ] Paket 5.3, Teil gegner: Spielt nach einem Online-Abbruch einer allein weiter, sind die Gegner sofort so stark wie allein. Baut auf 5.3 (kern) auf (in Arbeit)
+- [x] Paket 5.3, Teil gegner: Spielt nach einem Online-Abbruch einer allein weiter, sind die Gegner sofort so stark wie allein. Baut auf 5.3 (kern) auf

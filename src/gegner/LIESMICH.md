@@ -15,6 +15,7 @@ Gegner stehen still, bis sie auf dem Bildschirm sind. Danach jagen sie den näch
 
 - Bis Level 6 steigen Leben gleichmäßig auf das Doppelte und Schaden auf 120 %.
 - Zu zweit haben alle 30 % mehr Leben, auch wenn ein Spieler tot ist.
+- Spielt einer nach einem Online-Abbruch allein weiter, verlieren alle Gegner diese 30 % sofort.
 - `g.panzer` ist die Farbreihe des Panzers: im ersten Abschnitt `gegner` (Rostrot), ab Level 4 `violett`. Neue Bilder nehmen sie über `panzerfarbe(...)` aus `bilder/panzer.js` und schreiben sie in den Namen des Bildes.
 
 ## Frost
