@@ -84,7 +84,8 @@ bleiben die Chancen gleich.
 | Truhen | 1 | 70 % | 26 % | 4 % | 0 % |
 | Truhen | 6 | 20 % | 40 % | 28 % | 12 % |
 
-**Bosse:** Ein besiegter Boss lässt zwei Funde fallen, beide mindestens selten.
+**Bosse:** Ein besiegter Boss lässt zwei Funde fallen, beide mindestens selten. Tauchen in einem
+Bosskampf normale Gegner auf, lassen sie nur Heilung fallen, keine anderen Funde. Das gilt für alle Bosse.
 
 Lässt man eine Waffe oder ein Tool fallen, bleiben die eingebauten Erweiterungen
 darin. Fallen lassen kann man nur im Umbau-Menü, also wenn man gerade etwas aufhebt.
@@ -472,7 +473,7 @@ zum Sieg.
 | 2 | 4.3 | `gegner`, `funde` | Gegner bekommen im Lauf des Runs mehr Leben und minimal mehr Schaden. Funde von Bossen. Die neuen Fundchancen sind schon fertig (vorgezogen) | 4.0 |
 | 3 | 4.4 | `ablauf` | Nach dem Boss volle Leben für beide und die Wahl aus drei Verbesserungskarten, dazu die Karten selbst | 4.0, 4.1 |
 | 3 | 4.5 | `boss1` | Erster Boss mit Arena, Grafik und Geräuschen | 4.0, 4.1 |
-| 3 | 4.6 | `boss2` | Zweiter Boss mit Arena, Grafik und Geräuschen. Lebensbalken und Leben zu zweit wie bei allen Bossen, siehe "Leben der Bosse" | 4.0, 4.1 |
+| 3 | 4.6 | `boss2` | Zweiter Boss mit Arena, Grafik und Geräuschen. Lebensbalken und Leben zu zweit wie bei allen Bossen, siehe "Leben der Bosse" und "Bosse" | 4.0, 4.1 |
 
 Pakete im selben Schritt hängen nicht voneinander ab und liegen in verschiedenen
 Bereichen, können also gleichzeitig gebaut werden.
