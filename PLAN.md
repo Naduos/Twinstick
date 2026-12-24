@@ -9,6 +9,7 @@
 - Man kann auch allein spielen
 - Grafik: 2D von oben
 - Die Roboter bewegen sich direkt und flink
+- Bewegen und Schießen gehen stufenlos in 360 Grad
 - Phasen und Bereiche wie unten
 - Zwei Claudes arbeiten gleichzeitig, aber immer an unterschiedlichen Bereichen
 - Jeder darf an jedem Bereich arbeiten, nur nacheinander statt gleichzeitig
