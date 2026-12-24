@@ -12,10 +12,14 @@ import { neuerGegner, verletze } from '../src/kern/schaden.js';
 import { imWeg } from '../src/kern/kollision.js';
 import { schiesse } from '../src/kern/geschosse.js';
 import { beschreibung } from '../src/kern/gegenstaende.js';
-import { LEGENDAER_AB, LETZTES_LEVEL, SELTEN, anteile, neueBeute } from '../src/funde/beute.js';
+import { STATIONEN, stationVon } from '../src/kern/run.js';
+import { melde } from '../src/kern/systeme.js';
+import { BOSS_FUNDE, LEGENDAER_AB, LETZTES_LEVEL, NORMAL_VIELE, SELTEN, anteile, neueBeute, wenigerBeiVielen } from '../src/funde/beute.js';
 import { kannOeffnen, truheVor, verriegelt } from '../src/funde/truhen.js';
 import { WERKZEUGKISTEN } from '../src/funde/werkzeugkiste.js';
 
+// Nummer der Station, in der dieses Level dran ist
+const stationVonLevel = (level) => Array.from({ length: STATIONEN }, (_, i) => i + 1).find((n) => stationVon(n).art === 'level' && stationVon(n).levelImRun === level) ?? STATIONEN;
 const NIMM = { ...LEER, aufheben: true };
 const imRaum = (r, p) => p.x >= r.x && p.x <= r.x + r.b && p.y >= r.y && p.y <= r.y + r.h;
 
@@ -94,7 +98,7 @@ test('Seltenheit: Anteile stimmen im ersten und letzten Level, dazwischen wird S
   for (const quelle of ['gegner', 'truhe']) {
     for (const [stand, nummer] of [['anfang', 1], ['ende', LETZTES_LEVEL], ['ende', LETZTES_LEVEL + 3]]) {
       const z = neuesSpiel(1), zahl = {}, N = 6000;
-      z.level.nummer = nummer;
+      z.run.nummer = stationVonLevel(nummer);
       let tools = 0;
       for (let i = 0; i < N; i++) {
         const g = neueBeute(z, quelle);
@@ -147,4 +151,52 @@ test('Zwei Schüsse öffnen eine Werkzeugkiste, normale Kisten sind leer', () =>
     assert.ok(!z.einrichtung.some((d) => d.id === k.id), art);
     assert.deepEqual([z.heilungen.length, z.funde.length], [heilt, 0], art);
   }
+});
+
+test('Mehr Gegner bringen etwas mehr Funde: bei doppelt so vielen 20 statt 15', () => {
+  const funde = (mal) => 15 * mal * wenigerBeiVielen(NORMAL_VIELE * mal);
+  assert.ok(Math.abs(funde(1) - 15) < 1e-9 && Math.abs(funde(1.5) - 17.5) < 1e-9 && Math.abs(funde(2) - 20) < 1e-9);
+  assert.equal(wenigerBeiVielen(0), 1);
+  // auch im Spiel: Die Gegner in Türräumen zählen mit
+  const zaehle = (mal) => {
+    const z = neuesSpiel(1), N = 4000;
+    z.welt.gegnerplaetze = Array(NORMAL_VIELE / 2 * mal).fill({});
+    z.welt.tuerraeume = [{ wellen: [Array(NORMAL_VIELE / 2 * mal).fill({})] }];
+    let zahl = 0;
+    for (let i = 0; i < N; i++) {
+      z.funde = [];
+      verletze(z, neuerGegner(z, { art: 'x', staerke: 'zaeh', x: 0, y: 0, radius: 20, leben: 1 }), 1);
+      zahl += z.funde.length;
+    }
+    return zahl / N;
+  };
+  assert.ok(Math.abs(zaehle(1) - 0.262) < 0.025);
+  assert.ok(Math.abs(zaehle(2) - 0.262 * 2 / 3) < 0.025);
+});
+
+test('Der erste Boss lässt zwei Erweiterungen fallen, 70 % selten und 30 % meisterlich, der letzte nichts', () => {
+  const z = neuesSpiel(2), zahl = {}, N = 3000;
+  for (let i = 0; i < N; i++) {
+    z.funde = [];
+    melde(z, 'bossBesiegt', { sorte: 'x', x: 300, y: 300, von: null, letzter: false });
+    assert.equal(z.funde.length, BOSS_FUNDE);
+    for (const { gegenstand } of z.funde) {
+      assert.equal(beschreibung(gegenstand).art, 'erweiterung');
+      zahl[gegenstand.seltenheit] = (zahl[gegenstand.seltenheit] ?? 0) + 1;
+    }
+  }
+  assert.deepEqual(Object.keys(zahl).sort(), ['meisterlich', 'selten']);
+  assert.ok(Math.abs(zahl.selten / (2 * N) - 0.7) < 0.03);
+  z.funde = [];
+  melde(z, 'bossBesiegt', { sorte: 'x', x: 300, y: 300, von: null, letzter: true });
+  assert.equal(z.funde.length, 0);
+});
+
+test('Normale Gegner im Bosskampf lassen nur Heilung fallen', () => {
+  const z = neuesSpiel(3);
+  z.welt.boss = 'x';
+  z.heilungen = []; z.funde = [];
+  for (let i = 0; i < 500; i++) verletze(z, neuerGegner(z, { art: 'x', staerke: 'zaeh', x: 300, y: 300, radius: 20, leben: 1 }), 1);
+  assert.equal(z.funde.length, 0);
+  assert.ok(z.heilungen.length > 0);
 });

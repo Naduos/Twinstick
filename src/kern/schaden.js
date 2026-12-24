@@ -32,7 +32,7 @@ export function entferneSchild(z, ziel) {
 // Zieht Leben ab. Gibt true zurück, wenn der Treffer gezählt hat.
 // von: id des Angreifers (oder null)
 // Ein Schild fängt den Schaden vorher ab. Ist der letzte Boss besiegt, nimmt kein Spieler mehr Schaden.
-// Meldet 'getroffen' und beim letzten Treffer zusätzlich 'gestorben'.
+// Meldet 'getroffen' (weg: so viele Leben hat das Ziel wirklich verloren) und beim letzten Treffer zusätzlich 'gestorben'.
 export function verletze(z, ziel, menge, von = null) {
   if (ziel.tot || menge <= 0 || z.schritt < (ziel.schonBis ?? 0)) return false;
   if (ziel.team === 'spieler') {
@@ -43,8 +43,9 @@ export function verletze(z, ziel, menge, von = null) {
   }
   menge = fangeAb(z, ziel, menge, von);
   if (menge <= 0) return true;
-  ziel.leben = Math.max(0, ziel.leben - menge);
-  melde(z, 'getroffen', { ziel, menge, von });
+  const weg = Math.min(ziel.leben, menge);
+  ziel.leben -= weg;
+  melde(z, 'getroffen', { ziel, menge, weg, von });
   if (ziel.leben === 0) {
     ziel.tot = true;
     melde(z, 'gestorben', { ziel, von });

@@ -1,6 +1,6 @@
 // Verteilt Geräte auf die beiden Spielerplätze. A oder Leertaste = mitspielen.
 import { PLAETZE } from '../werte.js';
-import { LEER } from './format.js';
+import { LEER, zusammen } from './format.js';
 import { alleController, leseController, mitspielenGedrueckt } from './controller.js';
 import { eingabetaste, leertaste, leseTastatur, pausentaste } from './tastatur.js';
 
@@ -16,9 +16,30 @@ function nimmPlatz(geraet, pads, offen) {
   if (i >= 0) plaetze[i] = geraet;
 }
 
+// Im Startmenü sitzt noch niemand auf einem Platz. Alle Geräte zusammen bedienen es als eingaben[0].
+const drueckt = new Set();
+let zuletzt = null;                              // das Gerät, das als Letztes etwas gewählt hat
+
+function leseAlle(pads) {
+  plaetze.fill(null);
+  const alle = [['tastatur', leseTastatur(null)], ...pads.map((p) => [p.index, leseController(p)])];
+  for (const [geraet, e] of alle) {
+    const an = e.waehlen || e.klick;
+    if (an && !drueckt.has(geraet)) zuletzt = geraet;
+    if (an) drueckt.add(geraet); else drueckt.delete(geraet);
+  }
+  return [alle.map(([, e]) => e).reduce(zusammen), null];
+}
+
+// Gilt ab dem nächsten Lesen: Wer im Startmenü "Spielen" gewählt hat, bekommt Platz 1.
+export function setzeAufPlatz1() { plaetze.fill(null); plaetze[0] = zuletzt ?? 'tastatur'; }
+
 // offen: false mitten im Run, dann kann niemand neu einsteigen
-export function leseEingaben(roboterAufBildschirm, offen = true) {
+// menue: true, solange ein Menü offen ist, das alle Geräte bedienen
+// alle: true im Startmenü, bevor jemand mitspielt
+export function leseEingaben(roboterAufBildschirm, { offen = true, menue = false, alle = false } = {}) {
   const pads = alleController();
+  if (alle) return leseAlle(pads);
   for (const p of pads) if (mitspielenGedrueckt(p)) nimmPlatz(p.index, pads, offen);
   if (leertaste()) nimmPlatz('tastatur', pads, offen);
   const eingaben = plaetze.map((g, i) => {
@@ -31,7 +52,7 @@ export function leseEingaben(roboterAufBildschirm, offen = true) {
   const erster = eingaben.findIndex((e) => e);
   if (erster >= 0 && !plaetze.includes('tastatur')) {
     const e = eingaben[erster];
-    eingaben[erster] = { ...e, a: e.a || leertaste(), start: e.start || eingabetaste(), pause: e.pause || pausentaste() };
+    eingaben[erster] = { ...(menue ? zusammen(e, leseTastatur(null)) : e), a: e.a || leertaste(), start: e.start || eingabetaste(), pause: e.pause || pausentaste() };
   }
   return eingaben;
 }

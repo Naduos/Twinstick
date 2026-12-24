@@ -18,6 +18,11 @@ export const SIEG_NACH = 180;         // Schritte vom Tod des letzten Bosses bis
 
 export const neuerRunstand = () => ({ nummer: 0, besiegt: 0, siegAm: null, gilt: true });
 
+// Was ein Spieler im Run geschafft hat, steht in spieler.bilanz: besiegte Gegner, gemachter und
+// genommener Schaden in Leben und wie oft er gestorben ist.
+export const leereBilanz = () => ({ besiegt: 0, gemacht: 0, genommen: 0, tode: 0 });
+const werWar = (z, id) => z.spieler.find((s) => s.id === id);
+
 // Beschreibt eine Station:
 //   abschnitt     ab 1
 //   art           'level' oder 'boss'
@@ -53,9 +58,17 @@ system({
   name: 'run',
   reihenfolge: 0,
   bei: {
+    getroffen(z, { ziel, weg, von }) {
+      if (ziel.team === 'spieler') { ziel.bilanz.genommen += weg; return; }
+      const s = werWar(z, von);
+      if (s) s.bilanz.gemacht += weg;
+    },
     gestorben(z, { ziel, von }) {
+      if (ziel.team === 'spieler') ziel.bilanz.tode++;
       if (ziel.team !== 'gegner') return;
       z.run.besiegt++;
+      const s = werWar(z, von);
+      if (s) s.bilanz.besiegt++;
       if (!z.boss?.ids.includes(ziel.id)) return;
       z.boss.ids = z.boss.ids.filter((id) => id !== ziel.id);
       if (z.boss.ids.length) return;

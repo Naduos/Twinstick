@@ -1,5 +1,5 @@
 // Explosionen der Explodierer: Schaden im ganzen Kreis gleich, an Spielern und Gegnern. Einrichtung geht kaputt. Wände schützen.
-// z.explosionen: { x, y, radius, schaden, von, ab, blick, staerke }   ab = Schritt, in dem es knallt
+// z.explosionen: { x, y, radius, schaden, von, ab, blick, staerke, panzer }   ab = Schritt, in dem es knallt
 import { explosionsschaden } from '../kern/einrichtung.js';
 import { EXPLOSIONSDAUER, maleExplosion } from '../kern/pixel/explosion.js';
 import { maleExplodierer } from './explodiererbild.js';
@@ -11,7 +11,7 @@ export function plane(z, g, von) {
   const kette = von !== g.id && (z.explosionen.some((e) => e.von === von) || z.knalle.some((k) => k.id === von));
   z.explosionen.push({
     x: g.x, y: g.y, radius: g.reichweite, schaden: g.schaden, von: g.id,
-    ab: z.schritt + (kette ? KETTE : 0), knall: false, blick: g.blick, staerke: g.staerke, groesse: g.radius,
+    ab: z.schritt + (kette ? KETTE : 0), knall: false, blick: g.blick, staerke: g.staerke, panzer: g.panzer, groesse: g.radius,
   });
 }
 

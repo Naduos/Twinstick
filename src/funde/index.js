@@ -2,7 +2,7 @@ import { system } from '../kern/systeme.js';
 import { hebeAuf } from './aufheben.js';
 import { legeHin } from './boden.js';
 import { legeHeilung, sammleHeilung, verteileHeilungen, vielleichtVomGegner } from './heilung.js';
-import { beuteVomGegner } from './beute.js';
+import { beuteVomBoss, beuteVomGegner } from './beute.js';
 import { maleTruhen, maleTruhentext, oeffne, wollenOeffnen } from './truhen.js';
 import { verteileWerkzeugkisten } from './werkzeugkiste.js';
 import { maleBeschriftung, maleFunde, maleGeheilt } from './bild.js';
@@ -20,6 +20,7 @@ system({
       verteileWerkzeugkisten(z);
     },
     gestorben(z, daten) { vielleichtVomGegner(z, daten); beuteVomGegner(z, daten); },
+    bossBesiegt: beuteVomBoss,
     einrichtungZerstoert(z, { ding }) { if (ding.art === 'werkzeugkiste') legeHeilung(z, ding.x, ding.y); },
     toolAusgebaut(z, { spieler, gegenstand }) { legeHin(z, { gegenstand, x: spieler.x, y: spieler.y }); },
     legeFund: legeHin,

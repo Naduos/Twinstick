@@ -84,17 +84,17 @@ test('Alle Bilder der Einrichtung benutzen nur erlaubte Farben und werden nicht 
   }
 });
 
-test('Schläger und Springer sehen in jeder Stärke und Haltung anders aus', () => {
+test('Schläger und Springer sehen in jeder Stärke, Haltung und Panzerfarbe anders aus', () => {
   const gesehen = new Set();
   for (const [mache, haltungen] of [[schlaeger, [-1, 0, 1]], [springer, [0.7, 1, 1.3]]]) {
     for (const staerke of ['schwach', 'mittel', 'zaeh']) {
-      for (const h of haltungen) for (const wach of [true, false]) {
-        const { farben } = baue(48, 48, mache(9, staerke, wach, h));
+      for (const h of haltungen) for (const wach of [true, false]) for (const panzer of ['gegner', 'violett']) {
+        const { farben } = baue(48, 48, mache(9, { staerke, wach, panzer }, h));
         pruefe(farben);
         assert.equal(farben.includes(REIHEN.rot[4]), wach);
         gesehen.add(farben.join());
       }
     }
   }
-  assert.equal(gesehen.size, 36);
+  assert.equal(gesehen.size, 72);
 });

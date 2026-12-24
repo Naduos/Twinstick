@@ -1,10 +1,19 @@
 // Was gefunden wird: Chancen für Gegner und Seltenheit. Alle Zahlen zum Anpassen stehen hier oben.
 import { alleSorten, neuerGegenstand } from '../kern/gegenstaende.js';
+import { station } from '../kern/run.js';
 import { waehle, zufall } from '../kern/zufall.js';
 import { legeHin } from './boden.js';
 
-// Chance, dass ein Gegner etwas fallen lässt. Ein Level hat etwa 86 Gegner, zusammen sind das rund 15 Funde.
+// Chance, dass ein Gegner etwas fallen lässt. Level 1 hat etwa 86 Gegner, zusammen sind das rund 15 Funde.
 export const VOM_GEGNER = { schwach: 0.1, mittel: 0.163, zaeh: 0.262 };
+// Hat ein Level mehr Gegner, sinkt die Chance pro Gegner. Es gibt dann trotzdem etwas mehr Funde:
+// bei doppelt so vielen Gegnern ein Drittel mehr, also rund 20 von Gegnern und 5 aus Truhen.
+export const NORMAL_VIELE = 86;
+export const MEHR_BEI_DOPPELT = 1 / 3;
+
+// Was ein besiegter Boss fallen lässt, außer dem letzten: nur Erweiterungen, nichts Legendäres
+export const BOSS_FUNDE = 2;
+export const VOM_BOSS = { selten: 0.7, meisterlich: 0.3 };
 
 // Seltenheit in Prozent, im ersten und im letzten Level des Runs. Dazwischen steigt sie gleichmäßig, danach bleibt sie so.
 export const LETZTES_LEVEL = 6;
@@ -32,9 +41,9 @@ export function anteile(quelle, level) {
   return { haeufig: 1 - selten - meisterlich - legendaer, selten, meisterlich, legendaer };
 }
 
-function seltenheit(z, quelle) {
+function seltenheit(z, verteilung) {
   let rest = zufall(z.zufall), letzte;
-  for (const [s, anteil] of Object.entries(anteile(quelle, z.level?.nummer ?? 1))) {
+  for (const [s, anteil] of Object.entries(verteilung)) {
     if (!anteil) continue;               // sonst käme sie durch Rundung doch vor
     letzte = s;
     if ((rest -= anteil) < 0) break;
@@ -47,11 +56,28 @@ export function neueBeute(z, quelle) {
   const tools = [...alleSorten('schulter'), ...alleSorten('ruecken')], erweiterungen = alleSorten('erweiterung');
   const [zuerst, sonst] = zufall(z.zufall) < ANTEIL_TOOLS ? [tools, erweiterungen] : [erweiterungen, tools];
   const sorten = zuerst.length ? zuerst : sonst;
-  return sorten.length ? neuerGegenstand(z, waehle(z.zufall, sorten), seltenheit(z, quelle)) : null;
+  return sorten.length ? neuerGegenstand(z, waehle(z.zufall, sorten), seltenheit(z, anteile(quelle, station(z).levelImRun))) : null;
+}
+
+// Alle Gegner eines Levels, auch die, die in Türräumen erst noch auftauchen
+const gegnerImLevel = ({ welt }) => welt.gegnerplaetze.length
+  + (welt.tuerraeume ?? []).reduce((summe, t) => summe + t.wellen.flat().length, 0);
+
+export function wenigerBeiVielen(anzahl) {
+  const mal = anzahl / NORMAL_VIELE;
+  return mal <= 1 ? 1 : (1 + (mal - 1) * MEHR_BEI_DOPPELT) / mal;
 }
 
 export function beuteVomGegner(z, { ziel }) {
-  if (ziel.team !== 'gegner' || zufall(z.zufall) >= (VOM_GEGNER[ziel.staerke] ?? 0)) return;
+  if (ziel.team !== 'gegner' || z.welt.boss) return;               // im Bosskampf gibt es von Gegnern nur Heilung
+  if (zufall(z.zufall) >= (VOM_GEGNER[ziel.staerke] ?? 0) * wenigerBeiVielen(gegnerImLevel(z))) return;
   const gegenstand = neueBeute(z, 'gegner');
   if (gegenstand) legeHin(z, { gegenstand, x: ziel.x, y: ziel.y });
+}
+
+// Nach dem letzten Boss ist der Run gewonnen, da nützen Funde nichts mehr.
+export function beuteVomBoss(z, { x, y, letzter }) {
+  const sorten = alleSorten('erweiterung');
+  if (letzter || !sorten.length) return;
+  for (let i = 0; i < BOSS_FUNDE; i++) legeHin(z, { gegenstand: neuerGegenstand(z, waehle(z.zufall, sorten), seltenheit(z, VOM_BOSS)), x, y });
 }

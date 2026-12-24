@@ -13,7 +13,8 @@ Andere Bereiche importieren hier nichts, sondern lösen ein Ereignis aus:
 
 ## Woher Funde kommen
 
-- **Gegner:** etwa 15 Funde pro Level, wenn man alle besiegt. Zähe lassen öfter etwas fallen als schwache.
+- **Gegner:** etwa 15 Funde pro Level, wenn man alle besiegt. Zähe lassen öfter etwas fallen als schwache. Hat ein Level mehr Gegner, sinkt die Chance pro Gegner, bei doppelt so vielen sind es etwa 20 Funde.
+- **Bosse:** zwei Erweiterungen, selten oder meisterlich. Der letzte Boss des Runs lässt nichts fallen. Normale Gegner in der Arena lassen nur Heilung fallen.
 - **Truhen** (`truhe` aus `level`): immer ein Fund. Verriegelt, bis alle Wellen im Schatzraum besiegt sind, dann mit der Aufheben-Taste. Aus `truhe` wird `truheOffen`. Liegt etwas zum Aufheben in Reichweite, geht das vor.
 - **Werkzeugkisten:** 2 pro Level, rot und leuchtend, nach 2 Schüssen liegt Heilung (ein Schraubenschlüssel) da. Normale Kisten sind leer.
 - **Seltenheit:** Im ersten Level ist fast alles häufig, bis Level 6 steigen die Chancen gleichmäßig, danach bleiben sie gleich. Legendäres gibt es erst ab Level 4, also im zweiten Abschnitt. Ein Fünftel der Funde sind Tools.

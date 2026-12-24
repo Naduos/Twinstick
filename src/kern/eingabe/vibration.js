@@ -1,6 +1,7 @@
 // Lässt den Controller kurz vibrieren, wenn sein Spieler Schaden bekommt: je mehr Schaden, desto stärker.
 // Das liest z nur und ändert nichts, gehört also nicht zu den Spielregeln.
 import { system } from '../systeme.js';
+import { vibration } from '../einstellungen.js';
 import { controllerVonPlatz } from './plaetze.js';
 
 const LEICHT = 0.2;                   // Grundstärke, damit man auch schwache Treffer spürt
@@ -22,7 +23,7 @@ system({
 });
 
 export function vibriereBeiTreffer() {
-  for (const [platz, schaden] of offen) {
+  for (const [platz, schaden] of vibration() ? offen : []) {
     const kraft = staerke(schaden);
     // Nicht jeder Browser und Controller kann das. Dann passiert einfach nichts.
     controllerVonPlatz(platz)?.vibrationActuator?.playEffect?.('dual-rumble', { duration: DAUER, strongMagnitude: kraft, weakMagnitude: kraft })?.catch?.(() => {});

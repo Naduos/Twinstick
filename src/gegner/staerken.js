@@ -1,4 +1,5 @@
-// Leben, Schaden und Tempo der Nahkämpfer. Größere Gegner sind stärker.
+// Leben, Schaden und Tempo der Nahkämpfer in Level 1, allein gespielt. Größere Gegner sind stärker.
+// Was im Lauf des Runs dazukommt, steht in steigerung.js.
 export const STAERKEN = {
   schwach: { leben: 30, schaden: 10, tempo: 280, radius: 18 },
   mittel: { leben: 50, schaden: 15, tempo: 240, radius: 24 },

@@ -51,15 +51,16 @@ export const staub = (r, t) => runde(Math.ceil(r * 4), (d, u, v, px, py) => {
 });
 
 export const LUKE = 34;                              // Kantenlänge einer Bodenluke
-// auf = 0 geschlossen bis 1 offen, hoch = 0 bis 1: so weit ist der Aufzug darin oben, r = Größe des Gegners darauf
-export function luke(auf, hoch, r) {
+// auf = 0 geschlossen bis 1 offen, hoch = 0 bis 1: so weit ist der Aufzug darin oben, r = Größe des Gegners darauf,
+// violett = Panzerfarbe ab dem zweiten Abschnitt, wie in gegner/steigerung.js
+export function luke(auf, hoch, r, violett = false) {
   const teile = [{ form: 'kasten', b: LUKE - 2, h: LUKE - 2, ecke: 2, farbe: 'metall', ton: 1 }];
   const innen = LUKE - 8, spalt = (innen / 2) * auf;
   teile.push({ form: 'kasten', b: innen, h: innen, farbe: 'kette', ton: 0, flach: true });
   if (hoch > 0) {
     const g = innen * (0.62 + 0.38 * hoch), f = 0.62 + 0.38 * hoch;
     teile.push({ form: 'kasten', b: g, h: g, farbe: 'metall', ton: Math.floor(2 * hoch) });
-    teile.push({ form: 'kreis', r: r * f, farbe: 'gegner', ton: Math.floor(3 * hoch), rund: true });
+    teile.push({ form: 'kreis', r: r * f, farbe: violett ? 'violett' : 'gegner', ton: Math.floor((violett ? 2 : 3) * hoch), rund: true });
     teile.push({ form: 'kreis', r: r * f * 0.35, farbe: 'rot', ton: 2 + Math.floor(2 * hoch), flach: true });
   }
   for (const s of [-1, 1]) {                         // zwei Klappen fahren zur Seite in den Rahmen

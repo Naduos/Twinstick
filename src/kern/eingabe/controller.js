@@ -1,4 +1,4 @@
-import { LEER, stick } from './format.js';
+import { LEER, richtungen, stick } from './format.js';
 import { knoepfe, rechterStick, schultertasten, startTaste } from './belegung.js';
 
 let gesperrt = false;
@@ -19,9 +19,11 @@ export function leseController(pad) {
   const schulter = schultertasten(pad), knopf = knoepfe(pad);
   const zielen = stick(pad.axes[achse.x] ?? 0, pad.axes[achse.y] ?? 0);
   const gedrueckt = (nr) => !!pad.buttons[nr]?.pressed;
+  const bewegen = stick(pad.axes[0] ?? 0, pad.axes[1] ?? 0), kreuz = (nr) => pad.mapping === 'standard' && gedrueckt(nr);
+  const r = richtungen(bewegen);
   return {
     ...LEER,
-    bewegen: stick(pad.axes[0] ?? 0, pad.axes[1] ?? 0),
+    bewegen,
     zielen,
     feuern: zielen.x !== 0 || zielen.y !== 0,
     schulterL: !!pad.buttons[schulter.links]?.pressed,
@@ -31,6 +33,9 @@ export function leseController(pad) {
     ablegen: gedrueckt(knopf.x),
     geben: gedrueckt(knopf.y),
     a: mitspielenGedrueckt(pad),
+    waehlen: knopf.a.some(gedrueckt),
+    zurueck: gedrueckt(knopf.b),
+    hoch: r.hoch || kreuz(12), runter: r.runter || kreuz(13), links: r.links || kreuz(14), rechts: r.rechts || kreuz(15),
     pause: !!pad.buttons[startTaste(pad)]?.pressed,
     start: !!pad.buttons[startTaste(pad)]?.pressed,
   };

@@ -10,8 +10,8 @@ import { PLAETZE, SPIELER_LEBEN } from './werte.js';
 import { halteZusammen, richteKamera } from './kamera.js';
 import { leereSlots } from './gegenstaende.js';
 import { rechneBrennen, rechneSchilde } from './wirkungen.js';
-import { ENDE_AB, alleTot, keineTasten, neuGedrueckt, pausiere } from './lauf.js';
-import { gewonnen, neuerRunstand } from './run.js';
+import { ENDE_AB, alleTot, beginneRun, keineTasten, neuGedrueckt, pausiere } from './lauf.js';
+import { gewonnen, leereBilanz, neuerRunstand } from './run.js';
 import './platzhalterboss.js';
 
 // phase: siehe lauf.js
@@ -23,6 +23,8 @@ export function neuesSpiel(startwert, phase = 'offen') {
     gehalten: Array.from({ length: PLAETZE }, keineTasten),
     neu: Array.from({ length: PLAETZE }, keineTasten),
     pause: null,
+    beitritt: false,
+    wunsch: null,
     run: neuerRunstand(),
     boss: null,
     zufall: neuerZufall(startwert),
@@ -50,6 +52,7 @@ function fuegeSpielerHinzu(z, platz) {
     platz, x, y, altX: x, altY: y, radius: 26,
     id: neueId(z), team: 'spieler', leben: SPIELER_LEBEN, maxLeben: SPIELER_LEBEN, tot: false, schonBis: 0,
     slots: leereSlots(), verbesserungen: [],
+    bilanz: leereBilanz(), dabeiSeit: z.still,
   };
   z.spieler.push(s);
   z.spieler.sort((a, b) => a.platz - b.platz);
@@ -73,32 +76,51 @@ function nimmAuf(z, eingaben) {
 }
 
 // Neue Map, volles Leben, alles auf Anfang. z bleibt dasselbe Objekt.
-function neuerRun(z, eingaben) {
-  const { gehalten } = z, frisch = neuesSpiel(Math.floor(zufall(z.zufall) * 4294967296), 'laeuft');
+function neuAnfangen(z, phase) {
+  const { gehalten } = z, frisch = neuesSpiel(Math.floor(zufall(z.zufall) * 4294967296), phase);
   for (const k of Object.keys(z)) delete z[k];
   Object.assign(z, frisch, { gehalten });
+}
+
+function neuerRun(z, eingaben) {
+  neuAnfangen(z, 'laeuft');
   nimmAuf(z, eingaben);
+}
+
+export const mitMenue = () => alleSysteme().some((s) => s.menue);
+
+// was: 'menue' oder 'pause', je nachdem, welche Funktion der Bereiche gerade dran ist
+function menues(z, eingaben, was) {
+  for (const s of alleSysteme()) s[was]?.(z, eingaben);
+  const { wunsch } = z;
+  z.wunsch = null;
+  if (wunsch === 'neuerRun') neuerRun(z, eingaben);
+  if (wunsch === 'menue') neuAnfangen(z, 'start');
 }
 
 // eingaben: [Platz 1, Platz 2], ein Eintrag ist null, wenn dort niemand spielt.
 export function spielSchritt(z, eingaben) {
   const neu = neuGedrueckt(z, eingaben);
   if (z.phase === 'start') {
-    nimmAuf(z, eingaben);
-    if (neu.start && z.spieler.length) z.phase = 'laeuft';
+    z.still++;
+    if (z.beitritt || !mitMenue()) nimmAuf(z, eingaben);
+    if (mitMenue()) menues(z, eingaben, 'menue');
+    else if (neu.start && z.spieler.length) beginneRun(z);
     return;
   }
   if (z.phase === 'verloren' || z.phase === 'gewonnen') {
     merkePositionen(z);
     z.still++;
-    if (neu.a && z.still >= ENDE_AB) neuerRun(z, eingaben);
+    if (z.still < ENDE_AB) return;
+    if (mitMenue()) menues(z, eingaben, 'menue');
+    else if (neu.a) neuerRun(z, eingaben);
     return;
   }
   if (pausiere(z)) return;
   if (z.pause) {
     merkePositionen(z);
     z.pause.still++;
-    for (const s of alleSysteme()) s.pause?.(z, eingaben);
+    menues(z, eingaben, 'pause');
     return;
   }
   z.schritt++;
