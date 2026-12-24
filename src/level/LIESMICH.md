@@ -1,6 +1,6 @@
 # level
 
-`neueBasis(z.zufall)` aus `basis.js` erzeugt eine Map für die Basis. Mit `setzeWelt(z, ...)` wird sie eingesetzt. `neueBasis(z.zufall, { gefaengnis: true })` ist das erste Level eines Runs: Es beginnt in Zellen, einen Startaufzug gibt es dann nicht. Gleicher Zufall ergibt dieselbe Map.
+`neueBasis(z.zufall)` aus `basis.js` erzeugt eine Map für die Basis. Mit `setzeWelt(z, ...)` wird sie eingesetzt. `neueBasis(z.zufall, { gefaengnis: true })` ist das erste Level eines Runs: Es beginnt in Zellen, einen Startaufzug gibt es dann nicht. `{ level: 4 }` ist das wievielte Level des Runs: Bis Level 6 steigt die Zahl der Gegner in Räumen, Gängen und Wellen gleichmäßig auf das Doppelte. Gleicher Zufall ergibt dieselbe Map.
 
 Alles liegt auf einem Raster aus Feldern mit 40 Pixeln. Außerhalb von Räumen und Gängen ist alles massive Wand.
 
@@ -25,9 +25,20 @@ Zusätzlich zum Format aus `src/kern/welt.js`, alles in Pixeln, Rechtecke als `{
 
 ## Ausgang
 
-`z.level` enthält `nummer` (ab 1, zählt pro Run), `seit` (Schritt, in dem das Level begann) und `abfahrt` (Schritt, in dem die Aufzugtür zuging, sonst `null`).
+`z.level` enthält `nummer` (1 bis 6, in der Arena das Level davor), `seit` (Schritt, in dem das Level begann) und `abfahrt` (Schritt, in dem die Aufzugtür zuging, sonst `null`), dazu `aufzugAuf` für die Arena.
 
 Die Abfahrt beginnt, wenn alle Lebenden ganz im Aufzug stehen und im Raum davor kein Gegner mehr lebt. Bis die neue Map da ist, nehmen die Spieler keinen Schaden. Die kleine Levelnummer steht unter der Minimap. Ihre Stelle ist `KLEIN` in `abfahrtbild.js`.
+
+## Boss-Arena
+
+Nach Level 3 und 6 kommt `neueArena(...)` aus dem Kern, `mitAufzuegen` in `arena.js` hängt zwei Aufzüge an: Unten in der Mitte kommt man an, rechts in der Mitte geht es weiter. Der rechte geht auf, wenn der Boss besiegt ist. Beim letzten Boss fehlt er.
+
+Wer eine Arena baut, muss Folgendes beachten:
+
+- Unten und rechts in der Mitte eine gerade Außenwand lassen, 40 dick, und davor Platz zum Fahren. Schräge Wände schneidet `arena.js` nicht auf.
+- `start` ersetzt der Aufzug unten. `z.welt.breite` und `hoehe` sind mit Aufzügen 240 größer als die Arena, den Boss also mit festen Zahlen aufstellen. Die Arena selbst verschiebt sich nicht.
+- Will eine Arena die Aufzüge woanders, bringt sie eigene `aufzuege` ohne `raum` mit, samt Kabinen, Öffnungen, `start` und `ausgang`.
+- `#boss1` und `#boss2` zeigen die Arena mit Aufzügen.
 
 ## Türräume
 
@@ -51,6 +62,7 @@ Die Abfahrt beginnt, wenn alle Lebenden ganz im Aufzug stehen und im Raum davor 
 - `gruppen.js`: Dinge, die zusammenstehen. `dinge.js`: Größe, Haltbarkeit und Explosion jedes Dings
 - `foerderband.js`: schiebt und malt Förderbänder
 - `tuerraeume.js`: wählt Türräume, Luken und Wellen, `tueren.js`: Regeln, `auftritte.js`: Auftauchen, `tuerbild.js` und `auftrittbild.js`: Bilder
+- `naechste.js`: welche Map als Nächstes kommt, `arena.js`: Aufzüge der Boss-Arena
 - `abfahrt.js`: Regeln am Ausgang, `abfahrtbild.js`: Tür, Lampen, Abdunkeln, Levelnummer
 
 Passt etwas nicht, zum Beispiel kein Platz für den Aufzug, verwirft `neueBasis` die Map und baut eine neue.

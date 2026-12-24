@@ -2,7 +2,7 @@
 // Ergebnis in welt.tuerraeume: { raum, eingang (Nummer in raum.tueren), luken: [{x, y}],
 //   wellen: [[{ x, y, art, staerke, wie: 'teleport' | 'luke' | 'decke' }, ...], ...] }
 import { waehle, zufallGanz } from '../kern/zufall.js';
-import { UNTEREINANDER, belegt, gegnerzahl, sucheStellen, weitGenug } from './gegnerplaetze.js';
+import { UNTEREINANDER, belegt, gegnerzahl, sucheStellen, vermehre, weitGenug } from './gegnerplaetze.js';
 import { messeWege } from './wege.js';
 
 // So taucht jede Gegnerart auf. Neue Arten hier eintragen.
@@ -45,7 +45,7 @@ function neueWelle(q, r, anzahl, luken, frei) {
 }
 
 // Gibt null zurück, wenn die Map nicht passt.
-export function planeTuerraeume(q, welt) {
+export function planeTuerraeume(q, welt, mehr = 1) {
   const wege = messeWege(welt, 20, 26), liste = [];
   const weite = (p) => { const k = wege.naechster({ x: p.x - 20, y: p.y - 20, b: 40, h: 40 }, p.x, p.y); return k < 0 ? Infinity : wege.weit[k]; };
   // Nur wo ein Spieler hinkommt, sonst gingen die Türen vielleicht nie wieder auf.
@@ -54,7 +54,7 @@ export function planeTuerraeume(q, welt) {
     const wegeZurTuer = r.tueren.map((t) => (t.aufzug ? Infinity : weite(mitte(t))));
     const eingang = wegeZurTuer.indexOf(Math.min(...wegeZurTuer));
     const luken = sucheStellen(q, r, zufallGanz(q, 2, 3), (p) => frei(p, PLATZ_LUKE) && r.tueren.every((t) => weitGenug(mitte(t), p, ZUR_TUER)));
-    const wellen = Array.from({ length: r.typ === 'schatzraum' ? zufallGanz(q, 2, 4) : zufallGanz(q, 1, 3) }, () => neueWelle(q, r, gegnerzahl(r), luken, (p) => frei(p)));
+    const wellen = Array.from({ length: r.typ === 'schatzraum' ? zufallGanz(q, 2, 4) : zufallGanz(q, 1, 3) }, () => neueWelle(q, r, vermehre(q, gegnerzahl(r), mehr), luken, (p) => frei(p)));
     if (wellen.includes(null)) return null;
     liste.push({ raum: r.id, eingang, luken, wellen });
   }

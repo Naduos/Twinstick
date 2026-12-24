@@ -6,4 +6,4 @@
 - [x] Paket 2.6: Ausgang führt auf eine neu generierte Map. Baut auf 2.0 und 2.5 auf
 - [x] Paket 2.9: Raumtypen mit Einrichtung, Gefängnis als Start. Baut auf 2.5 und 2.12 auf
 - [x] Paket 2.10: 2 bis 4 Räume mit schließenden Türen, Gegner tauchen in Wellen auf. Baut auf 2.0, 2.2 und 2.5 auf
-- [ ] Paket 4.1 (in Arbeit): Nach drei Leveln in die Boss-Arena, danach der nächste Abschnitt. Die Zahl der Gegner steigt im Lauf des Runs. Baut auf 4.0 auf
+- [x] Paket 4.1: Nach drei Leveln in die Boss-Arena, danach der nächste Abschnitt. Die Zahl der Gegner steigt im Lauf des Runs. Baut auf 4.0 auf
