@@ -3,15 +3,15 @@
 Zwei Brüder bauen zusammen einen Twin-Stick-Shooter. Jeder arbeitet mit seinem
 eigenen Claude-Account in diesem Repo. Sprache: Deutsch, einfach erklären.
 
-## Aktuelle Phase: PLANUNG
+## Aktuelle Phase: UMSETZUNG
 
-Noch keinen Spielcode schreiben, bis in `PLAN.md` "Phase: Umsetzung" steht.
+Welche Phase gerade läuft, steht oben in `PLAN.md`.
 Die Phase ändert sich nur, wenn die Nutzer das sagen.
 
 ## Steht fest
 
 - Twin-Stick-Shooter für 2 Spieler im Koop, an einem Bildschirm und online
-- 2 XInput-Controller
+- 2 XInput-Controller, zusätzlich Tastatur und Maus
 
 Alles andere steht in `PLAN.md`. Offene Punkte nicht selbst entscheiden, sondern fragen.
 

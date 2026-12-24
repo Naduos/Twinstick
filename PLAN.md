@@ -1,11 +1,15 @@
 # Plan
 
-**Phase: Planung**
+**Phase: Umsetzung** (aktuell Phase 1: Fundament)
 
 ## Beschlossen
 
 - Twin-Stick-Shooter für 2 Spieler im Koop, an einem Bildschirm und online
-- 2 XInput-Controller
+- 2 XInput-Controller, zusätzlich Tastatur und Maus
+- Man kann auch allein spielen
+- Grafik: 2D von oben
+- Die Roboter bewegen sich direkt und flink
+- Phasen und Bereiche wie unten
 - Zwei Claudes arbeiten gleichzeitig, aber immer an unterschiedlichen Bereichen
 - Jeder darf an jedem Bereich arbeiten, nur nacheinander statt gleichzeitig
 
@@ -94,9 +98,8 @@ vorbereitet. Man findet sich über einen Raumcode.
 - [ ] Welche Keywords gibt es?
 - [ ] Welche Biome, Gegner und Bosse gibt es?
 - [ ] Gilt die gemeinsame Kamera auch online?
-- [ ] Passen die Phasen und Bereiche unten?
 
-## Phasen (Vorschlag)
+## Phasen
 
 Jede Phase endet mit etwas, das ihr zusammen spielen könnt. Danach entscheidet
 ihr, ob es weitergeht. In jeder Phase gibt es zwei Spuren, die gleichzeitig
