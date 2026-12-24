@@ -33,4 +33,5 @@
 - [x] Nach Paket 6.1: Bosse nur noch über `biom` anmelden, Hinweise für Biome auf den neuen Stand bringen. Baut auf 6.1 auf
 - [x] Splitter und Kettenblitz geben Feuer und Frost voll weiter, ohne Endlosketten. Baut auf der Vorbereitung für neue Erweiterungen auf
 - [x] Ein Biom kann Boden und Wände selbst malen, dazu die Farbe Pink. Baut auf 6.0 auf
+- [x] Feste Reihenfolge der Biome: Abschnitt 2 ist `biom1`, Abschnitt 3 `biom2`. Vorarbeit für 6.3 und 6.4, baut auf 6.0 auf
 - [x] Gebiete einer Map dürfen jede Form haben: gemeinsame Prüfung, ob jemand in einem Gebiet ist. Vorarbeit für 6.3 und 6.4, baut auf 6.1 auf
