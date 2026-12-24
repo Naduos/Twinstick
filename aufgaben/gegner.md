@@ -10,3 +10,4 @@
 - [x] Explodierer haben ein pulsierendes rotes Licht. Baut auf 2.4 und 4.3 auf
 - [x] Frost macht Gegner langsamer. Baut auf 2.2 und der Vorbereitung in `kern` auf
 - [x] Paket 5.3, Teil gegner: Spielt nach einem Online-Abbruch einer allein weiter, sind die Gegner sofort so stark wie allein. Baut auf 5.3 (kern) auf
+- [ ] Vorarbeit für Paket 6.0: Gegner in Level 1 bis 6 bleiben mit drei Abschnitten gleich stark (in Arbeit). Baut auf 4.3 auf
