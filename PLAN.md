@@ -79,7 +79,9 @@ unterschiedlich groß sein.
 **Maps der Basis:**
 
 - **Räume:** 18 bis 22 pro Level, von einem halben Bildschirm bis zu zwei Bildschirmen groß.
-- **Raumformen:** rechteckig, L-förmig, rund, elliptisch und trichterförmig.
+- **Raumformen:** rechteckig, L-förmig, rund, elliptisch und trichterförmig. Wo es
+  zwischen zwei Wänden zu eng für einen Roboter wird, ist keine Tür. Man bleibt dort
+  stehen und kann wieder herausfahren.
 - **Wege:** Es gibt einen Hauptweg. Abzweigungen können zum Hauptweg zurückführen,
   müssen aber nicht.
 - **Ausgang:** Er liegt im Raum, der vom Start am weitesten entfernt ist.
@@ -230,7 +232,7 @@ erreichen, oder beide sterben.
 | 1 | 2.0 (fertig) | `kern` | Gemeinsame Grundlage: Geschosse, Schaden (Spieler treffen sich nicht gegenseitig), wie eine Map Ausgang und Gegnerplätze angibt, Kamera folgt dem Lebenden, wenn einer tot ist | Phase 1 |
 | 2 | 2.1 (fertig) | `waffen` | Standardwaffe schießt dauerhaft in Richtung des rechten Sticks | 2.0 |
 | 2 | 2.2 (fertig) | `gegner` | Nahkämpfer, dazu die Grundlage für alle Gegner | 2.0 |
-| 2 | 2.8 | `kern` | Schräge Wände: Bisher kann der Kern nur rechteckige Wände, runde und trichterförmige Räume und gekurvte Gänge brauchen mehr | 2.0 |
+| 2 | 2.8 (fertig) | `kern` | Schräge und runde Wände für runde und trichterförmige Räume und gekurvte Gänge | 2.0 |
 | 2 | 2.12 | `kern` | Grundlage für die Einrichtung: Dinge mit Lebenspunkten, die man zerschießen kann und die explodieren können, dazu ein eigener Startplatz pro Spieler | 2.0 |
 | 2 | 2.7 | `roboter` | Leben, Lebensanzeige, Tod, Wiederkommen mit halben Leben, Niederlage | 2.0 |
 | 3 | 2.3 | `gegner` | Fernkämpfer | 2.0, 2.2 |
