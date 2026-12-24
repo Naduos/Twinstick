@@ -33,7 +33,8 @@ const GOLDEN = { c: -0.7373688780783197, s: 0.6754902942615238 };
 // frost        { anteil, dauer }: macht Getroffene langsamer, bei einer Explosion alle im Kreis
 // splitter     { anzahl, anteil }: beim Treffer fliegen so viele Splitter weiter, jeder mit diesem Anteil vom Schaden.
 //              Bei einer Explosion fliegen sie rundum, auch wenn sie niemanden trifft
-// blitz        { anzahl, anteil }: vom Getroffenen springt ein Blitz auf so viele andere über
+//              brennen und frost geben sie voll weiter. Splitter und Blitz lösen nie neue aus, sonst gäbe es Endlosketten
+// blitz        { anzahl, anteil }: vom Getroffenen springt ein Blitz auf so viele andere über, mit brennen und frost
 // gruppe       eine neueId(z) für alle Geschosse eines Fächers: Nur das erste macht einem Ziel vollen Schaden,
 //              jedes weitere 25 %. Gilt auch für ihre Explosionen
 export function schiesse(z, angaben) {
@@ -83,7 +84,7 @@ function zersplittere(z, g, schaden, ohne, rundum) {
       const l = Math.sqrt(x * x + y * y);
       r = { x: x / l, y: y / l };
     }
-    const s = fliegeLos(z, { x: g.x, y: g.y, richtung: r, team: g.team, schaden: schaden * anteil, tempo: SPLITTERTEMPO, radius: 4, farbe: g.farbe, von: g.von, aussehen: 'splitter' });
+    const s = fliegeLos(z, { x: g.x, y: g.y, richtung: r, team: g.team, schaden: schaden * anteil, tempo: SPLITTERTEMPO, radius: 4, farbe: g.farbe, von: g.von, aussehen: 'splitter', brennen: g.brennen, frost: g.frost });
     s.schon = [...ohne];
   }
 }
@@ -101,7 +102,7 @@ function knalle(z, g, x, y, ziel = null) {
 }
 
 function blitze(z, g, ort, schaden, ohne, weite) {
-  springeUeber(z, ort, { ziele: zieleVon(z, g), anzahl: g.blitz.anzahl, schaden: schaden * g.blitz.anteil, von: g.von, ohne, weite });
+  springeUeber(z, ort, { ziele: zieleVon(z, g), anzahl: g.blitz.anzahl, schaden: schaden * g.blitz.anteil, von: g.von, ohne, weite, brennen: g.brennen, frost: g.frost });
 }
 
 // vorher: die letzte freie Stelle, damit nichts in der Wand explodiert oder von innen abprallt.
