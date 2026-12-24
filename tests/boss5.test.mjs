@@ -78,10 +78,10 @@ test('Er liegt als Wrack da, bis alle auf der Lichtung sind, und ist bis zum Kam
   assert.equal(boss(z).maxLeben, LEBEN * LEBEN_ZU_ZWEIT);
 });
 
-test('Auf der Lichtung stehen vier Wracks, zwei Sporenpilze und ein Schnapper, alles ist erreichbar', () => {
+test('Auf der Lichtung stehen vier Wracks, zwei Sporenpilze und fünf Schnapper, alles ist erreichbar', () => {
   const z = ankunft(), zahl = (art) => z.einrichtung.filter((d) => d.art.startsWith(art)).length;
-  assert.deepEqual([zahl('roboterwrack'), zahl('sporenpilz'), zahl('schnapper')], [4, 2, 1]);
-  assert.equal(z.schnapper.length, 1);
+  assert.deepEqual([zahl('roboterwrack'), zahl('sporenpilz'), zahl('schnapper')], [4, 2, 5]);
+  assert.equal(z.schnapper.length, 5);
   const wege = messeWege({ ...z.welt, waende: z.welt.waende.filter((w) => !w.tuer) }, 20, 26);
   for (const [x, y] of [[640, 100], [120, 250], [1150, 550], [1290, 360]]) assert.ok(wege.naechster({ x: x - 30, y: y - 30, b: 60, h: 60 }, x, y) >= 0, `${x}/${y}`);
 });
@@ -110,7 +110,7 @@ test('Beim Rammstoß steht die Bahn am Ende fest. Er trifft jeden nur einmal und
   bis(z, () => !b.bahn);
   assert.ok(abstand(boss(z), { x: x2, y: y2 }) < 1);
   assert.ok(vomBoss(z, RAMM.schaden).length <= 1);
-  assert.equal(z.einrichtung.filter((d) => d.art === 'sporenpilz' || d.art === 'schnapper').length, 3);
+  assert.equal(z.einrichtung.filter((d) => d.art === 'sporenpilz' || d.art === 'schnapper').length, 7);
   for (let i = 0; i < 12 && wracks() === 4; i++) { const [w] = z.einrichtung.filter(istWrack); bis(z, () => b.bahn); stelle(s, w.x + 80, w.y + 60); bis(z, () => !b.bahn); }
   assert.ok(wracks() < 4);
 });
@@ -163,7 +163,7 @@ test('Pilzfäden verletzen erst, wenn die Stacheln kommen, und lassen Lücken', 
   assert.ok(vomBoss(z, 25).length >= 1);
 });
 
-test('Giftwolken bleiben bis zum Ende liegen, höchstens 9, und schützen nicht vor anderem Schaden', () => {
+test('Giftwolken bleiben bis zum Ende liegen, höchstens 8, und schützen nicht vor anderem Schaden', () => {
   const z = imPilz(), b = z.verpilzter;
   bis(z, () => b.wolken.length >= 6, 9000);
   const [erste] = b.wolken;
