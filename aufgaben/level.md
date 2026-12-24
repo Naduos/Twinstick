@@ -8,4 +8,4 @@
 - [x] Paket 2.10: 2 bis 4 Räume mit schließenden Türen, Gegner tauchen in Wellen auf. Baut auf 2.0, 2.2 und 2.5 auf
 - [x] Paket 4.1: Nach drei Leveln in die Boss-Arena, danach der nächste Abschnitt. Die Zahl der Gegner steigt im Lauf des Runs. Baut auf 4.0 auf
 - [x] Gegner in Bodenluken sind ab Level 4 violett wie im Kampf. Baut auf 2.10 und 4.3 auf
-- [ ] Eine Boss-Arena darf statt des zweiten Aufzugs ein Loch in der Wand als Ausgang haben (in Arbeit). Baut auf 4.1 auf
+- [x] Eine Boss-Arena darf statt des zweiten Aufzugs ein Loch in der Wand als Ausgang haben. Baut auf 4.1 auf
