@@ -418,6 +418,12 @@ einen Raumcode.
   verbindet nicht. Beide sehen auch, wer die ältere hat.
 - **Raumcode:** 4 Buchstaben ohne I und O, für jeden Raum neu. Beim Beitreten wird 30 Sekunden gesucht.
   Ein Dritter sieht sofort „Raum ist voll“.
+- **Menü:** Im Startmenü gibt es den Punkt "Online" mit Erstellen und Beitreten. Den Code gibt man mit dem
+  Controller über ein Tastenfeld im Bild ein, mit der Tastatur tippt man ihn. Kopieren und Einfügen geht auch.
+- **Im Raum:** Jeder Roboter bricht aus, sobald er im Raum ist. Der Run beginnt, wenn beide "Bereit" gedrückt haben.
+  "Ins Menü" führt zurück in den gemeinsamen Raum. Geht Spieler 2, bleibt der Raum mit demselben Code offen.
+  Geht Spieler 1, ist er zu.
+- **Wer bin ich:** Im Raum steht "Du" am eigenen Roboter und am Anfang des Runs ein paar Sekunden darüber.
 - **Rekorde:** Online-Runs zählen zu "zu zweit", jeder speichert sie auf seinem Computer.
 - **Absprechen:** außerhalb des Spiels, zum Beispiel per Discord. Im Spiel wird dafür nichts gebaut.
 
@@ -586,7 +592,7 @@ Aufteilung: Erst baut ein Claude 4.0. Danach nimmt einer 4.1 und 4.4, der andere
 |---|---|---|---|---|
 | 1 | 5.0 (fertig) | `kern` | Gemeinsame Grundlage: Das Spiel nimmt Eingaben von einem anderen Computer an, wartet auf beide und merkt, wenn die Spielstände auseinanderlaufen. Einstellungen gelten nur für den eigenen Computer. Dazu eine Testverbindung ohne Internet, mit der 5.1 und 5.2 getrennt gebaut werden können | Phase 4 |
 | 2 | 5.1 (fertig) | `online` | Echte Verbindung mit Raumcode, Prüfung, ob beide dieselbe Fassung der HTML-Datei haben | 5.0 |
-| 2 | 5.2 | `anzeige` | Menü: Raum erstellen, mit Code beitreten, Fehlermeldungen | 5.0 |
+| 2 | 5.2 (fertig) | `anzeige` | Menü: Raum erstellen, mit Code beitreten, Fehlermeldungen | 5.0 |
 | 3 | 5.3 | `online` | Abbruch: anhalten, mit demselben Code zurückkommen oder allein weiterspielen | 5.1 |
 | 3 | 5.4 | `anzeige`, `klang` | Anzeige und Geräusche dazu: Warten, Zurückkommen, allein weiter | 5.2 |
 | 4 | 5.5 | je nach Fund | Ihr spielt einen ganzen Run an zwei Computern, danach werden Fehler behoben | 5.3, 5.4 |
