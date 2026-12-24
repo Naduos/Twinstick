@@ -1,9 +1,10 @@
 // Explosion als Pixelbild. Gedacht für alles, was explodiert.
 import { REIHEN, raster, streu } from './farben.js';
+import { EXPLOSIONSDAUER } from '../werte.js';
 import { PIXEL, figurAus, maleFigur, maleSchein } from './bilder.js';
 
 const BILDER = 12;
-export const EXPLOSIONSDAUER = 36;                   // Schritte, 60 = eine Sekunde
+export { EXPLOSIONSDAUER };
 
 // r = Radius in Bildpunkten, t = Fortschritt von 0 bis 1
 export function explosionsbild(r, t) {
@@ -38,4 +39,20 @@ export function maleExplosion(ctx, x, y, radius, alter) {
   if (n < 0 || n >= BILDER) return;
   maleSchein(ctx, x, y, Math.round(r * 1.6), 'feuer', 0.55 * (1 - n / BILDER));
   maleFigur(ctx, figurAus(`explosion/${r}/${n}`, () => explosionsbild(r, n / BILDER)), x, y);
+}
+
+// Gestrichelter Kreis am Boden mit gerasterter Fläche: So weit reicht die Explosion.
+export function maleWarnkreis(ctx, x, y, radius) {
+  const r = Math.round(radius / PIXEL), g = 2 * r + 2;
+  maleFigur(ctx, figurAus(`warnkreis/${r}`, () => {
+    const farben = [];
+    for (let n = 0; n < g * g; n++) {
+      const px = n % g, py = Math.floor(n / g), u = px + 0.5 - g / 2, v = py + 0.5 - g / 2, d = Math.hypot(u, v);
+      const strich = Math.floor(((Math.atan2(v, u) / Math.PI + 1) / 2) * 48) % 3 < 2;
+      if (d > r) farben.push(null);
+      else if (d > r - 1.5) farben.push(strich ? REIHEN.rot[4] : null);
+      else farben.push(raster(px, py) < 0.2 ? REIHEN.rot[2] : null);
+    }
+    return { b: g, h: g, farben };
+  }), x, y);
 }

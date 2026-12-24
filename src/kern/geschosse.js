@@ -3,16 +3,18 @@
 import { SICHT_B, SICHT_H, TAKT } from './werte.js';
 import { inWand, kreiseTreffen } from './kollision.js';
 import { melde } from './systeme.js';
+import { schussAnEinrichtung } from './einrichtung.js';
 import { neueId, verletze } from './schaden.js';
 
 // richtung     {x, y}, Länge 1
 // tempo        Pixel pro Sekunde
 // reichweite   Pixel, null = unbegrenzt (aber nie über den Bildschirmrand hinaus)
-// durchWaende  true, wenn ein Modifier das erlaubt
-export function schiesse(z, { x, y, richtung, team, schaden, tempo, radius = 5, reichweite = null, durchWaende = false, farbe = '#ffffff', von = null }) {
+// durchWaende  true, wenn ein Modifier das erlaubt. Es fliegt dann auch durch Einrichtung
+// zaehltAls    als wie viele Schüsse es bei Einrichtung zählt, zum Beispiel mehr bei Raketen
+export function schiesse(z, { x, y, richtung, team, schaden, tempo, radius = 5, reichweite = null, durchWaende = false, zaehltAls = 1, farbe = '#ffffff', von = null }) {
   const g = {
     id: neueId(z), x, y, altX: x, altY: y, richtung: { x: richtung.x, y: richtung.y },
-    team, schaden, tempo, radius, rest: reichweite, durchWaende, farbe, von, weg: false,
+    team, schaden, tempo, radius, rest: reichweite, durchWaende, zaehltAls, farbe, von, weg: false,
   };
   z.geschosse.push(g);
   return g;
@@ -23,7 +25,7 @@ const imBild = (z, g) =>
 
 function pruefe(z, g, ziele) {
   if (!imBild(z, g)) { g.weg = true; return; }
-  if (!g.durchWaende && inWand(z, g.x, g.y, g.radius)) {
+  if (!g.durchWaende && (inWand(z, g.x, g.y, g.radius) || schussAnEinrichtung(z, g))) {
     g.weg = true;
     melde(z, 'geschossAnWand', { geschoss: g });
     return;

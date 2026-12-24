@@ -33,7 +33,20 @@
 | `spielerDabei` | `spieler` | jemand spielt neu mit |
 | `getroffen` | `ziel, menge, von` | ein Treffer hat gezählt |
 | `gestorben` | `ziel, von` | Leben ist auf 0 |
-| `geschossAnWand` | `geschoss` | eine Wand hat ein Geschoss gestoppt |
+| `geschossAnWand` | `geschoss` | eine Wand oder Einrichtung hat ein Geschoss gestoppt |
+| `einrichtungZerstoert` | `ding, von` | Einrichtung ist kaputt, Explosives erst beim Knall |
+
+## Einrichtung
+
+`welt.einrichtung` ist eine Liste fester Dinge. Alle Felder stehen oben in `src/kern/einrichtung.js`. Beispiel: `{ art: 'fass', x, y, radius: 21, hoch: true, haelt: 'leicht', explosiv: EXPLOSIVFASS }`.
+
+- Einrichtung zählt Schüsse, nicht Schaden: `leicht` hält 2 aus, `mittel` 5, `schwer` 10, ohne `haelt` ist sie unzerstörbar. Starke Waffen zählen mit `schiesse(z, { zaehltAls: 5, ... })` als mehrere Schüsse.
+- Nur Schüsse der Spieler und Explosionen beschädigen sie. Über Dinge ohne `hoch` fliegen Schüsse hinweg, sie gehen nur durch Explosionen kaputt.
+- Explosives blinkt eine halbe Sekunde und zündet dann auch die Nachbarn.
+- `explosionsschaden(z, { x, y, radius, schaden, von })` ist der Schaden jeder Explosion, auch an Einrichtung. Gemalt wird sie mit `maleExplosion`.
+- `inWand(z, ...)` prüft nur Wände, `imWeg(z, ...)` auch Einrichtung, `haeltSchuss(z, ...)` nur hohe Einrichtung. `bewegeKreis` beachtet alles von selbst.
+- `z.einrichtung` ist nach jeder Zerstörung ein neues Array. Wer sich Wege merkt, kann daran sehen, dass sich etwas geändert hat.
+- `einrichtungsbild(art, { b, h, teile, licht })` aus `einrichtungsbild.js` meldet das Bild an. Risse, Aufblitzen, Blinken und Trümmer entstehen daraus von selbst.
 
 ## Start und Niederlage
 
@@ -47,7 +60,8 @@
 ## Map
 
 `setzeWelt(z, welt)` gilt ab dem nächsten Schritt, auch aus `start(z)` heraus. In `start(z)` ist `z.welt` noch leer.
-Das Format mit `ausgang` und `gegnerplaetze` steht oben in `src/kern/welt.js`.
+Mit `startplaetze` bekommt jeder Spieler einen eigenen Platz, zum Beispiel in verschiedenen Zellen.
+Das Format mit `ausgang`, `gegnerplaetze`, `startplaetze` und `einrichtung` steht oben in `src/kern/welt.js`.
 
 Wände sind Rechtecke `{x, y, b, h}` oder schräg. Für schräge und runde Wände gibt es `src/kern/formen.js`:
 
@@ -66,12 +80,12 @@ Alles ist Pixelgrafik in 2D. Ein Bildpunkt ist `PIXEL` groß, das sind 480 x 270
 - Der `name` muss für jedes Aussehen anders sein, zum Beispiel mit Stärke und Zustand darin. Unter dem Namen wird das fertige Bild gemerkt.
 - `pixel/schrift.js`: `maleText(ctx, text, x, y, reihe, gross)` für Schrift, die Mitte liegt bei (x, y).
 - `LEBENSREIHE` in `farben.js`: Rot über Gelb bis Grün für Lebensbalken.
-- `pixel/explosion.js`: `maleExplosion(ctx, x, y, radius, alter)`.
+- `pixel/explosion.js`: `maleExplosion(ctx, x, y, radius, alter)` und `maleWarnkreis(ctx, x, y, radius)`.
 - Boden, Wände und Wandlampen malt der Kern selbst nach `welt.waende`. Dafür muss `level` nichts tun.
 
 ## Testen
 
-`dist/index.html#test` stellt Zielpuppen auf. Die rote schießt. Der Raum hat runde und schräge Wände zum Ausprobieren.
+`dist/index.html#test` stellt Zielpuppen und Einrichtung auf. Die rote schießt. Die Kisten halten von links nach rechts 2, 5, 10 Schüsse und unendlich viele aus. Der Raum hat runde und schräge Wände zum Ausprobieren.
 
 ## Befehle
 
