@@ -22,4 +22,4 @@ export const WERTE = {
 // Die Kleinen haben weniger. Sie lassen nichts fallen.
 const kleiner = (von, leben, schaden, tempo, radius) => Object.fromEntries(STUFEN.map((s, i) => [s, { leben: Math.round(von[s].leben * leben), schaden: Math.round(von[s].schaden * schaden), tempo: von[s].tempo * tempo, radius: radius[i] }]));
 WERTE.teilpilzKlein = kleiner(WERTE.teilpilz, 0.4, 0.6, 1.25, [12, 16, 20]);
-WERTE.pilzling = stufen([10, 16, 28], [5, 7, 11], [290, 265, 230], [11, 13, 15]);
+WERTE.pilzling = stufen([7, 11, 19], [3, 5, 8], [430, 405, 370], [11, 13, 15]);         // sehr schnell, aber schwach (Wunsch von Nadu)

@@ -107,16 +107,21 @@ test('Der Schamane heilt andere, greift aber nicht an', () => {
   assert.ok(!g.tot);
 });
 
-test('Die Pilzmutter ruft höchstens 4 Pilzlinge, für jeden toten kommt ein neuer', () => {
-  const z = feld(), g = stelle(z, 'pilzmutter', 1800), kleine = () => z.gegner.filter((o) => o.art === 'pilzling');
-  let meiste = 0;
-  laufe(z, 1500, () => { z.spieler[0].leben = z.spieler[0].maxLeben; meiste = Math.max(meiste, kleine().length); });
+test('Die Pilzmutter ruft immer 2 bis 3 Pilzlinge auf einmal, aber nie mehr als 4', () => {
+  const z = feld(), g = stelle(z, 'pilzmutter', 1800), kleine = () => z.gegner.filter((o) => o.art === 'pilzling' && !o.tot);
+  const wuerfe = [];
+  let meiste = 0, davor = 0;
+  laufe(z, 6000, () => {
+    z.spieler[0].leben = z.spieler[0].maxLeben;
+    const n = kleine().length;
+    if (n > davor) wuerfe.push(n - davor);
+    meiste = Math.max(meiste, n);
+    if (z.schritt % 700 === 0) for (const o of kleine()) verletze(z, o, 999);
+    davor = kleine().length;
+  });
+  assert.ok(wuerfe.length > 5 && wuerfe.every((n) => n === 2 || n === 3), wuerfe.join());
+  assert.ok(wuerfe.includes(2) && wuerfe.includes(3), wuerfe.join());
   assert.equal(meiste, HOECHSTENS);
-  verletze(z, kleine()[0], 999);
-  laufe(z, 2);
-  assert.equal(kleine().length, HOECHSTENS - 1);
-  laufe(z, 300, () => { z.spieler[0].leben = z.spieler[0].maxLeben; });
-  assert.equal(kleine().length, HOECHSTENS);
   const vorher = z.funde.length + z.heilungen.length;
   for (let i = 0; i < 80; i++) { melde(z, 'stelleGegnerAuf', { x: 1500, y: 1200, art: 'pilzling', staerke: 'zaeh' }); verletze(z, z.gegner.at(-1), 999); }
   assert.equal(z.funde.length + z.heilungen.length, vorher, 'Pilzlinge lassen nichts fallen');
@@ -159,6 +164,7 @@ test('Die Blätter des Wächters halten Schüsse von vorne ab, von hinten nicht'
     const z = feld(), g = stelle(z, 'blattwaechter', 1800);
     laufe(z, 2);
     g.blick = { x: -1, y: 0 }; g.zustand = 'pause'; g.bis = 1e9;
+    z.spieler[0].x = von;
     schiesse(z, { x: von, y: 1500, richtung: { x: richtung, y: 0 }, team: 'spieler', schaden: 100, tempo: 900, von: z.spieler[0].id });
     laufe(z, 20);
     assert.equal(g.maxLeben - g.leben, 100 * anteil);
@@ -242,4 +248,23 @@ test('Der Strahl des Blütenauges reicht weit, kommt aber nie ohne Warnung', () 
   }
   assert.ok(getroffen, 'auf 610 trifft er noch');
   assert.ok(gewarnt >= 45, `nur ${gewarnt} Schritte Warnung`);
+});
+
+test('Von vorne bekommt der Wächter 80 % weniger Schaden, egal womit', () => {
+  for (const [x, durch] of [[1600, 10], [2000, 50]]) {
+    const z = feld(), g = stelle(z, 'blattwaechter', 1800);
+    laufe(z, 2);
+    g.blick = { x: -1, y: 0 }; g.leben = g.maxLeben = 40;
+    z.spieler[0].x = x;
+    verletze(z, g, 50, z.spieler[0].id);
+    assert.equal(g.leben, Math.max(0, 40 - durch));
+    assert.equal(!!g.tot, durch > 40);
+  }
+});
+
+test('Pilzlinge sind die Schnellsten, aber die Schwächsten', () => {
+  for (const s of ['schwach', 'mittel', 'zaeh']) for (const [art, w] of Object.entries(WERTE)) {
+    if (art === 'pilzling') continue;
+    assert.ok(WERTE.pilzling[s].tempo > w[s].tempo && WERTE.pilzling[s].leben < w[s].leben, `${art} ${s}`);
+  }
 });

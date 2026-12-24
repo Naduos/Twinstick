@@ -1,5 +1,6 @@
-// Pilzmutter: langsam und zäh. Alle 4 Sekunden lässt sie einen Pilzling aus dem Boden sprießen, bis 4 von ihr leben.
-// Pilzlinge sind klein und schnell, rennen los und beißen. Sie lassen nichts fallen.
+// Pilzmutter: langsam und zäh. Alle 4 Sekunden lässt sie 2 bis 3 Pilzlinge auf einmal aus dem Boden sprießen.
+// Höchstens 4 von ihr leben gleichzeitig. Sie wartet, bis wieder Platz für 2 ist.
+// Pilzlinge sind klein, sehr schnell und schwach, rennen los und beißen. Sie lassen nichts fallen.
 import { imWeg } from '../../kern/kollision.js';
 import { verletze } from '../../kern/schaden.js';
 import { aufBildschirm, jage, wechsle } from '../../kern/gegner/verhalten.js';
@@ -11,21 +12,28 @@ import { FLACH, RUND, imKreis, kreis } from '../formteile.js';
 import { art, stelleKleinen } from './art.js';
 import { augen, fuesse, hut, maleKoerper, schrittbild, stacheln, tonVon } from './bild.js';
 
-export const HOECHSTENS = 4, ALLE = 240;             // Schritte zwischen zwei Pilzlingen
+export const HOECHSTENS = 4, ALLE = 240;             // Schritte von einem Mal zum nächsten
+export const WURF = [2, 3];                          // so viele auf einmal
 const NAH = 280, PRESST = 36, SPRIESST = 34;
 const BEISST = 14, BISSPAUSE = 40;
 
 const kinder = (z, g) => z.gegner.filter((o) => o.art === 'pilzling' && o.von === g.id && !o.tot).length;
 
+// Setzt 2 oder 3 Pilzlinge rings um sie herum ab, nie mehr als noch Platz ist.
 function gebaere(z, g) {
-  const orte = ellipse(g.x, g.y, g.radius + 34, g.radius + 34, 3), ab = zufallGanz(z.zufall, 0, orte.length - 1);
-  for (let i = 0; i < orte.length; i++) {
-    const p = orte[(ab + i * 5) % orte.length];
-    if (imWeg(z, p.x, p.y, 18)) continue;
-    const k = stelleKleinen(z, g, 'pilzling', p.x, p.y);
-    if (k) wechsle(z, k, 'spriesst', SPRIESST);
-    melde(z, 'geraeusch', { name: 'spriessen', x: p.x, y: p.y });
-    return;
+  const anzahl = Math.min(zufallGanz(z.zufall, ...WURF), HOECHSTENS - kinder(z, g));
+  const orte = ellipse(g.x, g.y, g.radius + 34, g.radius + 34, 3), ab = zufallGanz(z.zufall, 0, orte.length - 1), belegt = [];
+  for (let n = 0; n < anzahl; n++) {
+    const start = ab + Math.floor((n * orte.length) / anzahl);
+    for (let i = 0; i < orte.length; i++) {
+      const p = orte[(start + i) % orte.length];
+      if (imWeg(z, p.x, p.y, 18) || belegt.some((o) => abstand(o, p) < 30)) continue;
+      const k = stelleKleinen(z, g, 'pilzling', p.x, p.y);
+      if (k) wechsle(z, k, 'spriesst', SPRIESST);
+      melde(z, 'geraeusch', { name: 'spriessen', x: p.x, y: p.y });
+      belegt.push(p);
+      break;
+    }
   }
 }
 
@@ -45,7 +53,7 @@ art({
   handle(z, g, lage) {
     if (g.zustand === 'jagen') {
       if (!lage.frei || lage.weit > NAH) jage(z, g, lage); else g.blick = richtung(g, lage.ziel);
-      if (z.schritt >= g.bis && aufBildschirm(z, g) && kinder(z, g) < HOECHSTENS) wechsle(z, g, 'presst', PRESST);
+      if (z.schritt >= g.bis && aufBildschirm(z, g) && kinder(z, g) + WURF[0] <= HOECHSTENS) wechsle(z, g, 'presst', PRESST);
     } else if (z.schritt >= g.bis) { gebaere(z, g); wechsle(z, g, 'jagen', ALLE - PRESST); }
   },
   male(ctx, z, g, x, y) {

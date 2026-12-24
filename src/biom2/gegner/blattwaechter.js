@@ -1,5 +1,6 @@
-// Blattwächter: stellt sich vor andere Gegner. Seine großen Blätter fangen Schüsse von vorne ab, nur ein kleiner Teil kommt durch.
-// Von hinten und von der Seite ist er normal verwundbar, Explosionen und Bogenschüsse gehen vorbei. Ist er allein, greift er selbst an.
+// Blattwächter: stellt sich zwischen die Spieler und andere Gegner. Seine großen Blätter halten Schüsse von vorne auf.
+// Von vorne bekommt er 80 % weniger Schaden, egal womit. Von hinten und von der Seite ist er normal verwundbar.
+// Ist er allein, greift er selbst an.
 import { verletze } from '../../kern/schaden.js';
 import { fahre, jage, wechsle } from '../../kern/gegner/verhalten.js';
 import { abstand, richtung, schussFrei, wegFrei } from '../../kern/gegner/wegsuche.js';
@@ -8,7 +9,8 @@ import { RUND, kreis, linie, vieleck } from '../formteile.js';
 import { art, drehe } from './art.js';
 import { augen, fuesse, maleFaecher, maleKoerper, schrittbild, stacheln, tonVon } from './bild.js';
 
-export const KOMMT_DURCH = 0.2;                      // Anteil des Schadens
+export const KOMMT_DURCH = 0.2;                      // Anteil des Schadens von vorne
+const VORNE = 0.4;                                   // steht der Angreifer so weit vor ihm, etwa 65 Grad nach jeder Seite
 const HALB = 62, VORN = 34;                          // halbe Breite des Blattschilds und wie weit es vor ihm steht
 const SCHUETZT = 520, DREHT = 0.07;
 const AUSHOLEN = 32, SCHLAG = 9, PAUSE = 40, ARM = 40;
@@ -74,6 +76,19 @@ art({
   },
 });
 
+// Wird bei jedem Treffer gerufen, bevor der Kern nachsieht, ob das Ziel tot ist: Von vorne zählt nur ein Teil.
+// Es kommt darauf an, wo der Spieler steht. So gilt es auch für Strahlen, Raketen und Explosionen.
+let schonGerechnet = false;
+export function schuetzeVonVorne(z, { ziel, menge, weg, von }) {
+  if (schonGerechnet || ziel.art !== 'blattwaechter' || ziel.zustand === 'getarnt' || ziel.zustand === 'erwacht') return;
+  const s = z.spieler.find((o) => o.id === von);
+  if (!s) return;
+  const r = richtung(ziel, s);
+  if (r.x * ziel.blick.x + r.y * ziel.blick.y < VORNE) return;
+  ziel.leben = Math.max(0, ziel.leben + weg - menge * KOMMT_DURCH);
+  ziel.abgefangenAm = z.schritt;
+}
+
 // Läuft jeden Schritt für alle Schüsse der Spieler.
 export function fangeSchuesseAb(z) {
   const waechter = z.gegner.filter((g) => g.art === 'blattwaechter' && g.wach && !g.tot && g.zustand !== 'getarnt' && g.zustand !== 'erwacht');
@@ -85,7 +100,9 @@ export function fangeSchuesseAb(z) {
       if (g.tot || vor < g.radius * 0.5 || vor > g.radius + VORN || quer > HALB * (g.radius / 24) || s.richtung.x * g.blick.x + s.richtung.y * g.blick.y > -0.2) continue;
       s.weg = true;
       g.abgefangenAm = z.schritt;
+      schonGerechnet = true;
       verletze(z, g, s.schaden * KOMMT_DURCH, s.von);
+      schonGerechnet = false;
       melde(z, 'geraeusch', { name: 'blattschild', x: s.x, y: s.y, wer: g.id });
       break;
     }
