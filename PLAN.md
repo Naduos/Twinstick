@@ -354,9 +354,9 @@ der andere 2.8, 2.12, 2.5, 2.6, 2.7, 2.9, 2.10 und 2.11. Zum Schluss spielt ihr 
 |---|---|---|---|---|
 | 1 | 3.0 (fertig) | `kern` | Gemeinsame Grundlage: wie ein Gegenstand beschrieben wird (Art, Keywords, Seltenheit, Werte, Erweiterungen), welche Slots ein Roboter hat, Tasten für Schultern und Aufheben, Pause. Dazu können Geschosse und Schaden mehr: beim Aufprall explodieren, im Bogen fliegen, Schaden abfangen und was besondere Erweiterungen brauchen | 2.0, 2.12 |
 | 2 | 3.1 (fertig) | `roboter` | Slots: Einbauen, Ausbauen und Tauschen. Die Tools sieht man am Roboter | 3.0 |
-| 2 | 3.2 | `waffen` | Standardwaffe mit Keywords und Slots, dazu die ersten etwa 6 Erweiterungen | 3.0, 2.1 |
+| 2 | 3.2 (fertig) | `waffen` | Standardwaffe mit Keywords und Slots, dazu die ersten sieben Erweiterungen: Mehr Schaden, Schnellfeuer, Weitschuss, Doppelschuss, Durchschlag, Brennen und Zielsucher. Werte stehen in `src/waffen/LIESMICH.md` | 3.0, 2.1 |
 | 3 | 3.3 | `funde` | Funde am Boden: Beschriftung, Aufheben, Fallenlassen und Tauschen. Heilgegenstände, die in den Leveln liegen oder von Gegnern fallen | 3.0, 3.1, 2.2, 2.5, 2.7 |
-| 3 | 3.4 | `waffen` | Alle Tools: Raketenwerfer, Granatwerfer, Schildgenerator, Sprint, Panzerung und Reparatur. Dazu die übrigen etwa 6 Erweiterungen, auch für Explosion und Dauer | 3.0, 3.1, 3.2 |
+| 3 | 3.4 | `waffen` | Alle Tools: Raketenwerfer, Granatwerfer, Schildgenerator, Sprint, Panzerung und Reparatur. Dazu die übrigen etwa 5 Erweiterungen, auch für Explosion und Dauer | 3.0, 3.1, 3.2 |
 | 4 | 3.5 | `anzeige` | Slots und Cooldowns im Spiel, Auswahl beim Aufheben, Umbau-Menü | 3.0, 3.1, 3.3 |
 | 4 | 3.6 | `funde` | Gegner lassen Gegenstände fallen, Truhen und Kisten öffnen, beides mit Seltenheit | 3.2, 3.3, 2.9 |
 
