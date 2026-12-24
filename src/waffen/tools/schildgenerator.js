@@ -6,8 +6,8 @@ import { bis, schultertool, seit, verbrauche } from './schulter.js';
 
 gegenstand('schildgenerator', {
   name: 'Schildgenerator', art: 'schulter',
-  keywords: ['cooldown', 'reichweite', 'dauer', 'leben'],
-  werte: { schild: 35, dauer: 5, schussrate: 1 / 12, reichweite: SICHT_B / 4 },
+  keywords: ['cooldown', 'dauer', 'leben'],
+  werte: { schild: 35, dauer: 5, schussrate: 1 / 12, umkreis: SICHT_B / 4 },
   besser: { schild: 'mehr' },
   // 1 und 2: die Spule leuchtet, 3: leer und dunkel, 4: fast wieder geladen
   animation(z, s, g) {
@@ -32,7 +32,7 @@ schultertool('schildgenerator', {
   druecke(z, s, g, w) {
     verbrauche(z, g, w);
     for (const p of lebende(z.spieler)) {
-      if ((p.x - s.x) ** 2 + (p.y - s.y) ** 2 > w.reichweite ** 2) continue;
+      if ((p.x - s.x) ** 2 + (p.y - s.y) ** 2 > w.umkreis ** 2) continue;
       if (p.schild && p.schild.rest > w.schild) continue;          // ein stärkerer Schild bleibt
       gibSchild(z, p, { leben: w.schild, dauer: Math.round(w.dauer / TAKT) });
     }

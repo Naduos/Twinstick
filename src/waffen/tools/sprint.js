@@ -10,8 +10,8 @@ const TEMPO = 21;                     // Pixel pro Schritt, gut dreimal so schne
 
 gegenstand('sprint', {
   name: 'Sprint', art: 'schulter',
-  keywords: ['schaden', 'cooldown', 'reichweite'],
-  werte: { schaden: 25, schussrate: 1 / 4, reichweite: 208 },
+  keywords: ['schaden', 'cooldown'],
+  werte: { schaden: 25, schussrate: 1 / 4, strecke: 208 },
   besser: { schaden: 'mehr' },
   // 1 und 2: die Düsen feuern, 3: ausgeglüht
   animation(z, s, g) {
@@ -41,7 +41,7 @@ schultertool('sprint', {
   druecke(z, s, g, w) {
     if (s.sprint) return;             // der andere Sprint läuft noch
     verbrauche(z, g, w);
-    s.sprint = { rest: w.reichweite, x: s.fahrt.x, y: s.fahrt.y, schaden: w.schaden, schon: [] };
+    s.sprint = { rest: w.strecke, x: s.fahrt.x, y: s.fahrt.y, schaden: w.schaden, schon: [] };
   },
 });
 

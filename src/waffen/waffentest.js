@@ -13,7 +13,7 @@ import { BESCHRIFTUNG } from '../kern/pixel/tasten.js';
 import { malePuppen, merkePuppe, rechnePuppen, stelleAuf } from './puppen.js';
 
 const STUFEN = Object.keys(SELTENHEITEN);
-// Drei hintereinander für den Durchschlag, eine weit weg für den Weitschuss, eine fährt für den Zielsucher.
+// Drei hintereinander für den Durchschlag, eine weit weg, eine fährt für den Zielsucher.
 const PUPPEN = [[320, 0], [400, 0], [480, 0], [-560, 0], [-250, -150], [0, 260], [0, -270, true]];
 
 const erweiterungen = () => alleSorten('erweiterung').filter((sorte) => passtHinein({ sorte }, { sorte: 'standardwaffe' }));
