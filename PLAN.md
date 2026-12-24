@@ -189,7 +189,8 @@ Seltenere Waffen und Tools haben außerdem bessere Werte. Auch Erweiterungen hab
 diese Seltenheitsstufen, seltene wirken stärker.
 
 Die Standardwaffe schießt 3 Mal pro Sekunde mit je 10 Schaden, etwa einen halben
-Bildschirm weit und mit ganz leichter Streuung. Sie beginnt mit 3 Slots und erhält pro Spielabschnitt automatisch
+Bildschirm weit und mit ganz leichter Streuung. Sie zielt von sich aus leicht mit,
+so stark wie ein häufiger (grauer) Zielsucher. Eingebaute Zielsucher verstärken das. Sie beginnt mit 3 Slots und erhält pro Spielabschnitt automatisch
 einen dazu.
 
 **Ablauf eines Runs:**
