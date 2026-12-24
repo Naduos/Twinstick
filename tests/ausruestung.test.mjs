@@ -129,6 +129,13 @@ test('Verfolgen: trifft einen Gegner, an dem ein normaler Schuss vorbeifliegt', 
   }
 });
 
+test('Verfolgen: ein näherer Gegner am Rand zieht den Schuss nicht vom anvisierten weg', () => {
+  const z = spiel(), vorn = gegner(z, 1550), nah = gegner(z, 1250, 820);
+  schuss(z, { verfolgen: 2, tempo: 900 });
+  warte(z, 60);
+  assert.deepEqual([vorn.leben, nah.leben], [90, 100]);
+});
+
 test('Brennen: Schaden über Zeit, danach ist es vorbei', () => {
   const z = spiel(), g = gegner(z, 1150);
   schuss(z, { brennen: { schaden: 10, dauer: 120 } });
