@@ -58,6 +58,7 @@
 | `splitter: { anzahl, anteil }` | beim Treffer fliegen Splitter weiter, jeder mit diesem Anteil vom Schaden. Mit `explosion` fliegen sie rundum |
 | `blitz: { anzahl, anteil }` | springt vom Getroffenen auf so viele andere über, höchstens 240 weit |
 | `gruppe: neueId(z)` | gleiche Zahl für alle Geschosse eines Fächers: Am selben Ziel macht nur das erste vollen Schaden, jedes weitere 25 % |
+| `strahl: 9` | wird ein Strahl mit dieser halben Breite: trifft sofort alle Gegner bis zur Wand, `durchschlag` zählt nur Einrichtung. Er steht danach in `z.strahlen`, siehe `strahl.js`. Gemalt wird er von `waffen` |
 | `aussehen: 'rakete'` | Bild, es gibt `schuss`, `rakete`, `granate` und `splitter`. Neue mit `geschossbild(...)` aus `geschossbild.js` |
 
 - `gibSchild(z, ziel, { leben, dauer })` aus `schaden.js` gibt einen Schild rundum. Gemalt wird er vom Kern. Ereignisse: `schildGetroffen` (`ziel, menge, von`) und `schildWeg` (`ziel`).
@@ -70,10 +71,11 @@
 
 Alles dazu steht in `gegenstaende.js`, die Felder stehen oben in der Datei.
 
-- `gegenstand('raketenwerfer', { name, art, keywords, werte, besser, teile })` meldet eine Sorte an, Erweiterungen haben `mehr` und `dazu` statt `werte`.
+- `gegenstand('raketenwerfer', { name, art, keywords, werte, besser, teile })` meldet eine Sorte an, Erweiterungen haben `mehr`, `dazu` und `zusammen` statt `werte`. Mit `gibt` bringen sie dem Gegenstand Keywords mit.
 - `neuerGegenstand(z, sorte, seltenheit)` macht ein Stück davon. Es ist reines JSON, eingebaute Erweiterungen stehen in `erweiterungen`.
 - `werteVon(g)` rechnet die fertigen Werte mit Seltenheit und Erweiterungen aus. Waffen immer damit rechnen, nie mit den Grundwerten.
 - `s.slots` hat pro Spieler `standardwaffe`, `schulterL`, `schulterR` und `ruecken`, am Anfang alle `null`. Der Kern füllt sie nicht selbst.
+- `keywordsVon(g)` nennt alle Keywords, auch die von eingebauten Erweiterungen. `passtHinein(e, g)` braucht darum den ganzen Gegenstand, nicht nur die Sorte.
 - `passtInSlot`, `passtHinein` und `freiePlaetze` prüfen nur. Ein- und Ausbauen gehört zu `roboter`.
 - `SELTENHEITEN` hat Name, Slots, Stärke und Farbe jeder Stufe.
 

@@ -1,4 +1,4 @@
-import { KEYWORDS, beschreibung } from '../../kern/gegenstaende.js';
+import { KEYWORDS, keywordsVon } from '../../kern/gegenstaende.js';
 
 // Kleine Pixelschrift für Nebensachen: 5 hoch und meist 3 breit, nur Großbuchstaben.
 const ZEICHEN = Object.fromEntries([
@@ -28,6 +28,6 @@ export function maleKlein(stift, text, x, y, farbe) {
 // Alle Keywords eines Gegenstands. Ist die Liste zu lang für das Feld, rücken sie enger zusammen.
 const PLATZ_DA = 189;
 export function keywordzeile(g) {
-  const woerter = beschreibung(g).keywords.map((k) => KEYWORDS[k]), zeile = woerter.join(', ');
+  const woerter = keywordsVon(g).map((k) => KEYWORDS[k]), zeile = woerter.join(', ');
   return kleinbreite(zeile) <= PLATZ_DA ? zeile : woerter.join(',');
 }

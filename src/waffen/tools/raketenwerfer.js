@@ -2,17 +2,15 @@
 import { FARBEN } from '../../kern/werte.js';
 import { gegenstand } from '../../kern/gegenstaende.js';
 import { schiesseFaecher } from '../faecher.js';
-import { bis, feuere, knallWerte, schultermuendung, schultertool, seit } from './schulter.js';
-
-const TREFFPUNKT = 420;               // so weit vor dem Roboter kreuzt die Rakete die Ziellinie
+import { PROJEKTIL } from '../treffer.js';
+import { bis, feuere, geradeaus, knallWerte, schultertool, seit } from './schulter.js';
 
 gegenstand('raketenwerfer', {
   name: 'Raketenwerfer', art: 'schulter',
   keywords: ['projektil', 'schaden', 'cooldown', 'explosion', 'flaeche'],
   werte: {
     schaden: 60, schussrate: 1 / 4, tempo: 640, explosionsradius: 104,
-    schuesse: 1, salvenschaden: 1, durchschlag: 0, brennen: 0, brenndauer: 3, verfolgen: 0,
-    faecher: 0, frost: 0, splitter: 0, blitz: 0,
+    ...PROJEKTIL, strahlbreite: 15,
   },
   besser: { schaden: 'mehr' },
   // 1 und 2: Rückstoß, 3: Rohr leer, 4: neue Rakete schiebt sich vor
@@ -47,10 +45,8 @@ gegenstand('raketenwerfer', {
 schultertool('raketenwerfer', {
   druecke: feuere,
   schuss(z, s, w, slot) {
-    const ab = schultermuendung(s, slot);
-    const dx = s.x + s.ziel.x * TREFFPUNKT - ab.x, dy = s.y + s.ziel.y * TREFFPUNKT - ab.y, l = Math.sqrt(dx * dx + dy * dy);
     schiesseFaecher(z, w, {
-      ...ab, ...knallWerte(w), richtung: { x: dx / l, y: dy / l }, radius: 7,
+      ...geradeaus(s, slot), ...knallWerte(w), radius: 7,
       team: 'spieler', farbe: FARBEN[s.platz], von: s.id, aussehen: 'rakete',
     });
   },
