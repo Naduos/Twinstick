@@ -1,4 +1,5 @@
 import { stick } from './format.js';
+import { rechterStick } from './belegung.js';
 
 // Standardbelegung für XInput: 0 = A, 4 = L1, 5 = R1
 let gesperrt = false;
@@ -15,7 +16,8 @@ export function alleController() {
 }
 
 export function leseController(pad) {
-  const zielen = stick(pad.axes[2] ?? 0, pad.axes[3] ?? 0);
+  const achse = rechterStick(pad);
+  const zielen = stick(pad.axes[achse.x] ?? 0, pad.axes[achse.y] ?? 0);
   return {
     bewegen: stick(pad.axes[0] ?? 0, pad.axes[1] ?? 0),
     zielen,
@@ -24,4 +26,7 @@ export function leseController(pad) {
     schulterR: !!pad.buttons[5]?.pressed,
   };
 }
-export const mitspielenGedrueckt = (pad) => !!pad.buttons[0]?.pressed;
+
+// Ohne Standardbelegung liegt die untere Taste (A oder X) manchmal auf 1 statt 0.
+export const mitspielenGedrueckt = (pad) =>
+  !!pad.buttons[0]?.pressed || (pad.mapping !== 'standard' && !!pad.buttons[1]?.pressed);
