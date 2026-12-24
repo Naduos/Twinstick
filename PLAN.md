@@ -684,7 +684,7 @@ Zum Schluss spielt ihr zusammen.
 | 1 | 6.0 (fertig) | `kern` | Gemeinsame Grundlage: drei Abschnitte und danach der Endboss, Biome und mehrere mögliche Bosse anmelden, der Zufall wählt aus. Solange ein Biom fehlt, kommt an seiner Stelle die Basis | 5.0 bis 5.4 |
 | 2 | 6.1 (fertig) | `level`, `boss1`, `boss2` | Die Basis wird das erste Biom mit zwei möglichen Bossen. Aufzüge, Türräume und Wellen gehen in jedem Biom, das Loch führt ins Freie | 6.0 |
 | 2 | 6.2 (fertig) | `gegner`, `funde`, `klang`, `anzeige` | Gegner und Funde steigen bis Level 9. Jedes Biom kann eigene Gegner und Geräusche mitbringen, ohne gemeinsame Dateien zu ändern. Anzeigen für drei Abschnitte und Endboss | 6.0 |
-| 3 | 6.3 | `biom1` | Biom von Robert: Kartengenerator, Einrichtung und Grafik | 6.1 |
+| 3 | 6.3 (fertig) | `biom1` | Biom von Robert: Kartengenerator, Einrichtung und Grafik | 6.1 |
 | 3 | 6.4 (fertig) | `biom2` | Biom von Naduos: Kartengenerator, Einrichtung und Grafik | 6.1 |
 | 4 | 6.5 | `biom1` | Biom von Robert: eigene Gegner | 6.2, 6.3 |
 | 4 | 6.6 | `biom2` | Biom von Naduos: eigene Gegner | 6.2, 6.4 |
