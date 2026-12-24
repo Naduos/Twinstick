@@ -49,7 +49,7 @@ system({
     { ebene: 9, male: nurHier(maleEierUnten, 3) },
     { ebene: 10, male: nurHier(maleRuhende, 3) },
     { ebene: 16, male: nurHier(maleOpfer, 3) },
-    { ebene: 41, male: nurHier(maleVerschleimte, 3) },
+    { ebene: 41, male: nurHier(maleVerschleimte) },
     { ebene: 43, male: nurHier(maleEierOben, 3) },
   ],
 });

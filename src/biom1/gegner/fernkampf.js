@@ -1,7 +1,7 @@
 // Was alle Schützen dieses Bioms gemeinsam haben: heranfahren, Abstand halten, zurückweichen, zielen, schießen.
 //   weite, zuNah   bis auf weite kommt er heran, näher als zuNah weicht er zurück
 //   zielen, fest   Schritte zum Zielen, fest davon dreht er sich am Ende nicht mehr mit
-//   schuesse, takt, pause   Schüsse hintereinander, Schritte dazwischen und danach
+//   schuesse, takt, pause   Schüsse hintereinander, Schritte dazwischen und danach. takt kann auch (nr) => Schritte sein
 //   feuere(z, g, opfer, nr)
 import { zufallGanz } from '../../kern/zufall.js';
 import { schiesse } from '../../kern/geschosse.js';
@@ -37,7 +37,7 @@ export function fernkampf(werte) {
       if (z.schritt < g.bis) return;
       if (g.zustand === 'zielen') g.nr = 0;
       a.feuere(z, g, opfer, g.nr++);
-      if (g.nr < a.schuesse) wechsle(z, g, 'feuern', a.takt);
+      if (g.nr < a.schuesse) wechsle(z, g, 'feuern', typeof a.takt === 'function' ? a.takt(g.nr) : a.takt);
       else warte(z, g, a.pause);
     },
   };

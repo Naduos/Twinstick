@@ -205,6 +205,18 @@ test('Reparatur: nach je 5 getöteten Gegnern beider Spieler 20 Leben, Selbstspr
   assert.equal(s.leben, 100);
 });
 
+test('Reparatur: Kleine Gegner mit anteil 0.2 zählen zu fünft wie einer', () => {
+  const { z, s } = spiel({ ruecken: 'reparatur' });
+  s.leben = 50;
+  const toete = (n, anteil) => { for (let i = 0; i < n; i++) { const g = gegner(z, 300, 0, 10); if (anteil) g.anteil = anteil; verletze(z, g, 10, s.id); } };
+  toete(24, 0.2);
+  assert.equal(s.leben, 50);
+  toete(1, 0.2);
+  assert.equal(s.leben, 70);
+  toete(4); toete(5, 0.2);
+  assert.equal(s.leben, 90);
+});
+
 test('Seltenheit macht Schaden, Schild, Leben und Heilung besser, aber nicht den Cooldown', () => {
   const { z } = spiel(), w = (sorte) => werteVon(neuerGegenstand(z, sorte, 'legendaer'));
   assert.deepEqual([w('raketenwerfer').schaden, w('granatwerfer').schaden, w('sprint').schaden], [105, 78.75, 43.75]);

@@ -133,7 +133,7 @@ test('Hinter einer Wand ist man vor dem Kabel sicher', () => {
 
 test('Jeder Gegner hat ein Geräusch, wenn er kaputtgeht', () => {
   const namen = eigeneNamen();
-  for (const art of artenIn('biom1')) assert.ok(namen.includes(`${art}Tod`), art);
+  for (const art of artenIn('biom1').filter((a) => a !== 'biom1-maden')) assert.ok(namen.includes(`${art}Tod`), art);
 });
 
 test('Gruppen nennen nur echte Gegner, und auf der Karte stehen sie in passenden Gebieten', () => {
@@ -148,4 +148,81 @@ test('Gruppen nennen nur echte Gegner, und auf der Karte stehen sie in passenden
     assert.equal(kolosse.filter((o) => o.raum === w.raeume.find((r) => r.schatz).id).length, 1);
     for (const r of w.raeume) assert.ok(new Set(p.filter((o) => o.raum === r.id).map((o) => o.art)).size <= 5);
   }
+});
+
+// --- Level 2
+
+test('Maden: auf der Karte ein Gegner, im Spiel fünf, und nur eine davon kann etwas fallen lassen', () => {
+  const z = spiel(2);
+  auf(z, 'maden', 300, 0);
+  assert.equal(z.gegner.length, 5);
+  assert.ok(z.gegner.every((g) => g.art === 'biom1-made' && g.anteil === 0.2));
+  assert.equal(z.gegner.filter((g) => g.staerke === 'klein').length, 4);
+  bis(z, () => s0(z).leben < 100);
+  nah(s0(z).leben, 95);
+});
+
+test('Ein Übernommener platzt auf, und Säure verschleimt kurz oder hinterlässt eine Pfütze', () => {
+  const z = spiel(2), g = auf(z, 'befallener', 0, -300);
+  bis(z, () => s0(z).verschleimt);
+  assert.equal(z.biom1.pfuetzen.length, 0);
+  s0(z).leben = 100;
+  bis(z, () => z.biom1.wuerfe.length > 0);
+  while (z.biom1.wuerfe.length) laufe(z, 1, { ...LEER, bewegen: { x: 1, y: 0 } });
+  assert.equal(z.biom1.pfuetzen.length, 1);
+  verletze(z, g, 9999);
+  laufe(z, 1);
+  assert.ok(z.gegner.length >= 3 && z.gegner.length <= 4 && z.gegner.every((o) => o.art === 'biom1-made'));
+});
+
+test('Der Tausendfüßer ist unter dem Sand nicht zu treffen, warnt eine Sekunde und springt dann', () => {
+  const z = spiel(2), g = auf(z, 'tausendfuesser', 300, 0);
+  bis(z, () => g.zustand === 'bebt');
+  assert.equal(verletze(z, g, 50), false);
+  assert.ok(g.x < -1000);
+  const vorher = z.schritt;
+  bis(z, () => g.zustand === 'springt');
+  assert.ok(z.schritt - vorher >= 55 && g.x > 0 && Math.abs(g.altX - g.x) < 60);
+  assert.equal(verletze(z, g, 50), true);
+  bis(z, () => s0(z).leben < 100);
+});
+
+test('Der Löwe lasert aus der Ferne, der Strahl folgt langsamer, als man fährt, und Wände halten ihn auf', () => {
+  const z = spiel(2), g = auf(z, 'loewe', 0, -330);
+  g.laserAb = 0;
+  bis(z, () => g.zustand === 'glueht');
+  const vorher = s0(z).leben, imKreis = () => { const x = s0(z).x - g.x, y = s0(z).y - g.y, l = Math.hypot(x, y); laufe(z, 1, { ...LEER, bewegen: { x: -y / l, y: x / l } }); };
+  while (g.zustand === 'glueht') imKreis();
+  assert.equal(g.zustand, 'lasert');
+  while (g.zustand === 'lasert') imKreis();
+  assert.equal(s0(z).leben, vorher);
+  assert.equal(g.strahl, null);
+  const y = spiel(2, [{ x: 900, y: 560, b: 760, h: 30 }]), h = auf(y, 'loewe', 0, -330);
+  Object.assign(h, { wach: true, zustand: 'lasert', bis: y.schritt + 100, blick: { x: 0, y: 1 } });
+  laufe(y, 50);
+  assert.ok(h.strahl.y < 565);
+  assert.equal(s0(y).leben, 100);
+});
+
+test('Der Skorpion taucht hinter dem Spieler auf und steckt fest, wenn er verfehlt', () => {
+  const z = spiel(2), g = auf(z, 'skorpion', 350, 0), s = s0(z);
+  bis(z, () => g.zustand === 'holtAus');
+  const zu = { x: g.x - s.x, y: g.y - s.y };
+  assert.ok(zu.x * s.ziel.x + zu.y * s.ziel.y < 0, 'hinter ihm');
+  assert.ok(Math.hypot(zu.x, zu.y) < 125);
+  while (g.zustand === 'holtAus') laufe(z, 1, { ...LEER, bewegen: { x: -zu.y / 92, y: zu.x / 92 } });
+  assert.equal(g.zustand, 'steckt');
+  assert.equal(s.leben, 100);
+});
+
+test('Level 2: genug Gegner, starke Kolosse, zum Ausgang hin mehr Insekten', () => {
+  const roboter = ['kampfbot2', 'kabelpaar2'].map((a) => `biom1-${a}`), vorn = [0, 0], hinten = [0, 0];
+  for (let saat = 0; saat < 8; saat++) {
+    const w = neueBiomMap({ zufall: neuerZufall(saat * 97 + 5), welt: {} }, { biom: 'biom1', level: 2, levelImRun: 5, abschnitt: 2 }), p = w.gegnerplaetze;
+    assert.ok(p.length >= 100, `${p.length}`);
+    assert.ok(p.filter((o) => o.art === 'biom1-koloss2').length >= 2);
+    // Wo ein Koloss steht, gehören immer Kampfbots dazu
+    for (const r of w.raeume.filter((a) => !p.some((o) => o.raum === a.id && o.art === 'biom1-koloss2'))) for (const o of p.filter((a) => a.raum === r.id)) { const n = r.stufe < 0.4 ? vorn : hinten; n[0]++; if (roboter.includes(o.art)) n[1]++; }
+  }
+  assert.ok(vorn[1] / vorn[0] > hinten[1] / hinten[0] + 0.1, `${vorn} ${hinten}`);
 });
