@@ -1,8 +1,9 @@
-// Einfacher Startbildschirm, Pause, "Run gewonnen" und "Run verloren". Die richtigen Menüs
-// und der richtige Endscreen kommen mit Paket 4.2.
+// Einfacher Startbildschirm, Pause, "Run gewonnen" und "Run verloren". Nur zu sehen, wenn kein Bereich
+// richtige Menüs anmeldet.
 import { system } from './systeme.js';
 import { SICHT_B, SICHT_H } from './werte.js';
 import { ENDE_AB } from './lauf.js';
+import { mitMenue } from './spiel.js';
 import { SPIELERREIHE, UMRISS } from './pixel/farben.js';
 import { maleText } from './pixel/schrift.js';
 
@@ -45,6 +46,7 @@ system({
   zeichnen: [{
     ebene: 95, fest: true,
     male(ctx, z) {
+      if (mitMenue()) return;
       if (z.phase === 'start') startbild(ctx, z);
       if (z.phase === 'verloren') endbild(ctx, z, 'Run verloren', 'rot');
       if (z.phase === 'gewonnen') endbild(ctx, z, 'Run gewonnen', 'mint');

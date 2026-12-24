@@ -31,7 +31,7 @@
 |---|---|---|
 | `neueWelt` | keine | neue Map steht, auch beim Spielstart. Hier Gegner aufstellen |
 | `spielerDabei` | `spieler` | jemand spielt neu mit |
-| `getroffen` | `ziel, menge, von` | ein Treffer hat gezählt |
+| `getroffen` | `ziel, menge, weg, von` | ein Treffer hat gezählt, `weg` sind die wirklich verlorenen Leben |
 | `gestorben` | `ziel, von` | Leben ist auf 0 |
 | `geschossAnWand` | `geschoss` | eine Wand oder Einrichtung hat ein Geschoss gestoppt |
 | `einrichtungZerstoert` | `ding, von` | Einrichtung ist kaputt, Explosives erst beim Knall |
@@ -92,11 +92,15 @@ Alles dazu steht in `gegenstaende.js`, die Felder stehen oben in der Datei.
 
 `z.phase` sagt, was gerade ist, Genaueres steht in `lauf.js`:
 
-- `'start'`: Startbildschirm, es läuft noch nichts.
+- `'start'`: Startmenü, es läuft noch nichts. Mit `z.beitritt` können Spieler dazukommen.
 - `'laeuft'`: mitten im Run. Niemand kann einsteigen.
 - `'verloren'`: alle sind tot. Kein `schritt` läuft mehr, `z.schritt` bleibt stehen und `z.still` zählt weiter. A oder Leertaste baut danach alles neu auf, mit neuer Map. Alle `start` und `neuerSpieler` laufen dann noch einmal.
 - `'gewonnen'`: der letzte Boss ist seit 3 Sekunden besiegt. Sonst wie `'verloren'`.
 - `'offen'`: nur für Tests. `neuesSpiel(1)` hat keinen Startbildschirm, jeder kann jederzeit dazukommen, und es gibt keine Niederlage.
+
+Menüs meldet ein Bereich mit `menue(z, eingaben)` an. Das läuft im Startmenü und ab `ENDE_AB` nach Sieg oder Niederlage, in der Pause weiter `pause(z, eingaben)`. Aus `lauf.js` gibt es dafür `oeffneBeitritt`, `beginneRun`, `neuerRunBitte` und `insMenueBitte`. Menüs lesen `z.neu[platz].hoch`, `runter`, `links`, `rechts`, `waehlen`, `zurueck` und `klick`. Im Startmenü bedienen alle Geräte zusammen Platz 0. Mit `z.pause.tiefer = true` gehört Start oder Esc einer Unterseite des Pausemenüs. Ohne angemeldetes Menü gilt eine einfache Fassung für Tests.
+
+`spieler.bilanz` zählt pro Run `besiegt`, `gemacht`, `genommen` und `tode`.
 
 ## Ablauf eines Runs
 
@@ -125,7 +129,7 @@ Beides bleibt im Browser gespeichert und gehört nicht in `z`. Nur beim Malen un
 
 - `rekorde()` aus `rekorde.js` gibt `allein` und `zuZweit`, je mit `zeit` (Schritte), `station` und `besiegt`. `letztesErgebnis()` ist der gerade beendete Run und sagt in `neu`, welche Rekorde er gebrochen hat.
 - Testräume mit `#` zählen nicht, und auch kein Run, in dem statt eines Bosses eine normale Map kam.
-- `lautstaerke()` und `setzeLautstaerke(0 bis 10)` aus `einstellungen.js`. `klang` benutzt sie noch nicht, das kommt mit 4.2.
+- `lautstaerke()` und `setzeLautstaerke(0 bis 10)` aus `einstellungen.js`. `vibration()`, `setzeVibration(an)`, `vollbild()` und `schalteVollbild()` stehen auch dort.
 
 ## Map
 
