@@ -9,3 +9,5 @@
 - [x] Paket 4.1: Nach drei Leveln in die Boss-Arena, danach der nächste Abschnitt. Die Zahl der Gegner steigt im Lauf des Runs. Baut auf 4.0 auf
 - [x] Gegner in Bodenluken sind ab Level 4 violett wie im Kampf. Baut auf 2.10 und 4.3 auf
 - [x] Eine Boss-Arena darf statt des zweiten Aufzugs ein Loch in der Wand als Ausgang haben. Baut auf 4.1 auf
+- [x] Explosive Einrichtung ist immer rot, auch Munition und Tanks. Baut auf 2.9 auf
+- [x] Sessel olivgrün, damit nur Explosives rot ist. Baut auf 2.9 auf

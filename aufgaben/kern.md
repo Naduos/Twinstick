@@ -21,3 +21,4 @@
 - [x] Vorbereitung für Paket 4.2: Menüphasen, Tasten für Menüs, Werte pro Spieler, Vibration und Vollbild einstellbar. Baut auf 4.0 auf
 - [x] Lebensbalken für alle Bosse oben in der Mitte, dazu ein fester Bildausschnitt für Arenen. Baut auf 4.0 auf
 - [x] Das Bild kann beben, wenn etwas Schweres landet (`bebe`). Baut auf 4.0 auf
+- [x] Paket 5.0: Grundlage für online: Eingaben vom anderen Computer, auf beide warten, auseinanderlaufende Spielstände angleichen, Einstellungen nur für den eigenen Computer, Testverbindung ohne Internet. Baut auf Phase 4 auf

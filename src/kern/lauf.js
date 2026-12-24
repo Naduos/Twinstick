@@ -38,6 +38,18 @@ export function neuGedrueckt(z, eingaben) {
   return { a: z.neu.some((n) => n.a), start: z.neu.some((n) => n.start) };
 }
 
+// Online kann jeder eine Maus haben. In gemeinsamen Menüs zählt nur die, die zuletzt bewegt oder geklickt wurde,
+// sonst springt die Auswahl ständig zwischen beiden hin und her.
+export function einZeiger(z, eingaben) {
+  const { maus } = z;
+  eingaben.forEach((e, platz) => {
+    const ort = e?.zeiger ?? null, alt = maus.orte[platz];
+    if (ort && (z.neu[platz].klick || (alt && (alt.x !== ort.x || alt.y !== ort.y)) || !eingaben[maus.platz]?.zeiger)) maus.platz = platz;
+    maus.orte[platz] = ort && { ...ort };
+  });
+  return eingaben.map((e, platz) => (e?.zeiger && platz !== maus.platz ? { ...e, zeiger: null } : e));
+}
+
 // platz: wer die Pause ausgelöst hat. Gilt ab dem nächsten Schritt.
 export const haltAn = (z, platz) => { z.pause = { platz, still: 0, taste: false }; };
 export const weiter = (z) => { z.pause = null; };

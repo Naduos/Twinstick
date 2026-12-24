@@ -39,8 +39,8 @@ export const TECHNIK = {
   ], licht: { farbe: 'blau', radius: 42 } },
   sessel: { b: 20, h: 20, teile: () => [
     { form: 'kreis', r: 7.5, farbe: 'kette', ton: 2 },
-    { form: 'kasten', y: 0.5, b: 11, h: 10, ecke: 2, farbe: 'rot', ton: 1 },
-    { form: 'kasten', y: 5.8, b: 13, h: 3.6, ecke: 1.4, farbe: 'rot', ton: 2 },
+    { form: 'kasten', y: 0.5, b: 11, h: 10, ecke: 2, farbe: 'oliv', ton: 2 },
+    { form: 'kasten', y: 5.8, b: 13, h: 3.6, ecke: 1.4, farbe: 'oliv', ton: 3 },
     { form: 'kasten', x: -6.4, y: 0.5, b: 2, h: 8, farbe: 'metall', ton: 3 },
     { form: 'kasten', x: 6.4, y: 0.5, b: 2, h: 8, farbe: 'metall', ton: 3 },
   ] },
@@ -60,14 +60,14 @@ export const TECHNIK = {
     { form: 'kreis', r: 8, farbe: 'metall', ton: 3, rund: true },
     { form: 'kreis', r: 3.6, farbe: 'mint', ton: 5, flach: true },
   ], licht: { farbe: 'mint', radius: 62 } },
-  tank: { b: 32, h: 32, teile: () => [
+  tank: { b: 32, h: 32, teile: () => [                               // rot wie alles, was explodiert
     { form: 'kreis', r: 14, farbe: 'metall', ton: 2 },
-    { form: 'kreis', r: 11, farbe: 'mint', ton: 2, flach: true },
-    { form: 'kreis', x: -0.8, y: -0.8, r: 9, farbe: 'mint', ton: 3, flach: true },
-    { form: 'kreis', x: -3.6, y: -4, r: 2, farbe: 'mint', ton: 4, flach: true },
+    { form: 'kreis', r: 11, farbe: 'rot', ton: 2, flach: true },
+    { form: 'kreis', x: -0.8, y: -0.8, r: 9, farbe: 'rot', ton: 3, flach: true },
+    { form: 'kreis', x: -3.6, y: -4, r: 2, farbe: 'rot', ton: 4, flach: true },
     ...[0.5, 2.6, 4.7].map((w) => ({ form: 'linie', x: 0, y: 0, x2: Math.cos(w) * 12, y2: Math.sin(w) * 12, dick: 2.4, farbe: 'metall', ton: 3 })),
     { form: 'kreis', r: 3.4, farbe: 'metall', ton: 3 },
-  ], licht: { farbe: 'mint', radius: 24 } },
+  ], licht: { farbe: 'rot', radius: 24 } },
   foerderband: { b: 48, h: 26, teile: (lauf = 0) => [                // nahtlos aneinanderreihen, alle 48 Bildpunkte. lauf: 0 bis 7
     { form: 'kasten', b: 50, h: 18, farbe: 'kette', ton: 1, flach: true },
     ...[-20, -12, -4, 4, 12, 20].map((x) => ({ form: 'kasten', x: x - 4 + ((lauf + 4) % 8), b: 1.2, h: 18, farbe: 'kette', ton: 3, flach: true })),
