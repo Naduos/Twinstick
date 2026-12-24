@@ -16,3 +16,4 @@
 - [x] Einrichtung außerhalb des Bildes nicht malen, damit das Spiel flüssig bleibt. Baut auf 2.12 auf
 - [x] Vorarbeit für Paket 3.4: Keyword Leben, Geschosse mit Brennen und Explosion zünden alle im Kreis an, Animationen für Tools beschrieben. Baut auf 3.0 auf
 - [x] Vorarbeit für Paket 3.5: Tasten B, X und Y (Tastatur Enter, R, G), Mauszeiger und Klicks, großes Roboterbild für Menüs. Baut auf 3.0 auf
+- [x] Das Ü der Pixelschrift ist klar vom Ö zu unterscheiden. Baut auf der Pixelschrift auf
