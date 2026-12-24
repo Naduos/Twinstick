@@ -28,13 +28,13 @@ Standardwaffe. Schultern und Rücken sind am Anfang leer.
 
 | Slot | Anzahl | Inhalt |
 |---|---|---|
-| Standardwaffe | 1 | schießt dauerhaft in Richtung des rechten Sticks oder der Maus, ganz ohne Taste; immer dieselbe Waffe, wird durch Erweiterungen individualisiert |
+| Standardwaffe | 1 | schießt automatisch, solange der rechte Stick ausgelenkt ist, sonst gar nicht; mit der Maus, solange die linke Maustaste gehalten wird; immer dieselbe Waffe, wird durch Erweiterungen individualisiert |
 | Schulter | 2 | aktive Fähigkeiten, zum Beispiel Raketenwerfer oder Schildgenerator; ausgelöst mit L1 und R1 |
 | Rücken | 1 | passive Fähigkeiten |
 
 **Keywords:** Waffen und Tools haben Keywords wie Projektil, Cooldown oder Damage.
 Sie beschreiben, wie die Waffe oder das Tool funktioniert. Bisher gibt es
-Projektil, Schaden, Cooldown, Reichweite, Explosion, Dauer und Leben.
+Projektil, Schaden, Cooldown, Explosion, Dauer und Leben.
 
 **Erste Tools:** Die Zahlen gelten auf Stufe häufig. Schulter-Tools lösen pro Drücken einmal aus.
 
@@ -188,8 +188,8 @@ Waffe oder des Tools ab:
 Seltenere Waffen und Tools haben außerdem bessere Werte. Auch Erweiterungen haben
 diese Seltenheitsstufen, seltene wirken stärker.
 
-Die Standardwaffe schießt 3 Mal pro Sekunde mit je 10 Schaden, etwa einen halben
-Bildschirm weit und mit ganz leichter Streuung. Sie zielt von sich aus leicht mit,
+Die Standardwaffe schießt 3 Mal pro Sekunde mit je 10 Schaden, bis zum
+Bildschirmrand und mit ganz leichter Streuung. Sie zielt von sich aus leicht mit,
 so stark wie ein häufiger (grauer) Zielsucher. Eingebaute Zielsucher verstärken das. Sie beginnt mit 3 Slots und erhält pro Spielabschnitt automatisch
 einen dazu.
 
@@ -323,8 +323,8 @@ sind, vorher stehen sie still.
 **Eigenbeschuss:** Die Spieler können sich nicht gegenseitig treffen.
 
 **Geschosse:** Kein Geschoss fliegt weiter als bis zum Bildschirmrand. Wände stoppen
-Geschosse, außer ein Modifier sagt etwas anderes. Manche Waffen haben eine
-begrenzte Reichweite, andere schießen unendlich weit.
+Geschosse, außer ein Modifier sagt etwas anderes. Alle Waffen
+schießen bis zum Bildschirmrand, Reichweite ist kein Wert und kein Keyword.
 
 **Leben:** Jeder Spieler hat 100 Leben. Die großen Lebensbalken stehen mit Zahl am
 unteren Bildschirmrand, Spieler 1 links und Spieler 2 rechts. Ihre Farbe geht von
