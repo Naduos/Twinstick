@@ -8,7 +8,7 @@ Erster Boss im Biom von Naduos, ein alter Kampfroboter, den der Pilz übernommen
 - **Giftwolken** bleiben bis zum Kampfende liegen, höchstens 9, und kosten langsam Leben. Sie liegen nie so dicht, dass kein Weg dazwischen bleibt.
 - **Kaum Geschosse:** Fast alles sind Flächen, die vorher rot angezeigt werden. Pflanzen und Gift erschweren das Ausweichen, das hat Nadu so gewünscht.
 - **Helfer:** erst verpilzte Bots, dann Pilzlinge, allein höchstens 3, zu zweit 5. Sie lassen nur manchmal Heilung fallen.
-- **Zahlen zum Anpassen:** alle in `zahlen.js`. `LEBEN` 18500 ist das Ergebnis simulierter Kämpfe mit der Testausrüstung: Ein gewonnener Kampf dauert allein etwa 2 bis 2,5 Minuten, zu zweit knapp 2.
+- **Zahlen zum Anpassen:** alle in `zahlen.js`. `LEBEN` 11100 ist Nadus Wunsch nach dem ersten Stand (vorher 18500, das war zu viel). In simulierten Kämpfen mit der Testausrüstung dauert ein Sieg allein etwa 1,5 Minuten.
 - Die Arena gehört zum Biom `biom2`. Darum laufen Schnapper, Sporenpilze und Boden von dort mit, ohne Import.
 - Der Spielstand steht in `z.verpilzter`, die Felder oben in `zustand.js`.
 
