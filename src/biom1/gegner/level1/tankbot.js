@@ -23,7 +23,7 @@ const teile = (kaputt, hell) => [
 ];
 
 eigenerGegner({
-  name: 'biom1-tankbot', level: 1, leben: 55, schaden: 35, tempo: 285, radius: 23,
+  name: 'biom1-tankbot', level: 1, leben: 90, schaden: 35, tempo: 285, radius: 23,
   neu() {},
   handle(z, g, lage) {
     if (lage.weit < g.radius + lage.ziel.radius + NAH) verletze(z, g, g.leben + (g.schild?.rest ?? 0), g.id);

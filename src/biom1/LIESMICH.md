@@ -11,6 +11,7 @@ Abschnitt 2 eines Runs, Level 4 bis 6. Direkt starten mit `dist/index.html#biom1
 ## Gegner
 
 - `gegner/level1/`: jeder Gegner in einer eigenen Datei, angemeldet mit `eigenerGegner` aus `gegner/werte.js`. Leben und Schaden stehen dort so, wie sie in diesem Level gelten, allein gespielt. Jeder hat nur eine Stärke.
+- Die Leben sind darauf abgestimmt, dass man in diesem Abschnitt schon ein gutes Loadout hat (etwa 100 Schaden pro Sekunde): kleine halten rund eine halbe Sekunde, normale gut eine, starke zwei, ein Koloss rund zwölf.
 - `gegner/fernkampf.js`: alle Schützen. `kurven.js`: Schüsse im Bogen. `wuerfe.js`: Geworfenes mit Kreis am Boden. `hilfen.js` und `bild.js`: Gemeinsames
 - `karten/gruppen.js`: feste Gruppen. `karten/gegner.js` stellt pro Gebiet eine bis drei davon auf, zum Ausgang hin mehr. Dort steht auch, wie viele Gegner ein Level hat.
 - Einzeln testen: `dist/index.html#gegner-biom1-koloss`

@@ -116,4 +116,4 @@ export const koloss = ({ sprungpause, pause, dazu, ...werte }) => eigenerGegner(
   ...werte,
 });
 
-koloss({ name: 'biom1-koloss', level: 1, leben: 500, schaden: 35, tempo: 125, sprungpause: 300, pause: 55 });
+koloss({ name: 'biom1-koloss', level: 1, leben: 1200, schaden: 35, tempo: 125, sprungpause: 300, pause: 55 });

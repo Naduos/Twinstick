@@ -35,7 +35,7 @@ const nah = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} statt ${b}`);
 
 test('Leben und Schaden gelten genau so in ihrem Level', () => {
   const g = auf(spiel(1), 'koloss', 300, 0);
-  nah(g.leben, 500); nah(g.schaden, 35);
+  nah(g.leben, 1200); nah(g.schaden, 35);
 });
 
 test('Jeder Gegner trifft einen Spieler, der nur dasteht', () => {

@@ -15,7 +15,7 @@ const teile = () => [
 ];
 
 eigenerGegner({
-  name: 'biom1-schuetze', level: 1, leben: 55, schaden: 12, tempo: 200, radius: 24,
+  name: 'biom1-schuetze', level: 1, leben: 100, schaden: 12, tempo: 200, radius: 24,
   ...fernkampf({
     weite: 480, zuNah: 240, zielen: 42, fest: 6, schuesse: 2, takt: 16, pause: 70,
     feuere(z, g, opfer, nr) {

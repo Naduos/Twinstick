@@ -91,7 +91,7 @@ export const kabelpaar = ({ lang, lose, dazu = [], ...werte }) => eigenerGegner(
   ...werte,
 });
 
-kabelpaar({ name: 'biom1-kabelpaar', level: 1, leben: 60, schaden: 15, tempo: 225, lang: 330, lose: 150 });
+kabelpaar({ name: 'biom1-kabelpaar', level: 1, leben: 110, schaden: 15, tempo: 225, lang: 330, lose: 150 });
 
 export function maleKabel(ctx, z, bild) {
   for (const g of z.gegner) {

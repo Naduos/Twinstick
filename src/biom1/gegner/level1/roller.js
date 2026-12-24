@@ -46,7 +46,7 @@ function pralle(z, g, opfer) {
 }
 
 eigenerGegner({
-  name: 'biom1-roller', level: 1, leben: 90, schaden: 35, tempo: LANGSAM, radius: 27, zaehlt: 'zaeh',
+  name: 'biom1-roller', level: 1, leben: 150, schaden: 35, tempo: LANGSAM, radius: 27, zaehlt: 'zaeh',
   neu(z, g) {
     const [x, y] = LIEGT[zufallGanz(z.zufall, 0, LIEGT.length - 1)];
     g.blick = { x, y }; g.fahrt = 0; g.weg = 0;

@@ -32,7 +32,7 @@ wurfsorte('granate', {
 });
 
 eigenerGegner({
-  name: 'biom1-werfer', level: 1, leben: 80, schaden: 25, tempo: 150, radius: 27, zaehlt: 'zaeh',
+  name: 'biom1-werfer', level: 1, leben: 130, schaden: 25, tempo: 150, radius: 27, zaehlt: 'zaeh',
   ...fernkampf({
     weite: 560, zuNah: 300, zielen: 34, fest: 0, schuesse: 2, takt: 26, pause: 105,
     feuere(z, g, opfer) {

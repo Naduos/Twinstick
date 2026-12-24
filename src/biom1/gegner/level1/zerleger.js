@@ -7,7 +7,7 @@ import { auge, kabel, maleGegner } from '../bild.js';
 import { fernkampf, schuss } from '../fernkampf.js';
 import { eigenerGegner } from '../werte.js';
 
-const LEBEN = 100, KOSTET = 12;        // so viel Leben kostet ihn ein Schuss
+const LEBEN = 170, KOSTET = 20;        // so viel Leben kostet ihn ein Schuss
 const KERN = 1.4;                      // so viel mal mehr Schaden macht der Kern
 
 // rest: 3 = heil, 0 = fast nur noch Gerippe. zieht: so weit ist der Arm zurückgezogen
