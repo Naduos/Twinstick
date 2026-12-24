@@ -62,7 +62,7 @@ export function schalteTesthilfeEin() {
       neueWelt(z) {
         const { x, y } = z.welt.start;
         for (const [dx, dy, schuetze] of [[-300, -200, false], [300, -200, false], [0, -280, true]]) {
-          neuerGegner(z, { art: 'zielpuppe', x: x + dx, y: y + dy, radius: 28, leben: 100, schuetze });
+          neuerGegner(z, { art: 'zielpuppe', x: x + dx, y: y + dy, radius: 28, leben: 100, schuetze, friert: true });
         }
       },
     },

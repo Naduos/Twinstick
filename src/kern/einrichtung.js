@@ -11,7 +11,7 @@
 import { haeltSchuss, inWand, naechsterPunkt } from './kollision.js';
 import { neueId, verletze } from './schaden.js';
 import { melde } from './systeme.js';
-import { zuendeAn } from './wirkungen.js';
+import { friereEin, zuendeAn } from './wirkungen.js';
 import { EXPLOSIONSDAUER } from './werte.js';
 
 export const HAELT = { leicht: 2, mittel: 5, schwer: 10 };        // Schüsse, egal wie viel Schaden sie machen
@@ -63,23 +63,28 @@ export function wandDazwischen(z, a, b) {
 }
 
 // Schaden einer Explosion { x, y, radius, schaden, von, nurGegner }: überall im Kreis gleich, an Spielern und Gegnern.
-// brennen: { schaden, dauer } zündet alle Getroffenen an, freiwillig.
+// brennen: { schaden, dauer } zündet alle Getroffenen an, frost: { anteil, dauer } macht sie langsamer. Beides freiwillig.
+// mal: (ziel) => Zahl, mit der der Schaden dieses Ziels malgenommen wird, freiwillig.
 // nurGegner: true verschont die Spieler, so ist es bei ihren eigenen Waffen.
-// Zerstörbare Einrichtung geht immer ganz kaputt. Nur Wände schützen.
+// Zerstörbare Einrichtung geht immer ganz kaputt. Nur Wände schützen. Gibt alle Getroffenen zurück.
 export function explosionsschaden(z, e) {
   const trifft = (p, dazu) => (p.x - e.x) ** 2 + (p.y - e.y) ** 2 <= (e.radius + dazu) ** 2 && !wandDazwischen(z, e, p);
+  const getroffen = [];
   for (const o of e.nurGegner ? [...z.gegner] : [...z.spieler, ...z.gegner]) {
     if (o.tot || !trifft(o, o.radius)) continue;
-    const zaehlt = verletze(z, o, e.schaden, e.von) || o.team === 'gegner';
+    const zaehlt = verletze(z, o, e.schaden * (e.mal?.(o) ?? 1), e.von) || o.team === 'gegner';
     if (e.brennen && zaehlt) zuendeAn(z, o, e.brennen, e.von);
+    if (e.frost && zaehlt) friereEin(z, o, e.frost);
+    getroffen.push(o);
   }
   for (const d of z.einrichtung) if (d.rest !== null && trifft(naechsterPunkt(d, e.x, e.y), 0)) zerstoere(z, d, e.von);
+  return getroffen;
 }
 
-// Explosion mit Bild und Schaden.
+// Explosion mit Bild und Schaden. Gibt alle Getroffenen zurück.
 export function explodiere(z, { id = neueId(z), ...e }) {
   z.knalle.push({ id, x: e.x, y: e.y, radius: e.radius, ab: z.schritt });
-  explosionsschaden(z, e);
+  return explosionsschaden(z, e);
 }
 
 // Macht der Kern selbst, einmal pro Schritt.
