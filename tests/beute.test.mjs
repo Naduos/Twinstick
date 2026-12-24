@@ -1,0 +1,140 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import '../src/roboter/index.js';
+import '../src/gegner/index.js';
+import '../src/level/index.js';
+import '../src/funde/index.js';
+import '../src/waffen/index.js';
+import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
+import { LEER } from '../src/kern/eingabe/format.js';
+import { neuerGegner, verletze } from '../src/kern/schaden.js';
+import { imWeg } from '../src/kern/kollision.js';
+import { schiesse } from '../src/kern/geschosse.js';
+import { beschreibung } from '../src/kern/gegenstaende.js';
+import { SELTEN, anteile, neueBeute } from '../src/funde/beute.js';
+import { kannOeffnen, truheVor, verriegelt } from '../src/funde/truhen.js';
+import { WERKZEUGKISTEN } from '../src/funde/werkzeugkiste.js';
+
+const NIMM = { ...LEER, aufheben: true };
+const imRaum = (r, p) => p.x >= r.x && p.x <= r.x + r.b && p.y >= r.y && p.y <= r.y + r.h;
+
+// Spiel mit einem Spieler direkt unter der ersten Truhe, Tür-Zustand frei wählbar
+function vorTruhe(zustand, saat = 3) {
+  const z = neuesSpiel(saat);
+  spielSchritt(z, [LEER, LEER]);
+  z.gegner = []; z.funde = [];
+  const d = z.einrichtung.find((e) => e.art === 'truhe');
+  z.tuerraeume.find((t) => imRaum(z.welt.raeume.find((r) => r.id === t.raum), d)).zustand = zustand;
+  const s = z.spieler[0], t = z.spieler[1], stelle = [[0, 1], [0, -1], [1, 0], [-1, 0]].map(([a, b]) => ({ x: d.x + a * 90, y: d.y + b * 80 })).find((p) => !imWeg(z, p.x, p.y, 26));
+  Object.assign(s, stelle, { altX: stelle.x, altY: stelle.y });
+  Object.assign(t, stelle, { altX: stelle.x, altY: stelle.y });
+  return { z, d, s, t };
+}
+
+test('Truhen bleiben verriegelt, bis der Kampf im Raum vorbei ist', () => {
+  for (const zustand of ['wartet', 'kampf']) {
+    const { z, d, s } = vorTruhe(zustand);
+    assert.equal(truheVor(z, s), d);
+    assert.ok(verriegelt(z, d));
+    assert.equal(kannOeffnen(z, s), null);
+  }
+  const { z, d, s } = vorTruhe('frei');
+  assert.equal(kannOeffnen(z, s), d);
+});
+
+test('Truhe öffnen: genau ein Fund liegt erreichbar davor und wird nicht sofort eingebaut', () => {
+  for (const saat of [3, 5, 8, 13]) {
+    const { z, d, s } = vorTruhe('frei', saat), anzahl = z.einrichtung.length;
+    spielSchritt(z, [NIMM, NIMM]);                 // beide im selben Schritt
+    assert.equal(z.einrichtung.length, anzahl);
+    assert.equal(z.einrichtung.find((e) => e.id === d.id).art, 'truheOffen');
+    const offen = z.einrichtung.filter((e) => e.art === 'truheOffen').length;
+    assert.equal(z.funde.length, offen);
+    for (const f of z.funde) assert.ok(!imWeg(z, f.x, f.y, f.radius - 0.1));
+    assert.ok(Math.hypot(z.funde[0].x - s.x, z.funde[0].y - s.y) < 120);
+    spielSchritt(z, [LEER, LEER]);
+    assert.deepEqual(JSON.parse(JSON.stringify(z)), z);
+  }
+});
+
+test('Ein aufhebbarer Fund geht vor, die Truhe bleibt dann zu', () => {
+  const { z, d, s } = vorTruhe('frei');
+  spielSchritt(z, [NIMM, LEER]);
+  assert.ok(z.einrichtung.some((e) => e.id === d.id && e.art === 'truheOffen'));
+  const andere = z.einrichtung.find((e) => e.art === 'truhe');
+  z.funde[0].x = s.x; z.funde[0].y = s.y;
+  andere.x = d.x; andere.y = d.y;                  // zweite Truhe an derselben Stelle
+  z.funde[0].gegenstand = { ...z.funde[0].gegenstand, sorte: 'panzerung', erweiterungen: [] };
+  spielSchritt(z, [LEER, LEER]);
+  spielSchritt(z, [NIMM, LEER]);
+  assert.equal(z.funde.length, 0);
+  assert.equal(s.slots.ruecken.sorte, 'panzerung');
+  assert.equal(z.einrichtung.find((e) => e.id === andere.id).art, 'truhe');
+});
+
+test('Gegner eines Levels lassen im Schnitt etwa 5 Funde fallen, zähe am häufigsten', () => {
+  const je = { schwach: 0, mittel: 0, zaeh: 0 };
+  let summe = 0;
+  const LEVEL = 60;
+  for (let n = 1; n <= LEVEL; n++) {
+    const z = neuesSpiel(n * 31);
+    const wellen = z.welt.tuerraeume.flatMap((t) => t.wellen.flat());
+    for (const { staerke } of [...z.gegner, ...wellen]) {
+      z.funde = [];
+      verletze(z, neuerGegner(z, { art: 'x', staerke, x: 0, y: 0, radius: 20, leben: 1 }), 1);
+      je[staerke] += z.funde.length; summe += z.funde.length;
+    }
+  }
+  assert.ok(Math.abs(summe / LEVEL - 5) < 0.9, `${summe / LEVEL}`);
+  assert.ok(je.schwach < je.mittel && je.mittel < je.zaeh, JSON.stringify(je));
+});
+
+test('Seltenheit: Anteile stimmen, Truhen sind besser, mit jedem Level wird Seltenes häufiger', () => {
+  for (const quelle of ['gegner', 'truhe']) {
+    const z = neuesSpiel(1), zahl = {}, N = 6000;
+    let tools = 0;
+    for (let i = 0; i < N; i++) {
+      const g = neueBeute(z, quelle);
+      zahl[g.seltenheit] = (zahl[g.seltenheit] ?? 0) + 1;
+      assert.ok(beschreibung(g).art !== 'standardwaffe');
+      if (beschreibung(g).art !== 'erweiterung') tools++;
+    }
+    for (const [s, p] of Object.entries(SELTEN[quelle])) assert.ok(Math.abs((zahl[s] / N) * 100 - p) < 2.5, `${quelle} ${s} ${zahl[s]}`);
+    assert.ok(Math.abs(tools / N - 1 / 3) < 0.03);
+    for (let n = 1; n < 12; n++) {
+      const a = anteile(quelle, n), b = anteile(quelle, n + 1);
+      assert.ok(b.haeufig < a.haeufig && b.meisterlich > a.meisterlich && b.legendaer > a.legendaer);
+    }
+  }
+});
+
+test('Werkzeugkisten: zwei pro Level, nicht am Start oder in Türräumen, mit Platz rundherum', () => {
+  for (let n = 1; n <= 15; n++) {
+    const z = neuesSpiel(n), kisten = z.einrichtung.filter((d) => d.art === 'werkzeugkiste');
+    assert.equal(kisten.length, WERKZEUGKISTEN);
+    for (const k of kisten) {
+      const r = z.welt.raeume.find((a) => imRaum(a, k));
+      assert.ok(r && !imRaum(r, z.welt.startplaetze[0]) && !z.tuerraeume.some((t) => t.raum === r.id));
+      for (const [a, b] of [[80, 0], [-80, 0], [0, 80], [0, -80]]) assert.ok(!imWeg(z, k.x + a, k.y + b, 26));
+    }
+  }
+});
+
+test('Zwei Schüsse öffnen eine Werkzeugkiste, normale Kisten sind leer', () => {
+  const z = neuesSpiel(4);
+  spielSchritt(z, [LEER, LEER]);
+  for (const [art, heilt] of [['werkzeugkiste', 1], ['kiste', 0]]) {
+    const k = z.einrichtung.find((d) => d.art === art);
+    z.heilungen = []; z.funde = []; z.gegner = [];
+    k.rest = 2;
+    for (let i = 0; i < 2; i++) {
+      Object.assign(z.kamera, { x: k.x, y: k.y });
+      for (const s of z.spieler) Object.assign(s, { tot: true });
+      z.geschosse = [];
+      schiesse(z, { x: k.x, y: k.y, richtung: { x: 1, y: 0 }, team: 'spieler', schaden: 1, tempo: 60 });
+      spielSchritt(z, [LEER, LEER]);
+    }
+    assert.ok(!z.einrichtung.some((d) => d.id === k.id), art);
+    assert.deepEqual([z.heilungen.length, z.funde.length], [heilt, 0], art);
+  }
+});

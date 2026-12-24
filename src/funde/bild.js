@@ -12,10 +12,16 @@ export const farbeVon = (g) => SELTENHEITEN[g.seltenheit].farbe;
 const bildVon = (g) => figur(`gegenstand/${g.sorte}`, 28, 18, beschreibung(g).teile ?? (() => []));
 const puls = (z, id) => Math.sin((z.schritt + id * 17) / 22);
 
+// Schraubenschlüssel, schräg liegend: rechts oben das offene Maul, links unten der Ring
+const SCHRAEG = Math.SQRT1_2;
+const gekippt = (punkte) => punkte.map(([x, y]) => [(x + y) * SCHRAEG, (y - x) * SCHRAEG]);
 const HEILUNG = () => [
-  { form: 'kasten', b: 14, h: 12, ecke: 1.5, farbe: 'metall', ton: 4 },
-  { form: 'kasten', b: 8.2, h: 2.6, farbe: 'mint', ton: 3, flach: true },
-  { form: 'kasten', b: 2.6, h: 8.2, farbe: 'mint', ton: 3, flach: true },
+  { form: 'ring', x: -5.6, y: 5.6, r: 3.1, dick: 2.8, farbe: 'metall', ton: 4 },
+  { form: 'vieleck', farbe: 'metall', ton: 4, punkte: gekippt([
+    [-5, -1.7], [4, -1.7], [6, -4.8], [11.6, -4.4], [11.6, -1.7], [8, -1.7],
+    [8, 1.7], [11.6, 1.7], [11.6, 4.4], [6, 4.8], [4, 1.7], [-5, 1.7],
+  ]) },
+  { form: 'linie', x: -2.6, y: 2.6, x2: 1.8, y2: -1.8, dick: 1.2, farbe: 'mint', ton: 4, flach: true },
 ];
 
 const KREUZ = () => [
@@ -27,7 +33,7 @@ const KREUZ = () => [
 export function maleFunde(ctx, z) {
   for (const h of z.heilungen) {
     maleSchein(ctx, h.x, h.y, 16, 'mint', 0.3 + 0.08 * puls(z, h.id));
-    maleFigur(ctx, figur('heilung', 18, 16, HEILUNG), h.x, h.y, 2);
+    maleFigur(ctx, figur('heilung', 24, 24, HEILUNG), h.x, h.y, 2);
   }
   for (const f of z.funde) {
     const farbe = farbeVon(f.gegenstand);
