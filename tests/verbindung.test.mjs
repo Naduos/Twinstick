@@ -46,8 +46,8 @@ function netz() {
 
 const NEU = { kennung: 'neu', datum: '2026-12-24T12:00:00Z' }, ALT = { kennung: 'alt', datum: '2026-12-23T12:00:00Z' };
 function mitspieler(n, fassung = NEU, suchzeit = 3000) {
-  const log = [], m = { log, leitung: null, verbinder: neuerVerbinder({ ...n, fassung, suchzeit }) };
-  m.melde = { code: (c) => log.push(c), fehler: (g) => log.push(g), verbunden: (l) => { m.leitung = l; log.push('verbunden'); } };
+  const log = [], m = { log, leitung: null, verbinder: neuerVerbinder({ ruhe: 60, gruss: 40, ...n, fassung, suchzeit }) };
+  m.melde = { code: (c) => log.push(c), fehler: (g) => log.push(g), verbunden: (l, wer) => { m.leitung = l; m.wer = wer; log.push('verbunden'); } };
   return m;
 }
 async function offenerRaum(n, fassung) {
@@ -131,4 +131,88 @@ test('Abgerissene Leitung: kein Tschüss heißt nicht gegangen', async () => {
   assert.equal(ende, false);
   assert.equal(a.log.at(-1), code);
   a.verbinder.brichAb(); b.verbinder.brichAb();
+});
+
+// Wie der Kern mitten im Run: Ist die Leitung weg, bleibt der Raum offen.
+function imRun(m, lage) {
+  m.lage = lage;
+  m.leitung.beiEnde = () => { m.leitung = null; m.verbinder.bleibe(() => m.lage); };
+}
+async function paarImRun(n, andere = {}) {
+  const [a, code] = await offenerRaum(n), b = mitspieler({ ...n, ...andere });
+  b.verbinder.trittBei(code, b.melde);
+  await bis(() => a.leitung && b.leitung);
+  assert.deepEqual([a.wer, b.wer], [{ gast: false }, { gast: true, platz: 1 }]);
+  imRun(a, { platz: 0, allein: false }); imRun(b, { platz: 1, allein: false });
+  return [a, b, code];
+}
+const reden = async (a, b) => {
+  const kam = [];
+  b.leitung.beiText = (t) => kam.push(t);
+  a.leitung.sende('da');
+  await bis(() => kam.length);
+};
+
+test('Mitten im Run: Reißt die Leitung ab, finden sich beide von selbst wieder', async () => {
+  const [a, b] = await paarImRun(netz());
+  for (const wer of [a, b]) {
+    const alt = [a.leitung, b.leitung];
+    wer.leitung.abgerissen();
+    await bis(() => a.leitung && b.leitung && a.leitung !== alt[0] && b.leitung !== alt[1]);
+    assert.deepEqual([a.wer, b.wer], [{ gast: false }, { gast: true, platz: 1 }]);
+    await reden(a, b); await reden(b, a);
+    imRun(a, a.lage); imRun(b, b.lage);
+  }
+  assert.ok(!b.log.includes('abgebrochen'));
+  a.verbinder.brichAb(); b.verbinder.brichAb();
+});
+
+test('Mitten im Run: Schließt Spieler 1 sein Fenster, kommt er mit dem Code zu Spieler 2 zurück', async () => {
+  const n = netz(), [a, b, code] = await paarImRun(n);
+  a.verbinder.brichAb();
+  await bis(() => !b.leitung);
+  const neu = mitspieler(n), dritter = mitspieler(n), alt = mitspieler(n, ALT);
+  alt.verbinder.trittBei(code, alt.melde);
+  await bis(() => alt.log.length);
+  assert.deepEqual(alt.log, ['ichAlt'], 'eine alte Datei stört den Run nicht');
+  neu.verbinder.trittBei(code, neu.melde);
+  await bis(() => neu.leitung && b.leitung);
+  assert.deepEqual([neu.wer, b.wer], [{ gast: true, platz: 0 }, { gast: false }]);
+  await reden(b, neu);
+  dritter.verbinder.trittBei(code, dritter.melde);
+  await bis(() => dritter.log.length);
+  assert.deepEqual(dritter.log, ['voll']);
+  neu.verbinder.brichAb(); b.verbinder.brichAb();
+});
+
+test('Mitten im Run: Wer noch wartet, kommt zu dem, der allein spielt. Spielen beide allein, bleiben sie getrennt', async () => {
+  const n = netz(), [a, b] = await paarImRun(n);
+  b.lage = { platz: 1, allein: true };
+  b.verbinder.bleibe(() => b.lage);
+  await bis(() => b.wer.gast === false && a.wer.gast);
+  assert.equal(a.wer.platz, 0);
+  await reden(b, a);
+
+  imRun(a, { platz: 0, allein: true }); imRun(b, b.lage);
+  a.leitung.abgerissen();
+  await bis(() => !b.leitung);
+  await warte(300);
+  assert.deepEqual([a.leitung, b.leitung], [null, null]);
+  a.lage = { platz: 0, allein: false };
+  await bis(() => a.leitung && b.leitung);
+  a.verbinder.brichAb(); b.verbinder.brichAb();
+});
+
+test('Steht der Mitspieler nach einem Absturz selbst wieder vor der Tür, heißt es nicht gleich „Raum ist voll“', async () => {
+  const n = netz(), [a, b, code] = await paarImRun(n), neu = mitspieler(n);
+  await warte(100);                               // von b kommt nichts mehr, die Leitung steht aber noch
+  neu.verbinder.trittBei(code, neu.melde);
+  await warte(150);
+  assert.deepEqual(neu.log, []);
+  b.leitung.beiEnde = null;
+  a.leitung.abgerissen();
+  b.verbinder.brichAb();
+  await bis(() => neu.leitung && a.leitung);
+  assert.deepEqual(neu.wer, { gast: true, platz: 1 });
+  a.verbinder.brichAb(); neu.verbinder.brichAb();
 });
