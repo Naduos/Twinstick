@@ -190,9 +190,9 @@ Sendehalle. Die Halle ist achteckig, mit Monitoren an den Wänden und einem Bode
 - **Bodenplatten** füllen sich als Countdown mit Rot und machen dann Schaden. Es sind immer etwa gleich
   viele sicher wie gefährlich, und man hat genug Zeit, auf eine sichere zu kommen.
 - **Phase 2** beginnt bei halbem Leben. Dann wird alles dichter.
-- **Störbot:** kommt bei 50 % und bei 20 % Leben und flieht vor den Spielern. Seine Blitzstrahlen
-  vertauschen bei beiden die Steuerung: Fahren und Zielen gehen in die Gegenrichtung, linke und rechte
-  Schulter sind getauscht, und die Halle wird violett. Ist er oder der Boss besiegt, ist alles wieder normal.
+- **Störbot:** kommt bei 50 % und bei 20 % Leben und flieht langsam vor den Spielern. Seine Blitzstrahlen
+  machen beide beim Fahren 35 % langsamer, und die Halle wird violett. Die Steuerung selbst bleibt normal.
+  Ist er oder der Boss besiegt, fahren beide wieder mit vollem Tempo.
 - Der Kampf dauert etwa 2 Minuten. Andere Gegner gibt es darin nicht.
 
 **Seltenheit:** Wie viele Erweiterungen hineinpassen, hängt von der Seltenheit der
