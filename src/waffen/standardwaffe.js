@@ -25,7 +25,7 @@ gegenstand('standardwaffe', {
     durchschlag: 0,                   // durch so viele Gegner geht ein Schuss hindurch
     brennen: 0,                       // Schaden pro Sekunde
     brenndauer: 3,                    // Sekunden
-    verfolgen: 0,                     // 2 ist leicht, 8 ist stark
+    verfolgen: 2,                     // zielt von sich aus leicht mit, wie ein häufiger Zielsucher; 8 ist stark
   },
   // Rückstoß: So viele Bildpunkte steckt das Rohr gerade weiter hinten.
   animation(z, s) {
