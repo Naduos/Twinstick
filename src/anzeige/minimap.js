@@ -3,6 +3,7 @@ import { SICHT_B } from '../kern/werte.js';
 import { lebende } from '../kern/schaden.js';
 import { PIXEL, leinwand } from '../kern/pixel/bilder.js';
 import { REIHEN, SPIELERREIHE, UMRISS } from '../kern/pixel/farben.js';
+import { gegnerInSicht } from './erkundung.js';
 import { MASS, kartenfarben, neueKarte } from './karte.js';
 
 const PUNKT = PIXEL / 2;                             // so groß ist ein Kartenfeld auf dem Bildschirm
@@ -48,11 +49,13 @@ export function maleMinimap(ctx, z, { pos }) {
   ctx.strokeRect(0, 0, B, H);
 
   ctx.globalAlpha = 1;
-  for (const s of lebende(z.spieler)) {
-    const p = pos(s), x = Math.floor(p.x / MASS) - x0, y = Math.floor(p.y / MASS) - y0;
+  const punkt = (o, rand, farbe) => {                 // ein Quadrat mit dunklem Umriss, rand = Felder um die Mitte
+    const p = pos(o), x = Math.floor(p.x / MASS) - x0, y = Math.floor(p.y / MASS) - y0;
     ctx.fillStyle = UMRISS;
-    ctx.fillRect(x - 3, y - 3, 7, 7);
-    ctx.fillStyle = REIHEN[SPIELERREIHE[s.platz]][4];
-    ctx.fillRect(x - 2, y - 2, 5, 5);
-  }
+    ctx.fillRect(x - rand - 1, y - rand - 1, 2 * rand + 3, 2 * rand + 3);
+    ctx.fillStyle = farbe;
+    ctx.fillRect(x - rand, y - rand, 2 * rand + 1, 2 * rand + 1);
+  };
+  for (const g of gegnerInSicht(z)) punkt(g, 1, REIHEN.rot[4]);
+  for (const s of lebende(z.spieler)) punkt(s, 2, REIHEN[SPIELERREIHE[s.platz]][4]);
 }
