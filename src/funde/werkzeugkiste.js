@@ -41,6 +41,9 @@ einrichtungsbild('werkzeugkiste', { b: 24, h: 20, teile: () => [
   { form: 'kasten', y: -2.5, b: 20, h: 1, farbe: 'rot', ton: 1, flach: true },           // Deckelkante
   { form: 'kasten', x: -7, y: -2.5, b: 2, h: 3, farbe: 'metall', ton: 5, flach: true },  // Verschlüsse
   { form: 'kasten', x: 7, y: -2.5, b: 2, h: 3, farbe: 'metall', ton: 5, flach: true },
-  { form: 'kasten', y: 3, b: 7, h: 2.2, farbe: 'mint', ton: 5, flach: true },
-  { form: 'kasten', y: 3, b: 2.2, h: 7, farbe: 'mint', ton: 5, flach: true },
+  { form: 'linie', x: -3, y: 3, x2: 3, y2: 3, dick: 2, farbe: 'metall', ton: 5, flach: true },     // Aufdruck: Schraubenschlüssel
+  { form: 'kreis', x: -4, y: 3, r: 2.4, farbe: 'metall', ton: 5, flach: true },
+  { form: 'kreis', x: 4, y: 3, r: 2.4, farbe: 'metall', ton: 5, flach: true },
+  { form: 'kasten', x: -5.6, y: 3, b: 2.4, h: 1.6, farbe: 'rot', ton: 3, flach: true },
+  { form: 'kasten', x: 5.6, y: 3, b: 2.4, h: 1.6, farbe: 'rot', ton: 3, flach: true },
 ], licht: { farbe: 'mint', radius: 26 } });

@@ -16,7 +16,7 @@ Andere Bereiche importieren hier nichts, sondern lösen ein Ereignis aus:
 
 - **Gegner:** etwa 5 Funde pro Level, wenn man alle besiegt. Zähe lassen öfter etwas fallen als schwache.
 - **Truhen** (`truhe` aus `level`): immer ein Fund. Verriegelt, bis alle Wellen im Schatzraum besiegt sind, dann mit der Aufheben-Taste. Aus `truhe` wird `truheOffen`. Liegt etwas zum Aufheben in Reichweite, geht das vor.
-- **Werkzeugkisten:** 2 pro Level, rot und leuchtend, nach 2 Schüssen liegt Heilung da. Normale Kisten sind leer.
+- **Werkzeugkisten:** 2 pro Level, rot und leuchtend, nach 2 Schüssen liegt Heilung (ein Schraubenschlüssel) da. Normale Kisten sind leer.
 - Alle Chancen stehen oben in `beute.js`. Neue Tools und Erweiterungen fallen von selbst mit, sobald sie angemeldet sind.
 
 ## Dateien
