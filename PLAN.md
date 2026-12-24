@@ -156,6 +156,12 @@ einen dazu.
   verändern, keine einfachen Werte.
 - Boss-Arenen sind fest gebaut, jeder Boss hat seine eigene.
 - Nach einem Run bleiben nur Rekorde erhalten, stärker wird man dadurch nicht.
+- **Rekorde:** schnellster Sieg, weitestes Level und die meisten besiegten Gegner in einem Run.
+  Allein und zu zweit zählt getrennt. Pausen zählen bei der Zeit nicht mit.
+- **Sieg:** Etwa 3 Sekunden nach dem Tod des letzten Bosses ist der Run gewonnen. Solange nimmt
+  kein Spieler mehr Schaden.
+- **Pause:** Start am Controller oder Esc auf der Tastatur hält das Spiel an. Jeder der beiden
+  kann es mit derselben Taste fortsetzen.
 - Ein Einzellevel ist geschafft, wenn beide Spieler im Aufzug am Ausgang stehen und
   im letzten Raum kein Gegner mehr lebt. Ist einer tot, reicht der andere.
 - **Abfahrt:** Die Aufzugtür geht zu, das Bild wird dunkel und im neuen Level wieder
@@ -450,7 +456,7 @@ zum Sieg.
 
 | Schritt | Paket | Bereich | Inhalt | Baut auf |
 |---|---|---|---|---|
-| 1 | 4.0 | `kern` | Gemeinsame Grundlage: Abschnitte und Levelfolge, Sieg, wie ein Boss und seine feste Arena angemeldet werden, wie Verbesserungen wirken, Rekorde speichern, Lautstärke, Pause per Taste | Phase 3 |
+| 1 | 4.0 (fertig) | `kern` | Gemeinsame Grundlage: Abschnitte und Levelfolge, Sieg, wie ein Boss und seine feste Arena angemeldet werden, wie Verbesserungen wirken, Rekorde speichern, Lautstärke, Pause per Taste | Phase 3 |
 | 2 | 4.1 | `level` | Drei Level, dann die Boss-Arena, danach der nächste Abschnitt. Die Zahl der Gegner steigt im Lauf des Runs | 4.0 |
 | 2 | 4.2 | `anzeige`, `klang` | Richtiges Startmenü, Pausemenü und Endscreen für Sieg und Niederlage, Rekorde anzeigen, Lautstärke einstellen | 4.0 |
 | 2 | 4.3 | `gegner`, `funde` | Gegner bekommen im Lauf des Runs mehr Leben und minimal mehr Schaden. Funde von Bossen. Die neuen Fundchancen sind schon fertig (vorgezogen) | 4.0 |
