@@ -67,6 +67,8 @@ einen dazu.
 - Ganz am Schluss kommt zusätzlich zu den drei Bossen ein Endboss in einer von
   mehreren Arenen.
 
+**Maps:** Die Maps werden prozedural generiert.
+
 **Ziel:** Bis zum Endboss überleben, stark genug werden und ihn besiegen.
 
 **Tod:** Stirbt ein Spieler, kann der andere noch den Ausgang erreichen. Im
@@ -95,6 +97,8 @@ vorbereitet. Man findet sich über einen Raumcode.
   man? (planen wir später)
 - [ ] Wie lange dauert ein Run?
 - [ ] Bleibt nach einem Run etwas erhalten?
+- [ ] Wie sind die Maps aufgebaut: Räume mit Gängen oder offene Flächen?
+- [ ] Werden auch Boss- und Endboss-Arenen generiert, oder sind sie fest gebaut?
 - [ ] Welche Keywords gibt es?
 - [ ] Welche Biome, Gegner und Bosse gibt es?
 - [ ] Gilt die gemeinsame Kamera auch online?
@@ -116,7 +120,7 @@ Offene Fragen stehen bei der Phase, vor der sie geklärt sein müssen.
 | `waffen` | Standardwaffe, Tools, Keywords, Erweiterungen |
 | `gegner` | normale Gegner |
 | `bosse` | Bosse und Endboss |
-| `level` | Einzellevel, Ausgang, Biome |
+| `level` | prozedurale Maps, Ausgang, Biome |
 | `funde` | Drops, Kisten, Seltenheit, Einsammeln und Fallenlassen, Heilgegenstände |
 | `ablauf` | Abschnitte, Levelfolge, Sieg und Niederlage, Verbesserungen |
 | `anzeige` | Anzeige im Spiel und Menüs |
@@ -130,18 +134,21 @@ die Kamera scrollt mit.
 - Ein Claude baut `kern` allein, weil alles andere darauf aufbaut. Der andere
   wartet oder plant mit euch die offenen Fragen für Phase 2 und 3.
 - Vorbereitung auf online: Eingaben, Spielregeln und Zeichnen sind getrennt, das
-  Spiel rechnet in festen Zeitschritten, und der Zufall ist wiederholbar.
+  Spiel rechnet in festen Zeitschritten, und der Zufall ist wiederholbar. So kann
+  später online bei beiden dieselbe Map entstehen.
 - Die fertige HTML-Datei wird automatisch auf GitHub gebaut und nicht von Hand
   hochgeladen. Sonst gäbe es bei ihr ständig Merge-Konflikte.
 
 ### Phase 2: Erstes spielbares Level
 
-**Ergebnis:** Zu zweit durch ein Level der Sci-Fi-Basis kämpfen und den Ausgang
+**Ergebnis:** Zu zweit durch ein prozedural generiertes Level der Sci-Fi-Basis kämpfen und den Ausgang
 erreichen, oder beide sterben.
 
 - **Spur 1:** `roboter` (Leben, Tod), `waffen` (Standardwaffe)
-- **Spur 2:** `level` (ein Level mit Ausgang), `gegner` (erste Gegner)
-- **Vorher klären:** Wie sehen die ersten Gegner aus, und was tun sie?
+- **Spur 2:** `level` (Map-Generator für die Basis, der Ausgang ist immer
+  erreichbar), `gegner` (erste Gegner)
+- **Vorher klären:** Wie sind die Maps aufgebaut? Wie sehen die ersten Gegner aus,
+  und was tun sie?
 
 ### Phase 3: Ausrüstung
 
@@ -163,8 +170,10 @@ mit wenig Inhalt.
 
 - **Spur 1:** `ablauf` (Abschnitte, Levelfolge, Wiederkommen mit halben Leben,
   Verbesserungen, steigende Schwierigkeit), `anzeige` (Start und Ende)
-- **Spur 2:** `bosse` (erste Bosse und Endboss), `level` (zweites und drittes Biom)
-- **Vorher klären:** Wie funktionieren die Verbesserungen nach einem Abschnitt?
+- **Spur 2:** `bosse` (erste Bosse und Endboss), `level` (Generator für
+  zwei weitere Biome)
+- **Vorher klären:** Sind die Boss-Arenen generiert oder fest gebaut?
+  Wie funktionieren die Verbesserungen nach einem Abschnitt?
   Wie lange dauert ein Run? Bleibt danach etwas erhalten?
 
 ### Phase 5: Online
