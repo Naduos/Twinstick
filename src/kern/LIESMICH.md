@@ -39,9 +39,16 @@
 `setzeWelt(z, welt)` gilt ab dem nächsten Schritt, auch aus `start(z)` heraus. In `start(z)` ist `z.welt` noch leer.
 Das Format mit `ausgang` und `gegnerplaetze` steht oben in `src/kern/welt.js`.
 
+Wände sind Rechtecke `{x, y, b, h}` oder schräg. Für schräge und runde Wände gibt es `src/kern/formen.js`:
+
+- `eckwand([{x, y}, ...])` baut eine Wand mit beliebigen Ecken, ohne Einbuchtung. Sie kommt genauso in `welt.waende` und hat zusätzlich `ecken`.
+- `ellipse(mx, my, rx, ry, proViertel)` gibt Punkte auf einem Kreis oder einer Ellipse. Für runde Räume zwei Ringe nehmen und je zwei Nachbarpunkte zu einer `eckwand` verbinden, Beispiel in `testhilfe.js`.
+
+Roboter gleiten an allen Wänden entlang. Wird es zwischen zwei Wänden zu eng, bleiben sie stehen.
+
 ## Testen
 
-`dist/index.html#test` stellt Zielpuppen auf. Die rote schießt.
+`dist/index.html#test` stellt Zielpuppen auf. Die rote schießt. Der Raum hat runde und schräge Wände zum Ausprobieren.
 
 ## Befehle
 

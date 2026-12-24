@@ -24,6 +24,14 @@ function boden(ctx, z, bild) {
 function waende(ctx, z, bild) {
   for (const w of z.welt.waende) {
     if (w.x > bild.links + SICHT_B || w.x + w.b < bild.links || w.y > bild.oben + SICHT_H || w.y + w.h < bild.oben) continue;
+    if (w.ecken) {
+      ctx.beginPath();
+      for (const p of w.ecken) ctx.lineTo(p.x, p.y);
+      ctx.closePath();
+      ctx.fillStyle = '#263244'; ctx.fill();
+      ctx.strokeStyle = '#41566f'; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke();
+      continue;
+    }
     ctx.fillStyle = '#263244';
     ctx.fillRect(w.x, w.y, w.b, w.h);
     ctx.strokeStyle = '#41566f';

@@ -1,7 +1,7 @@
 // Eine Welt (Map) ist reines JSON:
 //   breite, hoehe
 //   start           {x, y}: hier erscheinen die Spieler
-//   waende          [{x, y, b, h}], x/y = linke obere Ecke
+//   waende          [{x, y, b, h}], x/y = linke obere Ecke, oder eckwand([...]) aus formen.js
 //   ausgang         {x, y, radius} oder null
 //   gegnerplaetze   [{x, y}]: hier darf ein Gegner erscheinen
 import { lebende } from './schaden.js';

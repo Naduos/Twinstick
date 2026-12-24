@@ -1,13 +1,30 @@
 // Nur zum Testen: hinter die Adresse "#test" schreiben, z. B. dist/index.html#test
 // Stellt Zielpuppen auf. Die rote schießt jede Sekunde auf den nächsten Spieler.
+// Dazu ein runder Raum rechts und ein Trichter links, um schräge Wände auszuprobieren.
 import { system } from './systeme.js';
 import { schiesse } from './geschosse.js';
 import { lebende, neuerGegner } from './schaden.js';
+import { leererRaum, setzeWelt } from './welt.js';
+import { eckwand, ellipse } from './formen.js';
+
+export function testraum() {
+  const welt = leererRaum();
+  const innen = ellipse(2080, 720, 330, 260), aussen = ellipse(2080, 720, 370, 300);
+  innen.forEach((p, i) => {
+    const j = (i + 1) % innen.length;
+    if (Math.max(p.x, innen[j].x) < 1800) return;           // Eingang links
+    welt.waende.push(eckwand([p, innen[j], aussen[j], aussen[i]]));
+  });
+  welt.waende.push(eckwand([{ x: 200, y: 710 }, { x: 800, y: 320 }, { x: 800, y: 280 }, { x: 200, y: 670 }]));
+  welt.waende.push(eckwand([{ x: 200, y: 730 }, { x: 800, y: 1120 }, { x: 800, y: 1160 }, { x: 200, y: 770 }]));
+  return welt;
+}
 
 export function schalteTesthilfeEin() {
   system({
     name: 'testhilfe',
     reihenfolge: 500,
+    start(z) { setzeWelt(z, testraum()); },
     bei: {
       neueWelt(z) {
         const { x, y } = z.welt.start;
