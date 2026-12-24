@@ -427,7 +427,17 @@ einen Raumcode.
 - **Gleicher Spielstand:** Sind die beiden Spiele doch einmal verschieden, gilt automatisch der Stand von
   Spieler 1. Bei Spieler 2 kann das Bild dabei kurz springen.
 - **Steuerung:** Jeder steuert mit dem Gerät, das er zuletzt benutzt hat, und kann mitten im Run wechseln.
-- **Abbruch:** Das Spiel hält an. Der andere kommt mit demselben Code zurück, oder man spielt ohne ihn weiter.
+- **Abbruch:** Das Spiel hält an. Reißt nur die Leitung, finden sich beide Spiele von selbst wieder. Wer sein
+  Fenster geschlossen hat, kommt mit demselben Code zurück. Dann geht es nach 3 Sekunden Countdown weiter.
+- **Allein weiter:** geht, sobald das Spiel 5 Sekunden steht, aber nicht, wenn der eigene Roboter tot ist. Der
+  andere Roboter verschwindet samt Ausrüstung, Gegner und Bosse sind sofort so stark wie allein, und der Run
+  zählt für keinen Rekord.
+- **Zurückkommen, wenn der andere allein weiterspielt:** Man schaut zu und steigt im nächsten Level ein, mit
+  Leben und Ausrüstung vom Abbruch. Wer tot war, bekommt halbes Leben. Hat man einen Boss verpasst, holt man
+  Verbesserungskarte und Waffen-Slot nach, solange hält das Spiel für beide an. Hat der andere allein einen
+  neuen Run begonnen, ist man erst beim Run danach dabei.
+- **Beide spielen getrennt weiter:** Jeder behält seinen Run. Zurück geht es nur mit dem Code, und wer
+  wechselt, bricht seinen Run ab.
 - **Pause, Umbau-Menü und Verbesserungskarten** halten auch online für beide an, und jeder sieht auch die
   Hälfte des anderen.
 - **Einstellungen:** Lautstärke, Vibration und Vollbild ändert online jeder nur für sich.
@@ -611,7 +621,7 @@ Aufteilung: Erst baut ein Claude 4.0. Danach nimmt einer 4.1 und 4.4, der andere
 | 1 | 5.0 (fertig) | `kern` | Gemeinsame Grundlage: Das Spiel nimmt Eingaben von einem anderen Computer an, wartet auf beide und merkt, wenn die Spielstände auseinanderlaufen. Einstellungen gelten nur für den eigenen Computer. Dazu eine Testverbindung ohne Internet, mit der 5.1 und 5.2 getrennt gebaut werden können | Phase 4 |
 | 2 | 5.1 (fertig) | `online` | Echte Verbindung mit Raumcode, Prüfung, ob beide dieselbe Fassung der HTML-Datei haben | 5.0 |
 | 2 | 5.2 (fertig) | `anzeige` | Menü: Raum erstellen, mit Code beitreten, Fehlermeldungen | 5.0 |
-| 3 | 5.3 | `online` | Abbruch: anhalten, mit demselben Code zurückkommen oder allein weiterspielen | 5.1 |
+| 3 | 5.3 (fertig) | `online`, `kern`, `gegner`, `ablauf`, `boss1`, `boss2` | Abbruch: anhalten, mit demselben Code zurückkommen oder allein weiterspielen | 5.1 |
 | 3 | 5.4 | `anzeige`, `klang` | Anzeige und Geräusche dazu: Warten, Zurückkommen, allein weiter | 5.2 |
 | 4 | 5.5 | je nach Fund | Ihr spielt einen ganzen Run an zwei Computern, danach werden Fehler behoben | 5.3, 5.4 |
 
