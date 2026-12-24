@@ -10,13 +10,15 @@ const GROESSE = { schwach: 1.15, mittel: 1, zaeh: 0.82 };          // zähe Gegn
 const HAELT = { leicht: 1.25, mittel: 1, schwer: 0.75 };
 const AUFTRITT = { teleport: 'teleport', luke: 'luke', decke: 'landung' };
 
+const EIGENER_KLANG = ['rakete', 'granate', 'drohne'];          // alle anderen Geschosse der Spieler klingen wie die Standardwaffe
+
 const knallName = (radius) => (radius < 117 ? 'knallKlein' : radius < 143 ? 'knallMittel' : 'knallGross');
 
 // Piept genau dann, wenn das Blinken angeht, also immer schneller. rest: Schritte bis zum Knall
 export const piept = (rest) => rest > 0 && (rest > 21 ? rest % 10 === 4 : rest % 6 === 2);
 
 export function neuerBeobachter(ton) {
-  let bekannt = new Map(), phase = null, abgelegt = new Set(), menue = null;
+  let bekannt = new Map(), phase = null, abgelegt = new Set(), menue = null, wahl = null;
 
   // Alles aus der Liste, was beim letzten Mal noch nicht da war. Beim allerersten Mal ist nichts neu.
   function neu(name, liste, schluessel) {
@@ -28,7 +30,7 @@ export function neuerBeobachter(ton) {
   function schuesse(z) {
     for (const g of neu('geschosse', z.geschosse, (o) => o.id)) {
       if (g.team === 'spieler') {
-        const s = z.spieler.find((p) => p.id === g.von), name = g.aussehen === 'rakete' || g.aussehen === 'granate' ? g.aussehen : 'schuss';
+        const s = z.spieler.find((p) => p.id === g.von), name = EIGENER_KLANG.includes(g.aussehen) ? g.aussehen : 'schuss';
         ton(name, { x: g.x, y: g.y, hoehe: SPIELERHOEHE[s?.platz] ?? 1, wer: g.von });
       } else {
         const a = z.gegner.find((o) => o.id === g.von);
@@ -57,6 +59,8 @@ export function neuerBeobachter(ton) {
     for (const s of neu('sprint', mit('sprint'), (o) => o.id)) ton('sprint', s);
     for (const s of neu('repariert', mit('repariert'), (o) => `${o.id}/${o.repariert.ab}`)) ton('reparatur', s);
     for (const s of neu('geheilt', mit('geheilt'), (o) => `${o.id}/${o.geheilt.am}`)) ton('heilung', s);
+    const kerne = z.spieler.flatMap((s) => (s.verbesserungen ?? []).filter((v) => v.sorte === 'notfallkern' && v.am !== undefined).map((v) => ({ s, am: v.am })));
+    for (const { s } of neu('notfallkern', kerne, (o) => `${o.s.id}/${o.am}`)) ton('notfallkern', { x: s.x, y: s.y, wer: s.id });
   }
 
   function funde(z) {
@@ -90,12 +94,26 @@ export function neuerBeobachter(ton) {
     });
   }
 
+  // Auch die Kartenwahl läuft in der Pause.
+  function kartenwahl(z) {
+    const vorher = wahl;
+    wahl = z.kartenwahl ? z.kartenwahl.seiten.map((s) => s && { stelle: s.stelle, genommen: s.genommen }) : null;
+    if (wahl && !vorher) ton('kartenDa');
+    if (!wahl || !vorher) return;
+    wahl.forEach((s, wer) => {
+      const a = vorher[wer];
+      if (!s || !a) return;
+      if (s.genommen && !a.genommen) ton('karteGenommen', { wer });
+      else if (s.stelle !== a.stelle) ton('menueWahl', { wer });
+    });
+  }
+
   return {
     // Einmal pro Rechenschritt, nach allen Bereichen und bevor die Geschosse fliegen.
     // Sonst wären Schüsse direkt vor einer Wand schon wieder weg.
     schritt(z) { schuesse(z); explosionen(z); gegner(z); spieler(z); funde(z); level(z); },
 
-    // Einmal pro Bild: Start, Niederlage und Umbau-Menü, denn dann läuft kein Schritt.
+    // Einmal pro Bild: Start, Niederlage, Umbau-Menü und Kartenwahl, denn dann läuft kein Schritt.
     bild(z) {
       if (phase !== null && phase !== z.phase) {
         if (z.phase === 'laeuft') ton('runBeginnt');
@@ -103,6 +121,7 @@ export function neuerBeobachter(ton) {
       }
       phase = z.phase;
       umbau(z);
+      kartenwahl(z);
     },
 
     bei: {

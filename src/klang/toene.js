@@ -61,6 +61,12 @@ export const TOENE = {
   ausbau: { laut: 0.18, schichten: [rausch(6500, 1500, 0.14, 2, 0.6), eck(494, 165, 0.2, 1.6, 0.4)] },
   umstecken: { laut: 0.14, schichten: [eck(392, 520, 0.07, 1.2, 0.4), eck(520, 392, 0.12, 1.6, 0.4, { t: 0.09 })] },
 
+  // Verbesserungskarten
+  kartenDa: { laut: 0.18, schichten: melodie([[392, 0.08], [587, 0.08], [784, 0.08], [1175, 0.32]]) },
+  karteGenommen: { laut: 0.18, schichten: [...melodie([[523, 0.07], [659, 0.07], [1047, 0.3]]), eck(131, 262, 0.35, 1.4, 0.3)] },
+  drohne: { laut: 0.05, schichten: [eck(1320, 520, 0.07, 2.6, 0.5)] },
+  notfallkern: { laut: 0.3, schichten: [rausch(1200, 7000, 0.3, 1.4, 0.6, { a: 0.02 }), eck(110, 880, 0.35, 1, 0.5), eck(880, 880, 0.3, 1.6, 0.3, { t: 0.3 })] },
+
   // Level
   tuerZu: { laut: 0.24, schichten: [eck(70, 120, 0.24, 0.6, 0.3), rausch(1800, 500, 0.2, 2.5, 0.9, { t: 0.24 }), eck(90, 40, 0.18, 2, 0.6, { t: 0.24 })] },
   tuerAuf: { laut: 0.18, schichten: [rausch(2600, 1200, 0.07, 2, 0.6), eck(120, 75, 0.28, 0.8, 0.35, { t: 0.05 })] },
