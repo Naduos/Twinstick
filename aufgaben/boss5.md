@@ -1,0 +1,3 @@
+# Aufgaben: boss5
+
+- [ ] Paket 6.8: Biom von Naduos: erster Boss mit Arena, Grafik und Geräuschen. Baut auf 6.2 und 6.4 auf (in Arbeit)
