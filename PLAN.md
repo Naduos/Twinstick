@@ -196,7 +196,8 @@ Leertaste startet einen neuen Run mit neuer Map. Später kommen ein richtiges St
 und ein richtiger Endscreen mit der Auswahl "Neuer Run" oder "Ins Menü".
 
 **Heilung:** Nach jedem Boss heilt man auf volle Leben, auch ein Spieler, der im
-Bosskampf gestorben ist. In den Leveln liegen außerdem Heilgegenstände.
+Bosskampf gestorben ist. In den Leveln liegen außerdem Heilgegenstände, und auch
+Gegner können welche fallen lassen.
 
 **Steigerung:** Je weiter man kommt, desto wahrscheinlicher findet man seltene
 Gegenstände und Erweiterungen, und desto stärker sind die Gegner.
@@ -329,7 +330,7 @@ der andere 2.8, 2.12, 2.5, 2.6, 2.7, 2.9, 2.10 und 2.11. Zum Schluss spielt ihr 
 | 2 | 3.1 | `kern` | Geschosse und Schaden können mehr: beim Aufprall explodieren, im Bogen fliegen, Schaden abfangen, dazu was besondere Erweiterungen brauchen | 3.0, 2.12 |
 | 2 | 3.2 | `roboter` | Slots: Einbauen, Ausbauen und Tauschen. Die Tools sieht man am Roboter | 3.0 |
 | 2 | 3.3 | `waffen` | Standardwaffe mit Keywords und Slots, dazu die ersten etwa 6 Erweiterungen | 3.0, 2.1 |
-| 2 | 3.5 | `funde` | Heilgegenstände in den Leveln | 2.5, 2.7 |
+| 2 | 3.5 | `funde` | Heilgegenstände: Sie liegen in den Leveln, und Gegner können sie fallen lassen | 2.2, 2.5, 2.7 |
 | 2 | 3.6 | `anzeige` | Anzeige der Slots und Cooldowns im Spiel | 3.0 |
 | 3 | 3.4 | `funde` | Funde am Boden: Beschriftung, Aufheben, Fallenlassen und Tauschen | 3.0, 3.2 |
 | 3 | 3.8 | `waffen` | Raketenwerfer und Granatwerfer | 3.1, 3.2 |
