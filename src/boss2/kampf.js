@@ -163,7 +163,7 @@ export function rechneKampf(z) {
   while (b.gerufen < STOERBOT_BEI.length && g.leben <= g.maxLeben * STOERBOT_BEI[b.gerufen]) {
     b.gerufen++;
     rufeStoerbot(z, da);
-    b.wellen = [];                           // keine Platte soll gerade dann heiß werden, wenn die Steuerung kippt
+    b.wellen = [];                           // keine Platte soll gerade dann heiß werden, wenn alle langsamer werden
     b.schuss = { nr: 0, ab: z.schritt + RUHE };
     b.boden = { nr: 0, ab: z.schritt + RUHE };
   }

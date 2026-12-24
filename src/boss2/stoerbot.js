@@ -1,4 +1,4 @@
-// Der Störbot: Die Zentrale wirft ihn aus, er flieht vor den Spielern. Solange er stört, ist die Steuerung beider vertauscht.
+// Der Störbot: Die Zentrale wirft ihn aus, er flieht vor den Spielern. Solange er stört, fahren beide langsamer.
 //   ab       Schritt, in dem er ausgeworfen wurde
 //   nach     dort landet er
 //   blick    Fahrtrichtung
@@ -10,7 +10,7 @@ import { MITTE } from './halle.js';
 
 export const STOERBOT_LEBEN = 150;
 export const FLUG = 40, STOERT_AB = 60;       // Schritte bis zur Landung, und bis seine Strahlen die Roboter erreichen
-const TEMPO = 230, WEIT = 300, RADIUS = 22;
+const TEMPO = 115, WEIT = 300, RADIUS = 22;
 const DENKT = 10;                             // alle so viele Schritte sucht er eine neue Richtung
 
 const RICHTUNGEN = ellipse(0, 0, 1, 1, 4);

@@ -57,7 +57,7 @@ function maleBlitz(ctx, a, b, zeit, nr) {
   }
 }
 
-// Nach der Landung wächst der Strahl zu den Robotern. Erst wenn er ankommt, ist die Steuerung vertauscht.
+// Nach der Landung wächst der Strahl zu den Robotern. Erst wenn er ankommt, werden sie langsamer.
 export function maleStrahlen(ctx, z, bild) {
   const zeit = Math.floor(z.schritt / 4);
   for (const g of stoerbots(z)) {
@@ -87,7 +87,7 @@ export function maleStoerung(ctx, z) {
   const b = z.zentrale;
   if (!b || b.totAm !== null) return;
   if (stoert(z) && b.stoerungAb !== null && z.schritt - b.stoerungAb < TEXT_ZEIT) {
-    if ((z.schritt - b.stoerungAb) % 20 < 15) maleText(ctx, 'Steuerung vertauscht!', SICHT_B / 2, TEXT_Y, 'violett', 3);
+    if ((z.schritt - b.stoerungAb) % 20 < 15) maleText(ctx, 'Verlangsamt!', SICHT_B / 2, TEXT_Y, 'violett', 3);
     maleText(ctx, 'Zerstöre den Störbot', SICHT_B / 2, TEXT_Y + 50, 'metall', 2);
-  } else if (b.stoerungBis !== null && z.schritt - b.stoerungBis < TEXT_ZEIT * 0.7) maleText(ctx, 'Steuerung wieder normal', SICHT_B / 2, TEXT_Y, 'blau', 2);
+  } else if (b.stoerungBis !== null && z.schritt - b.stoerungBis < TEXT_ZEIT * 0.7) maleText(ctx, 'Wieder volles Tempo', SICHT_B / 2, TEXT_Y, 'blau', 2);
 }
