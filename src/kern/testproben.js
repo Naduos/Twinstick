@@ -40,7 +40,7 @@ export const proben = {
     }
   },
   pause(z) {
-    if (z.neu[z.pause.platz].aufheben) weiter(z);
+    if (!z.pause.taste && z.neu[z.pause.platz].aufheben) weiter(z);
   },
   zeichnen: [
     {
@@ -69,6 +69,6 @@ export const proben = {
         }
       },
     },
-    { ebene: 96, fest: true, male(ctx, z) { if (z.pause) maleText(ctx, 'Pause', SICHT_B / 2, 200, 'gelb', 4); } },
+    { ebene: 96, fest: true, male(ctx, z) { if (z.pause && !z.pause.taste) maleText(ctx, 'Pause', SICHT_B / 2, 200, 'gelb', 4); } },
   ],
 };

@@ -2,6 +2,7 @@
 // Ein Ziel braucht: { id, team: 'spieler' | 'gegner', leben, maxLeben, tot }
 import { melde } from './systeme.js';
 import { SCHONZEIT } from './werte.js';
+import { steckeEin } from './verbesserungen.js';
 
 export const neueId = (z) => z.naechsteId++;
 
@@ -30,11 +31,16 @@ export function entferneSchild(z, ziel) {
 
 // Zieht Leben ab. Gibt true zurück, wenn der Treffer gezählt hat.
 // von: id des Angreifers (oder null)
-// Ein Schild fängt den Schaden vorher ab.
+// Ein Schild fängt den Schaden vorher ab. Ist der letzte Boss besiegt, nimmt kein Spieler mehr Schaden.
 // Meldet 'getroffen' und beim letzten Treffer zusätzlich 'gestorben'.
 export function verletze(z, ziel, menge, von = null) {
   if (ziel.tot || menge <= 0 || z.schritt < (ziel.schonBis ?? 0)) return false;
-  if (ziel.team === 'spieler') ziel.schonBis = z.schritt + SCHONZEIT;
+  if (ziel.team === 'spieler') {
+    if (z.run.siegAm !== null) return false;
+    menge = steckeEin(z, ziel, menge, von);
+    if (menge <= 0) return false;
+    ziel.schonBis = z.schritt + SCHONZEIT;
+  }
   menge = fangeAb(z, ziel, menge, von);
   if (menge <= 0) return true;
   ziel.leben = Math.max(0, ziel.leben - menge);

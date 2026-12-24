@@ -1,8 +1,8 @@
-// Einfacher Startbildschirm und "Run verloren". Ein richtiges Startmenü und ein
-// richtiger Endscreen kommen in einer späteren Phase.
+// Einfacher Startbildschirm, Pause, "Run gewonnen" und "Run verloren". Die richtigen Menüs
+// und der richtige Endscreen kommen mit Paket 4.2.
 import { system } from './systeme.js';
 import { SICHT_B, SICHT_H } from './werte.js';
-import { VERLOREN_AB } from './lauf.js';
+import { ENDE_AB } from './lauf.js';
 import { SPIELERREIHE, UMRISS } from './pixel/farben.js';
 import { maleText } from './pixel/schrift.js';
 
@@ -26,11 +26,17 @@ function startbild(ctx, z) {
   if (z.spieler.length) maleText(ctx, 'Start oder Enter: Run beginnen', MITTE, 620, 'gelb', 2);
 }
 
-function verlorenbild(ctx, z) {
-  const da = Math.min(1, Math.max(0, (z.still - VERLOREN_AB / 2) / (VERLOREN_AB / 2)));
+function pausebild(ctx) {
+  dunkel(ctx, 0.6);
+  maleText(ctx, 'Pause', MITTE, 300, 'gelb', 5);
+  maleText(ctx, 'Start oder Esc: weiter', MITTE, 420, 'metall', 2);
+}
+
+function endbild(ctx, z, text, reihe) {
+  const da = Math.min(1, Math.max(0, (z.still - ENDE_AB / 2) / (ENDE_AB / 2)));
   dunkel(ctx, 0.75 * da);
   if (da < 1) return;
-  maleText(ctx, 'Run verloren', MITTE, 300, 'rot', 5);
+  maleText(ctx, text, MITTE, 300, reihe, 5);
   maleText(ctx, 'A oder Leertaste: neuer Run', MITTE, 420, 'metall', 2);
 }
 
@@ -40,7 +46,9 @@ system({
     ebene: 95, fest: true,
     male(ctx, z) {
       if (z.phase === 'start') startbild(ctx, z);
-      if (z.phase === 'verloren') verlorenbild(ctx, z);
+      if (z.phase === 'verloren') endbild(ctx, z, 'Run verloren', 'rot');
+      if (z.phase === 'gewonnen') endbild(ctx, z, 'Run gewonnen', 'mint');
+      if (z.pause?.taste) pausebild(ctx);
     },
   }],
 });
