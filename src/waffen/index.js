@@ -1,7 +1,7 @@
 import { system } from '../kern/systeme.js';
 import './erweiterungen/index.js';
 import { maleMuendungsfeuer } from './bild.js';
-import { feuereStandardwaffe, neueStandardwaffe, neuesFeuer } from './standardwaffe.js';
+import { erweiterePlaetze, feuereStandardwaffe, neueStandardwaffe, neuesFeuer } from './standardwaffe.js';
 import { beendeTools, maleHeilung, maleSprint, maleZielkreise, merkePanzertreffer, neueTools, pausiereTools, rechneTools, zaehleTote } from './tools/index.js';
 import { schalteWaffentestEin } from './waffentest.js';
 import { schalteTooltestEin } from './tooltest.js';
@@ -15,7 +15,7 @@ system({
     neueTools(s);
   },
   bei: {
-    neueWelt(z) { z.spieler.forEach(beendeTools); },
+    neueWelt(z) { z.spieler.forEach(beendeTools); erweiterePlaetze(z); },
     getroffen: merkePanzertreffer,
     gestorben: zaehleTote,
   },

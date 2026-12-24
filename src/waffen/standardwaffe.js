@@ -2,11 +2,12 @@
 import { FARBEN, SICHT_B, TAKT } from '../kern/werte.js';
 import { gegenstand, neuerGegenstand, werteVon } from '../kern/gegenstaende.js';
 import { schiesse } from '../kern/geschosse.js';
+import { station } from '../kern/run.js';
 import { zufall } from '../kern/zufall.js';
 import { aussehenVon } from './schussbild.js';
 
 export const MUENDUNG = 38;           // Abstand vom Mittelpunkt des Roboters bis zum Rohrende
-const PLAETZE_AM_ANFANG = 3;          // später kommt pro Spielabschnitt einer dazu
+const PLAETZE_AM_ANFANG = 3;          // mit jedem neuen Abschnitt kommt einer dazu
 const SALVENABSTAND = 4;              // Schritte zwischen den Schüssen eines Doppelschusses
 
 gegenstand('standardwaffe', {
@@ -39,7 +40,14 @@ gegenstand('standardwaffe', {
   ],
 });
 
-export const neueStandardwaffe = (z) => ({ ...neuerGegenstand(z, 'standardwaffe'), plaetze: PLAETZE_AM_ANFANG });
+const plaetzeJetzt = (z) => PLAETZE_AM_ANFANG + station(z).abschnitt - 1;
+
+export const neueStandardwaffe = (z) => ({ ...neuerGegenstand(z, 'standardwaffe'), plaetze: plaetzeJetzt(z) });
+
+// Bei jeder neuen Map: Im neuen Abschnitt hat die Waffe einen Platz mehr. Was drinsteckt, bleibt.
+export function erweiterePlaetze(z) {
+  for (const { slots: { standardwaffe } } of z.spieler) if (standardwaffe) standardwaffe.plaetze = plaetzeJetzt(z);
+}
 
 // Was die Waffe gerade tut. Steht beim Spieler, nicht am Gegenstand.
 // bereitAb: nächste Salve, zuletzt: letzter Schuss, rest: so viele Schüsse der Salve fehlen noch
