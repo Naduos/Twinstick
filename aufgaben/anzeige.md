@@ -7,4 +7,4 @@
 - [x] Paket 5.2: Online-Menü: Raum erstellen, mit Code beitreten, Fehlertafeln, "Du" über dem eigenen Roboter. Baut auf 5.0 auf
 - [x] Umbau-Menü zeigt die Werte der neuen Erweiterungen (Schüsse im Fächer, Frost, Splitter, Kettenblitz). Baut auf 3.5 und den Erweiterungen in `waffen` auf
 - [x] Paket 5.4: Anzeige beim Online-Abbruch: Hinweis, Tafel, Countdown, Zurück zum Run, Zuschauen, Endscreen. Baut auf 5.2 und 5.3 auf
-- [ ] (in Arbeit) Paket 6.2, Teil anzeige: "Abschnitt 2" groß am Anfang jedes Abschnitts, "Endboss" in Pausemenü, Endscreen und Rekorden. Baut auf 6.0 auf
+- [x] Paket 6.2, Teil anzeige: "Abschnitt 2" groß am Anfang jedes Abschnitts, "Endboss" in Pausemenü, Endscreen und Rekorden. Baut auf 6.0 auf

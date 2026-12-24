@@ -10,4 +10,4 @@
 - [x] Ein Gegner darf eine eigene Chance auf Heilung haben. Baut auf 4.3 auf
 - [x] Kürzere Level: weiter etwa 20 Funde, aber zwei Drittel der Heilung. Baut auf 4.3 auf
 - [x] Loot landet nie in der Wand oder unerreichbar in einer Ecke, sondern immer dort, wo ein Roboter hinkommt. Baut auf 3.3 und 3.6 auf
-- [ ] (in Arbeit) Paket 6.2, Teil funde: Fundchancen steigen bis Level 9 weiter, der zweite und dritte Boss lassen Besseres fallen. Baut auf 6.0 auf
+- [x] Paket 6.2, Teil funde: Fundchancen steigen bis Level 9 weiter, der zweite und dritte Boss lassen Besseres fallen. Baut auf 6.0 auf
