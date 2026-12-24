@@ -1,6 +1,6 @@
 # Plan
 
-**Phase: Umsetzung** (aktuell Phase 2: Erstes spielbares Level, Phase 1 und Paket 2.0 sind fertig)
+**Phase: Umsetzung** (aktuell Phase 6: Mehr Inhalt. Die Phasen 1 bis 5 sind fertig, nur der Online-Test 5.5 ist zurückgestellt)
 
 ## Beschlossen
 
@@ -627,10 +627,13 @@ Aufteilung: Erst baut ein Claude 4.0. Danach nimmt einer 4.1 und 4.4, der andere
 | 2 | 5.2 (fertig) | `anzeige` | Menü: Raum erstellen, mit Code beitreten, Fehlermeldungen | 5.0 |
 | 3 | 5.3 (fertig) | `online`, `kern`, `gegner`, `ablauf`, `boss1`, `boss2` | Abbruch: anhalten, mit demselben Code zurückkommen oder allein weiterspielen | 5.1 |
 | 3 | 5.4 (fertig) | `anzeige`, `klang` | Anzeige und Geräusche dazu: Warten, Zurückkommen, allein weiter | 5.2 |
-| 4 | 5.5 | je nach Fund | Ihr spielt einen ganzen Run an zwei Computern, danach werden Fehler behoben | 5.3, 5.4 |
+| 4 | 5.5 (zurückgestellt) | je nach Fund | Ihr spielt einen ganzen Run an zwei Computern, danach werden Fehler behoben | 5.3, 5.4 |
 
 Pakete im selben Schritt hängen nicht voneinander ab und liegen in verschiedenen
 Bereichen, können also gleichzeitig gebaut werden.
+
+**Paket 5.5 ist zurückgestellt**, bis beide wieder zu Hause an ihren eigenen PCs in verschiedenen WLANs
+sitzen. Phase 6 beginnt schon vorher.
 
 Aufteilung: Erst baut ein Claude 5.0. Danach nimmt einer 5.1 und 5.3, der andere 5.2 und 5.4.
 Zum Schluss spielt ihr zusammen.
@@ -654,7 +657,7 @@ Zum Schluss spielt ihr zusammen.
 
 | Schritt | Paket | Bereich | Inhalt | Baut auf |
 |---|---|---|---|---|
-| 1 | 6.0 | `kern` | Gemeinsame Grundlage: drei Abschnitte und danach der Endboss, Biome und mehrere mögliche Bosse anmelden, der Zufall wählt aus. Solange ein Biom fehlt, kommt an seiner Stelle die Basis | Phase 5 |
+| 1 | 6.0 | `kern` | Gemeinsame Grundlage: drei Abschnitte und danach der Endboss, Biome und mehrere mögliche Bosse anmelden, der Zufall wählt aus. Solange ein Biom fehlt, kommt an seiner Stelle die Basis | 5.0 bis 5.4 |
 | 2 | 6.1 | `level`, `boss1`, `boss2` | Die Basis wird das erste Biom mit zwei möglichen Bossen. Aufzüge, Türräume und Wellen gehen in jedem Biom, das Loch führt ins Freie | 6.0 |
 | 2 | 6.2 | `gegner`, `funde`, `klang`, `anzeige` | Gegner und Funde steigen bis Level 9. Jedes Biom kann eigene Gegner und Geräusche mitbringen, ohne gemeinsame Dateien zu ändern. Anzeigen für drei Abschnitte und Endboss | 6.0 |
 | 3 | 6.3 | `biom1` | Biom von Robert: Kartengenerator, Einrichtung und Grafik | 6.1 |
@@ -667,9 +670,9 @@ Zum Schluss spielt ihr zusammen.
 | 6 | 6.10 | `boss6` | Biom von Naduos: zweiter Boss mit Arena | 6.2, 6.4 |
 | 7 | 6.11 | `endboss1` | Endboss von Robert mit Arena | 6.1, 6.2 |
 | 7 | 6.12 | `endboss2` | Endboss von Naduos mit Arena | 6.1, 6.2 |
-| frei | 6.13 | `waffen` | 8 neue Tools mit Bildern und Animationen | Phase 5 |
+| frei | 6.13 | `waffen` | 8 neue Tools mit Bildern und Animationen | 5.0 bis 5.4 |
 | frei | 6.14 | `waffen` | 10 neue Erweiterungen | 6.13 |
-| frei | 6.15 | `ablauf` | 10 neue Verbesserungskarten, dazu die automatischen Verbesserungen nach jedem Boss | Phase 5 |
+| frei | 6.15 | `ablauf` | 10 neue Verbesserungskarten, dazu die automatischen Verbesserungen nach jedem Boss | 5.0 bis 5.4 |
 
 Pakete im selben Schritt hängen nicht voneinander ab und liegen in verschiedenen
 Bereichen, können also gleichzeitig gebaut werden. Die freien Pakete macht, wer gerade auf den
