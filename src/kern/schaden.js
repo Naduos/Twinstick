@@ -5,13 +5,39 @@ import { SCHONZEIT } from './werte.js';
 
 export const neueId = (z) => z.naechsteId++;
 
+// Ein Schild rundum mit eigenen Leben. Er verschwindet, wenn sie weg sind oder die Zeit um ist.
+// dauer in Schritten. Ein neuer Schild ersetzt den alten.
+export function gibSchild(z, ziel, { leben, dauer }) {
+  ziel.schild = { rest: leben, voll: leben, bis: z.schritt + dauer, getroffenAm: null };
+}
+
+// Der Schild nimmt so viel, wie er kann. Gibt den Schaden zurück, der noch durchkommt.
+function fangeAb(z, ziel, menge, von) {
+  const { schild } = ziel;
+  if (!schild) return menge;
+  const gefangen = Math.min(schild.rest, menge);
+  schild.rest -= gefangen;
+  schild.getroffenAm = z.schritt;
+  melde(z, 'schildGetroffen', { ziel, menge: gefangen, von });
+  if (schild.rest <= 0) entferneSchild(z, ziel);
+  return menge - gefangen;
+}
+
+export function entferneSchild(z, ziel) {
+  ziel.schild = null;
+  melde(z, 'schildWeg', { ziel });
+}
+
 // Zieht Leben ab. Gibt true zurück, wenn der Treffer gezählt hat.
 // von: id des Angreifers (oder null)
+// Ein Schild fängt den Schaden vorher ab.
 // Meldet 'getroffen' und beim letzten Treffer zusätzlich 'gestorben'.
 export function verletze(z, ziel, menge, von = null) {
   if (ziel.tot || menge <= 0 || z.schritt < (ziel.schonBis ?? 0)) return false;
-  ziel.leben = Math.max(0, ziel.leben - menge);
   if (ziel.team === 'spieler') ziel.schonBis = z.schritt + SCHONZEIT;
+  menge = fangeAb(z, ziel, menge, von);
+  if (menge <= 0) return true;
+  ziel.leben = Math.max(0, ziel.leben - menge);
   melde(z, 'getroffen', { ziel, menge, von });
   if (ziel.leben === 0) {
     ziel.tot = true;

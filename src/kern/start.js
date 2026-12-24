@@ -4,6 +4,7 @@ import './hinweise.js';
 import './bildschirme.js';
 import './geschossbild.js';
 import './einrichtungsbild.js';
+import './wirkungsbild.js';
 import { schalteTesthilfeEin } from './testhilfe.js';
 import { SICHT_B, SICHT_H, TAKT } from './werte.js';
 import { neuesSpiel, spielSchritt } from './spiel.js';

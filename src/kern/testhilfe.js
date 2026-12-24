@@ -1,8 +1,11 @@
 // Nur zum Testen: hinter die Adresse "#test" schreiben, z. B. dist/index.html#test
 // Stellt Zielpuppen auf. Die rote schießt jede Sekunde auf den nächsten Spieler.
 // Dazu Kisten, Pritschen und Fässer zum Zerschießen und eigene Startplätze.
+// L1 (Tastatur Q) schießt reihum mit allen neuen Geschossen, R1 (E) gibt einen Schild.
+// Am Fundstück zeigt sich die Aufheben-Taste, damit hält das Spiel an und läuft wieder weiter.
 // Dazu ein runder Raum rechts und ein Trichter links, um schräge Wände auszuprobieren.
 import { system } from './systeme.js';
+import { proben } from './testproben.js';
 import { schiesse } from './geschosse.js';
 import { lebende, neuerGegner } from './schaden.js';
 import { leererRaum, setzeWelt } from './welt.js';
@@ -50,6 +53,7 @@ function meldeTestbilderAn() {
 
 export function schalteTesthilfeEin() {
   meldeTestbilderAn();
+  system(proben);
   system({
     name: 'testhilfe',
     reihenfolge: 500,

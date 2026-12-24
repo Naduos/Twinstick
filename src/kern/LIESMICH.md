@@ -36,6 +36,41 @@
 | `geschossAnWand` | `geschoss` | eine Wand oder Einrichtung hat ein Geschoss gestoppt |
 | `einrichtungZerstoert` | `ding, von` | Einrichtung ist kaputt, Explosives erst beim Knall |
 
+## Besondere Geschosse, Schild und Brennen
+
+`schiesse(z, {...})` kann mehr, alles ist freiwillig und lässt sich kombinieren. Genaueres steht oben in `geschosse.js`.
+
+| Feld | Wirkung |
+|---|---|
+| `explosion: { radius, schaden }` | explodiert beim Aufprall und am Ende der Reichweite. Bei Spielern verletzt das nur Gegner |
+| `bogen: true` | fliegt über jede Einrichtung, aber nicht über Gegner und Wände. Braucht `reichweite` |
+| `durchschlag: 2` | fliegt durch 2 Gegner hindurch |
+| `abprallen: 3` | prallt 3 Mal von Wänden ab, nicht von Einrichtung |
+| `verfolgen: 5` | lenkt zum nächsten Gegner vor ihm, 2 ist leicht, 8 ist stark |
+| `brennen: { schaden, dauer }` | zündet Getroffene an, Schaden pro Sekunde, Dauer in Schritten |
+| `aussehen: 'rakete'` | Bild, es gibt `schuss`, `rakete` und `granate`. Neue mit `geschossbild(...)` aus `geschossbild.js` |
+
+- `gibSchild(z, ziel, { leben, dauer })` aus `schaden.js` gibt einen Schild rundum. Gemalt wird er vom Kern. Ereignisse: `schildGetroffen` (`ziel, menge, von`) und `schildWeg` (`ziel`).
+- `zuendeAn(z, ziel, { schaden, dauer }, von)` aus `wirkungen.js` zündet etwas ohne Geschoss an.
+- `explodiere(z, { x, y, radius, schaden, von, nurGegner })` aus `einrichtung.js` macht eine Explosion mit Bild. Bei Waffen der Spieler immer `nurGegner: true`.
+
+## Gegenstände und Slots
+
+Alles dazu steht in `gegenstaende.js`, die Felder stehen oben in der Datei.
+
+- `gegenstand('raketenwerfer', { name, art, keywords, werte, besser, teile })` meldet eine Sorte an, Erweiterungen haben `mehr` und `dazu` statt `werte`.
+- `neuerGegenstand(z, sorte, seltenheit)` macht ein Stück davon. Es ist reines JSON, eingebaute Erweiterungen stehen in `erweiterungen`.
+- `werteVon(g)` rechnet die fertigen Werte mit Seltenheit und Erweiterungen aus. Waffen immer damit rechnen, nie mit den Grundwerten.
+- `s.slots` hat pro Spieler `standardwaffe`, `schulterL`, `schulterR` und `ruecken`, am Anfang alle `null`. Der Kern füllt sie nicht selbst.
+- `passtInSlot`, `passtHinein` und `freiePlaetze` prüfen nur. Ein- und Ausbauen gehört zu `roboter`.
+- `SELTENHEITEN` hat Name, Slots, Stärke und Farbe jeder Stufe.
+
+## Tasten und Pause
+
+- `z.neu[s.platz].aufheben` ist nur in dem Schritt `true`, in dem die Taste neu gedrückt wird. Das gibt es auch für `schulterL`, `schulterR`, `a` und `start`. Gehaltene Tasten stehen in `eingaben`.
+- `maleTaste(ctx, 'aufheben', s.platz, x, y)` aus `pixel/tasten.js` malt die Taste klein, passend zu Controller oder Tastatur.
+- `haltAn(z, s.platz)` aus `lauf.js` hält das Spiel für beide an, `weiter(z)` lässt es weiterlaufen. Solange läuft `pause(z, eingaben)` statt `schritt`, und `z.pause.platz` sagt, wer angehalten hat.
+
 ## Einrichtung
 
 `welt.einrichtung` ist eine Liste fester Dinge. Alle Felder stehen oben in `src/kern/einrichtung.js`. Beispiel: `{ art: 'fass', x, y, radius: 21, hoch: true, haelt: 'leicht', explosiv: EXPLOSIVFASS }`.
@@ -85,7 +120,7 @@ Alles ist Pixelgrafik in 2D. Ein Bildpunkt ist `PIXEL` groß, das sind 480 x 270
 
 ## Testen
 
-`dist/index.html#test` stellt Zielpuppen und Einrichtung auf. Die rote schießt. Die Kisten halten von links nach rechts 2, 5, 10 Schüsse und unendlich viele aus. Der Raum hat runde und schräge Wände zum Ausprobieren.
+`dist/index.html#test` stellt Zielpuppen und Einrichtung auf. Die rote schießt. Die Kisten halten von links nach rechts 2, 5, 10 Schüsse und unendlich viele aus. Der Raum hat runde und schräge Wände zum Ausprobieren. L1 oder Q schießt reihum mit allen besonderen Geschossen, R1 oder E gibt einen Schild. Am Fundstück unten hält A oder F das Spiel an und lässt es weiterlaufen.
 
 ## Befehle
 

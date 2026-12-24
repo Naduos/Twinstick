@@ -8,7 +8,9 @@ import { bewegeGeschosse } from './geschosse.js';
 import { lebende, neueId } from './schaden.js';
 import { PLAETZE, SPIELER_LEBEN } from './werte.js';
 import { halteZusammen, richteKamera } from './kamera.js';
-import { VERLOREN_AB, alleTot, neuGedrueckt } from './lauf.js';
+import { leereSlots } from './gegenstaende.js';
+import { rechneBrennen, rechneSchilde } from './wirkungen.js';
+import { VERLOREN_AB, alleTot, keineTasten, neuGedrueckt } from './lauf.js';
 
 // phase: siehe lauf.js
 export function neuesSpiel(startwert, phase = 'offen') {
@@ -16,7 +18,9 @@ export function neuesSpiel(startwert, phase = 'offen') {
     schritt: 0,
     phase,
     still: 0,
-    gehalten: Array.from({ length: PLAETZE }, () => ({ a: false, start: false })),
+    gehalten: Array.from({ length: PLAETZE }, keineTasten),
+    neu: Array.from({ length: PLAETZE }, keineTasten),
+    pause: null,
     zufall: neuerZufall(startwert),
     naechsteId: 1,
     welt: null,
@@ -41,6 +45,7 @@ function fuegeSpielerHinzu(z, platz) {
   const s = {
     platz, x, y, altX: x, altY: y, radius: 26,
     id: neueId(z), team: 'spieler', leben: SPIELER_LEBEN, maxLeben: SPIELER_LEBEN, tot: false, schonBis: 0,
+    slots: leereSlots(),
   };
   z.spieler.push(s);
   z.spieler.sort((a, b) => a.platz - b.platz);
@@ -85,6 +90,12 @@ export function spielSchritt(z, eingaben) {
     if (neu.a && z.still >= VERLOREN_AB) neuerRun(z, eingaben);
     return;
   }
+  if (z.pause) {
+    merkePositionen(z);
+    z.pause.still++;
+    for (const s of alleSysteme()) s.pause?.(z, eingaben);
+    return;
+  }
   z.schritt++;
   wechsleWelt(z);
   merkePositionen(z);
@@ -94,6 +105,8 @@ export function spielSchritt(z, eingaben) {
   richteKamera(z);
   bewegeGeschosse(z);
   rechneEinrichtung(z);
+  rechneBrennen(z);
+  rechneSchilde(z);
   z.gegner = lebende(z.gegner);
   if (z.phase === 'laeuft' && alleTot(z)) z.phase = 'verloren';
 }

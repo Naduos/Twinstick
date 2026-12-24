@@ -23,7 +23,8 @@ export function rechterStick(pad) {
 }
 
 // 8BitDo über Bluetooth: L1 und R1 liegen auf 6 und 7 (laut SDL_GameControllerDB).
-const bitdo = (pad) => pad.mapping !== 'standard' && /8bitdo|2dc8/i.test(pad.id) && pad.buttons.length > 11;
+// A liegt dort auf 0 und B auf 1.
+export const bitdo = (pad) => pad.mapping !== 'standard' && /8bitdo|2dc8/i.test(pad.id) && pad.buttons.length > 11;
 
 export function schultertasten(pad) {
   return bitdo(pad) ? { links: 6, rechts: 7 } : { links: 4, rechts: 5 };

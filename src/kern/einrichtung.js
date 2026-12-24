@@ -54,19 +54,26 @@ export function schussAnEinrichtung(z, g) {
   return true;
 }
 
-function wandDazwischen(z, a, b) {
+export function wandDazwischen(z, a, b) {
   const dx = b.x - a.x, dy = b.y - a.y;
   const teile = Math.max(1, Math.ceil(Math.sqrt(dx * dx + dy * dy) / 8));
   for (let n = 1; n <= teile; n++) if (inWand(z, a.x + (dx * n) / teile, a.y + (dy * n) / teile, 4)) return true;
   return false;
 }
 
-// Schaden einer Explosion { x, y, radius, schaden, von }: überall im Kreis gleich, an Spielern und Gegnern.
+// Schaden einer Explosion { x, y, radius, schaden, von, nurGegner }: überall im Kreis gleich, an Spielern und Gegnern.
+// nurGegner: true verschont die Spieler, so ist es bei ihren eigenen Waffen.
 // Zerstörbare Einrichtung geht immer ganz kaputt. Nur Wände schützen.
 export function explosionsschaden(z, e) {
   const trifft = (p, dazu) => (p.x - e.x) ** 2 + (p.y - e.y) ** 2 <= (e.radius + dazu) ** 2 && !wandDazwischen(z, e, p);
-  for (const o of [...z.spieler, ...z.gegner]) if (!o.tot && trifft(o, o.radius)) verletze(z, o, e.schaden, e.von);
+  for (const o of e.nurGegner ? [...z.gegner] : [...z.spieler, ...z.gegner]) if (!o.tot && trifft(o, o.radius)) verletze(z, o, e.schaden, e.von);
   for (const d of z.einrichtung) if (d.rest !== null && trifft(naechsterPunkt(d, e.x, e.y), 0)) zerstoere(z, d, e.von);
+}
+
+// Explosion mit Bild und Schaden.
+export function explodiere(z, { id = neueId(z), ...e }) {
+  z.knalle.push({ id, x: e.x, y: e.y, radius: e.radius, ab: z.schritt });
+  explosionsschaden(z, e);
 }
 
 // Macht der Kern selbst, einmal pro Schritt.
@@ -75,7 +82,6 @@ export function rechneEinrichtung(z) {
   for (const ding of z.einrichtung.filter((d) => d.knalltAb !== null && z.schritt >= d.knalltAb)) {
     const { x, y, id, explosiv: { schaden, radius } } = ding;
     raeumeWeg(z, ding, id);
-    z.knalle.push({ id, x, y, radius, ab: z.schritt });
-    explosionsschaden(z, { x, y, radius, schaden, von: id });
+    explodiere(z, { id, x, y, radius, schaden, von: id });
   }
 }

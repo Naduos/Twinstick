@@ -95,6 +95,24 @@ export function inWand(z, x, y, radius) {
   return false;
 }
 
+// Richtung (Länge 1), in die die nächste Wand einen Kreis abprallen lässt, der sich in Richtung v bewegt.
+export function abprallrichtung(z, x, y, radius, v) {
+  let best = null;
+  for (const w of waendeNahe(z.welt.waende, x, y, radius)) {
+    if (!kreisTrifftWand(x, y, radius, w)) continue;
+    let dx, dy, innen = false;
+    if (w.ecken) ({ dx, dy, innen } = naheAnEckwand(x, y, w.ecken));
+    else { dx = x - Math.max(w.x, Math.min(x, w.x + w.b)); dy = y - Math.max(w.y, Math.min(y, w.y + w.h)); }
+    if (innen) { dx = -dx; dy = -dy; }
+    const d = Math.sqrt(dx * dx + dy * dy);
+    if (d < 1e-6 || dx * v.x + dy * v.y >= 0) continue;     // von dieser Wand fliegt er schon weg
+    if (!best || d < best.d) best = { d, x: dx / d, y: dy / d };
+  }
+  if (!best) return { x: -v.x, y: -v.y };
+  const s = 2 * (v.x * best.x + v.y * best.y), nx = v.x - s * best.x, ny = v.y - s * best.y, l = Math.sqrt(nx * nx + ny * ny);
+  return { x: nx / l, y: ny / l };
+}
+
 // Wände und Einrichtung: Hier kommt niemand durch.
 export function imWeg(z, x, y, radius) {
   if (inWand(z, x, y, radius)) return true;
