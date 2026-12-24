@@ -5,6 +5,7 @@ import { neuerZufall, zufall } from './zufall.js';
 import { leererRaum, platzFuerNeuen, setzeWelt, startplatz, wechsleWelt } from './welt.js';
 import { rechneEinrichtung } from './einrichtung.js';
 import { bewegeGeschosse } from './geschosse.js';
+import { rechneStrahlen } from './strahl.js';
 import { lebende, neueId } from './schaden.js';
 import { PLAETZE, SPIELER_LEBEN } from './werte.js';
 import { halteZusammen, richteKamera } from './kamera.js';
@@ -159,6 +160,7 @@ export function spielSchritt(z, eingaben) {
   rechneBrennen(z);
   rechneFrost(z);
   rechneBlitze(z);
+  rechneStrahlen(z);
   rechneSchilde(z);
   z.gegner = lebende(z.gegner);
   if (z.phase !== 'laeuft') return;
