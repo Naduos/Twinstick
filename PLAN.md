@@ -23,7 +23,8 @@
 **Setting:** Sci-Fi, etwas düster.
 
 **Spielfigur:** Jeder Spieler spielt einen Kampfroboter mit Slots für Waffen und
-Tools. Beide Roboter starten gleich ausgerüstet.
+Tools. Beide Roboter starten gleich ausgerüstet, und zwar nur mit der
+Standardwaffe. Schultern und Rücken sind am Anfang leer.
 
 | Slot | Anzahl | Inhalt |
 |---|---|---|
@@ -32,10 +33,17 @@ Tools. Beide Roboter starten gleich ausgerüstet.
 | Rücken | 1 | passive Fähigkeiten |
 
 **Keywords:** Waffen und Tools haben Keywords wie Projektil, Cooldown oder Damage.
-Sie beschreiben, wie die Waffe oder das Tool funktioniert.
+Sie beschreiben, wie die Waffe oder das Tool funktioniert. Die ersten sechs sind
+Projektil, Schaden, Cooldown, Reichweite, Explosion und Dauer.
+
+**Erste Tools:** Für die Schultern Raketenwerfer, Schildgenerator, Granatwerfer und
+ein kurzer schneller Sprint. Für den Rücken Panzerung (mehr maximale Leben) und
+Reparatur (langsame Heilung).
 
 **Erweiterungen:** Sie werden in Waffen und Tools installiert und wirken auf deren
-Keywords. Beispiel: Bei Projektil entsteht ein Doppelschuss.
+Keywords. Beispiel: Bei Projektil entsteht ein Doppelschuss. Einbauen kann man sie
+nur, wo das Keyword passt. Dieselbe Erweiterung darf mehrfach in einer Waffe stecken,
+die Wirkung addiert sich. Am Anfang gibt es etwa 12 verschiedene.
 
 Erweiterungen kann man wieder aus einem Slot entfernen, aber dann sind sie
 verloren.
@@ -47,6 +55,14 @@ lassen, man muss sich also absprechen.
 Lässt man eine Waffe oder ein Tool fallen, bleiben die eingebauten Erweiterungen
 darin.
 
+**Aufheben:** Man fährt hin und drückt eine Taste. Daneben steht, was es ist. Eine
+Erweiterung baut man beim Aufheben sofort ein und wählt dabei die Waffe oder das Tool
+aus, ein Gepäck gibt es nicht. Sind alle passenden Slots voll, tauscht man: Ein altes
+Tool fällt samt Erweiterungen auf den Boden, eine alte Erweiterung ist verloren.
+
+**Umbauen:** Das geht jederzeit im Umbau-Menü. Solange es offen ist, pausiert das
+Spiel für beide.
+
 **Seltenheit:** Wie viele Erweiterungen hineinpassen, hängt von der Seltenheit der
 Waffe oder des Tools ab:
 
@@ -56,6 +72,9 @@ Waffe oder des Tools ab:
 | selten | 3 |
 | meisterlich | 4 |
 | legendär | 5 |
+
+Seltenere Waffen und Tools haben außerdem bessere Werte. Auch Erweiterungen haben
+diese Seltenheitsstufen, seltene wirken stärker.
 
 Die Standardwaffe schießt 3 Mal pro Sekunde mit je 10 Schaden, etwa einen halben
 Bildschirm weit und mit ganz leichter Streuung. Sie beginnt mit 3 Slots und erhält pro Spielabschnitt automatisch
@@ -203,7 +222,6 @@ vorbereitet. Man findet sich über einen Raumcode.
 - [ ] Wie lange dauert ein Run?
 - [ ] Bleibt nach einem Run etwas erhalten?
 - [ ] Werden auch Boss- und Endboss-Arenen generiert, oder sind sie fest gebaut?
-- [ ] Welche Keywords gibt es?
 - [ ] Welche Biome, Gegner und Bosse gibt es?
 - [ ] Gilt die gemeinsame Kamera auch online?
 - [ ] In welcher Phase kommen das richtige Startmenü, der richtige Endscreen und die
@@ -300,8 +318,38 @@ der andere 2.8, 2.12, 2.5, 2.6, 2.7, 2.9, 2.10 und 2.11. Zum Schluss spielt ihr 
   Erweiterungen)
 - **Spur 2:** `funde` (Drops, Kisten, Seltenheit, Einsammeln, Fallenlassen,
   Heilung), `anzeige` (Leben, Slots, Einbauen)
-- **Vorher klären:** Welche Keywords gibt es? Welche ersten Tools und
-  Erweiterungen?
+- **Vorher klären:** nichts mehr offen. Welche 12 Erweiterungen es genau werden,
+  klären die Rückfragen vor 3.3 und 3.11.
+
+#### Einzelpakete für Phase 3
+
+| Schritt | Paket | Bereich | Inhalt | Baut auf |
+|---|---|---|---|---|
+| 1 | 3.0 | `kern` | Gemeinsame Grundlage: wie ein Gegenstand beschrieben wird (Art, Keywords, Seltenheit, Werte, Erweiterungen), welche Slots ein Roboter hat, Tasten für Schultern, Aufheben und Umbauen, Pause | 2.0 |
+| 2 | 3.1 | `kern` | Geschosse und Schaden können mehr: beim Aufprall explodieren, im Bogen fliegen, Schaden abfangen, dazu was besondere Erweiterungen brauchen | 3.0, 2.12 |
+| 2 | 3.2 | `roboter` | Slots: Einbauen, Ausbauen und Tauschen. Die Tools sieht man am Roboter | 3.0 |
+| 2 | 3.3 | `waffen` | Standardwaffe mit Keywords und Slots, dazu die ersten etwa 6 Erweiterungen | 3.0, 2.1 |
+| 2 | 3.5 | `funde` | Heilgegenstände in den Leveln | 2.5, 2.7 |
+| 2 | 3.6 | `anzeige` | Anzeige der Slots und Cooldowns im Spiel | 3.0 |
+| 3 | 3.4 | `funde` | Funde am Boden: Beschriftung, Aufheben, Fallenlassen und Tauschen | 3.0, 3.2 |
+| 3 | 3.8 | `waffen` | Raketenwerfer und Granatwerfer | 3.1, 3.2 |
+| 3 | 3.10 | `waffen` | Rücken-Tools: Panzerung und Reparatur | 3.2 |
+| 4 | 3.7 | `anzeige` | Auswahl beim Aufheben und Umbau-Menü | 3.2, 3.4 |
+| 4 | 3.9 | `waffen` | Schildgenerator und Sprint | 3.1, 3.2, 3.8 |
+| 4 | 3.12 | `funde` | Gegner lassen Gegenstände fallen, mit Seltenheit | 3.3, 3.4 |
+| 5 | 3.11 | `waffen` | Die übrigen etwa 6 Erweiterungen, auch für Explosion und Dauer | 3.1, 3.3, 3.8, 3.9 |
+| 5 | 3.13 | `funde` | Truhen und Kisten öffnen | 3.12, 2.9 |
+
+Funde von Bossen kommen in Phase 4, weil es vorher keine Bosse gibt.
+
+Pakete im selben Schritt hängen nicht voneinander ab. Gleichzeitig gehen sie aber
+nur, wenn sie in verschiedenen Bereichen liegen.
+
+Aufteilung: Erst baut ein Claude 3.0, der andere kann solange Phase 2 fertig machen.
+Danach nimmt einer der Reihe nach 3.1, 3.3, 3.8, 3.10, 3.9 und 3.11 (`kern` und
+`waffen`), der andere 3.2, 3.4, 3.6, 3.7, 3.5, 3.12 und 3.13 (`roboter`, `funde` und
+`anzeige`). So sind beide nie im selben Bereich. Nur 3.12 muss auf 3.3 warten.
+Zum Schluss spielt ihr zusammen.
 
 ### Phase 4: Ein ganzer Run
 
