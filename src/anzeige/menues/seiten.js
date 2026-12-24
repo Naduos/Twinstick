@@ -1,0 +1,67 @@
+// Alle Seiten der Menüs mit ihren Punkten. Malen und Maus benutzen dieselben Zahlen, in Bildpunkten.
+//   punkte(z)   Liste von { text, x, y, b, h, tun }, x und y ist die Ecke links oben
+//               klick(z, x) statt tun für die Maus, seitlich(z, -1 oder 1) für links und rechts,
+//               nurStart: Der Knopf A reicht nicht, damit niemand den Run aus Versehen beginnt
+//   zurueck     was B, Esc und die rechte Maustaste tun
+//   quer        die Punkte stehen nebeneinander
+import { LAUTSTAERKE_MAX, lautstaerke, schalteVollbild, setzeLautstaerke, setzeVibration, vibration } from '../../kern/einstellungen.js';
+import { beginneRun, insMenueBitte, neuerRunBitte, oeffneBeitritt, weiter } from '../../kern/lauf.js';
+
+export const REGLER = { x: 264, schritt: 9 };          // zehn Felder nebeneinander
+
+const punkt = (text, mitte, y, b, tun, mehr) => ({ text, x: mitte - b / 2, y: y - 10, b, h: 20, tun, ...mehr });
+
+const zu = (seite, was = null) => (z, m) => Object.assign(m, { vorher: { seite: m.seite, wahl: m.wahl }, seite, wahl: 0, was });
+const zurueck = (z, m) => Object.assign(m, m.vorher, { vorher: null });
+
+const schalteVibration = () => setzeVibration(!vibration());
+
+function klickAufRegler(z, x) {
+  if (x >= REGLER.x - REGLER.schritt) setzeLautstaerke(Math.min(LAUTSTAERKE_MAX, Math.ceil((x - REGLER.x) / REGLER.schritt)));
+}
+
+const zeile = (text, y, mehr) => ({ text, x: 90, y: y - 14, b: 300, h: 28, ...mehr });
+
+export const SEITEN = {
+  haupt: {
+    punkte: () => [
+      punkt('Spielen', 240, 112, 164, (z, m) => { oeffneBeitritt(z); m.seite = 'beitritt'; }),
+      punkt('Rekorde', 240, 140, 164, zu('rekorde')),
+      punkt('Einstellungen', 240, 168, 164, zu('einstellungen')),
+    ],
+  },
+  beitritt: {
+    punkte: () => [punkt('Run starten', 240, 150, 150, (z) => { if (z.spieler.length) beginneRun(z); }, { nurStart: true })],
+    zurueck: insMenueBitte,
+  },
+  rekorde: { punkte: () => [], zurueck },
+  einstellungen: {
+    punkte: () => [
+      zeile('Lautstärke', 112, { seitlich: (z, r) => setzeLautstaerke(lautstaerke() + r), klick: klickAufRegler }),
+      zeile('Vibration', 145, { seitlich: schalteVibration, tun: schalteVibration }),
+      zeile('Vollbild', 178, { tun: schalteVollbild }),
+    ],
+    zurueck,
+  },
+  pause: {
+    punkte: () => [
+      punkt('Weiter', 240, 100, 170, weiter),
+      punkt('Einstellungen', 240, 129, 170, zu('einstellungen')),
+      punkt('Neuer Run', 240, 158, 170, zu('nachfrage', 'neuerRun')),
+      punkt('Ins Menü', 240, 187, 170, zu('nachfrage', 'menue')),
+    ],
+    zurueck: weiter,
+  },
+  nachfrage: {
+    quer: true,
+    punkte: () => [
+      punkt('Nein', 170, 155, 110, zurueck),
+      punkt('Ja', 310, 155, 110, (z, m) => (m.was === 'neuerRun' ? neuerRunBitte : insMenueBitte)(z)),
+    ],
+    zurueck,
+  },
+  ende: {
+    quer: true,
+    punkte: () => [punkt('Neuer Run', 170, 217, 130, neuerRunBitte), punkt('Ins Menü', 310, 217, 130, insMenueBitte)],
+  },
+};

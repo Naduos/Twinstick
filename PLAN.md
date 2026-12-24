@@ -134,6 +134,19 @@ des Bosses. Hat der Boss Phasen, sieht man am Balken, wo die nächste beginnt. Z
 gefragt werden. Der Balken wird einmal gemeinsam für alle Bosse gebaut, vorab zu 4.5 im Bereich `kern`.
 Kein Boss malt einen eigenen.
 
+**Zweiter Boss, Die Zentrale:** Ein riesiges Computerhirn in einem Glastank, fest in der Mitte der
+Sendehalle. Die Halle ist achteckig, mit Monitoren an den Wänden und einem Boden aus Leuchtplatten.
+
+- **Angriffe:** Salven im Wechsel mit Geschosskreisen und Spiralen, dazu Bodenmuster: Schachbrett und
+  Ringe, in Phase 2 auch Streifen und Tortenstücke.
+- **Bodenplatten** füllen sich als Countdown mit Rot und machen dann Schaden. Es sind immer etwa gleich
+  viele sicher wie gefährlich, und man hat genug Zeit, auf eine sichere zu kommen.
+- **Phase 2** beginnt bei halbem Leben. Dann wird alles dichter.
+- **Störbot:** kommt bei 50 % und bei 20 % Leben und flieht vor den Spielern. Seine Blitzstrahlen
+  vertauschen bei beiden die Steuerung: Fahren und Zielen gehen in die Gegenrichtung, linke und rechte
+  Schulter sind getauscht, und die Halle wird violett. Ist er oder der Boss besiegt, ist alles wieder normal.
+- Der Kampf dauert etwa 3 Minuten. Andere Gegner gibt es darin nicht.
+
 **Seltenheit:** Wie viele Erweiterungen hineinpassen, hängt von der Seltenheit der
 Waffe oder des Tools ab:
 
@@ -164,6 +177,15 @@ einen dazu.
 - Nach jedem Boss bekommt jeder Spieler drei zufällige Verbesserungskarten und wählt eine
   davon. Das kostet nichts. Die Karten bringen nur besondere Effekte, die die Spielweise
   verändern, keine einfachen Werte.
+- **Verbesserungskarten:** Etwa 2 Sekunden nach dem Tod des Bosses stehen beide mit vollen Leben da, dann
+  hält das Spiel an. Beide wählen gleichzeitig, jeder auf seiner Bildschirmhälfte und aus seinen eigenen
+  drei Karten. Beide dürfen dieselbe nehmen. Bis dahin nimmt kein Spieler mehr Schaden. Nach dem letzten
+  Boss gibt es keine Karten.
+- **Erste Karten:** Vorerst sind es nur vier, weitere kommen in Phase 6.
+  - Notfallkern: überlebt einmal pro Level einen tödlichen Treffer, mit 25 Leben und 2 Sekunden Schutz.
+  - Brandspur: Feuer hinter dem Roboter, liegt 2 Sekunden, 10 Schaden pro Sekunde, nur an Gegnern.
+  - Drohne: kreist um den Roboter und schießt 2 Mal pro Sekunde mit 5 Schaden.
+  - Speed-Boost: fährt dauerhaft 25 % schneller.
 - Boss-Arenen sind fest gebaut, jeder Boss hat seine eigene. Man kommt in einem Aufzug an. Ist
   der Boss besiegt, öffnet sich ein zweiter Aufzug, der ins nächste Level fährt, sobald alle
   Lebenden drin stehen. Nach dem letzten Boss gibt es keinen, dann ist der Run gewonnen.
@@ -480,9 +502,9 @@ zum Sieg.
 | 2 | 4.1 (fertig) | `level` | Drei Level, dann die Boss-Arena, danach der nächste Abschnitt. Die Zahl der Gegner steigt im Lauf des Runs | 4.0 |
 | 2 | 4.2 | `anzeige`, `klang` | Richtiges Startmenü, Pausemenü und Endscreen für Sieg und Niederlage, Rekorde anzeigen, Lautstärke einstellen | 4.0 |
 | 2 | 4.3 (fertig) | `gegner`, `funde` | Gegner bekommen im Lauf des Runs mehr Leben und minimal mehr Schaden. Funde von Bossen. Die neuen Fundchancen sind schon fertig (vorgezogen) | 4.0 |
-| 3 | 4.4 | `ablauf` | Nach dem Boss volle Leben für beide und die Wahl aus drei Verbesserungskarten, dazu die Karten selbst | 4.0, 4.1 |
+| 3 | 4.4 (fertig) | `ablauf`, `klang` | Nach dem Boss volle Leben für beide und die Wahl aus drei Verbesserungskarten, dazu die Karten selbst | 4.0, 4.1 |
 | 3 | 4.5 | `boss1` | Erster Boss mit Arena, Grafik und Geräuschen | 4.0, 4.1 |
-| 3 | 4.6 | `boss2` | Zweiter Boss mit Arena, Grafik und Geräuschen. Lebensbalken und Leben zu zweit wie bei allen Bossen, siehe "Leben der Bosse" und "Bosse" | 4.0, 4.1 |
+| 3 | 4.6 (fertig) | `boss2` | Zweiter Boss "Die Zentrale" mit Arena, Grafik und Geräuschen. Lebensbalken und Leben zu zweit wie bei allen Bossen, siehe "Leben der Bosse" und "Bosse" | 4.0, 4.1 |
 
 Pakete im selben Schritt hängen nicht voneinander ab und liegen in verschiedenen
 Bereichen, können also gleichzeitig gebaut werden.
@@ -509,6 +531,7 @@ Aufteilung: Erst baut ein Claude 4.0. Danach nimmt einer 4.1 und 4.4, der andere
 - **Spur 1:** `waffen` (mehr Tools und Erweiterungen), `funde`
 - **Spur 2:** `level` (dritter Abschnitt, mehr Biome und Endboss-Arenen), `gegner`, weitere
   Bosse und der Endboss
+- Weitere Verbesserungskarten (`ablauf`), in Phase 4 gibt es nur vier.
 - **Vorher klären:** Welche Biome, Gegner und Bosse soll es geben?
 
 ### Phase 7: Feinschliff

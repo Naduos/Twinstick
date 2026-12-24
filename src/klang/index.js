@@ -23,7 +23,10 @@ system({
       for (const g of mische(z.kamera, gemeldet)) spiele(g);
       gemeldet = [];
       // Wer nur mit dem Controller spielt, muss den Ton je nach Browser einmal freischalten.
-      if (imBrowser && !tonLaeuft() && z.phase === 'start' && z.spieler.length) maleText(ctx, 'Für Ton einmal mit der Maus klicken', SICHT_B / 2, 670, 'metall');
+      if (imBrowser && !tonLaeuft() && z.phase === 'start' && z.spieler.length) {
+        maleText(ctx, 'Für Ton einmal', SICHT_B / 2, 512, 'metall');
+        maleText(ctx, 'mit der Maus klicken', SICHT_B / 2, 542, 'metall');
+      }
     },
   }],
 });
