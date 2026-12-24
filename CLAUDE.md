@@ -22,6 +22,10 @@ das Paket ausdrücklich freigibt. Das gilt für beide Claudes.
 
 **Jedes neue Paket bekommt einen eigenen Thread.** Das gilt für beide Claudes.
 
+**Grafik gehört immer gleich dazu.** Wer etwas Neues umsetzt, macht dafür sofort die
+Pixelgrafik mit. Wie das geht, steht in `src/kern/LIESMICH.md` unter "Grafik". In
+Phase 7 wird die Grafik nur noch überarbeitet und verschönert.
+
 ## Steht fest
 
 - Twin-Stick-Shooter für 2 Spieler im Koop, an einem Bildschirm und online
