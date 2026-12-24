@@ -4,7 +4,7 @@
 
 ## Beschlossen
 
-- Twin-Stick-Shooter, lokaler Koop für 2 Spieler an einem Bildschirm
+- Twin-Stick-Shooter für 2 Spieler im Koop, an einem Bildschirm und online
 - 2 XInput-Controller
 - Zwei Claudes arbeiten gleichzeitig, aber immer an unterschiedlichen Bereichen
 - Jeder darf an jedem Bereich arbeiten, nur nacheinander statt gleichzeitig
@@ -35,8 +35,11 @@ verloren.
 Kisten und von Bossen. Jeder Spieler kann Gegenstände einsammeln und wieder fallen
 lassen, man muss sich also absprechen.
 
-**Seltenheit:** Wie viele Erweiterungen
-hineinpassen, hängt von der Seltenheit der Waffe oder des Tools ab:
+Lässt man eine Waffe oder ein Tool fallen, bleiben die eingebauten Erweiterungen
+darin.
+
+**Seltenheit:** Wie viele Erweiterungen hineinpassen, hängt von der Seltenheit der
+Waffe oder des Tools ab:
 
 | Seltenheit | Slots für Erweiterungen |
 |---|---|
@@ -66,24 +69,30 @@ einen dazu.
 nächsten Level lebt der gestorbene Spieler wieder, beginnt aber mit halben Leben.
 Sind beide tot, ist der Run verloren.
 
-**Heilung:** Nach jedem Boss heilt man auf volle Leben. In den Leveln liegen
-außerdem Heilgegenstände.
+**Heilung:** Nach jedem Boss heilt man auf volle Leben, auch ein Spieler, der im
+Bosskampf gestorben ist. In den Leveln liegen außerdem Heilgegenstände.
 
 **Steigerung:** Je weiter man kommt, desto wahrscheinlicher findet man seltene
 Gegenstände und Erweiterungen, und desto stärker sind die Gegner.
+
+**Kamera:** Ansicht von oben (Top-Down). Die Kamera scrollt mit, ihr Mittelpunkt
+liegt zwischen beiden Spielern. Man kann den Bildschirm nicht verlassen. Um
+weiterzukommen, müssen also beide in dieselbe Richtung gehen.
+
+**Technik:** Das Spiel läuft in einer HTML-Datei.
 
 ## Noch offen
 
 - [ ] Was kann man nach einem Abschnitt am Roboter verbessern, und womit bezahlt
   man? (planen wir später)
-- [ ] Ein Spieler stirbt im Bosskampf, der andere gewinnt: volle oder halbe Leben?
-- [ ] Behält eine Waffe oder ein Tool beim Fallenlassen die eingebauten Erweiterungen?
 - [ ] Wie lange dauert ein Run?
 - [ ] Bleibt nach einem Run etwas erhalten?
 - [ ] Welche Keywords gibt es?
 - [ ] Welche Biome, Gegner und Bosse gibt es?
-- [ ] Kamera: fester Bildschirm oder mitscrollend?
-- [ ] Technik (Vorschlag: Browserspiel, spielbar über GitHub Pages)
+- [ ] Eine HTML-Datei: Wird auch der Code in einer Datei geschrieben, oder in
+  mehreren, die automatisch zu einer zusammengebaut werden?
+- [ ] Online: Wie findet man zusammen, und ab wann wird es eingebaut?
+- [ ] Gilt die gemeinsame Kamera auch online?
 - [ ] Was gehört in die erste spielbare Version?
 - [ ] In welche Bereiche teilen wir die Arbeit auf?
 - [ ] Meilensteine und Aufgaben

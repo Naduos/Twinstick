@@ -10,7 +10,7 @@ Die Phase ändert sich nur, wenn die Nutzer das sagen.
 
 ## Steht fest
 
-- Twin-Stick-Shooter, lokaler Koop für 2 Spieler an einem Bildschirm
+- Twin-Stick-Shooter für 2 Spieler im Koop, an einem Bildschirm und online
 - 2 XInput-Controller
 
 Alles andere steht in `PLAN.md`. Offene Punkte nicht selbst entscheiden, sondern fragen.
