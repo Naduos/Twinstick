@@ -5,7 +5,8 @@ import { gegnerArt } from './arten.js';
 import { EXPLODIERER } from './staerken.js';
 import { jage, wechsle } from './verhalten.js';
 import { richtung } from './wegsuche.js';
-import { maleExplodierer, maleWarnkreis } from './explodiererbild.js';
+import { maleWarnkreis } from '../kern/pixel/explosion.js';
+import { maleExplodierer } from './explodiererbild.js';
 
 const ZUENDEN = 42;        // Schritte, 60 = eine Sekunde: 0,7 Sekunden Warnung
 const ANFANGEN = 20;       // Lücke zum Spieler, ab der er stehen bleibt

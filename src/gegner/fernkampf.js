@@ -14,7 +14,7 @@ import { zufallGanz } from '../kern/zufall.js';
 import { gegnerArt } from './arten.js';
 import { FERNKAMPF } from './staerken.js';
 import { aufBildschirm, fahre, jage, wechsle } from './verhalten.js';
-import { abstand, linieFrei, richtung } from './wegsuche.js';
+import { abstand, richtung, schussFrei, wegFrei } from './wegsuche.js';
 import { maleFernkaempfer } from './fernbild.js';
 
 const VORAUS = 50;         // so viele Pixel freier Weg gehören zum Zurückweichen
@@ -26,7 +26,7 @@ function weiche(z, g, ziel) {
   for (const [vor, quer] of SEITEN) {
     const weg = { x: r.x * vor - r.y * quer, y: r.y * vor + r.x * quer };
     const dort = { x: g.x + weg.x * VORAUS, y: g.y + weg.y * VORAUS };
-    if (!aufBildschirm(z, dort, INNEN) || !linieFrei(z, g, dort, g.radius)) continue;
+    if (!aufBildschirm(z, dort, INNEN) || !wegFrei(z, g, dort, g.radius)) continue;
     fahre(z, g, weg, g.tempo);
     return;
   }
@@ -70,7 +70,7 @@ export function fernkaempfer(werte) {
       if (!opfer) { warte(z, g, 0); return; }                     // tot: neues Ziel suchen
       // Mitdrehen, solange er den Spieler sieht. Kurz vor dem Schuss bleibt die Richtung fest.
       const dreht = g.zustand === 'zielen' ? z.schritt < g.bis - a.fest : z.schritt >= g.bis;
-      if (dreht && abstand(g, opfer) > 1 && linieFrei(z, g, opfer, a.dicke)) g.blick = richtung(g, opfer);
+      if (dreht && abstand(g, opfer) > 1 && schussFrei(z, g, opfer, a.dicke)) g.blick = richtung(g, opfer);
       if (z.schritt < g.bis) return;
       if (g.zustand === 'zielen') g.nochSchuesse = a.schuesse;
       feuere(z, g, a);
