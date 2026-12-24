@@ -107,8 +107,6 @@ unterschiedlich groß sein.
   von Anfang an zu, damit man nicht einzeln hindurchgehen kann. Lebt nur noch einer
   oder spielt man allein, reicht dieser eine. Sind alle Gegner besiegt, gehen die
   Türen auf.
-- **Enge Stellen:** Wo ein Roboter nicht durchpasst, zum Beispiel an der Spitze eines
-  Trichters, ist keine Tür. Man bleibt dort stehen und kann wieder herausfahren.
 
 **Minimap:** Sie liegt oben rechts und zeigt nur Räume, in denen man schon war. Die
 Verbindungen aus diesen Räumen heraus sieht man in dunkel, die nächsten Räume aber
@@ -239,7 +237,7 @@ erreichen, oder beide sterben.
 | 2 | 2.7 | `roboter` | Leben, Lebensanzeige, Tod, Wiederkommen mit halben Leben, Niederlage | 2.0 |
 | 3 | 2.3 | `gegner` | Fernkämpfer | 2.0, 2.2 |
 | 3 | 2.4 | `gegner` | Explodierer, die Explosion verletzt auch andere Gegner | 2.0, 2.2 |
-| 3 | 2.5 | `level` | Map-Generator für die Basis: 18 bis 22 Räume in allen Formen, Gänge mit Kurven, Winkeln und Kreuzungen, Hauptweg und Abzweigungen, Aufzüge an Start und Ausgang, der Ausgang ist immer erreichbar | 2.0, 2.8 |
+| 3 | 2.5 (fertig) | `level` | Map-Generator für die Basis: 18 bis 22 Räume in allen Formen, Gänge mit Kurven, Winkeln und Kreuzungen, Hauptweg und Abzweigungen, Aufzüge an Start und Ausgang, der Ausgang ist immer erreichbar | 2.0, 2.8 |
 | 4 | 2.6 | `level` | Ausgang: Stehen beide dort (oder der letzte Lebende), geht es auf eine neu generierte Map | 2.0, 2.5 |
 | 4 | 2.9 | `level` | Raumtypen mit passender Einrichtung, Gefängnis als Start | 2.5, 2.12 |
 | 4 | 2.10 | `level` | 2 bis 4 Räume pro Level, deren Türen sich schließen und in denen dann Gegner auftauchen | 2.0, 2.2, 2.5 |
