@@ -37,7 +37,7 @@ Die Brüder planen zusammen an einem Platz, es gibt keine getrennten Ideendateie
 4. Widersprechen sich zwei Ideen, beide nennen und die Nutzer entscheiden lassen.
 5. Ab der Umsetzung gelten zusätzlich die folgenden Regeln. Punkt 2 gilt dann nicht mehr.
 
-## Regeln gegen Merge-Konflikte (Vorschlag, gilt ab der Umsetzung)
+## Regeln gegen Merge-Konflikte (gilt ab der Umsetzung)
 
 Beide dürfen an jedem Bereich arbeiten, aber nie gleichzeitig am selben. Zu einem
 Bereich gehören `src/<bereich>/` und `aufgaben/<bereich>.md`. Zum Bereich `kern`
@@ -46,12 +46,18 @@ gibt es den Bereich `plan`.
 
 ### Bereich reservieren und freigeben
 
+Claude reserviert Bereiche immer selbst und gibt sie selbst wieder frei, sobald
+sie nicht mehr in Benutzung sind. Die Nutzer müssen nicht daran erinnern.
+
+**Vor jeder Änderung prüfen, ob der Bereich frei ist.** Ist er reserviert, nichts
+daran ändern und den Nutzer warnen.
+
 Ein offener Pull Request ist die Reservierung.
 
 1. **Nachsehen:** Neuesten Stand von `main` holen und alle offenen Pull Requests
    ansehen, auch Entwürfe. Der Titel nennt die reservierten Bereiche.
-2. **Belegt?** Nicht daran arbeiten. Dem Nutzer sagen, was belegt ist, und freie
-   Aufgaben vorschlagen.
+2. **Belegt?** Nichts daran ändern. Den Nutzer warnen, welcher Bereich durch
+   welchen Pull Request reserviert ist, und freie Aufgaben nennen.
 3. **Frei?** Frischen Branch von `main` erstellen, die Aufgabe in
    `aufgaben/<bereich>.md` mit "(in Arbeit)" markieren, pushen und sofort einen
    Entwurfs-Pull-Request öffnen. Titel: `[gegner] Schütze`, bei mehreren
@@ -64,7 +70,7 @@ Ein offener Pull Request ist die Reservierung.
 
 Eine fremde Reservierung nie selbst aufheben, sondern die Nutzer fragen.
 
-### Beim Arbeiten
+### Beim Arbeiten (Vorschlag)
 
 1. **Nur Dateien der reservierten Bereiche ändern.** Wird ein weiterer gebraucht,
    erst prüfen, ob er frei ist, und dann den Titel ergänzen.
