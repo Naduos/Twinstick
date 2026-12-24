@@ -11,4 +11,4 @@
 - [x] Frost macht Gegner langsamer. Baut auf 2.2 und der Vorbereitung in `kern` auf
 - [x] Paket 5.3, Teil gegner: Spielt nach einem Online-Abbruch einer allein weiter, sind die Gegner sofort so stark wie allein. Baut auf 5.3 (kern) auf
 - [x] Vorarbeit für Paket 6.0: Gegner in Level 1 bis 6 bleiben mit drei Abschnitten gleich stark. Baut auf 4.3 auf
-- [ ] (in Arbeit) Paket 6.2, Teil gegner: Jedes Biom kann eigene Gegnerarten anmelden, ohne Dateien von `gegner` zu ändern. Baut auf 6.0 auf
+- [x] Paket 6.2, Teil gegner: Jedes Biom kann eigene Gegnerarten anmelden, ohne Dateien von `gegner` zu ändern. Baut auf 6.0 auf
