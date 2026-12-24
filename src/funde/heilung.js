@@ -68,8 +68,8 @@ export function sammleHeilung(z) {
     const s = z.spieler.filter((p) => !p.tot && p.leben < p.maxLeben && abstand(p, h) < p.radius + h.radius)
       .sort((a, b) => abstand(a, h) - abstand(b, h))[0];
     if (!s) return true;
-    const menge = Math.min(HEILT, s.maxLeben - s.leben);
-    s.leben += menge;
+    const menge = Math.ceil(Math.min(HEILT, s.maxLeben - s.leben));     // Leben können krumm sein, die Anzeige nicht
+    s.leben = Math.min(s.maxLeben, s.leben + HEILT);
     s.geheilt = { am: z.schritt, menge };
     return false;
   });
