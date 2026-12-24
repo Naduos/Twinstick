@@ -168,7 +168,7 @@ Sendehalle. Die Halle ist achteckig, mit Monitoren an den Wänden und einem Bode
 - **Störbot:** kommt bei 50 % und bei 20 % Leben und flieht vor den Spielern. Seine Blitzstrahlen
   vertauschen bei beiden die Steuerung: Fahren und Zielen gehen in die Gegenrichtung, linke und rechte
   Schulter sind getauscht, und die Halle wird violett. Ist er oder der Boss besiegt, ist alles wieder normal.
-- Der Kampf dauert etwa 3 Minuten. Andere Gegner gibt es darin nicht.
+- Der Kampf dauert etwa 2 Minuten. Andere Gegner gibt es darin nicht.
 
 **Seltenheit:** Wie viele Erweiterungen hineinpassen, hängt von der Seltenheit der
 Waffe oder des Tools ab:
