@@ -68,9 +68,9 @@ function warte(z, t) {
   }
   // Kommt jemand von einer anderen Seite, geht diese Tür auf und die bisherige zu. Es ist immer nur eine offen,
   // und solange jemand im Raum oder in der Tür ist, wechselt sie nicht. Sonst käme man einzeln hindurch.
-  if (da.some((s) => [r, r.tueren[t.auf]].some((o) => innerhalb(o, s, -s.radius)))) return;
+  if (da.some((s) => [r, r.tueren[t.auf]].some((o) => o && innerhalb(o, s, -s.radius)))) return;
   const jemandVor = (i) => da.some((s) => innerhalb(davor(r.tueren[i]), s));
-  if (jemandVor(t.auf)) return;
+  if (!r.tueren.length || jemandVor(t.auf)) return;       // offene Bereiche in anderen Biomen haben vielleicht gar keine Tür
   const neu = r.tueren.findIndex((tuer, i) => i !== t.auf && !tuer.aufzug && jemandVor(i));
   if (neu < 0) return;
   stelleTuer(z, t, t.auf, true);

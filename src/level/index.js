@@ -1,4 +1,6 @@
 import { system } from '../kern/systeme.js';
+import { alleBiome } from '../kern/biome.js';
+import { bossStation } from '../kern/run.js';
 import { setzeWelt } from '../kern/welt.js';
 import { beginneNaechstes, pruefeAbfahrt } from './abfahrt.js';
 import { maleAusgang, maleDunkel, maleNummer } from './abfahrtbild.js';
@@ -39,7 +41,22 @@ system({
   ],
 });
 
-// "#boss1" und "#boss2": Der Kern springt zum Boss (reihenfolge 500), danach bekommt die Arena hier ihre Aufzüge.
-if (/^#boss\d$/.test(globalThis.location?.hash ?? '')) {
+// "#boss1" oder "#endboss1": Der Kern springt zum Boss (reihenfolge 500), danach bekommt die Arena hier ihre Aufzüge.
+if (/^#(end)?boss\d$/.test(globalThis.location?.hash ?? '')) {
   system({ name: 'arenatest', reihenfolge: 501, start(z) { setzeWelt(z, naechsteMap(z)); } });
+}
+
+// "#biom1" führt direkt ins erste Level dieses Bioms, so als käme es im zweiten Abschnitt.
+export function springeInsBiom(z, name) {
+  const { biome, bosse } = z.run, wo = biome.indexOf(name);
+  if (wo < 1) return;
+  for (const liste of [biome, bosse]) [liste[1], liste[wo]] = [liste[wo], liste[1]];
+  z.run.nummer = bossStation(1);
+  setzeWelt(z, naechsteMap(z));
+}
+if (/^#biom\d$/.test(globalThis.location?.hash ?? '')) {
+  system({
+    name: 'biomtest', reihenfolge: 501,
+    start(z) { const name = globalThis.location.hash.slice(1); if (alleBiome().includes(name)) springeInsBiom(z, name); },
+  });
 }

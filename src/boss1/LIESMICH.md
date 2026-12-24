@@ -9,7 +9,7 @@ Erster Boss, ein schwerer Bot mit Laserkanone auf dem Rücken, umflogen von Wach
 - **Drohnenlaser:** Die Drohnen feuern keine Geschosse, nur schmale Laser. Sie rechnen mit `folge` und `verbrenne` aus `laser.js` wie der Boss, die Zahlen stehen in `DROHNENLASER`. Trümmer zerbrechen nur am Laser des Bosses.
 - **Drehen:** Im Stehen dreht sich nur die Kanone, der Körper nie. Er richtet sich in der Luft neu aus.
 - In der Luft liegen er und seine Drohnen weit weg bei `FORT`, damit nichts sie trifft und nichts auf sie zielt.
-- Der letzte Treffer lässt ihm ein Leben: Erst springt er an die obere Wand, dann stirbt er mit dem großen Knall. Das Loch ist der Ausgang (`arena.loch`, siehe `src/level/LIESMICH.md`).
+- Der letzte Treffer lässt ihm ein Leben: Erst springt er an die obere Wand, dann stirbt er mit dem großen Knall. Das Loch ist der Ausgang (`arena.loch`, siehe `src/level/LIESMICH.md`). Dahinter sieht man das nächste Biom (`ausblick`), kommt wieder die Basis, einen dunklen Gang.
 - Der Spielstand steht in `z.kerkermeister`, die Felder oben in `zustand.js`. Den Lebensbalken malt der Kern.
 
 ## Dateien

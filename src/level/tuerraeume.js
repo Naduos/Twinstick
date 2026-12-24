@@ -5,7 +5,8 @@ import { waehle, zufallGanz } from '../kern/zufall.js';
 import { UNTEREINANDER, belegt, gegnerzahl, sucheStellen, vermehre, weitGenug } from './gegnerplaetze.js';
 import { messeWege } from './wege.js';
 
-// So taucht jede Gegnerart auf. Neue Arten hier eintragen.
+// So taucht jede Gegnerart der Basis auf, dasselbe wie auftritt in ihrer Anmeldung. Es steht hier noch einmal, damit eine
+// Map auch ohne den Bereich "gegner" entstehen kann. Ein Test vergleicht beides. Andere Biome nehmen auftritt direkt.
 export const AUFTRITT = {
   einzelschuetze: ['teleport'], salvenschuetze: ['teleport'], faecherschuetze: ['teleport'], scharfschuetze: ['teleport'],
   schlaeger: ['luke'], springer: ['decke'], explodierer: ['luke', 'decke'],
@@ -27,11 +28,12 @@ function waehleRaeume(q, welt) {
   return immer;
 }
 
-// Eine Welle: erst wer kommt und wie, dann wo. Gibt null zurück, wenn zu wenig Platz ist.
-function neueWelle(q, r, anzahl, luken, frei) {
+// Eine Welle aus arten { name: [wie, ...] }: erst wer kommt und wie, dann wo. Gibt null zurück, wenn zu wenig Platz ist.
+export function neueWelle(q, r, anzahl, luken, frei, arten = AUFTRITT) {
   const wer = [], freieLuken = luken.slice();
-  while (wer.length < anzahl) {
-    const art = waehle(q, Object.keys(AUFTRITT)), wie = waehle(q, AUFTRITT[art]);
+  const nurLuken = Object.values(arten).flat().every((wie) => wie === 'luke');
+  while (wer.length < anzahl && !(nurLuken && !freieLuken.length)) {
+    const art = waehle(q, Object.keys(arten)), wie = waehle(q, arten[art]);
     if (wie === 'luke' && !freieLuken.length) continue;
     const g = { art, staerke: waehle(q, STAERKEN), wie };
     if (wie === 'luke') Object.assign(g, freieLuken.splice(zufallGanz(q, 0, freieLuken.length - 1), 1)[0]);

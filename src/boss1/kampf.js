@@ -19,7 +19,8 @@ export const AN_DER_WAND = { x: MITTE.x, y: WAND_OBEN + 70 };
 
 boss(ART, {
   name: 'Kerkermeister',
-  abschnitt: 1,
+  biom: 'basis',
+  nummer: 1,
   phasen: [PHASE_2],
   arena,
   aufstellen(z) {

@@ -1,5 +1,5 @@
 // Der Hangar: ein offener Raum von genau einem Bildschirm. Über ihm liegt in der Welt noch Platz für das Loch,
-// das der Boss am Ende in die obere Wand sprengt, und den dunklen Gang dahinter.
+// das der Boss am Ende in die obere Wand sprengt, und das, was dahinter liegt.
 import { SICHT_B, SICHT_H } from '../kern/werte.js';
 
 export const WAND = 40;
