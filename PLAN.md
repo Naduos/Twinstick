@@ -124,6 +124,9 @@ Bevor eine Phase startet, gibt es eine eigene Planung für sie. Darin werden die
 offenen Fragen der Phase geklärt und die Einzelpakete festgelegt und geplant, an
 denen man dann arbeitet. Erst danach beginnt die Umsetzung der Phase.
 
+Bei jedem Paket steht, auf welchen anderen Paketen es aufbaut und in welchem
+Schritt es an der Reihe ist.
+
 ### Bereiche
 
 | Bereich | Inhalt |
@@ -165,19 +168,23 @@ erreichen, oder beide sterben.
 
 #### Einzelpakete für Phase 2 (Vorschlag)
 
-| Paket | Bereich | Inhalt | Braucht |
-|---|---|---|---|
-| 2.0 | `kern` | Gemeinsame Grundlage: Geschosse, Schaden, und wie eine Map Ausgang und Gegnerplätze angibt | Phase 1 |
-| 2.1 | `waffen` | Standardwaffe schießt automatisch in Richtung des rechten Sticks | 2.0 |
-| 2.2 | `gegner` | Nahkämpfer, dazu die Grundlage für alle Gegner | 2.0 |
-| 2.3 | `gegner` | Fernkämpfer | 2.2 |
-| 2.4 | `gegner` | Explodierer | 2.2 |
-| 2.5 | `level` | Map-Generator für die Basis, der Ausgang ist immer erreichbar | 2.0 |
-| 2.6 | `level` | Ausgang: Wer ihn erreicht, kommt auf eine neu generierte Map | 2.5 |
-| 2.7 | `roboter` | Leben, Lebensanzeige, Tod, Wiederkommen mit halben Leben, Niederlage | 2.0 |
+| Schritt | Paket | Bereich | Inhalt | Baut auf |
+|---|---|---|---|---|
+| 1 | 2.0 | `kern` | Gemeinsame Grundlage: Geschosse, Schaden, und wie eine Map Ausgang und Gegnerplätze angibt | Phase 1 |
+| 2 | 2.1 | `waffen` | Standardwaffe schießt automatisch in Richtung des rechten Sticks | 2.0 |
+| 2 | 2.2 | `gegner` | Nahkämpfer, dazu die Grundlage für alle Gegner | 2.0 |
+| 2 | 2.5 | `level` | Map-Generator für die Basis, der Ausgang ist immer erreichbar | 2.0 |
+| 2 | 2.7 | `roboter` | Leben, Lebensanzeige, Tod, Wiederkommen mit halben Leben, Niederlage | 2.0 |
+| 3 | 2.3 | `gegner` | Fernkämpfer | 2.0, 2.2 |
+| 3 | 2.4 | `gegner` | Explodierer | 2.0, 2.2 |
+| 3 | 2.6 | `level` | Ausgang: Wer ihn erreicht, kommt auf eine neu generierte Map | 2.0, 2.5 |
 
-Erst baut ein Claude 2.0. Danach nimmt einer 2.1 bis 2.4 und der andere 2.5 bis
-2.7. So arbeiten nie beide am selben Bereich. Zum Schluss spielt ihr zusammen.
+Pakete im selben Schritt hängen nicht voneinander ab. Gleichzeitig gehen sie aber
+nur, wenn sie in verschiedenen Bereichen liegen. 2.3 und 2.4 kommen also
+nacheinander, egal welches zuerst.
+
+Aufteilung: Erst baut ein Claude 2.0. Danach nimmt einer 2.1, 2.2, 2.3 und 2.4,
+der andere 2.5, 2.6 und 2.7. Zum Schluss spielt ihr zusammen.
 
 ### Phase 3: Ausrüstung
 
