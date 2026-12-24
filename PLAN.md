@@ -28,13 +28,13 @@ Standardwaffe. Schultern und Rücken sind am Anfang leer.
 
 | Slot | Anzahl | Inhalt |
 |---|---|---|
-| Standardwaffe | 1 | schießt dauerhaft in Richtung des rechten Sticks oder der Maus, ganz ohne Taste; immer dieselbe Waffe, wird durch Erweiterungen individualisiert |
+| Standardwaffe | 1 | schießt automatisch, solange der rechte Stick ausgelenkt ist, sonst gar nicht; mit der Maus, solange die linke Maustaste gehalten wird; immer dieselbe Waffe, wird durch Erweiterungen individualisiert |
 | Schulter | 2 | aktive Fähigkeiten, zum Beispiel Raketenwerfer oder Schildgenerator; ausgelöst mit L1 und R1 |
 | Rücken | 1 | passive Fähigkeiten |
 
 **Keywords:** Waffen und Tools haben Keywords wie Projektil, Cooldown oder Damage.
 Sie beschreiben, wie die Waffe oder das Tool funktioniert. Bisher gibt es
-Projektil, Schaden, Cooldown, Reichweite, Explosion, Dauer und Leben.
+Projektil, Schaden, Cooldown, Explosion, Dauer und Leben.
 
 **Erste Tools:** Die Zahlen gelten auf Stufe häufig. Schulter-Tools lösen pro Drücken einmal aus.
 
@@ -188,8 +188,8 @@ Waffe oder des Tools ab:
 Seltenere Waffen und Tools haben außerdem bessere Werte. Auch Erweiterungen haben
 diese Seltenheitsstufen, seltene wirken stärker.
 
-Die Standardwaffe schießt 3 Mal pro Sekunde mit je 10 Schaden, etwa einen halben
-Bildschirm weit und mit ganz leichter Streuung. Sie zielt von sich aus leicht mit,
+Die Standardwaffe schießt 3 Mal pro Sekunde mit je 10 Schaden, bis zum
+Bildschirmrand und mit ganz leichter Streuung. Sie zielt von sich aus leicht mit,
 so stark wie ein häufiger (grauer) Zielsucher. Eingebaute Zielsucher verstärken das. Sie beginnt mit 3 Slots und erhält pro Spielabschnitt automatisch
 einen dazu.
 
@@ -323,8 +323,8 @@ sind, vorher stehen sie still.
 **Eigenbeschuss:** Die Spieler können sich nicht gegenseitig treffen.
 
 **Geschosse:** Kein Geschoss fliegt weiter als bis zum Bildschirmrand. Wände stoppen
-Geschosse, außer ein Modifier sagt etwas anderes. Manche Waffen haben eine
-begrenzte Reichweite, andere schießen unendlich weit.
+Geschosse, außer ein Modifier sagt etwas anderes. Alle Waffen
+schießen bis zum Bildschirmrand, Reichweite ist kein Wert und kein Keyword.
 
 **Leben:** Jeder Spieler hat 100 Leben. Die großen Lebensbalken stehen mit Zahl am
 unteren Bildschirmrand, Spieler 1 links und Spieler 2 rechts. Ihre Farbe geht von
@@ -415,7 +415,9 @@ einen Raumcode.
 - **Einstellungen:** Lautstärke, Vibration und Vollbild ändert online jeder nur für sich.
   Öffnet einer die Einstellungen, sehen beide die Seite, jeder mit seinen eigenen Werten.
 - **Datei:** Beide öffnen das Spiel als HTML-Datei. Haben sie verschiedene Stände, sagt das Spiel das und
-  verbindet nicht.
+  verbindet nicht. Beide sehen auch, wer die ältere hat.
+- **Raumcode:** 4 Buchstaben ohne I und O, für jeden Raum neu. Beim Beitreten wird 30 Sekunden gesucht.
+  Ein Dritter sieht sofort „Raum ist voll“.
 - **Rekorde:** Online-Runs zählen zu "zu zweit", jeder speichert sie auf seinem Computer.
 - **Absprechen:** außerhalb des Spiels, zum Beispiel per Discord. Im Spiel wird dafür nichts gebaut.
 
@@ -583,7 +585,7 @@ Aufteilung: Erst baut ein Claude 4.0. Danach nimmt einer 4.1 und 4.4, der andere
 | Schritt | Paket | Bereich | Inhalt | Baut auf |
 |---|---|---|---|---|
 | 1 | 5.0 (fertig) | `kern` | Gemeinsame Grundlage: Das Spiel nimmt Eingaben von einem anderen Computer an, wartet auf beide und merkt, wenn die Spielstände auseinanderlaufen. Einstellungen gelten nur für den eigenen Computer. Dazu eine Testverbindung ohne Internet, mit der 5.1 und 5.2 getrennt gebaut werden können | Phase 4 |
-| 2 | 5.1 (in Arbeit) | `online` | Echte Verbindung mit Raumcode, Prüfung, ob beide dieselbe Fassung der HTML-Datei haben | 5.0 |
+| 2 | 5.1 (fertig) | `online` | Echte Verbindung mit Raumcode, Prüfung, ob beide dieselbe Fassung der HTML-Datei haben | 5.0 |
 | 2 | 5.2 | `anzeige` | Menü: Raum erstellen, mit Code beitreten, Fehlermeldungen | 5.0 |
 | 3 | 5.3 | `online` | Abbruch: anhalten, mit demselben Code zurückkommen oder allein weiterspielen | 5.1 |
 | 3 | 5.4 | `anzeige`, `klang` | Anzeige und Geräusche dazu: Warten, Zurückkommen, allein weiter | 5.2 |

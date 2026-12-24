@@ -10,24 +10,39 @@ import { baue } from '../src/kern/pixel/figur.js';
 import { neuesFeuer } from '../src/waffen/standardwaffe.js';
 import { aussehenVon } from '../src/waffen/schussbild.js';
 import { bossStation } from '../src/kern/run.js';
+import { SICHT_B } from '../src/kern/werte.js';
 import { leererRaum, setzeWelt } from '../src/kern/welt.js';
 
-const ziele = (w) => ({ ...LEER, zielen: stick(Math.cos(w), Math.sin(w)) });
+const ziele = (w) => ({ ...LEER, zielen: stick(Math.cos(w), Math.sin(w)), feuern: true });
 
-test('Schießt dauerhaft 3 Mal pro Sekunde, auch ohne Taste und mit losgelassenem Stick', () => {
+test('Schießt 3 Mal pro Sekunde, solange der Stick ausgelenkt ist', () => {
   const z = neuesSpiel(1);
   const ids = new Set();
   for (let i = 0; i < 600; i++) {
-    spielSchritt(z, [i === 0 ? ziele(0) : LEER, null]);
+    spielSchritt(z, [ziele(0), null]);
     for (const g of z.geschosse) { ids.add(g.id); assert.ok(g.richtung.x > 0.99); }
   }
   assert.equal(ids.size, 30);
 });
 
-test('Trifft in allen Richtungen in Reichweite, dahinter nicht, 10 Schaden pro Treffer', () => {
+test('Schießt nicht mit losgelassenem Stick, und schnelles Antippen macht sie nicht schneller', () => {
+  const schuesse = (eingabe) => {
+    const z = neuesSpiel(1), ids = new Set();
+    for (let i = 0; i < 600; i++) {
+      spielSchritt(z, [eingabe(i), null]);
+      for (const g of z.geschosse) ids.add(g.id);
+    }
+    return ids.size;
+  };
+  assert.equal(schuesse(() => LEER), 0);
+  assert.equal(schuesse((i) => (i < 300 ? ziele(0) : LEER)), 15);
+  assert.ok(schuesse((i) => (i % 4 < 2 ? ziele(0) : LEER)) <= 30);
+});
+
+test('Trifft in allen Richtungen, hinter dem Bildschirmrand nicht, 10 Schaden pro Treffer', () => {
   for (let grad = 0; grad < 360; grad += 15) {
     const w = (grad * Math.PI) / 180;
-    for (const [abstand, trifft] of [[250, true], [760, false]]) {
+    for (const [abstand, trifft] of [[250, true], [820, false]]) {
       const z = neuesSpiel(grad);
       spielSchritt(z, [LEER, null]);
       const s = z.spieler[0];
@@ -88,20 +103,31 @@ test('Die Standardwaffe steckt mit 3 freien Plätzen im Slot, alles ist reines J
   assert.deepEqual(JSON.parse(JSON.stringify(z)), z);
 });
 
-test('Genau die sieben Erweiterungen passen in die Standardwaffe und haben ein Bild', () => {
+test('Genau die sechs Erweiterungen passen in die Standardwaffe und haben ein Bild', () => {
   const { z, waffe } = mit();
   const passende = alleSorten('erweiterung').filter((sorte) => passtHinein({ sorte }, waffe));
-  assert.deepEqual(passende.sort(), ['brennen', 'doppelschuss', 'durchschlag', 'mehrSchaden', 'schnellfeuer', 'weitschuss', 'zielsucher']);
+  assert.deepEqual(passende.sort(), ['brennen', 'doppelschuss', 'durchschlag', 'mehrSchaden', 'schnellfeuer', 'zielsucher']);
   for (const sorte of alleSorten('erweiterung')) {
     const e = neuerGegenstand(z, sorte);
     assert.ok(baue(18, 18, beschreibung(e).teile()).farben.some(Boolean), sorte);
   }
 });
 
-test('Mehr Schaden und Weitschuss: 40 %, legendär 70 %, gleiche addieren sich', () => {
-  const { waffe } = mit(['mehrSchaden', 'haeufig'], ['mehrSchaden', 'legendaer'], ['weitschuss', 'haeufig']);
+test('Schießt bis zum Bildschirmrand', () => {
+  const { z, s } = mit();
+  setzeWelt(z, leererRaum(4000, 2000));
+  spielSchritt(z, [LEER, null]);
+  let weit = 0;
+  for (let i = 0; i < 120; i++) {
+    spielSchritt(z, [ziele(0), null]);
+    for (const g of z.geschosse) weit = Math.max(weit, g.x - z.kamera.x);
+  }
+  assert.ok(s.x < z.kamera.x + 100 && weit > SICHT_B / 2 - 20, `${weit}`);
+});
+
+test('Mehr Schaden: 40 %, legendär 70 %, gleiche addieren sich', () => {
+  const { waffe } = mit(['mehrSchaden', 'haeufig'], ['mehrSchaden', 'legendaer']);
   nah(werteVon(waffe).schaden, 21);
-  nah(werteVon(waffe).reichweite, 896);
 });
 
 test('Schnellfeuer schießt genau 40 % öfter', () => {
@@ -174,6 +200,6 @@ test('Zielt von sich aus leicht mit, Zielsucher verstärken das', () => {
 
 test('Eingebaute Erweiterungen verändern das Aussehen der Schüsse', () => {
   const bild = (...sorten) => aussehenVon(mit(...sorten.map((n) => [n, 'haeufig'])).waffe);
-  const namen = [bild(), bild('mehrSchaden'), bild('mehrSchaden', 'mehrSchaden'), bild('weitschuss'), bild('durchschlag'), bild('brennen'), bild('zielsucher')];
+  const namen = [bild(), bild('mehrSchaden'), bild('mehrSchaden', 'mehrSchaden'), bild('durchschlag'), bild('brennen'), bild('zielsucher')];
   assert.equal(new Set(namen).size, namen.length);
 });

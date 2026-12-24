@@ -43,9 +43,9 @@ test('Alle sechs Tools mit den abgesprochenen Keywords', () => {
   assert.deepEqual(alleSorten('schulter').toSorted(), ['granatwerfer', 'raketenwerfer', 'schildgenerator', 'sprint']);
   assert.deepEqual(alleSorten('ruecken').toSorted(), ['panzerung', 'reparatur']);
   assert.equal(k('raketenwerfer'), 'cooldown explosion projektil schaden');
-  assert.equal(k('granatwerfer'), 'cooldown explosion projektil reichweite schaden');
-  assert.equal(k('schildgenerator'), 'cooldown dauer leben reichweite');
-  assert.equal(k('sprint'), 'cooldown reichweite schaden');
+  assert.equal(k('granatwerfer'), 'cooldown explosion projektil schaden');
+  assert.equal(k('schildgenerator'), 'cooldown dauer leben');
+  assert.equal(k('sprint'), 'cooldown schaden');
   assert.deepEqual([k('panzerung'), k('reparatur')], ['leben', 'leben']);
   const passt = alleSorten().filter((sorte) => beschreibung({ sorte }).art !== 'erweiterung' && passtHinein({ sorte: 'verstaerkung' }, { sorte }));
   assert.deepEqual(passt.toSorted(), ['panzerung', 'reparatur', 'schildgenerator']);

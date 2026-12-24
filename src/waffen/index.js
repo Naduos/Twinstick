@@ -23,7 +23,7 @@ system({
   schritt(z, eingaben) {
     for (const s of z.spieler) {
       if (s.tot) s.feuer.rest = 0;
-      else feuereStandardwaffe(z, s);
+      else feuereStandardwaffe(z, s, eingaben[s.platz].feuern);
       rechneTools(z, s, eingaben[s.platz]);
     }
   },

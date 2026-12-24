@@ -14,9 +14,9 @@ const RADIUS = 8;
 
 gegenstand('granatwerfer', {
   name: 'Granatwerfer', art: 'schulter',
-  keywords: ['projektil', 'schaden', 'cooldown', 'reichweite', 'explosion'],
+  keywords: ['projektil', 'schaden', 'cooldown', 'explosion'],
   werte: {
-    schaden: 45, schussrate: 1 / 5, tempo: 620, reichweite: SICHT_B / 2, explosionsradius: 156,
+    schaden: 45, schussrate: 1 / 5, tempo: 620, explosionsradius: 156,
     schuesse: 1, salvenschaden: 1, durchschlag: 0, brennen: 0, brenndauer: 3, verfolgen: 0,
   },
   besser: { schaden: 'mehr' },
@@ -53,7 +53,7 @@ export function zielweite(z, s, weite) {
 }
 
 schultertool('granatwerfer', {
-  druecke(z, s, g, w, slot) { s.zielt[slot] = { id: g.id, weite: Math.min(ANFANG, w.reichweite) }; },
+  druecke(z, s, g, _, slot) { s.zielt[slot] = { id: g.id, weite: ANFANG }; },
   schuss(z, s, w, slot, weite) {
     const ab = schultermuendung(s, slot), d = zielweite(z, s, weite);
     const dx = s.x + s.ziel.x * d - ab.x, dy = s.y + s.ziel.y * d - ab.y, l = Math.sqrt(dx * dx + dy * dy);
@@ -72,7 +72,7 @@ export function rechneZielen(z, s, eingabe) {
     if (!ziel) continue;
     if (g?.id !== ziel.id) { s.zielt[slot] = null; continue; }     // inzwischen ausgebaut oder umgesteckt
     const w = werteVon(g);
-    if (eingabe?.[slot]) { ziel.weite = Math.min(w.reichweite, ziel.weite + TEMPO); continue; }
+    if (eingabe?.[slot]) { ziel.weite = Math.min(SICHT_B, ziel.weite + TEMPO); continue; }
     s.zielt[slot] = null;
     feuere(z, s, g, w, slot, ziel.weite);
   }

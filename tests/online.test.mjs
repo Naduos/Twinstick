@@ -9,6 +9,8 @@ import { TAKT } from '../src/kern/werte.js';
 import { entpacke, packe } from '../src/kern/netz/paket.js';
 import { alsText, pruefsumme, uebernimm } from '../src/kern/netz/spielstand.js';
 import { GROESSTE, KLEINSTE, neuerGleichlauf } from '../src/kern/netz/gleichlauf.js';
+import { erstelleRaum, meldeVerbinderAn, raumstand, trittRaumBei, verlasseRaum } from '../src/kern/netz/raum.js';
+import { beendeOnline, onlineStand, setzeSpiel } from '../src/kern/netz/sitzung.js';
 import { neuerTestverbinder } from '../src/kern/netz/testverbindung.js';
 import { neueArena } from '../src/kern/bosse.js';
 import { bossStation } from '../src/kern/run.js';
@@ -185,7 +187,51 @@ test('Testverbindung: falscher Code, Beitritt, Nachrichten vor dem Zuhören und 
   leitung[0].sende('a'); leitung[0].sende('b'); stelleZu();
   leitung[1].beiText = (t) => log.push(t);
   assert.deepEqual(log.slice(3), ['a', 'b']);
-  leitung[1].beiEnde = () => log.push('ende');
+  leitung[1].beiEnde = (gegangen) => log.push(gegangen);
   leitung[0].schliesse(); stelleZu();
-  assert.equal(log.at(-1), 'ende');
+  assert.deepEqual(log.slice(5), ['TEST', true, 'raumZu'], 'der Raum ist wieder offen, der andere weiß Bescheid');
+  h[1].verbinder.trittBei('TEST', melde(1)); stelleZu();
+  leitung[0].sende('c'); leitung[1].beiText = (t) => log.push(t); stelleZu();
+  assert.equal(log.at(-1), 'c', 'und man kann wieder beitreten');
+});
+
+test('Raum: vor dem Start bleibt er für Spieler 1 offen, mitten im Run bleibt es bei verbunden', () => {
+  const z = neuesSpiel(5, 'start');
+  setzeSpiel(z);
+  let melde, zu = 0;
+  const leitung = () => ({ sende() {}, schliesse() { zu++; } });
+  meldeVerbinderAn({ erstelle: (m) => { melde = m; m.code('ABCD'); }, trittBei: (code, m) => { melde = m; }, brichAb() {} });
+
+  erstelleRaum();
+  melde.verbunden(leitung());
+  assert.equal(raumstand().zustand, 'verbunden');
+  assert.ok(z.online);
+  oeffneBeitritt(z); spielSchritt(z, [LEER, LEER]);
+  assert.equal(z.spieler.length, 2);
+  melde.code('ABCD');
+  assert.deepEqual([z.online, z.beitritt, z.spieler.length], [null, false, 0], 'alle sitzen wieder in ihren Zellen');
+  assert.deepEqual(raumstand(), { zustand: 'wartet', code: 'ABCD', grund: null });
+  assert.equal(onlineStand(), null);
+
+  const l = leitung();
+  melde.verbunden(l);
+  z.phase = 'laeuft';
+  l.beiEnde(true);
+  melde.code('ABCD');
+  assert.equal(raumstand().zustand, 'verbunden');
+  assert.ok(onlineStand().getrennt && onlineStand().gegangen);
+  zu = 0;
+  melde.verbunden(leitung());
+  assert.equal(zu, 1, 'ein neuer Gast darf den laufenden Run nicht überschreiben');
+  verlasseRaum();
+  assert.equal(onlineStand(), null);
+
+  z.phase = 'start';
+  trittRaumBei('ABCD');
+  melde.verbunden(leitung());
+  melde.fehler('raumZu');
+  assert.equal(raumstand().grund, 'raumZu');
+  assert.equal(onlineStand(), null);
+  verlasseRaum();
+  beendeOnline();
 });
