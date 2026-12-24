@@ -19,3 +19,4 @@
 - [x] Das Ü der Pixelschrift ist klar vom Ö zu unterscheiden. Baut auf der Pixelschrift auf
 - [x] Paket 4.0: Grundlage für einen ganzen Run: Abschnitte und Levelfolge, Sieg, Bosse und Arenen anmelden, Verbesserungen, Rekorde, Lautstärke, Pause per Taste. Baut auf Phase 3 auf
 - [x] Vorbereitung für Paket 4.2: Menüphasen, Tasten für Menüs, Werte pro Spieler, Vibration und Vollbild einstellbar. Baut auf 4.0 auf
+- [ ] Lebensbalken für alle Bosse oben in der Mitte, dazu ein fester Bildausschnitt für Arenen (in Arbeit). Baut auf 4.0 auf
