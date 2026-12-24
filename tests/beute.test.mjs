@@ -191,3 +191,12 @@ test('Der erste Boss lässt zwei Erweiterungen fallen, 70 % selten und 30 % meis
   melde(z, 'bossBesiegt', { sorte: 'x', x: 300, y: 300, von: null, letzter: true });
   assert.equal(z.funde.length, 0);
 });
+
+test('Normale Gegner im Bosskampf lassen nur Heilung fallen', () => {
+  const z = neuesSpiel(3);
+  z.welt.boss = 'x';
+  z.heilungen = []; z.funde = [];
+  for (let i = 0; i < 500; i++) verletze(z, neuerGegner(z, { art: 'x', staerke: 'zaeh', x: 300, y: 300, radius: 20, leben: 1 }), 1);
+  assert.equal(z.funde.length, 0);
+  assert.ok(z.heilungen.length > 0);
+});

@@ -69,7 +69,7 @@ export function wenigerBeiVielen(anzahl) {
 }
 
 export function beuteVomGegner(z, { ziel }) {
-  if (ziel.team !== 'gegner') return;
+  if (ziel.team !== 'gegner' || z.welt.boss) return;               // im Bosskampf gibt es von Gegnern nur Heilung
   if (zufall(z.zufall) >= (VOM_GEGNER[ziel.staerke] ?? 0) * wenigerBeiVielen(gegnerImLevel(z))) return;
   const gegenstand = neueBeute(z, 'gegner');
   if (gegenstand) legeHin(z, { gegenstand, x: ziel.x, y: ziel.y });
