@@ -9,7 +9,7 @@ import { aendereSchuss } from './verbesserungen.js';
 import { BLITZWEITE, friereEin, springeUeber, zuendeAn } from './wirkungen.js';
 
 const SUCHWEITE = SICHT_B;            // so weit sieht ein verfolgendes Geschoss
-const NOCH_EIN_TREFFER = 0.5;         // so viel Schaden macht jedes weitere Geschoss einer gruppe am selben Ziel
+const NOCH_EIN_TREFFER = 0.25;        // so viel Schaden macht jedes weitere Geschoss einer gruppe am selben Ziel
 const SPLITTERTEMPO = 800;
 const SPLITTERWINKEL = 0.5;           // seitlicher Abstand zwischen zwei Splittern
 // Dreht um den goldenen Winkel (cos und sin fest ausgerechnet). So verteilen sich beliebig viele Splitter rundum.
@@ -35,7 +35,7 @@ const GOLDEN = { c: -0.7373688780783197, s: 0.6754902942615238 };
 //              Bei einer Explosion fliegen sie rundum, auch wenn sie niemanden trifft
 // blitz        { anzahl, anteil }: vom Getroffenen springt ein Blitz auf so viele andere über
 // gruppe       eine neueId(z) für alle Geschosse eines Fächers: Nur das erste macht einem Ziel vollen Schaden,
-//              jedes weitere halben. Gilt auch für ihre Explosionen
+//              jedes weitere 25 %. Gilt auch für ihre Explosionen
 export function schiesse(z, angaben) {
   const schuss = { ...angaben };
   aendereSchuss(z, schuss);

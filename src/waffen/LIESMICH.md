@@ -24,7 +24,7 @@
 | Langzeit: Dauer des Schilds | Dauer | +40 % | +50 % | +60 % | +70 % |
 | Verstärkung: Panzerung, Reparatur, Schild | Leben | +40 % | +50 % | +60 % | +70 % |
 
-- **Streuschuss** (`faecher.js`): Trifft ein Fächer denselben Gegner mehrmals, macht der erste Treffer vollen Schaden, jeder weitere halben, auch bei Explosionen. Mit Doppelschuss kommt der ganze Fächer zweimal, jeder zählt für sich. Von selbst zielt nur der mittlere Schuss leicht mit, mit eingebautem Zielsucher lenken alle.
+- **Streuschuss** (`faecher.js`): Trifft ein Fächer denselben Gegner mehrmals, macht der erste Treffer vollen Schaden, jeder weitere 25 %, auch bei Explosionen. Mit Doppelschuss kommt der ganze Fächer zweimal, jeder zählt für sich. Von selbst zielt nur der mittlere Schuss leicht mit, mit eingebautem Zielsucher lenken alle.
 - **Splitter und Kettenblitz** (`treffer.js`): Bei Raketen und Granaten fliegen die Splitter rundum, und der Blitz springt auf Gegner, die die Explosion nicht getroffen hat.
 - **Frost** bremst nur das Fahren, nicht die Geschosse der Gegner, und wirkt nicht auf Bosse. Mehrere zählen zusammen, höchstens 70 %.
 - **Größe** wirkt auf alles mit dem Keyword `flaeche`. Eine neue Waffe mit Fläche braucht das Keyword, und ihr Wert muss in `groesse.js` unter `mehr` stehen.

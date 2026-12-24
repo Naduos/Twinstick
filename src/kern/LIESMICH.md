@@ -56,7 +56,7 @@
 | `frost: { anteil, dauer }` | macht Getroffene langsamer, mit `explosion` alle im Kreis. `anteil: 0.2` ist 20 % langsamer |
 | `splitter: { anzahl, anteil }` | beim Treffer fliegen Splitter weiter, jeder mit diesem Anteil vom Schaden. Mit `explosion` fliegen sie rundum |
 | `blitz: { anzahl, anteil }` | springt vom Getroffenen auf so viele andere über, höchstens 240 weit |
-| `gruppe: neueId(z)` | gleiche Zahl für alle Geschosse eines Fächers: Am selben Ziel macht nur das erste vollen Schaden, jedes weitere halben |
+| `gruppe: neueId(z)` | gleiche Zahl für alle Geschosse eines Fächers: Am selben Ziel macht nur das erste vollen Schaden, jedes weitere 25 % |
 | `aussehen: 'rakete'` | Bild, es gibt `schuss`, `rakete`, `granate` und `splitter`. Neue mit `geschossbild(...)` aus `geschossbild.js` |
 
 - `gibSchild(z, ziel, { leben, dauer })` aus `schaden.js` gibt einen Schild rundum. Gemalt wird er vom Kern. Ereignisse: `schildGetroffen` (`ziel, menge, von`) und `schildWeg` (`ziel`).

@@ -27,3 +27,4 @@
 - [x] Vorbereitung für neue Erweiterungen: Fächer mit halbem Schaden für weitere Treffer, Splitter, Kettenblitz, Frost, Keyword Fläche. Baut auf 3.0 auf
 - [x] Paket 5.3, Teil kern: Anhalten nach einem Online-Abbruch, Countdown, allein weiter, Zuschauen und im nächsten Level einsteigen. Baut auf 5.1 auf
 - [x] Zielhilfe zieht Schüsse nicht mehr zu einem näheren Gegner am Rand, und das Keyword Reichweite fällt weg
+- [x] Weitere Treffer eines Fächers am selben Ziel machen 25 % statt 50 % Schaden. Baut auf der Vorbereitung für neue Erweiterungen auf

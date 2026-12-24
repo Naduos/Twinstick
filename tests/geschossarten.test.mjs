@@ -20,22 +20,22 @@ function spiel(orte, mehr = {}) {
 const schuss = ({ z, x, y }, mehr) => schiesse(z, { x, y, richtung: { x: 1, y: 0 }, team: 'spieler', schaden: 10, tempo: 900, ...mehr });
 const verloren = ({ ziele }) => ziele.map((g) => 1000 - g.leben);
 
-test('Fächer: Der erste Treffer zählt voll, jeder weitere derselben Gruppe halb', () => {
+test('Fächer: Der erste Treffer zählt voll, jeder weitere derselben Gruppe 25 %', () => {
   const s = spiel([[100, 0], [200, 0]]);
   const gruppe = neueId(s.z);
   for (let i = 0; i < 3; i++) schuss(s, { gruppe, durchschlag: 1 });
   schuss(s, { gruppe: neueId(s.z), durchschlag: 1 });
   schuss(s, { durchschlag: 1 });
   warte(s.z, 40);
-  assert.deepEqual(verloren(s), [40, 40]);
+  assert.deepEqual(verloren(s), [35, 35]);
   assert.deepEqual(s.z.treffgruppen, []);
 });
 
-test('Fächer: Auch weitere Explosionen machen halben Schaden, ein direkter Treffer ohne Schaden zählt nicht', () => {
+test('Fächer: Auch weitere Explosionen machen 25 % Schaden, ein direkter Treffer ohne Schaden zählt nicht', () => {
   const s = spiel([[100, 0], [100, 60]]), gruppe = neueId(s.z);
   for (let i = 0; i < 3; i++) schuss(s, { gruppe, schaden: 0, explosion: { radius: 100, schaden: 40 } });
   warte(s.z, 40);
-  assert.deepEqual(verloren(s), [80, 80]);
+  assert.deepEqual(verloren(s), [60, 60]);
 });
 
 test('Splitter fliegen hinter dem Getroffenen weiter, bei Explosionen rundum', () => {

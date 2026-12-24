@@ -215,16 +215,16 @@ test('Streuschuss: 3, 5, 7, 9 Schüsse als Fächer, mit höherer Stufe etwas bre
   for (let i = 1; i < 4; i++) assert.ok(abstand[i] < abstand[i - 1]);
 });
 
-test('Streuschuss: ein Gegner bekommt den ersten Treffer voll, die weiteren halb, mit Doppelschuss zweimal', () => {
+test('Streuschuss: ein Gegner bekommt den ersten Treffer voll, die weiteren zu 25 %, mit Doppelschuss zweimal', () => {
   const schaden = (...e) => {
     const { z, s } = mit(...e);
     const g = neuerGegner(z, { art: 'x', x: s.x + 90, y: s.y, radius: 40, leben: 1000 });
     for (let i = 0; i < 18; i++) spielSchritt(z, [ziele(0), null]);
     return 1000 - g.leben;
   };
-  nah(schaden(['streuschuss', 'haeufig']), 20);
-  nah(schaden(['streuschuss', 'legendaer']), 50);
-  nah(schaden(['streuschuss', 'haeufig'], ['doppelschuss', 'haeufig']), 30);
+  nah(schaden(['streuschuss', 'haeufig']), 15);
+  nah(schaden(['streuschuss', 'legendaer']), 30);
+  nah(schaden(['streuschuss', 'haeufig'], ['doppelschuss', 'haeufig']), 22.5);
   assert.equal(schuesse(mit(['streuschuss', 'haeufig'], ['doppelschuss', 'haeufig']).z, 18).length, 6);
 });
 
