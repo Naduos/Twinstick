@@ -6,3 +6,4 @@
 - [x] Pixelgrafik für Schläger und Springer. Baut auf 2.2 und der Pixelgrafik in `kern` auf
 - [x] Explodierer zerstören Einrichtung, Gegner fahren um Einrichtung herum. Baut auf 2.12 auf
 - [x] Schläger: hohe Einrichtung hält den Schlag auf. Baut auf 2.12 auf
+- [ ] Paket 4.3 (in Arbeit): Gegner bekommen im Lauf des Runs mehr Leben und etwas mehr Schaden, zu zweit 30 % mehr Leben, ab Level 4 violett. Baut auf 4.0 auf
