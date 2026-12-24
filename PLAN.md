@@ -131,7 +131,8 @@ breit wie der Balken. Beim Laden füllen sie sich von links nach rechts, ohne Za
 **Leben der Bosse:** Bei allen Bossen steht oben in der Mitte ein großer Lebensbalken mit dem Namen
 des Bosses. Hat der Boss Phasen, sieht man am Balken, wo die nächste beginnt. Zu zweit hat jeder Boss
 60 % mehr Leben als allein. Beides gilt für alle Bosse und muss vor einem Bosspaket nicht mehr
-gefragt werden.
+gefragt werden. Der Balken wird einmal gemeinsam für alle Bosse gebaut, vorab zu 4.5 im Bereich `kern`.
+Kein Boss malt einen eigenen.
 
 **Seltenheit:** Wie viele Erweiterungen hineinpassen, hängt von der Seltenheit der
 Waffe oder des Tools ab:
