@@ -46,6 +46,17 @@ Wände sind Rechtecke `{x, y, b, h}` oder schräg. Für schräge und runde Wänd
 
 Roboter gleiten an allen Wänden entlang. Wird es zwischen zwei Wänden zu eng, bleiben sie stehen.
 
+## Grafik
+
+Alles ist Pixelgrafik in 2D. Ein Bildpunkt ist `PIXEL` groß, das sind 480 x 270 auf dem Bildschirm. Bilder entstehen im Code, es gibt keine Bilddateien.
+
+- `pixel/farben.js`: alle erlaubten Farben. Jede Reihe hat 6 Stufen von dunkel nach hell.
+- `pixel/figur.js`: Eine Figur besteht aus flachen Teilen (Kasten, Kreis, Ring, Linie, Vieleck). Licht und Umriss kommen automatisch dazu. Alle Felder stehen oben in der Datei.
+- `pixel/bilder.js`: `gedreht(name, groesse, richtung, teile)` für alles, was sich dreht, `figur(name, b, h, teile)` für alles andere. Danach `maleFigur(ctx, bild, x, y, schatten)`. `maleSchein(...)` ist ein Lichtschein.
+- Der `name` muss für jedes Aussehen anders sein, zum Beispiel mit Stärke und Zustand darin. Unter dem Namen wird das fertige Bild gemerkt.
+- `pixel/explosion.js`: `maleExplosion(ctx, x, y, radius, alter)`.
+- Boden, Wände und Wandlampen malt der Kern selbst nach `welt.waende`. Dafür muss `level` nichts tun.
+
 ## Testen
 
 `dist/index.html#test` stellt Zielpuppen auf. Die rote schießt. Der Raum hat runde und schräge Wände zum Ausprobieren.

@@ -1,0 +1,41 @@
+// Explosion als Pixelbild. Gedacht für alles, was explodiert.
+import { REIHEN, raster, streu } from './farben.js';
+import { PIXEL, figurAus, maleFigur, maleSchein } from './bilder.js';
+
+const BILDER = 12;
+export const EXPLOSIONSDAUER = 36;                   // Schritte, 60 = eine Sekunde
+
+// r = Radius in Bildpunkten, t = Fortschritt von 0 bis 1
+export function explosionsbild(r, t) {
+  const g = 2 * Math.ceil(r * 1.15), farben = new Array(g * g).fill(null);
+  const ballen = Array.from({ length: 14 }, (_, i) => {
+    const w = (i / 14) * 2 * Math.PI + streu(i, 1), weg = r * (0.25 + 0.55 * streu(i, 2)) * Math.min(1, 0.35 + t * 1.6);
+    return { x: Math.cos(w) * weg, y: Math.sin(w) * weg, r: r * (0.28 + 0.2 * streu(i, 3)) * Math.min(1, 0.5 + t * 3) * (1 - 0.45 * t), spaet: streu(i, 4) * 0.25 };
+  });
+  ballen.push({ x: 0, y: 0, r: r * 0.55 * Math.min(1, 0.5 + t * 3) * (1 - 0.3 * t), spaet: 0.1 });
+  for (let n = 0; n < g * g; n++) {
+    const px = n % g, py = Math.floor(n / g), x = px + 0.5 - g / 2, y = py + 0.5 - g / 2, zitter = raster(px, py);
+    let heiss = -1;
+    for (const b of ballen) {
+      const d = 1 - Math.hypot(x - b.x, y - b.y) / b.r;
+      if (d > 0) heiss = Math.max(heiss, d ** 0.6 * 1.25 + 0.55 - (t + b.spaet) * 1.55);
+    }
+    if (heiss > -1) {
+      if (t > 0.6 && zitter < (t - 0.6) * 2.4) continue;           // Rauch löst sich auf
+      const ton = heiss * 5 + zitter;
+      farben[n] = ton >= 1.4 ? REIHEN.feuer[Math.min(5, Math.floor(ton))] : REIHEN.rauch[Math.max(1, Math.min(4, Math.floor(ton + 3)))];
+    } else {
+      const d = Math.hypot(x, y) / r, welle = 0.45 + t * 1.3;      // Druckwelle
+      if (t < 0.45 && Math.abs(d - welle) < 0.05 && d < 1.1) farben[n] = REIHEN.feuer[4];
+    }
+  }
+  return { b: g, h: g, farben };
+}
+
+// radius in Weltmaßen, alter = Schritte seit dem Knall. Malt nichts mehr, wenn sie vorbei ist.
+export function maleExplosion(ctx, x, y, radius, alter) {
+  const n = Math.floor((alter / EXPLOSIONSDAUER) * BILDER), r = Math.round(radius / PIXEL);
+  if (n < 0 || n >= BILDER) return;
+  maleSchein(ctx, x, y, Math.round(r * 1.6), 'feuer', 0.55 * (1 - n / BILDER));
+  maleFigur(ctx, figurAus(`explosion/${r}/${n}`, () => explosionsbild(r, n / BILDER)), x, y);
+}

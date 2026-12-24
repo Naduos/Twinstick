@@ -1,0 +1,68 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { REIHEN, SPIELERREIHE, UMRISS } from '../src/kern/pixel/farben.js';
+import { baue } from '../src/kern/pixel/figur.js';
+import { bodenstueck, lampenVon } from '../src/kern/pixel/boden.js';
+import { explosionsbild } from '../src/kern/pixel/explosion.js';
+import { eckwand } from '../src/kern/formen.js';
+import { oberkoerper } from '../src/roboter/teile.js';
+import { testraum } from '../src/kern/testhilfe.js';
+
+const erlaubt = new Set([...Object.values(REIHEN).flat(), UMRISS]);
+const pruefe = (farben) => assert.ok(farben.every((f) => f === null || erlaubt.has(f)));
+
+test('Farbreihen haben immer 6 gültige Stufen', () => {
+  for (const r of Object.values(REIHEN)) {
+    assert.equal(r.length, 6);
+    assert.ok(r.every((f) => /^#[0-9a-f]{6}$/.test(f)));
+  }
+});
+
+test('Figuren drehen sich mit und haben einen Umriss', () => {
+  const rohr = [{ form: 'kasten', x: 5, y: 0, b: 8, h: 2, farbe: 'metall', ton: 3 }];
+  const mitte = (winkel) => {
+    const { b, h, farben } = baue(24, 24, rohr, winkel);
+    pruefe(farben);
+    assert.ok(farben.includes(UMRISS));
+    let x = 0, y = 0, n = 0;
+    farben.forEach((f, i) => { if (f) { x += (i % b) + 0.5 - b / 2; y += Math.floor(i / b) + 0.5 - h / 2; n++; } });
+    return [x / n, y / n];
+  };
+  assert.ok(mitte(0)[0] > 4 && Math.abs(mitte(0)[1]) < 0.6);
+  assert.ok(mitte(Math.PI / 2)[1] > 4 && Math.abs(mitte(Math.PI / 2)[0]) < 0.6);
+});
+
+test('Boden passt an den Grenzen der Stücke zusammen und unterscheidet Wand und Raum', () => {
+  const welt = testraum(), lampen = lampenVon(welt);
+  assert.ok(lampen.length > 5);
+  const gross = bodenstueck(welt, lampen, 0, 0, 64), klein = bodenstueck(welt, lampen, 32, 32, 32);
+  pruefe(gross);
+  for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) assert.equal(klein[y * 32 + x], gross[(y + 32) * 64 + x + 32]);
+  const wand = new Set([...REIHEN.wand, ...REIHEN.gelb]);
+  assert.ok(wand.has(gross[8 * 64 + 30]));
+  assert.ok(!wand.has(gross[40 * 64 + 40]));
+});
+
+test('Explosion ist am Anfang voll und am Ende fast weg', () => {
+  const voll = (t) => { const { farben } = explosionsbild(20, t); pruefe(farben); return farben.filter(Boolean).length; };
+  assert.ok(voll(0.2) > 400);
+  assert.ok(voll(0.95) < voll(0.4) / 2);
+});
+
+test('Wände, die aneinanderstoßen, haben dazwischen keinen Rand', () => {
+  const map = (waende) => ({ breite: 640, hoehe: 640, waende });
+  const eine = map([{ x: 0, y: 0, b: 400, h: 400 }]);
+  const viele = map([{ x: 0, y: 0, b: 200, h: 400 }, { x: 200, y: 0, b: 200, h: 200 },
+    eckwand([{ x: 200, y: 200 }, { x: 400, y: 200 }, { x: 400, y: 400 }]), eckwand([{ x: 200, y: 200 }, { x: 400, y: 400 }, { x: 200, y: 400 }])]);
+  assert.deepEqual(bodenstueck(viele, [], 0, 0, 200), bodenstueck(eine, [], 0, 0, 200));
+});
+
+test('Beide Spieler-Roboter sind klar zu unterscheiden und passen ins Bild', () => {
+  for (const farbe of SPIELERREIHE) {
+    const heil = baue(34, 34, oberkoerper(farbe, false)), tot = baue(34, 34, oberkoerper(farbe, true));
+    pruefe(heil.farben);
+    assert.ok(heil.farben.filter((f) => REIHEN[farbe].includes(f)).length > 25);
+    assert.ok(!tot.farben.some((f) => REIHEN[farbe].includes(f)));
+    for (let i = 0; i < 34; i++) for (const k of [i, 33 * 34 + i, i * 34, i * 34 + 33]) assert.equal(heil.farben[k], null);
+  }
+});
