@@ -183,3 +183,12 @@ test('Alles bleibt reines JSON', () => {
   warte(z, 6);
   assert.deepEqual(JSON.parse(JSON.stringify(z)), z);
 });
+
+test('Ein Geschoss mit Explosion und Brennen zündet alle im Kreis an, aber keine Spieler', () => {
+  const z = spiel(), a = gegner(z, 1200), b = gegner(z, 1200, 790), weit = gegner(z, 1200, 1000);
+  z.spieler[1].x = 1130; z.spieler[1].y = 760;
+  schuss(z, { schaden: 0, explosion: KNALL, brennen: { schaden: 10, dauer: 120 } });
+  warte(z, 20);
+  assert.deepEqual([!!a.brennt, !!b.brennt, !!weit.brennt, !!z.spieler[1].brennt], [true, true, false, false]);
+  assert.deepEqual([a.leben, b.leben], [60, 60]);
+});

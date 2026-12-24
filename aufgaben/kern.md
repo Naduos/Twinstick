@@ -14,3 +14,4 @@
 - [x] Paket 3.0: Grundlage für die Ausrüstung: Gegenstände, Seltenheit, Slots, Tasten, Pause, neue Fähigkeiten für Geschosse, Schild. Baut auf 2.0 und 2.12 auf
 - [x] Vibration wird stärker, je mehr Schaden ein Treffer macht. Baut auf 2.7 auf
 - [x] Einrichtung außerhalb des Bildes nicht malen, damit das Spiel flüssig bleibt. Baut auf 2.12 auf
+- [x] Vorarbeit für Paket 3.4: Keyword Leben, Geschosse mit Brennen und Explosion zünden alle im Kreis an, Animationen für Tools beschrieben. Baut auf 3.0 auf

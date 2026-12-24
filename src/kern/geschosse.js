@@ -23,7 +23,7 @@ const SUCHWEITE = 450;                // so weit sieht ein verfolgendes Geschoss
 // durchschlag  durch so viele Gegner fliegt es hindurch, jeden trifft es nur einmal
 // abprallen    so oft prallt es von Wänden ab
 // verfolgen    wie stark es zum nächsten Gegner lenkt: 2 ist leicht, 8 ist stark
-// brennen      { schaden, dauer }: zündet Getroffene an, siehe wirkungen.js
+// brennen      { schaden, dauer }: zündet Getroffene an, bei einer Explosion alle im Kreis, siehe wirkungen.js
 export function schiesse(z, {
   x, y, richtung, team, schaden = 0, tempo, radius = 5, reichweite = null, durchWaende = false, zaehltAls = 1, farbe = '#ffffff', von = null,
   aussehen = 'schuss', explosion = null, bogen = false, durchschlag = 0, abprallen = 0, verfolgen = 0, brennen = null,
@@ -44,7 +44,7 @@ const imBild = (z, g) =>
 const zieleVon = (z, g) => (g.team === 'spieler' ? z.gegner : z.spieler);
 
 function knalle(z, g, x, y) {
-  if (g.explosion) explodiere(z, { x, y, ...g.explosion, von: g.von, nurGegner: g.team === 'spieler' });
+  if (g.explosion) explodiere(z, { x, y, ...g.explosion, brennen: g.brennen, von: g.von, nurGegner: g.team === 'spieler' });
 }
 
 // vorher: die letzte freie Stelle, damit nichts in der Wand explodiert oder von innen abprallt.

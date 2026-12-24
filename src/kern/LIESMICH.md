@@ -47,7 +47,7 @@
 | `durchschlag: 2` | fliegt durch 2 Gegner hindurch |
 | `abprallen: 3` | prallt 3 Mal von Wänden ab, nicht von Einrichtung |
 | `verfolgen: 5` | lenkt zum nächsten Gegner vor ihm, 2 ist leicht, 8 ist stark |
-| `brennen: { schaden, dauer }` | zündet Getroffene an, Schaden pro Sekunde, Dauer in Schritten |
+| `brennen: { schaden, dauer }` | zündet Getroffene an, mit `explosion` alle im Kreis. Schaden pro Sekunde, Dauer in Schritten |
 | `aussehen: 'rakete'` | Bild, es gibt `schuss`, `rakete` und `granate`. Neue mit `geschossbild(...)` aus `geschossbild.js` |
 
 - `gibSchild(z, ziel, { leben, dauer })` aus `schaden.js` gibt einen Schild rundum. Gemalt wird er vom Kern. Ereignisse: `schildGetroffen` (`ziel, menge, von`) und `schildWeg` (`ziel`).
