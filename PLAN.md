@@ -173,7 +173,10 @@ Gegenstände und Erweiterungen, und desto stärker sind die Gegner.
 **Kamera:** Ansicht von oben (Top-Down). Die Kamera scrollt mit, ihr Mittelpunkt
 liegt zwischen beiden Spielern. Man kann den Bildschirm nicht verlassen. Um
 weiterzukommen, müssen also beide in dieselbe Richtung gehen. Ist ein Spieler tot,
-ist die Kamera auf den lebenden zentriert.
+folgt die Kamera dem lebenden. Laufen beide in eine ähnliche Richtung (bis 45 Grad
+Unterschied), schwenkt die Kamera weich um 17,5 % der Bildschirmgröße dorthin voraus,
+bei nur einem Spieler in seine Laufrichtung. Im Stehen geht sie zurück zur Mitte.
+Sind beide weit auseinander, schwenkt sie nur so weit, dass beide im Bild bleiben.
 
 **Technik:** Das Spiel läuft in einer HTML-Datei. Der Code wird in vielen kleinen
 Dateien geschrieben und automatisch zu dieser einen Datei zusammengebaut.
