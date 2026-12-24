@@ -24,5 +24,5 @@ Erweiterungen stecken noch darin. `funde` muss es dann auf den Boden legen, sons
 `teile` aus `gegenstand(...)` wird direkt auf den Slot gemalt, Mitte bei (0, 0), nach rechts zeigend.
 
 - Schulter: höchstens etwa 13 breit und 7 hoch. Für die linke Schulter zeichnen (außen ist oben), rechts wird gespiegelt.
-- Rücken: höchstens etwa 6 breit und 10 hoch, hinten ist links.
-- Das Licht für die Seltenheit und die Punkte für Erweiterungen kommen von selbst dazu.
+- Rücken: höchstens etwa 6 breit und 13 hoch, hinten ist links.
+- Außen, am Rücken hinten, kommt von selbst eine 3 Bildpunkte breite dunkle Leiste darüber. Dort sitzen das große Licht für die Seltenheit und die Reihe kleiner Lichter für die Erweiterungen. Wichtiges also weiter innen zeichnen.

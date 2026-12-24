@@ -8,9 +8,8 @@ import { haltAn } from '../src/kern/lauf.js';
 import { verletze } from '../src/kern/schaden.js';
 import { leererRaum, setzeWelt } from '../src/kern/welt.js';
 import { gegenstand, neuerGegenstand } from '../src/kern/gegenstaende.js';
-import { baue } from '../src/kern/pixel/figur.js';
 import { REIHEN } from '../src/kern/pixel/farben.js';
-import { oberkoerper } from '../src/roboter/teile.js';
+import { oberkoerperbild } from '../src/roboter/teile.js';
 import { slotname } from '../src/roboter/slotteile.js';
 
 const boden = [];
@@ -94,7 +93,7 @@ test('Beim Tod und im nächsten Level bleibt alles eingebaut', () => {
 
 test('Tools, Seltenheit und Erweiterungen sieht man am Roboter, nichts wird abgeschnitten', () => {
   const { s, neu, ein, aus } = spiel();
-  const zaehle = (farbe) => baue(34, 34, oberkoerper('blau', false, s.slots)).farben.filter((f) => REIHEN[farbe].includes(f)).length;
+  const zaehle = (farbe) => oberkoerperbild('blau', false, s.slots, 0).farben.filter((f) => REIHEN[farbe].includes(f)).length;
   const leer = slotname(s.slots);
   assert.equal(zaehle('oliv'), 0);
   ein('schulterR', neu('werfer', 'legendaer'));
@@ -102,11 +101,12 @@ test('Tools, Seltenheit und Erweiterungen sieht man am Roboter, nichts wird abge
   assert.notEqual(slotname(s.slots), leer);
   const ohne = zaehle('violett');
   for (let i = 0; i < 5; i++) ein('schulterR', neu('doppel', 'meisterlich'));
-  assert.ok(zaehle('violett') >= ohne + 5);
+  assert.equal(zaehle('violett'), ohne + 5, 'jede Erweiterung ist genau ein Punkt');
   ein('schulterL', neu('werfer', 'legendaer')); ein('ruecken', neu('platte'));
   for (let i = 0; i < 5; i++) ein('schulterL', neu('doppel'));
   for (let n = 0; n < 64; n++) {
-    const { farben } = baue(34, 34, oberkoerper('blau', false, s.slots), (n / 64) * 2 * Math.PI);
+    const { farben } = oberkoerperbild('blau', false, s.slots, (n / 64) * 2 * Math.PI);
+    assert.equal(farben.filter((f) => REIHEN.violett.includes(f)).length, 5, 'in jeder Richtung alle Lichter einzeln');
     for (let i = 0; i < 34; i++) for (const k of [i, 33 * 34 + i, i * 34, i * 34 + 33]) assert.equal(farben[k], null);
   }
   aus('schulterR');
