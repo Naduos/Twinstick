@@ -87,3 +87,24 @@ test('Explodiert auch, wenn kein Spieler mehr lebt, und bleibt nach Speichern un
   warte(z, 42);
   assert.deepEqual([z.gegner.length, z.explosionen.length], [0, 1]);
 });
+
+test('Zerstört Einrichtung, auch hinter anderer Einrichtung', () => {
+  const kiste = (y) => ({ art: 'kiste', x: 1400, y, b: 56, h: 56, hoch: true, haelt: 'schwer' });
+  const z = spiel();
+  setzeWelt(z, { ...z.welt, start: { x: 700, y: 720 }, einrichtung: [kiste(460), kiste(400), kiste(1000)] });
+  warte(z, 1);
+  const g = auf(z, { x: 1400, y: 540 });
+  verletze(z, g, g.leben, z.spieler[0].id);
+  warte(z, 3);
+  assert.deepEqual([z.einrichtung.map((d) => d.y), z.truemmer.length], [[1000], 2]);
+});
+
+test('Gegner fahren um Einrichtung herum', () => {
+  const z = spiel();
+  setzeWelt(z, { ...z.welt, start: { x: 1280, y: 900 }, einrichtung: [{ art: 'regal', x: 1235, y: 700, b: 400, h: 50, hoch: false }] });
+  warte(z, 1);
+  z.spieler[0].leben = 1e6;
+  const g = auf(z, { x: 1235, y: 560 });
+  bisZuenden(z, g);
+  assert.ok(g.y > 725, `${g.y}`);
+});

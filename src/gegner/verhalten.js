@@ -2,7 +2,7 @@
 import { SICHT_B, SICHT_H, TAKT } from '../kern/werte.js';
 import { bewegeKreis } from '../kern/kollision.js';
 import { lebende } from '../kern/schaden.js';
-import { abstand, linieFrei, merkeZiele, richtung, wegZumSpieler } from './wegsuche.js';
+import { abstand, wegFrei, merkeZiele, richtung, wegZumSpieler } from './wegsuche.js';
 import { artVon } from './arten.js';
 
 // rand: so viele Pixel muss er mindestens vom Bildschirmrand weg sein
@@ -51,7 +51,7 @@ export function bewegeGegner(z) {
     const da = lebende(spieler);
     if (!da.length) break;
     const ziel = da.reduce((a, b) => (abstand(g, b) < abstand(g, a) ? b : a));
-    if ((z.schritt + g.id) % 6 === 0) g.frei = linieFrei(z, g, ziel, g.radius);
+    if ((z.schritt + g.id) % 6 === 0) g.frei = wegFrei(z, g, ziel, g.radius);
     // lage: nächster lebender Spieler, Abstand der Mittelpunkte, gerader Weg frei?
     artVon(g).handle(z, g, { ziel, weit: abstand(g, ziel), frei: g.frei, spieler: da });
   }

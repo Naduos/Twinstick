@@ -1,6 +1,6 @@
-// Findet Wege um Wände herum. Eine Karte mit Entfernungen zu den Spielern gilt für alle
+// Findet Wege um Wände und Einrichtung herum. Eine Karte mit Entfernungen zu den Spielern gilt für alle
 // Gegner gemeinsam, deshalb kosten viele Gegner kaum mehr als einer.
-import { inWand } from '../kern/kollision.js';
+import { haeltSchuss, imWeg, inWand } from '../kern/kollision.js';
 
 const FELD = 24;           // Kantenlänge eines Feldes in Pixeln
 const WEITE = 64;          // Felder in jede Richtung um die Spieler
@@ -16,7 +16,7 @@ const feld = (v) => Math.floor(v / FELD);
 const speicher = new WeakMap();
 function speicherFuer(z) {
   let s = speicher.get(z.welt.waende);
-  if (!s) speicher.set(z.welt.waende, (s = { frei: new Map(), schluessel: '', karte: null }));
+  if (s?.einrichtung !== z.einrichtung) speicher.set(z.welt.waende, (s = { einrichtung: z.einrichtung, frei: new Map(), schluessel: '', karte: null }));
   return s;
 }
 
@@ -25,7 +25,7 @@ function istFrei(z, s, i, j) {
   let f = s.frei.get(k);
   if (f === undefined) {
     const x = mitte(i), y = mitte(j);
-    f = x > 0 && y > 0 && x < z.welt.breite && y < z.welt.hoehe && !inWand(z, x, y, PLATZ);
+    f = x > 0 && y > 0 && x < z.welt.breite && y < z.welt.hoehe && !imWeg(z, x, y, PLATZ);
     s.frei.set(k, f);
   }
   return f;
@@ -97,12 +97,21 @@ export function richtung(von, nach) {
 
 export const abstand = (a, b) => Math.sqrt((a.x - b.x) ** 2 + (a.y - b.y) ** 2);
 
-// Passt ein Kreis mit diesem Radius auf gerader Linie von a nach b?
-export function linieFrei(z, a, b, radius) {
+function linie(z, a, b, radius, belegt) {
   const d = abstand(a, b);
   const teile = Math.max(1, Math.ceil(d / Math.max(8, radius)));
   for (let n = 1; n <= teile; n++) {
-    if (inWand(z, a.x + ((b.x - a.x) * n) / teile, a.y + ((b.y - a.y) * n) / teile, radius)) return false;
+    if (belegt(z, a.x + ((b.x - a.x) * n) / teile, a.y + ((b.y - a.y) * n) / teile, radius)) return false;
   }
   return true;
 }
+
+// Passt ein Kreis mit diesem Radius auf gerader Linie von a nach b? Nur Wände zählen.
+export const linieFrei = (z, a, b, radius) => linie(z, a, b, radius, inWand);
+
+// Kann man dort geradeaus fahren? Auch Einrichtung steht im Weg.
+export const wegFrei = (z, a, b, radius) => linie(z, a, b, radius, imWeg);
+
+// Kommt ein Schuss dort durch? Über niedrige Einrichtung fliegt er hinweg.
+export const schussHaelt = (z, x, y, radius) => inWand(z, x, y, radius) || haeltSchuss(z, x, y, radius) !== null;
+export const schussFrei = (z, a, b, radius) => linie(z, a, b, radius, schussHaelt);
