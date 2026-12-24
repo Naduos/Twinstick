@@ -1,11 +1,11 @@
 // Bodenmuster: welche Leuchtplatten gefährlich werden. Ein Muster besteht aus mehreren Wellen hintereinander.
 // Jede Welle füllt ihre Platten erst mit Rot (WARNUNG), dann leuchten sie auf und machen Schaden (HEISS).
 //   wellen      so viele kommen nacheinander, je eine Zahl für Phase 1 und 2
-//   takt        Schritte von einer Welle zur nächsten
 //   trifft(i, j, w, nr) => true, wenn die Platte in Welle w dazugehört. nr zählt mit, wie oft Muster kamen
 import { MITTE, PLATTE, plattenmitte } from './halle.js';
 
 export const WARNUNG = 90, HEISS = 14, AUSKLANG = 16;        // Schritte, 60 = eine Sekunde
+export const TAKT = WARNUNG + HEISS + AUSKLANG;                    // von einer Welle zur nächsten
 
 const W = Math.SQRT1_2;
 const ACHTEL = [[1, 0], [W, W], [0, 1], [-W, W], [-1, 0], [-W, -W], [0, -1], [W, -W]];
@@ -24,11 +24,13 @@ export function ring(i, j) {
   return Math.max(0, Math.floor((Math.sqrt(v.x * v.x + v.y * v.y) - PLATTE) / (2 * PLATTE)));
 }
 
+// Jede Welle trifft etwa die Hälfte der Halle, und die nächste beginnt erst, wenn die vorige vorbei ist.
+// So sind immer ungefähr gleich viele Platten sicher wie gefährlich, und bis zur nächsten sicheren ist es nie weit.
 export const MUSTER = {
-  schachbrett: { wellen: [2, 3], takt: 80, trifft: (i, j, w, nr) => ((i >> 1) + (j >> 1) + w + nr) % 2 === 0 },
-  ringe: { wellen: [5, 5], takt: 40, trifft: (i, j, w) => ring(i, j) === w },
-  streifen: { wellen: [6, 6], takt: 50, trifft: (i, j, w, nr) => ((nr % 2 ? i : j) >> 1) % 3 === w % 3 },
-  tortenstuecke: { wellen: [6, 6], takt: 60, trifft: (i, j, w) => (tortenstueck(i, j) + 8 - (w % 8)) % 4 < 2 },
+  schachbrett: { wellen: [2, 4], trifft: (i, j, w, nr) => ((i >> 1) + (j >> 1) + w + nr) % 2 === 0 },
+  ringe: { wellen: [2, 4], trifft: (i, j, w, nr) => (ring(i, j) + w + nr) % 2 === 0 },
+  streifen: { wellen: [4, 4], trifft: (i, j, w, nr) => (((nr % 4 < 2 ? i : j) + w) >> 1) % 2 === 0 },          // wandern pro Welle eine Platte weiter
+  tortenstuecke: { wellen: [4, 4], trifft: (i, j, w, nr) => (tortenstueck(i, j) + w + nr) % 2 === 0 },
 };
 
 export const trifftPlatte = (welle, i, j) => MUSTER[welle.muster].trifft(i, j, welle.w, welle.nr);

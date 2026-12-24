@@ -1,9 +1,7 @@
 // Die Zentrale: ein riesiges Computerhirn in einem Glastank mit Kabeln, kleinen Monitoren und vier Geschützen.
 import { einrichtungsbild } from '../../kern/einrichtungsbild.js';
 import { lebende } from '../../kern/schaden.js';
-import { EXPLOSIONSDAUER } from '../../kern/werte.js';
 import { figurAus, gedreht, maleFigur, maleSchein } from '../../kern/pixel/bilder.js';
-import { maleExplosion } from '../../kern/pixel/explosion.js';
 import { REIHEN, raster, streu, stufe } from '../../kern/pixel/farben.js';
 import { MITTE } from '../halle.js';
 import { GESCHUETZE, bossVonHier } from '../kampf.js';
@@ -125,15 +123,4 @@ export function maleZentrale(ctx, z) {
     const v = nah ? { x: nah.x - p.x, y: nah.y - p.y } : { x: p.x - x, y: p.y - y };
     maleFigur(ctx, gedreht(`zentralengeschuetz/${reihe}`, 34, v, () => geschuetz(reihe)), p.x, p.y, 4);
   });
-}
-
-// Nach dem letzten Treffer knallt es überall am Tank.
-export function maleEnde(ctx, z) {
-  const b = z.zentrale;
-  if (!b || b.totAm === null) return;
-  const seit = z.schritt - b.totAm;
-  for (let i = 0; i < 16; i++) {
-    const ab = i * 9, w = streu(i, 1, 7) * 2 * Math.PI, weit = streu(i, 2, 7) * 105;
-    if (seit >= ab && seit < ab + EXPLOSIONSDAUER) maleExplosion(ctx, MITTE.x + Math.cos(w) * weit, MITTE.y + Math.sin(w) * weit, 60 + Math.floor(streu(i, 3, 7) * 3) * 25, seit - ab);
-  }
 }

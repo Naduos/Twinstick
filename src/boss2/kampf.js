@@ -7,14 +7,15 @@
 //   gerufen     so viele Störbots gab es schon
 //   schuss      { nr, ab }: der wievielte Angriff mit Geschossen, und ab wann er läuft
 //   boden       { nr, ab }: dasselbe für die Bodenmuster
-//   wellen      [{ muster, w, nr, ab }]: laufende Wellen der Bodenmuster
+//   wellen      [{ muster, w, nr, ab, heissAb }]: laufende Wellen der Bodenmuster, ab heissAb machen sie Schaden
 //   getroffenAm, totAm, stoerungAb, stoerungBis     nur fürs Bild
 import { boss } from '../kern/bosse.js';
 import { ellipse } from '../kern/formen.js';
 import { schiesse } from '../kern/geschosse.js';
 import { lebende, neueId, neuerGegner, verletze } from '../kern/schaden.js';
+import { zufall, zufallGanz } from '../kern/zufall.js';
 import { BOSSRADIUS, HOEHE, MITTE, WAND, arena, platteBei } from './halle.js';
-import { MUSTER, trifftPlatte, zustandVon } from './muster.js';
+import { MUSTER, TAKT as WELLENTAKT, WARNUNG, trifftPlatte, zustandVon } from './muster.js';
 import { rufeStoerbot } from './stoerbot.js';
 import { gibTestausruestung } from './testausruestung.js';
 
@@ -104,9 +105,12 @@ function rechneSchuesse(z, b) {
 function rechneBoden(z, b) {
   const p = phaseVon(b);
   if (z.schritt >= b.boden.ab) {
-    const muster = p.muster[b.boden.nr % p.muster.length], { wellen, takt } = MUSTER[muster], anzahl = wellen[b.phase - 1];
-    for (let w = 0; w < anzahl; w++) b.wellen.push({ muster, w, nr: b.boden.nr, ab: z.schritt + w * takt });
-    b.boden = { nr: b.boden.nr + 1, ab: z.schritt + anzahl * takt + p.bodenpause };
+    const muster = p.muster[b.boden.nr % p.muster.length], anzahl = MUSTER[muster].wellen[b.phase - 1];
+    for (let w = 0; w < anzahl; w++) {
+      const ab = z.schritt + w * WELLENTAKT;
+      b.wellen.push({ muster, w, nr: b.boden.nr, ab, heissAb: ab + WARNUNG });
+    }
+    b.boden = { nr: b.boden.nr + 1, ab: z.schritt + anzahl * WELLENTAKT + p.bodenpause };
   }
   for (const s of lebende(z.spieler)) {
     const t = platteBei(s.x, s.y);
@@ -138,6 +142,7 @@ export function beginneKampf(z, b, g) {
 
 export function rechneKampf(z) {
   const b = z.zentrale, g = b && bossVonHier(z);
+  if (b && b.totAm !== null) knalleAmTank(z, b);
   if (!g) return;
   const da = lebende(z.spieler);
   if (b.ab === null) {
@@ -147,12 +152,21 @@ export function rechneKampf(z) {
   while (b.gerufen < STOERBOT_BEI.length && g.leben <= g.maxLeben * STOERBOT_BEI[b.gerufen]) {
     b.gerufen++;
     rufeStoerbot(z, da);
+    b.wellen = [];                           // keine Platte soll gerade dann heiß werden, wenn die Steuerung kippt
     b.schuss = { nr: 0, ab: z.schritt + RUHE };
     b.boden = { nr: 0, ab: z.schritt + RUHE };
   }
   if (b.phase === 1 && g.leben <= g.maxLeben * PHASE_2) b.phase = 2;
   rechneSchuesse(z, b);
   rechneBoden(z, b);
+}
+
+// Nach dem letzten Treffer knallt es noch eine Weile am ganzen Tank. Was in z.knalle steht, macht keinen Schaden.
+function knalleAmTank(z, b) {
+  const seit = z.schritt - b.totAm;
+  if (seit > 144 || seit % 9) return;
+  const r = richtungNr(zufall(z.zufall) * 128), weit = zufall(z.zufall) * BOSSRADIUS;
+  z.knalle.push({ id: neueId(z), x: MITTE.x + r.x * weit, y: MITTE.y + r.y * weit, radius: 70 + zufallGanz(z.zufall, 0, 3) * 20, ab: z.schritt });
 }
 
 // Mit der Zentrale gehen auch die Störbots kaputt, und alle Angriffe hören auf.

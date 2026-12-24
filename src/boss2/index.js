@@ -3,7 +3,7 @@ import { beendeKampf, rechneKampf } from './kampf.js';
 import { rechneStoerbots } from './stoerbot.js';
 import './steuerung.js';
 import { maleMonitore, malePlatten, maleTuer } from './bilder/hallenbild.js';
-import { maleEnde, maleZentrale } from './bilder/zentralenbild.js';
+import { maleZentrale } from './bilder/zentralenbild.js';
 import { maleStoerbots, maleStoerung, maleStrahlen } from './bilder/stoerbotbild.js';
 
 system({
@@ -30,7 +30,6 @@ system({
     { ebene: 30, male: maleZentrale },
     { ebene: 32, male: maleStoerbots },
     { ebene: 45, male: maleStrahlen },
-    { ebene: 55, male: maleEnde },
     { ebene: 89, fest: true, male: maleStoerung },
   ],
 });
