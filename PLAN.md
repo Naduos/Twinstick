@@ -243,7 +243,7 @@ unterschiedlich groß sein.
 
 **Maps der Basis:**
 
-- **Räume:** 18 bis 22 pro Level, von einem halben Bildschirm bis zu zwei Bildschirmen groß.
+- **Räume:** 12 bis 15 pro Level, von einem halben Bildschirm bis zu zwei Bildschirmen groß.
 - **Raumformen:** rechteckig, L-förmig, rund, elliptisch und trichterförmig. Wo es
   zwischen zwei Wänden zu eng für einen Roboter wird, ist keine Tür. Man bleibt dort
   stehen und kann wieder herausfahren.
@@ -280,13 +280,13 @@ unterschiedlich groß sein.
   Kreis wird größer. Sie verletzen alle, auch die Spieler, und auch dann, wenn der Mitspieler
   geschossen hat.
 - **Förderbänder:** schieben Spieler und Gegner langsam mit, man kann dagegen anfahren.
-- **Türen:** In 2 bis 4 Räumen pro Level schließen sich die Türen, aber erst, wenn beide
+- **Türen:** In 2 bis 3 Räumen pro Level schließen sich die Türen, aber erst, wenn beide
   Spieler drin sind. Erst dann tauchen die Gegner auf. Die weiterführende Tür ist
   von Anfang an zu, damit man nicht einzeln hindurchgehen kann. Lebt nur noch einer
   oder spielt man allein, reicht dieser eine. Sind alle Gegner besiegt, gehen die
   Türen auf und bleiben offen.
-- **Türräume:** Der Schatzraum und der letzte Raum vor dem Aufzug sind immer welche, die
-  übrigen wählt der Zufall, nur nie das Gefängnis. Vorher erkennt man sie nicht. Kommt man
+- **Türräume:** Der Schatzraum und der letzte Raum vor dem Aufzug sind immer welche, einen
+  dritten wählt manchmal der Zufall, nur nie das Gefängnis. Vorher erkennt man sie nicht. Kommt man
   über einen Rundweg von hinten, geht die Tür dort auf und die anderen bleiben zu.
   Geschlossene Türen halten Schüsse und Explosionen auf.
 - **Wellen:** In Türräumen kommen 1 bis 3 Wellen mit je 2 bis 5 Gegnern, im Schatzraum 2 bis 4.
@@ -362,14 +362,14 @@ denselben Spielern, "Ins Menü" führt zum Startmenü.
 **Heilung:** Nach jedem Boss heilt man auf volle Leben, auch ein Spieler, der im
 Bosskampf gestorben ist. In den Leveln liegen außerdem Heilgegenstände, und auch
 Gegner können welche fallen lassen. Man fährt einfach darüber und bekommt sofort 25 Leben,
-bei vollen Leben bleiben sie liegen. Pro Level liegen 3 in Räumen, dazu lässt etwa jeder
+bei vollen Leben bleiben sie liegen. Pro Level liegen 2 in Räumen, dazu lässt etwa jeder
 18. Gegner einen fallen.
 Heilung zum Aufheben sieht aus wie ein Schraubenschlüssel. Sie steckt außerdem in
-Werkzeugkisten, die rot und gut erkennbar sind. Man zerschießt sie, 2 stehen in jedem Level.
+Werkzeugkisten, die rot und gut erkennbar sind. Man zerschießt sie, 1 steht in jedem Level.
 
 **Steigerung:** Je weiter man kommt, desto wahrscheinlicher findet man seltene
 Gegenstände und Erweiterungen, und desto stärker sind die Gegner: Sie bekommen im Lauf des
-Runs mehr Leben und minimal mehr Schaden, und es werden mehr. Level 1 hat etwa 90 Gegner, Level 6
+Runs mehr Leben und minimal mehr Schaden, und es werden mehr. Level 1 hat etwa 60 Gegner, Level 6
 doppelt so viele, dazwischen steigt es gleichmäßig in Räumen, Gängen und Wellen. Die Zahl der
 Wellen bleibt gleich. Später kommen noch weitere
 Gegnerarten dazu.
