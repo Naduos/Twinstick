@@ -12,3 +12,4 @@
 - [x] Explosive Einrichtung ist immer rot, auch Munition und Tanks. Baut auf 2.9 auf
 - [x] Sessel olivgrün, damit nur Explosives rot ist. Baut auf 2.9 auf
 - [x] Kürzere Level: 12 bis 15 Räume, 2 bis 3 Türräume, zwei Drittel der Gegner. Baut auf 4.1 auf
+- [ ] Paket 6.1: Jedes Biom baut eigene Maps, Übergänge, Türräume und Wellen (in Arbeit). Baut auf 6.0 auf
