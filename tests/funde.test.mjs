@@ -119,6 +119,14 @@ test('Heilung: 25 Leben, nie über das Maximum, bei vollen Leben bleibt sie lieg
   assert.equal(s.leben, 100);
 });
 
+test('Heilung zeigt eine ganze Zahl, auch wenn krumme Leben voll werden', () => {
+  const { z, s } = spiel();
+  s.leben = 87.30000000000001;
+  legeHeilung(z, s.x, s.y); spielSchritt(z, [LEER, LEER]);
+  assert.equal(s.leben, s.maxLeben);
+  assert.equal(s.geheilt.menge, 13);
+});
+
 test('Etwa jeder 18. Gegner lässt Heilung fallen, Spieler nie', () => {
   const { z, t } = spiel();
   for (let i = 0; i < 3600; i++) verletze(z, neuerGegner(z, { art: 'x', x: 300, y: 300, radius: 20, leben: 1 }), 1);
