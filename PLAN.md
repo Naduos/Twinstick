@@ -1,6 +1,6 @@
 # Plan
 
-**Phase: Umsetzung** (aktuell Phase 1: Fundament)
+**Phase: Umsetzung** (aktuell Phase 2: Erstes spielbares Level, Phase 1 und Paket 2.0 sind fertig)
 
 ## Beschlossen
 
@@ -78,6 +78,13 @@ Nahkampf, Fernkampf und einer, der nahe kommt und dann explodiert. Die Explosion
 verletzt auch andere Gegner.
 
 **Eigenbeschuss:** Die Spieler können sich nicht gegenseitig treffen.
+
+**Geschosse:** Kein Geschoss fliegt weiter als bis zum Bildschirmrand. Wände stoppen
+Geschosse, außer ein Modifier sagt etwas anderes. Manche Waffen haben eine
+begrenzte Reichweite, andere schießen unendlich weit.
+
+**Leben:** Leben sind Punkte mit einem Lebensbalken. Nach einem Treffer ist ein
+Spieler etwa eine halbe Sekunde unverwundbar.
 
 **Ziel:** Bis zum Endboss überleben, stark genug werden und ihn besiegen.
 
@@ -172,7 +179,7 @@ erreichen, oder beide sterben.
 
 | Schritt | Paket | Bereich | Inhalt | Baut auf |
 |---|---|---|---|---|
-| 1 | 2.0 | `kern` | Gemeinsame Grundlage: Geschosse, Schaden (Spieler treffen sich nicht gegenseitig), wie eine Map Ausgang und Gegnerplätze angibt, Kamera folgt dem Lebenden, wenn einer tot ist | Phase 1 |
+| 1 | 2.0 (fertig) | `kern` | Gemeinsame Grundlage: Geschosse, Schaden (Spieler treffen sich nicht gegenseitig), wie eine Map Ausgang und Gegnerplätze angibt, Kamera folgt dem Lebenden, wenn einer tot ist | Phase 1 |
 | 2 | 2.1 | `waffen` | Standardwaffe schießt automatisch in Richtung des rechten Sticks | 2.0 |
 | 2 | 2.2 | `gegner` | Nahkämpfer, dazu die Grundlage für alle Gegner | 2.0 |
 | 2 | 2.5 | `level` | Map-Generator für die Basis: unterschiedlich große Räume mit Gängen, der Ausgang ist immer erreichbar | 2.0 |
