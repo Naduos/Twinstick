@@ -224,7 +224,7 @@ export function boden(welt, x0, y0, g) {
       let reihe = rauschen(x / 85, y / 85, 10) * 0.7 + rauschen(x / 11, y / 11, 11) * 0.3 + zitter * 0.1 > 0.57 ? LILA : MOOS;
       let fleck = null, stark = 0.16 + zitter * 0.1;
       for (const f of flicken) {
-        const wert = 1 - Math.sqrt((wx - f.x) ** 2 + (wy - f.y) ** 2) / f.radius + (rauschen(x / 26, y / 26, f.x) - 0.5) * 0.55 + (rauschen(x / 6, y / 6, f.y) - 0.5) * 0.16 + (f.art === 'brand' ? 0.35 : 0);
+        const wert = 1 - Math.sqrt((wx - f.x) ** 2 + (wy - f.y) ** 2) / f.radius + (rauschen(x / 26, y / 26, f.x + f.radius) - 0.5) * 0.55 + (rauschen(x / 6, y / 6, f.y + f.radius) - 0.5) * 0.16 + (f.art === 'brand' ? 0.35 : 0);
         if (wert > stark) { stark = wert; fleck = f.art; }
       }
       if (fleck) {
