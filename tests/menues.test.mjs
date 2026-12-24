@@ -76,7 +76,8 @@ test('Rekorde und Einstellungen, zurück steht die Auswahl wieder da, wo sie war
   druecke(B);
   assert.deepEqual([seite(), wahl()], ['haupt', 1]);
   druecke(HOCH); druecke(HOCH);
-  assert.equal(wahl(), 2, 'oben geht es unten weiter');
+  assert.equal(wahl(), 3, 'oben geht es unten weiter');
+  druecke(HOCH);
   druecke(A);
   assert.equal(seite(), 'einstellungen');
 });
@@ -102,9 +103,9 @@ test('Lautstärke mit Tasten und Maus von 0 bis 10, Vibration an und aus', () =>
 
 test('Die Maus wählt nur aus, wenn sie sich bewegt', () => {
   const { schritt, wahl } = menue(), bei = (y) => ({ ...LEER, zeiger: { x: 240 * PIXEL, y: y * PIXEL } });
-  schritt(bei(168)); assert.equal(wahl(), 0);
-  schritt({ ...bei(168), runter: true }); assert.equal(wahl(), 1);
-  schritt(bei(169)); assert.equal(wahl(), 2);
+  schritt(bei(155)); assert.equal(wahl(), 0);
+  schritt({ ...bei(155), runter: true }); assert.equal(wahl(), 1);
+  schritt(bei(156)); assert.equal(wahl(), 2);
 });
 
 test('Pausemenü: beide bedienen es, Weiter, Start und Zurück beenden die Pause', () => {
@@ -145,7 +146,7 @@ test('Run abbrechen fragt nach, Nein ist ausgewählt', () => {
   assert.notEqual(z.welt, welt);
   assert.equal(z.spieler.length, 2);
   m.schritt(LEER, undefined, 40);
-  druecke(ESC); druecke(HOCH); druecke(A); druecke(RECHTS); druecke(A);
+  druecke(ESC); druecke(HOCH); druecke(HOCH); druecke(A); druecke(RECHTS); druecke(A);
   assert.equal(z.phase, 'start');
   assert.equal(seite(), 'haupt');
 });

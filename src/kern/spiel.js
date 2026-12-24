@@ -15,6 +15,7 @@ import { holeZurueck } from './abwesend.js';
 import { LEER } from './eingabe/format.js';
 import { wuerfleRun } from './auswahl.js';
 import { gewonnen, leereBilanz, neuerRunstand } from './run.js';
+import { beginneAlsEntwickler } from './entwickler.js';
 import './platzhalterboss.js';
 
 // phase: siehe lauf.js
@@ -32,6 +33,7 @@ export function neuesSpiel(startwert, phase = 'offen') {
     abwesend: null,
     countdown: 0,
     wunsch: null,
+    entwickler: null,
     run: { ...neuerRunstand(), ...wuerfleRun(startwert) },
     boss: null,
     zufall: neuerZufall(startwert),
@@ -91,10 +93,11 @@ function neuAnfangen(z, phase) {
 }
 
 function neuerRun(z, eingaben) {
-  const { abwesend } = z;
+  const { abwesend, entwickler } = z;
   if (abwesend) { eingaben = [...eingaben]; eingaben[abwesend.platz] = abwesend.da ? LEER : null; }      // wer zuschaut, ist jetzt dabei
   neuAnfangen(z, 'laeuft');
   nimmAuf(z, eingaben);
+  if (entwickler?.vonVorn) beginneAlsEntwickler(z);
 }
 
 // Bricht den Run ab und geht ins Startmenü, zum Beispiel wenn das Spiel wegen eines Abbruchs steht
