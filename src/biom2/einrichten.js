@@ -92,7 +92,7 @@ const TYPEN = {
   riesig(e) { e.gefahren(2.4, 2.4); e.natur(0.9); },
   pilzkreis(e) {
     const { mx, my } = e.l, punkte = ellipse(mx, my, 185, 170, 2);
-    for (const [x, y] of [[-48, -32], [48, -32], [0, 40]]) e.stelle('truhe', mx + x, my + y);
+    for (const [x, y] of [[-66, -40], [66, -40], [0, 50]]) e.stelle('truhe', mx + x, my + y);
     punkte.forEach((p, i) => e.stelle(i % 2 ? 'pilz' : 'pilzBlau', p.x, p.y));
     e.amRand(2, ['truhe']);
     e.natur(0.7);

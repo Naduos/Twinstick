@@ -62,8 +62,8 @@ export function maleSporenpilze(ctx, z, bild) {
 const BILDER = 6;
 function wolke(n) {
   const r = Math.round(RADIUS / PIXEL), g = 2 * r + 4, farben = new Array(g * g).fill(null);
-  const ballen = Array.from({ length: 16 }, (_, i) => {
-    const w = i * 2.4 + Math.sin((n / BILDER) * 2 * Math.PI + i) * 0.12, a = Math.sqrt((i + 0.5) / 16) * r * 0.72;
+  const ballen = Array.from({ length: 24 }, (_, i) => {
+    const w = i * 2.4 + Math.sin((n / BILDER) * 2 * Math.PI + i) * 0.12, a = Math.sqrt((i + 0.5) / 24) * r * 0.84;
     return { x: Math.cos(w) * a, y: Math.sin(w) * a, r: r * (0.26 + streu(i, 3) * 0.12) };
   });
   for (let k = 0; k < g * g; k++) {
