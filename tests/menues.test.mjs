@@ -194,5 +194,5 @@ test('Texte passen in ihre Felder und überlappen sich nicht', () => {
 test('Zeit und Station als Text', () => {
   assert.equal(zeittext(60 * 247 + 59), '4:07');
   assert.equal(zeittext(60 * 3852), '1:04:12');
-  assert.deepEqual(Array.from({ length: STATIONEN }, (_, i) => stationstext(i + 1)), ['Level 1', 'Level 2', 'Level 3', 'Boss 1', 'Level 4', 'Level 5', 'Level 6', 'Boss 2']);
+  assert.deepEqual(Array.from({ length: STATIONEN - 1 }, (_, i) => stationstext(i + 1)), ['Level 1', 'Level 2', 'Level 3', 'Boss 1', 'Level 4', 'Level 5', 'Level 6', 'Boss 2', 'Level 7', 'Level 8', 'Level 9', 'Boss 3']);
 });

@@ -24,8 +24,8 @@ export function starteSpiel() {
   const onlinetest = /^#(onlinetest|raumtest)([12]?)$/.exec(location.hash);
   if (onlinetest && !onlinetest[2]) { starteTestseite(onlinetest[1]); return; }
   if (location.hash === '#test') schalteTesthilfeEin();
-  const bosstest = /^#boss(\d)$/.exec(location.hash);
-  if (bosstest) schalteBosstestEin(Number(bosstest[1]));
+  const bosstest = /^#(end)?boss(\d)$/.exec(location.hash);
+  if (bosstest) schalteBosstestEin(Number(bosstest[2]), !!bosstest[1]);
   const canvas = document.createElement('canvas');
   document.body.append(canvas);
   const ctx = canvas.getContext('2d');

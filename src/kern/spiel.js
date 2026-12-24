@@ -13,6 +13,7 @@ import { rechneBlitze, rechneBrennen, rechneFrost, rechneSchilde } from './wirku
 import { ENDE_AB, alleTot, beginneRun, einZeiger, keineTasten, neuGedrueckt, pausiere } from './lauf.js';
 import { holeZurueck } from './abwesend.js';
 import { LEER } from './eingabe/format.js';
+import { wuerfleRun } from './auswahl.js';
 import { gewonnen, leereBilanz, neuerRunstand } from './run.js';
 import './platzhalterboss.js';
 
@@ -31,7 +32,7 @@ export function neuesSpiel(startwert, phase = 'offen') {
     abwesend: null,
     countdown: 0,
     wunsch: null,
-    run: neuerRunstand(),
+    run: { ...neuerRunstand(), ...wuerfleRun(startwert) },
     boss: null,
     zufall: neuerZufall(startwert),
     naechsteId: 1,

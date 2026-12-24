@@ -112,23 +112,35 @@ Menüs meldet ein Bereich mit `menue(z, eingaben)` an. Das läuft im Startmenü 
 
 ## Ablauf eines Runs
 
-`z.run` und alles zu Stationen steht in `run.js`. Ein Run hat 8 Stationen: drei Level und ein Boss, das zweimal. Jede neue Map ist von selbst eine Station weiter.
+`z.run` und alles zu Stationen steht in `run.js`. Ein Run hat 13 Stationen: drei Level und ein Boss, das dreimal, dann der Endboss. Solange keiner angemeldet ist, sind es 12. Jede neue Map ist von selbst eine Station weiter.
 
-- `station(z)` sagt, was gerade dran ist: `abschnitt`, `art` (`level` oder `boss`), `level`, `levelImRun` (1 bis 6, gut für alles, was schwerer wird) und `letzte`.
-- `naechsteStation(z)` sagt dasselbe für die Map, die als Nächstes kommt, nach dem letzten Boss `null`. `level` entscheidet damit: Bei `art: 'boss'` kommt `setzeWelt(z, neueArena(z, abschnitt))`, sonst ein normales Level.
+- `station(z)` sagt, was gerade dran ist: `abschnitt`, `art` (`level` oder `boss`), `level`, `levelImRun` (1 bis 9, gut für alles, was schwerer wird), `biom`, `endboss` und `letzte`. Der Endboss gehört noch zu Abschnitt 3, seine `art` ist auch `boss`.
+- `naechsteStation(z)` sagt dasselbe für die Map, die als Nächstes kommt, nach dem letzten Boss `null`. `level` entscheidet damit: Bei `art: 'boss'` kommt `setzeWelt(z, neueArena(z))`, sonst ein normales Level.
+- Was in einem Run vorkommt, würfelt `auswahl.js` am Anfang aus. Es steht in `z.run.biome`, `z.run.bosse` und `z.run.endboss`.
 - Stirbt der letzte Boss, nimmt kein Spieler mehr Schaden, und 3 Sekunden später ist der Run gewonnen.
+
+## Biome
+
+`biom('biom1', { map })` aus `biome.js` meldet ein Biom an, `biomVon(station.biom).map(z, station)` erzeugt eine Map davon.
+
+- Der erste Abschnitt ist immer die Basis (`BASIS`). Sie ist nicht angemeldet, ihre Maps macht `level`.
+- In Abschnitt 2 und 3 kommen die angemeldeten Biome in zufälliger Reihenfolge. Fehlt eins, steht dort die Basis.
+- Ein Biom ohne eigenen Boss bekommt einen aus der Basis.
+- `level` baut noch überall die Basis. Das ändert Paket 6.1, bis dahin kein Biom anmelden.
 
 ## Bosse
 
-`boss('walze', { name, abschnitt, arena, aufstellen })` aus `bosse.js` meldet einen Boss mit seiner Arena an, die Felder stehen oben in der Datei.
+`boss('walze', { name, biom, arena, aufstellen })` aus `bosse.js` meldet einen Boss mit seiner Arena an, die Felder stehen oben in der Datei.
 
 - Ein Boss ist ein normaler Gegner aus `neuerGegner(...)` mit eigener `art`. Bewegen und malen macht sein Bereich.
 - Den großen Lebensbalken mit Namen malt der Kern für alle Bosse (`bossbalken.js`). Mit `phasen: [0.5]` zeigt er, wo die nächste Phase beginnt. Bis `schonBis` nicht mehr auf `UNVERWUNDBAR` steht, bleibt er weg.
 - `welt.bildrand = { x, y, b, h }` hält die Kamera in einem Teil der Welt fest, zum Beispiel in einer Arena von einem Bildschirm.
 - `bebe(z, stark, dauer)` aus `kamera.js` lässt das Bild beben, wenn etwas Schweres landet oder explodiert.
 - `z.boss` ist `null` oder `{ sorte, ids }` mit allen Teilen, die noch leben.
-- Hat ein Abschnitt noch keinen Boss, steht dort ein einfacher Platzhalter.
-- `dist/index.html#boss1` und `#boss2` führen direkt in die Arena des Abschnitts.
+- `biom: 'basis'` sagt, in welchem Biom er kommen kann. Beim Endboss steht stattdessen `endboss: true`. Gibt es mehrere, wählt der Zufall, und derselbe kommt erst wieder, wenn alle anderen möglichen schon da waren.
+- Gibt es gar keinen passenden Boss, steht dort ein einfacher Platzhalter.
+- Mit `nummer: 3` führt `dist/index.html#boss3` direkt zu ihm, beim Endboss `#endboss3`. Die Aufzüge für `#endboss` fehlen noch, sie kommen mit Paket 6.1.
+- `boss1` und `boss2` melden sich noch mit `abschnitt: 1` und `2` an. Das heißt dasselbe wie `biom: 'basis'` mit dieser `nummer` und fällt mit Paket 6.1 weg.
 
 ## Verbesserungen
 
@@ -139,6 +151,7 @@ Menüs meldet ein Bereich mit `menue(z, eingaben)` an. Das läuft im Startmenü 
 Beides bleibt im Browser gespeichert und gehört nicht in `z`. Nur beim Malen und für Töne benutzen, nie in den Spielregeln.
 
 - `rekorde()` aus `rekorde.js` gibt `allein` und `zuZweit`, je mit `zeit` (Schritte), `station` und `besiegt`. `letztesErgebnis()` ist der gerade beendete Run und sagt in `neu`, welche Rekorde er gebrochen hat.
+- `zeit` gilt nur für Runs mit gleich vielen Stationen. Kommt der erste Endboss dazu, fällt die alte Bestzeit von selbst weg.
 - Testräume mit `#` zählen nicht, und auch kein Run, in dem statt eines Bosses eine normale Map kam.
 - `lautstaerke()` und `setzeLautstaerke(0 bis 10)` aus `einstellungen.js`. `vibration()`, `setzeVibration(an)`, `vollbild()` und `schalteVollbild()` stehen auch dort.
 
