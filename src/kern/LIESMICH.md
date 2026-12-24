@@ -31,6 +31,8 @@
 |---|---|---|
 | `neueWelt` | keine | neue Map steht, auch beim Spielstart. Hier Gegner aufstellen |
 | `spielerDabei` | `spieler` | jemand spielt neu mit |
+| `spielerWeg` | `spieler` | online: der andere ist weg und du spielst allein weiter. Sein Roboter ist schon aus `z.spieler` heraus |
+| `spielerZurueck` | `spieler` | er steigt wieder ein, kurz vor `neueWelt` |
 | `getroffen` | `ziel, menge, weg, von` | ein Treffer hat gezählt, `weg` sind die wirklich verlorenen Leben |
 | `gestorben` | `ziel, von` | Leben ist auf 0 |
 | `geschossAnWand` | `geschoss` | eine Wand oder Einrichtung hat ein Geschoss gestoppt |
@@ -181,7 +183,15 @@ Verschickt werden nur die Eingaben, beide Computer rechnen dasselbe Spiel. Die R
 - Online ist ein Menü auf beiden Computern offen. Was nur einen Computer betrifft, zum Beispiel die Lautstärke, muss durch `einstellungen.js` gehen. Das ändert nur etwas, wo gedrückt wurde.
 - Ist ein Fenster verdeckt oder minimiert, rechnet der Browser dort nicht weiter, und der andere wartet.
 
-Ausprobieren ohne Internet: `dist/index.html#onlinetest` zeigt zwei Spiele nebeneinander, die verbunden sind. Unten stellt man Laufzeit und Schwankung ein. Die blau umrandete Hälfte bekommt Tastatur und Controller, ein Klick wechselt. `#raumtest` ist dasselbe ohne automatische Verbindung, für das Menü, der Code ist `TEST`.
+Bricht die Verbindung mitten im Run ab:
+
+- Das Spiel steht, der Raum bleibt offen und die Verbindung sucht weiter. `raum.js` ruft dafür `bleibe(lage)` am Verbinder auf. Ist der andere zurück, läuft `z.countdown` 3 Sekunden herunter.
+- `abbruch.js` ist zum Anzeigen und Bedienen da: `abbruchStand()` ist `null` oder sagt, ob das Spiel `steht`, im `countdown` ist, du `allein` spielst oder `zuschauer` bist. `spieleAllein()` spielt ohne den anderen weiter, `verlasseRun()` geht ins Startmenü.
+- Solange das Spiel steht, läuft kein Schritt. Eingaben bekommt ein Bereich dann nur über `steht(z, eingabe, neu)` im System. Diese Funktion darf an `z` nichts ändern.
+- `abwesend.js`: `z.abwesend` merkt sich den Roboter dessen, der fehlt. Im nächsten Level nach seiner Rückkehr ist er wieder dabei. Bis dahin rechnet sein Computer nur mit, und das Spiel wartet nicht auf ihn.
+- `lage.js` legt fest, wer beim Zurückkommen welchen Spielstand übernimmt.
+
+Ausprobieren ohne Internet: `dist/index.html#onlinetest` zeigt zwei Spiele nebeneinander, die verbunden sind. Unten stellt man Laufzeit und Schwankung ein. Die blau umrandete Hälfte bekommt Tastatur und Controller, ein Klick wechselt. `#raumtest` ist dasselbe ohne automatische Verbindung, für das Menü, der Code ist `TEST`. "Leitung trennen" probiert den Abbruch aus.
 
 ## Testen
 

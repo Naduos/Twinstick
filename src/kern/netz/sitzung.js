@@ -21,9 +21,11 @@ export const setzeSpiel = (z) => { spiel = z; };          // ruft start.js einma
 // geber        wessen Spielstand am Anfang für beide gilt, genau einer. Ohne Angabe Platz 0
 // behalten     true: Der geber macht mit seinem laufenden Spiel weiter, zum Beispiel nach einem Abbruch.
 //              Sonst beginnen beide zusammen in einem neuen Startmenü
-// vorbereiten  vorbereiten(z) darf den neuen Spielstand beim geber noch ändern
-export function beginneOnline({ leitung, platz, geber = platz === 0, behalten = false, vorbereiten }) {
+// vorbereiten  vorbereiten(z) darf den Spielstand beim geber noch ändern, bevor er verschickt wird
+// beiEnde      beiEnde(gegangen) kommt, wenn die Leitung weg ist
+export function beginneOnline({ leitung, platz, geber = platz === 0, behalten = false, vorbereiten, beiEnde }) {
   if (sitzung) sitzung.leitung.schliesse();
+  if (geber && behalten) vorbereiten?.(spiel);
   if (geber && !behalten) {
     const neu = neuesSpiel(crypto.getRandomValues(new Uint32Array(1))[0], 'start');
     neu.online = {};
@@ -33,7 +35,7 @@ export function beginneOnline({ leitung, platz, geber = platz === 0, behalten = 
   const lauf = neuerGleichlauf({ z: spiel, platz, leitung, geber });
   const diese = { leitung, platz, lauf, getrennt: false, gegangen: false };
   sitzung = diese;
-  leitung.beiEnde = (gegangen) => { diese.getrennt = true; diese.gegangen = !!gegangen; };
+  leitung.beiEnde = (gegangen) => { diese.getrennt = true; diese.gegangen = !!gegangen; if (sitzung === diese) beiEnde?.(diese.gegangen); };
   setzeAufPlatz(platz);
   erlaubeEinstellungen(() => lauf.selbstGedrueckt(EINSTELLTASTEN));
 }
@@ -52,6 +54,7 @@ export function beendeOnline() {
 
 // Mitten im Run endet ein Online-Spiel nicht von selbst, im Startmenü schon, siehe raum.js
 export const imStartmenue = () => spiel.phase === 'start';
+export const laufendesSpiel = () => spiel;
 
 // null, wenn nicht online gespielt wird, sonst zum Anzeigen:
 //   platz         welcher Spieler an diesem Computer sitzt

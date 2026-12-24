@@ -17,7 +17,7 @@ Die Verbindung zu den Vermittlern bleibt beim Spielen offen, damit ein Dritter â
 
 ## Wenn die Leitung mitten im Run weg ist
 
-Der Kern ruft `bleibe(lage)` auf. `lage()` gibt `{ platz, allein }`: welcher Spieler hier sitzt und ob er schon allein weiterspielt.
+Der Kern ruft `bleibe(lage)` auf. `lage()` sagt, was an diesem Computer gerade los ist. Wer zu wem kommt, steht in `src/kern/netz/lage.js`.
 
 - Der Raum bleibt mit demselben Code offen, bei Spieler 1 und bei Spieler 2. Beide suchen sich von selbst wieder, ohne Zeitgrenze.
 - Wer sein Fenster geschlossen hat, tritt ganz normal mit dem Code bei, auch Spieler 1.
