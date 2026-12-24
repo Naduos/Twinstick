@@ -99,6 +99,8 @@ unterschiedlich groß sein.
   von Anfang an zu, damit man nicht einzeln hindurchgehen kann. Lebt nur noch einer
   oder spielt man allein, reicht dieser eine. Sind alle Gegner besiegt, gehen die
   Türen auf.
+- **Enge Stellen:** Wo ein Roboter nicht durchpasst, zum Beispiel an der Spitze eines
+  Trichters, ist keine Tür. Man bleibt dort stehen und kann wieder herausfahren.
 
 **Minimap:** Sie liegt oben rechts und zeigt nur Räume, in denen man schon war. Die
 Verbindungen aus diesen Räumen heraus sieht man in dunkel, die nächsten Räume aber
@@ -107,6 +109,17 @@ noch nicht. Im Spiel selbst sieht man alles, was auf dem Bildschirm ist.
 **Erste Gegner:** Zum Testen drei Typen, in der Basis sind alle drei Roboter:
 Nahkampf, Fernkampf und einer, der nahe kommt und dann explodiert. Die Explosion
 verletzt auch andere Gegner.
+
+**Nahkämpfer:** Es gibt zwei Arten, jede in drei Stärken. Der Schläger holt sichtbar
+aus und schlägt dann zu. Der Springer stürmt aus kurzer Entfernung schnell nach vorn
+und macht danach eine kurze Pause. Gegner greifen an, sobald sie auf dem Bildschirm
+sind, vorher stehen sie still.
+
+| Stärke | Leben | Schaden | Tempo |
+|---|---|---|---|
+| schwach | 30 | 10 | 280 |
+| mittel | 50 | 15 | 240 |
+| zäh | 100 | 25 | 170 |
 
 **Eigenbeschuss:** Die Spieler können sich nicht gegenseitig treffen.
 
@@ -216,7 +229,7 @@ erreichen, oder beide sterben.
 |---|---|---|---|---|
 | 1 | 2.0 (fertig) | `kern` | Gemeinsame Grundlage: Geschosse, Schaden (Spieler treffen sich nicht gegenseitig), wie eine Map Ausgang und Gegnerplätze angibt, Kamera folgt dem Lebenden, wenn einer tot ist | Phase 1 |
 | 2 | 2.1 (fertig) | `waffen` | Standardwaffe schießt dauerhaft in Richtung des rechten Sticks | 2.0 |
-| 2 | 2.2 | `gegner` | Nahkämpfer, dazu die Grundlage für alle Gegner | 2.0 |
+| 2 | 2.2 (fertig) | `gegner` | Nahkämpfer, dazu die Grundlage für alle Gegner | 2.0 |
 | 2 | 2.8 | `kern` | Schräge Wände: Bisher kann der Kern nur rechteckige Wände, runde und trichterförmige Räume und gekurvte Gänge brauchen mehr | 2.0 |
 | 2 | 2.12 | `kern` | Grundlage für die Einrichtung: Dinge mit Lebenspunkten, die man zerschießen kann und die explodieren können, dazu ein eigener Startplatz pro Spieler | 2.0 |
 | 2 | 2.7 | `roboter` | Leben, Lebensanzeige, Tod, Wiederkommen mit halben Leben, Niederlage | 2.0 |
