@@ -16,6 +16,12 @@ const plattform = (farbe, pfeile) => [
   ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => ({ form: 'kreis', x: a * 26, y: b * 24, r: 2, farbe, ton: 4, flach: true })),
 ];
 
+const lampe = (farbe, ton) => [
+  { form: 'kreis', r: 5, farbe: 'metall', ton: 1 },
+  { form: 'kreis', r: 3.4, farbe, ton, flach: true },
+  { form: 'kreis', x: -1, y: -1, r: 1.1, farbe, ton: Math.min(5, ton + 1), flach: true },
+];
+
 export const GEBAEUDE = {
   gitter: { b: 48, h: 8, teile: () => [                              // Zellengitter, nahtlos aneinanderreihen
     { form: 'kasten', b: 50, h: 2.4, farbe: 'metall', ton: 2 },
@@ -47,6 +53,14 @@ export const GEBAEUDE = {
   ], licht: { farbe: 'mint', radius: 30 } },
   aufzug: { b: 76, h: 76, teile: () => plattform('mint', true), licht: { farbe: 'mint', radius: 56 } },   // Ausgang, 200 x 200
   aufzugStart: { b: 76, h: 76, teile: () => plattform('gelb', false) },                                    // hier kommt man an
+  aufzugtuer: { b: 23, h: 15, teile: () => [                         // eine Hälfte der Aufzugtür, die Kante zur Mitte ist rechts
+    { form: 'kasten', b: 23, h: 13, farbe: 'metall', ton: 2, rost: 0.2 },
+    ...warnstreifen(-10, 9, 0, 4),
+    { form: 'kasten', x: 10.5, b: 1.4, h: 13, farbe: 'kette', ton: 0, flach: true },
+  ] },
+  lampeAus: { b: 14, h: 14, teile: () => lampe('mint', 0) },         // Lampen am Ausgang
+  lampeAn: { b: 14, h: 14, teile: () => lampe('mint', 4), licht: { farbe: 'mint', radius: 22 } },
+  lampeRot: { b: 14, h: 14, teile: () => lampe('rot', 4), licht: { farbe: 'rot', radius: 22 } },
   truemmer: { b: 28, h: 28, teile: () => [                           // bleibt liegen, wenn etwas zerstört wurde
     { form: 'kreis', r: 8, farbe: 'rauch', ton: 1, flach: true },
     ...[[-7, -4, 6, 3, 0.4], [3, -7, 5, 4, 1.1], [6, 2, 7, 3, 2.2], [-3, 5, 6, 4, 0.8], [1, 0, 5, 5, 0.3], [-9, 3, 3, 2, 1.4], [9, -6, 3, 2, 0.2], [4, 9, 3, 2, 2]].map(([x, y, b, h, dreh], i) => ({ form: 'kasten', x, y, b, h, dreh, farbe: i % 3 ? 'metall' : 'kette', ton: 2, rost: 0.8 })),
