@@ -4,11 +4,11 @@ import { station } from '../kern/run.js';
 import { waehle, zufall } from '../kern/zufall.js';
 import { legeHin } from './boden.js';
 
-// Chance, dass ein Gegner etwas fallen lässt. Level 1 hat etwa 86 Gegner, zusammen sind das rund 15 Funde.
-export const VOM_GEGNER = { schwach: 0.1, mittel: 0.163, zaeh: 0.262 };
+// Chance, dass ein Gegner etwas fallen lässt. Level 1 hat etwa 60 Gegner, zusammen sind das rund 15 Funde.
+export const VOM_GEGNER = { schwach: 0.145, mittel: 0.236, zaeh: 0.38 };
 // Hat ein Level mehr Gegner, sinkt die Chance pro Gegner. Es gibt dann trotzdem etwas mehr Funde:
 // bei doppelt so vielen Gegnern ein Drittel mehr, also rund 20 von Gegnern und 5 aus Truhen.
-export const NORMAL_VIELE = 86;
+export const NORMAL_VIELE = 60;
 export const MEHR_BEI_DOPPELT = 1 / 3;
 
 // Was ein besiegter Boss fallen lässt, außer dem letzten: nur Erweiterungen, nichts Legendäres

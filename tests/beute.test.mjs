@@ -14,7 +14,7 @@ import { schiesse } from '../src/kern/geschosse.js';
 import { beschreibung } from '../src/kern/gegenstaende.js';
 import { STATIONEN, stationVon } from '../src/kern/run.js';
 import { melde } from '../src/kern/systeme.js';
-import { BOSS_FUNDE, LEGENDAER_AB, LETZTES_LEVEL, NORMAL_VIELE, SELTEN, anteile, neueBeute, wenigerBeiVielen } from '../src/funde/beute.js';
+import { BOSS_FUNDE, LEGENDAER_AB, LETZTES_LEVEL, NORMAL_VIELE, SELTEN, VOM_GEGNER, anteile, neueBeute, wenigerBeiVielen } from '../src/funde/beute.js';
 import { kannOeffnen, truheVor, verriegelt } from '../src/funde/truhen.js';
 import { WERKZEUGKISTEN } from '../src/funde/werkzeugkiste.js';
 
@@ -170,8 +170,8 @@ test('Mehr Gegner bringen etwas mehr Funde: bei doppelt so vielen 20 statt 15', 
     }
     return zahl / N;
   };
-  assert.ok(Math.abs(zaehle(1) - 0.262) < 0.025);
-  assert.ok(Math.abs(zaehle(2) - 0.262 * 2 / 3) < 0.025);
+  assert.ok(Math.abs(zaehle(1) - VOM_GEGNER.zaeh) < 0.025);
+  assert.ok(Math.abs(zaehle(2) - VOM_GEGNER.zaeh * 2 / 3) < 0.025);
 });
 
 test('Der erste Boss lässt zwei Erweiterungen fallen, 70 % selten und 30 % meisterlich, der letzte nichts', () => {
