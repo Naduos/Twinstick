@@ -33,10 +33,15 @@ export function erreichbar(z, r) {
   return [];
 }
 
-export function verteileHeilungen(z) {
+// Alle Räume außer dem, in dem die Spieler beginnen
+export function raeumeOhneStart(z) {
   const { start, startplaetze } = z.welt;
   const amStart = (r) => [start, ...(startplaetze ?? [])].some((p) => p.x >= r.x && p.x <= r.x + r.b && p.y >= r.y && p.y <= r.y + r.h);
-  const raeume = (z.welt.raeume ?? []).filter((r) => !amStart(r));
+  return (z.welt.raeume ?? []).filter((r) => !amStart(r));
+}
+
+export function verteileHeilungen(z) {
+  const raeume = raeumeOhneStart(z);
   for (let n = 0; n < PRO_LEVEL && raeume.length;) {
     const [r] = raeume.splice(zufallGanz(z.zufall, 0, raeume.length - 1), 1), stellen = erreichbar(z, r);
     if (!stellen.length) continue;
