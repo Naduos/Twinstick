@@ -106,7 +106,8 @@ export function neuerVerbinder({ tritt, sockets, fassung, suchzeit = 30000, ruhe
     return andere.allein || meine.platz === 1;
   }
 
-  // zuEnde(gegangen, stand) kommt, wenn die Leitung weg ist, stand sagt, ob sie schon stand. Hat der Kern dabei bleibe(...) gerufen, bleibt der Raum einfach offen.
+  // zuEnde(gegangen, stand) kommt, wenn die Leitung weg ist, stand sagt, ob sie schon stand.
+  // Hat der Kern dabei bleibe(...) gerufen, bleibt der Raum einfach offen.
   function verbinde(r, wer, nr, fertig, zuEnde) {
     const verbindung = r.zimmer.getPeers()[wer]?.connection;
     if (!verbindung) return;                    // schon wieder weg
