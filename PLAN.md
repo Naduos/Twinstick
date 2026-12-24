@@ -235,8 +235,8 @@ erreichen, oder beide sterben.
 | 2 | 2.8 (fertig) | `kern` | Schräge und runde Wände für runde und trichterförmige Räume und gekurvte Gänge | 2.0 |
 | 2 | 2.12 | `kern` | Grundlage für die Einrichtung: Dinge mit Lebenspunkten, die man zerschießen kann und die explodieren können (auch mit Schaden an Spielern), dazu ein eigener Startplatz pro Spieler | 2.0 |
 | 2 | 2.7 | `roboter` | Leben, Lebensanzeige, Tod, Wiederkommen mit halben Leben, Niederlage | 2.0 |
-| 3 | 2.3 | `gegner` | Fernkämpfer | 2.0, 2.2 |
-| 3 | 2.4 | `gegner` | Explodierer, die Explosion verletzt auch andere Gegner | 2.0, 2.2 |
+| 3 | 2.3 (fertig) | `gegner` | Fernkämpfer | 2.0, 2.2 |
+| 3 | 2.4 (fertig) | `gegner` | Explodierer, die Explosion verletzt auch andere Gegner | 2.0, 2.2 |
 | 3 | 2.5 (fertig) | `level` | Map-Generator für die Basis: 18 bis 22 Räume in allen Formen, Gänge mit Kurven, Winkeln und Kreuzungen, Hauptweg und Abzweigungen, Aufzüge an Start und Ausgang, der Ausgang ist immer erreichbar | 2.0, 2.8 |
 | 4 | 2.6 | `level` | Ausgang: Stehen beide dort (oder der letzte Lebende), geht es auf eine neu generierte Map | 2.0, 2.5 |
 | 4 | 2.9 | `level` | Raumtypen mit passender Einrichtung, Gefängnis als Start | 2.5, 2.12 |
