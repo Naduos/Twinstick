@@ -219,8 +219,7 @@ einen dazu.
 - **Vorerst** spielen alle drei Abschnitte in der Basis, bis die neuen Biome fertig sind. Solange es
   noch keinen Endboss gibt, ist der Run nach dem dritten Boss gewonnen.
 - Der erste Abschnitt ist eine Sci-Fi-Basis. Der zweite ist immer das Biom von Robert
-  (Level 4 bis 6), der dritte immer das Biom von Naduos (Level 7 bis 9). Im Spiel ist die Reihenfolge
-  noch zufällig, bis das in `kern` geändert ist.
+  (Level 4 bis 6), der dritte immer das Biom von Naduos (Level 7 bis 9).
 - Jeder Abschnitt besteht aus 3 Einzelleveln und endet mit einem
   Bosskampf.
 - Nach jedem Boss bekommt jeder Spieler drei zufällige Verbesserungskarten und wählt eine
