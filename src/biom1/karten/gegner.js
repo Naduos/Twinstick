@@ -1,9 +1,10 @@
 // Verteilt Gegner und Wellen. In jedem Gebiet stehen eine bis drei feste Gruppen (gruppen.js), die zusammenpassen.
 // Zum Ausgang hin werden es mehr.
+import { ellipse } from '../../kern/formen.js';
 import { imWeg } from '../../kern/kollision.js';
 import { waehle, zufall, zufallGanz } from '../../kern/zufall.js';
 import { staerkeVon } from '../gegner/werte.js';
-import { GRUPPEN, artenVon } from './gruppen.js';
+import { GRUPPEN, WELLEN, artenVon } from './gruppen.js';
 
 const PRO_LEVEL = { 1: 104, 2: 110, 3: 125 };          // ungefähr so viele Gegner hat ein Level
 const AM_SCHATZ = 1.9;                 // so viel mehr als sonst bewachen eine Beute ohne Türen
@@ -14,6 +15,10 @@ const ZUR_WELLE = 100;
 const KOLOSSE = [1, 2];                // so viele stehen außer dem bei den Truhen noch im Level
 const KOLOSS = { 1: 'biom1-koloss', 2: 'biom1-koloss2' };
 const PAARE = ['biom1-kabelpaar', 'biom1-kabelpaar2'];              // brauchen zu zweit nebeneinander Platz
+
+const KULTIST = 'biom1-kultist', KULTISTEN = [3, 5], UM_DEN_ALTAR = [152, 176];        // so viele opfern dort, so weit weg stehen sie
+const MANCHMAL = 0.25;                 // Chance für das, was in einer Gruppe nur manchmal dabei ist
+const RUNDUM = ellipse(0, 0, 1, 1, 15);
 
 const weit2 = (a, b) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
 const weitWeg = (a, b, d) => weit2(a, b) >= d * d;
@@ -26,7 +31,24 @@ export function besetze(g, anzahl) {
   return wer;
 }
 
-// Sucht Gruppen aus, bis alle Gegner verteilt sind: [{ gruppe, anzahl }]. Jede weitere hat mit einer davor eine Art gemeinsam,
+// Kultisten im Kreis um den Altar. Wo etwas im Weg steht, rückt einer weiter.
+function stelleKultisten(q, altar, frei) {
+  const anzahl = zufallGanz(q, ...KULTISTEN), erster = zufallGanz(q, 0, RUNDUM.length - 1), da = [];
+  for (let n = 0; n < anzahl; n++) {
+    for (let v = 0; v < 12; v++) {
+      const r = RUNDUM[(erster + Math.round((n * RUNDUM.length) / anzahl) + (v % 2 ? -v : v) + RUNDUM.length) % RUNDUM.length], weit = UM_DEN_ALTAR[v % 4 < 2 ? 0 : 1];
+      const p = { x: Math.round(altar.x + r.x * weit), y: Math.round(altar.y + r.y * weit) };
+      if (!frei(p) || da.some((o) => !weitWeg(o, p, 60))) continue;
+      da.push(p);
+      break;
+    }
+  }
+  return da.map((p) => ({ ...p, ...mitStaerke(KULTIST) }));
+}
+
+const passen = (gruppen, a, b) => (a.mit ? a.mit.some((name) => gruppen[name] === b) : [...artenVon(a)].some((art) => artenVon(b).has(art)));
+
+// Sucht Gruppen aus, bis alle Gegner verteilt sind: [{ gruppe, anzahl }]. Jede weitere passt zu einer davor,
 // so stehen nie zu viele Arten auf einmal da. stufe: 0 am Anfang bis 1 am Ausgang
 function sucheGruppen(q, gruppen, soll, stufe, erste) {
   const jede = soll / Math.max(1, Math.min(3, Math.round(soll / PRO_GRUPPE))), wahl = [];
@@ -38,7 +60,7 @@ function sucheGruppen(q, gruppen, soll, stufe, erste) {
   if (erste) nimm(erste);
   while (rest() > 0 && wahl.length < HOECHSTENS) {
     const offen = Object.values(gruppen).filter((g) => !g.selten && !wahl.some((w) => w.gruppe === g) && rest() >= Math.max(g.ab ?? 0, festeZahl(g)));
-    const passt = offen.filter((g) => !wahl.length || wahl.some((w) => [...artenVon(w.gruppe)].some((art) => artenVon(g).has(art))));
+    const passt = offen.filter((g) => !wahl.length || wahl.some((w) => passen(gruppen, w.gruppe, g)));
     if (!passt.length) break;
     nimm(waehleNachOrt(q, passt, stufe));
   }
@@ -54,6 +76,9 @@ const einfache = (gruppen) => {        // die mit den wenigsten festen Plätzen,
   const offen = Object.values(gruppen).filter((g) => !g.selten && !g.hoechstens), wenig = Math.min(...offen.map(festeZahl));
   return offen.filter((g) => festeZahl(g) === wenig);
 };
+
+// Ab und zu ist jemand dabei, der sonst nicht zu der Gruppe gehört
+const mitGast = (q, g, wer) => (g.manchmal && zufall(q) < MANCHMAL ? [...wer.slice(0, -1), g.manchmal] : wer);
 
 function waehleNachOrt(q, liste, stufe) {
   const gewicht = (g) => (g.wo === undefined ? 1 : 0.02 + (1 - Math.abs(g.wo - stufe)) ** 4);
@@ -90,11 +115,12 @@ export function verteileGegner(q, welt, hilfe, levelImRun) {
   // Wellen in den Beutekammern: alle kommen aus Kokons, die schon vorher dort liegen
   let ausKokons = 0;
   for (const t of welt.tuerraeume) {
-    const r = welt.raeume.find((o) => o.id === t.raum), belegt = [], anzahl = 2 + Math.min(3, Math.floor(r.flaeche / 330000));
-    for (let n = zufallGanz(q, 2, 3); n > 0; n--) {
+    const r = welt.raeume.find((o) => o.id === t.raum), belegt = [], anzahl = 2 + Math.min(1, Math.floor(r.flaeche / 330000));
+    const plan = WELLEN[level] ?? Array.from({ length: zufallGanz(q, 2, 3) }, () => waehle(q, Object.values(gruppen).filter((o) => !o.selten && !o.ab)));
+    for (const g of plan) {
       const stellen = hilfe.sucheStellen(q, r, hilfe.vermehre(q, anzahl, hilfe.mehrGegner(levelImRun)), (p) => frei(p) && belegt.every((b) => weitWeg(b, p, ZUR_WELLE)));
       if (stellen.length < 2) return false;
-      const g = waehle(q, Object.values(gruppen).filter((o) => !o.selten && !o.ab)), welle = stelleGruppe(q, g, besetze(g, stellen.length).slice(0, stellen.length), stellen, weg);
+      const welle = stelleGruppe(q, g, besetze(g, stellen.length).slice(0, stellen.length), stellen, weg);
       belegt.push(...welle);
       t.wellen.push(welle.map((o) => ({ ...o, wie: 'kokon' })));
     }
@@ -110,14 +136,19 @@ export function verteileGegner(q, welt, hilfe, levelImRun) {
   const mitKoloss = KOLOSS[level] ? waehleKolosse(q, gebiete) : [];
   let kolosse = 0;
   for (const o of gebiete) {
-    const { g, wo, viel } = o, soll = hilfe.vermehre(q, 1, (gesamt * viel) / summe), erste = mitKoloss.includes(o) ? ((g.schatz && gruppen.kolossSchatz) || gruppen.koloss) : null;
+    const { g, wo, viel } = o, soll = hilfe.vermehre(q, 1, (gesamt * viel) / summe);
+    const erste = mitKoloss.includes(o) ? { ...((g.schatz && gruppen.kolossSchatz) || gruppen.koloss), fest: [] } : g.art === 'kult' ? gruppen.diener : g.art === 'brut' && soll > 1 ? gruppen.brutkammer : null;
     if (!soll) continue;
-    const koloss = erste ? hilfe.sucheStellen(q, g, 1, (p) => frei(p) && !imWeg(z, p.x, p.y, PLATZ_KOLOSS)) : [];
-    const stellen = hilfe.sucheStellen(q, g, soll - koloss.length, (p) => frei(p) && koloss.every((k) => weitWeg(k, p, 130)));
+    const koloss = mitKoloss.includes(o) ? hilfe.sucheStellen(q, g, 1, (p) => frei(p) && !imWeg(z, p.x, p.y, PLATZ_KOLOSS)) : [];
+    const altar = level === 3 && g.art === 'kult' && welt.einrichtung.find((d) => d.art === 'biom1-altar' && d.x === Math.round(g.mitte.x) && d.y === Math.round(g.mitte.y));
+    const kultisten = altar ? stelleKultisten(q, altar, frei) : [];
+    if (altar && kultisten.length < KULTISTEN[0]) return false;
+    welt.gegnerplaetze.push(...kultisten.map((p) => ({ ...p, ...wo })));
+    const stellen = hilfe.sucheStellen(q, g, Math.max(0, soll - koloss.length - kultisten.length), (p) => frei(p) && koloss.every((k) => weitWeg(k, p, 130)) && kultisten.every((k) => weitWeg(k, p, 90)));
     kolosse += koloss.length;
     welt.gegnerplaetze.push(...koloss.map((p) => ({ ...p, ...mitStaerke(KOLOSS[level]), ...wo })));
-    for (const { gruppe, anzahl } of sucheGruppen(q, gruppen, stellen.length, g.stufe ?? 0.5, koloss.length ? { ...erste, fest: [] } : null)) {
-      welt.gegnerplaetze.push(...stelleGruppe(q, gruppe, besetze(gruppe, anzahl), stellen, weg).map((p) => ({ ...p, ...wo })));
+    for (const { gruppe, anzahl } of sucheGruppen(q, gruppen, stellen.length, g.stufe ?? 0.5, erste)) {
+      welt.gegnerplaetze.push(...stelleGruppe(q, gruppe, mitGast(q, gruppe, besetze(gruppe, anzahl)), stellen, weg).map((p) => ({ ...p, ...wo })));
     }
   }
   return kolosse === mitKoloss.length && welt.gegnerplaetze.length + ausKokons >= gesamt * 0.9;

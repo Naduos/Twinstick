@@ -10,13 +10,13 @@ Abschnitt 2 eines Runs, Level 4 bis 6. Direkt starten mit `dist/index.html#biom1
 
 ## Gegner
 
-- `gegner/level1/`, `level2/`: jeder Gegner in einer eigenen Datei, angemeldet mit `eigenerGegner` aus `gegner/werte.js`. Leben und Schaden stehen dort so, wie sie in diesem Level gelten, allein gespielt. Jeder hat nur eine Stärke.
+- `gegner/level1/` bis `level3/`: jeder Gegner in einer eigenen Datei, angemeldet mit `eigenerGegner` aus `gegner/werte.js`. Leben und Schaden stehen dort so, wie sie in diesem Level gelten, allein gespielt. Jeder hat nur eine Stärke.
 - Die Leben sind darauf abgestimmt, dass man in diesem Abschnitt schon ein gutes Loadout hat (etwa 100 Schaden pro Sekunde): kleine halten rund eine halbe Sekunde, normale gut eine, starke zwei, ein Koloss rund zwölf.
-- `gegner/fernkampf.js`: alle Schützen. `kurven.js`: Schüsse im Bogen. `wuerfe.js`: Geworfenes mit Kreis am Boden. `saeure.js`: Säure und Pfützen. `rasse.js`: Körperteile der Insekten. `hilfen.js` und `bild.js`: Gemeinsames
+- `gegner/fernkampf.js`: alle Schützen. `kurven.js`: Schüsse im Bogen. `wuerfe.js`: Geworfenes mit Kreis am Boden. `saeure.js`: Säure und Pfützen. `magie.js`: Kreise und Ringwellen. `klinge.js`: Hieb der Fangarme. `rasse.js`: Körperteile der Insekten. `hilfen.js` und `bild.js`: Gemeinsames
 - `karten/gruppen.js`: feste Gruppen. `karten/gegner.js` stellt pro Gebiet eine bis drei davon auf, zum Ausgang hin mehr. Dort steht auch, wie viele Gegner ein Level hat.
 - Einzeln testen: `dist/index.html#gegner-biom1-koloss`
-- Fünf Maden zählen wie ein Gegner: Auf der Karte steht der Fünferpack `biom1-maden`, im Spiel werden fünf daraus. `anteil` am Gegner sagt, wie viel er für die Reparatur zählt.
-- Level 3 bekommt in Teil 3 eigene Gegner, so lange stehen dort die aus Level 1.
+- `gegner/schwarm.js`: Fünf Maden oder Larven zählen wie ein Gegner. Auf der Karte steht ein Fünferpack wie `biom1-maden`, im Spiel werden fünf daraus. `anteil` am Gegner sagt, wie viel er für die Reparatur zählt.
+- `ritual.js`: Kultkammern. Die Kultisten am Altar stellt `karten/gegner.js` auf, das Ritual läuft, sobald ein Spieler die Kammer betritt.
 
 ## So entsteht eine Map
 

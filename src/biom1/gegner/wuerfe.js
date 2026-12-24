@@ -6,6 +6,7 @@ const sorten = new Map();
 const DREHUNGEN = 8;
 
 // lande(z, w): was beim Aufprall passiert. warne(ctx, w, t, z): der Kreis am Boden
+// unsichtbar: true zeigt nur den Kreis am Boden
 // groesse, teile(): Bild des fliegenden Dings, hoch: Höhe in Pixeln
 export const wurfsorte = (name, s) => sorten.set(name, { hoch: 120, groesse: 24, ...s });
 
@@ -30,6 +31,7 @@ export function maleWurfkreise(ctx, z) {
 
 export function maleWuerfe(ctx, z, bild) {
   for (const w of z.biom1.wuerfe) {
+    if (sorten.get(w.sorte).unsichtbar) continue;
     const s = sorten.get(w.sorte), t = Math.min(1, fortschritt(z, w) + (bild.zeit * 60 - z.schritt) / w.dauer), n = Math.floor(z.schritt / 4) % DREHUNGEN;
     const x = w.vonX + (w.x - w.vonX) * t, y = w.vonY + (w.y - w.vonY) * t, h = 4 * t * (1 - t) * s.hoch + 14 * (1 - t);
     ctx.globalAlpha = 0.4; ctx.fillStyle = '#000';

@@ -18,6 +18,7 @@ import { neueBiomMap } from '../src/level/biome.js';
 import { GRUPPEN } from '../src/biom1/karten/gruppen.js';
 import { LUNTE } from '../src/biom1/gegner/level1/tankbot.js';
 import { zerlegerkosten } from '../src/biom1/gegner/level1/zerleger.js';
+import { SPINNEN } from '../src/biom1/gegner/level3/larve.js';
 
 function spiel(level = 1, waende = []) {
   const z = neuesSpiel(1), welt = leererRaum();
@@ -133,7 +134,7 @@ test('Hinter einer Wand ist man vor dem Kabel sicher', () => {
 
 test('Jeder Gegner hat ein Geräusch, wenn er kaputtgeht', () => {
   const namen = eigeneNamen();
-  for (const art of artenIn('biom1').filter((a) => a !== 'biom1-maden')) assert.ok(namen.includes(`${art}Tod`), art);
+  for (const art of artenIn('biom1').filter((a) => !['biom1-maden', 'biom1-larven'].includes(a))) assert.ok(namen.includes(`${art}Tod`), art);
 });
 
 test('Gruppen nennen nur echte Gegner, und auf der Karte stehen sie in passenden Gebieten', () => {
@@ -225,4 +226,128 @@ test('Level 2: genug Gegner, starke Kolosse, zum Ausgang hin mehr Insekten', () 
     for (const r of w.raeume.filter((a) => !p.some((o) => o.raum === a.id && o.art === 'biom1-koloss2'))) for (const o of p.filter((a) => a.raum === r.id)) { const n = r.stufe < 0.4 ? vorn : hinten; n[0]++; if (roboter.includes(o.art)) n[1]++; }
   }
   assert.ok(vorn[1] / vorn[0] > hinten[1] / hinten[0] + 0.1, `${vorn} ${hinten}`);
+});
+
+// --- Level 3
+
+test('Jedes Insekt trifft einen Spieler, der nur dasteht', () => {
+  for (const [art, schaden] of [['krieger', 25], ['spucker', 14], ['kultist', 30], ['arbeiterin', 18], ['drohne', 22], ['rollkaefer', 15], ['springkaefer', 12], ['kaeferwerfer', 20], ['larven', 10], ['erweckter', 12]]) {
+    const z = spiel(3), g = auf(z, art, 80, -200);
+    g.runde = 0;
+    if (art === 'drohne') g.salveAb = Infinity;
+    bis(z, () => s0(z).leben < 100);
+    nah(s0(z).leben, 100 - schaden);
+  }
+});
+
+test('Der Krieger steht beim Lauern still und zielt am Ende nicht mehr nach', () => {
+  const z = spiel(3), g = auf(z, 'krieger', 0, -330);
+  bis(z, () => g.zustand === 'lauert');
+  const { x, y } = g;
+  while (g.zustand === 'lauert') laufe(z, 1, { ...LEER, bewegen: { x: 1, y: 0 } });
+  assert.ok(Math.hypot(g.x - x, g.y - y) < 25);
+  while (g.zustand === 'schnellt') laufe(z, 1, { ...LEER, bewegen: { x: 1, y: 0 } });
+  laufe(z, 1);
+  assert.equal(s0(z).leben, 100, 'wer weiterfährt, entkommt');
+});
+
+test('Durch die Lücken einer Ringwelle kommt man, daneben trifft sie genau einmal', () => {
+  for (const [luecke, leben] of [[0, 100], [5, 80]]) {
+    const z = spiel(3), s = s0(z);
+    z.biom1.wellen.push({ x: s.x - 300, y: s.y, ab: z.schritt, schaden: 20, von: 999, luecke, getroffen: [] });
+    laufe(z, 130);
+    assert.equal(s.leben, leben);
+    assert.equal(z.biom1.wellen.length, 0);
+  }
+});
+
+test('Der Rollkäfer ist zusammengerollt geschützt und nimmt auf dem Rücken doppelten Schaden', () => {
+  const z = spiel(3, [{ x: 700, y: 300, b: 40, h: 840 }]), g = auf(z, 'rollkaefer', -300, 0);
+  Object.assign(g, { wach: true, zustand: 'rollt', bis: Infinity, fahrt: 400, blick: { x: -1, y: 0 } });
+  laufe(z, 1);
+  assert.equal(verletze(z, g, 50), false);
+  bis(z, () => g.zustand === 'ruecken', 200);
+  verletze(z, g, 20);
+  bis(z, () => g.zustand === 'laeuft', 200);
+  nah(g.leben, 95 - 40); nah(g.maxLeben, 95);
+});
+
+test('Platzkäfer sind Gegner, die man in der Luft abschießen kann, und zählen nicht für die Reparatur', () => {
+  const z = spiel(3);
+  auf(z, 'kaeferwerfer', 0, -330);
+  const fliegt = () => z.gegner.find((g) => g.flug);
+  bis(z, fliegt);
+  const k = fliegt();
+  assert.equal(k.anteil, 0);
+  z.gegner = [k];
+  verletze(z, k, 100, s0(z).id);
+  laufe(z, 80);
+  assert.equal(s0(z).leben, 100);
+  assert.equal(z.gegner.length, 0);
+});
+
+test('Larven zählen zu fünft wie ein Gegner, und wer sie leben lässt, bekommt Krieger', () => {
+  const z = spiel(3);
+  auf(z, 'larven', 400, 0);
+  assert.equal(z.gegner.length, 5);
+  assert.ok(z.gegner.every((g) => g.anteil === 0.2));
+  const [erste, ...rest] = z.gegner;
+  z.gegner = [erste, rest[0]];
+  laufe(z, 1);
+  for (const g of z.gegner) g.spinntAb = z.schritt;
+  laufe(z, 1);
+  assert.ok(z.gegner.every((g) => g.zustand === 'kokon'));
+  verletze(z, rest[0], 999, s0(z).id);
+  laufe(z, SPINNEN + 1);
+  assert.deepEqual(z.gegner.map((g) => [g.art, g.anteil]), [['biom1-krieger', undefined]]);
+});
+
+function kultkammer(kultisten) {
+  const z = spiel(3), w = neueBiomMap({ zufall: neuerZufall(5), welt: {} }, { biom: 'biom1', level: 3, levelImRun: 6, abschnitt: 2 });
+  const r = w.raeume.find((o) => o.art === 'kult');
+  w.gegnerplaetze = w.gegnerplaetze.filter((p) => p.raum === r.id && p.art === 'biom1-kultist').slice(0, kultisten);
+  z.run.nummer = 6;
+  setzeWelt(z, w);
+  laufe(z, 1);
+  return { z, r };
+}
+const unverwundbar = (z, n) => { for (let i = 0; i < n; i++) { s0(z).leben = 100; laufe(z, 1); } };
+
+test('Das Ritual beginnt erst in der Kammer, und mit drei Kultisten steht nach 33 Sekunden der Wiedererweckte da', () => {
+  const { z, r } = kultkammer(3), ritual = z.biom1.rituale[0];
+  assert.equal(z.gegner.length, 3);
+  laufe(z, 60);
+  assert.equal(ritual.zustand, 'wartet');
+  Object.assign(s0(z), { x: r.mitte.x, y: r.mitte.y + 230 });
+  unverwundbar(z, 1990);
+  assert.equal(ritual.zustand, 'laeuft');
+  unverwundbar(z, 20);
+  assert.equal(ritual.zustand, 'fertig');
+  assert.equal(z.gegner.filter((g) => g.art === 'biom1-erweckter').length, 1);
+});
+
+test('Sind alle Kultisten besiegt, endet das Ritual', () => {
+  const { z, r } = kultkammer(4), ritual = z.biom1.rituale[0];
+  Object.assign(s0(z), { x: r.mitte.x, y: r.mitte.y + 230 });
+  unverwundbar(z, 300);
+  for (const g of [...z.gegner]) verletze(z, g, 9999, s0(z).id);
+  unverwundbar(z, 1500);
+  assert.equal(ritual.zustand, 'gestoppt');
+  assert.equal(z.gegner.length, 0);
+});
+
+test('Level 3: genug Gegner, 3 bis 5 Kultisten an jedem Altar, Wellen aus Käfern, Kriegern und Drohnen', () => {
+  for (let saat = 0; saat < 8; saat++) {
+    const w = neueBiomMap({ zufall: neuerZufall(saat * 91 + 3), welt: {} }, { biom: 'biom1', level: 3, levelImRun: 6, abschnitt: 2 });
+    assert.ok(w.gegnerplaetze.length + w.tuerraeume.flatMap((t) => t.wellen.flat()).length >= 112);
+    for (const d of w.einrichtung.filter((o) => o.art === 'biom1-altar')) {
+      const n = w.gegnerplaetze.filter((p) => p.art === 'biom1-kultist' && Math.hypot(p.x - d.x, p.y - d.y) < 200).length;
+      assert.ok(n >= 3 && n <= 5, `${n} Kultisten`);
+    }
+    for (const t of w.tuerraeume) {
+      const hat = (n, ...arten) => t.wellen[n].some((p) => arten.includes(p.art.slice(6)));
+      assert.equal(t.wellen.length, 3);
+      assert.ok(hat(0, 'rollkaefer', 'springkaefer') && hat(1, 'krieger', 'spucker') && hat(2, 'drohne'));
+    }
+  }
 });
