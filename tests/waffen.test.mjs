@@ -160,14 +160,16 @@ test('Brennen macht 5 Schaden pro Sekunde, 3 Sekunden lang', () => {
   nah(g.leben, 75);
 });
 
-test('Zielsucher lenkt zum Gegner, der sonst knapp verfehlt wird', () => {
-  const trifft = (...e) => {
+test('Zielt von sich aus leicht mit, Zielsucher verstärken das', () => {
+  const trifft = (daneben, ...e) => {
     const { z, s } = mit(...e);
-    const g = neuerGegner(z, { art: 'x', x: s.x + 420, y: s.y + 75, radius: 28, leben: 100 });
+    const g = neuerGegner(z, { art: 'x', x: s.x + 420, y: s.y + daneben, radius: 28, leben: 100 });
     for (let i = 0; i < 120; i++) spielSchritt(z, [ziele(0), null]);
     return g.leben < 100;
   };
-  assert.deepEqual([trifft(), trifft(['zielsucher', 'haeufig'])], [false, true]);
+  const sucher = ['zielsucher', 'haeufig'];
+  assert.deepEqual([trifft(75), trifft(150), trifft(150, sucher)], [true, false, true]);
+  assert.deepEqual([mit(), mit(sucher), mit(sucher, sucher)].map(({ waffe }) => werteVon(waffe).verfolgen), [2, 4, 6]);
 });
 
 test('Eingebaute Erweiterungen verändern das Aussehen der Schüsse', () => {
