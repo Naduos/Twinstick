@@ -10,7 +10,9 @@ import { PLAETZE, SPIELER_LEBEN } from './werte.js';
 import { halteZusammen, richteKamera } from './kamera.js';
 import { leereSlots } from './gegenstaende.js';
 import { rechneBrennen, rechneSchilde } from './wirkungen.js';
-import { VERLOREN_AB, alleTot, keineTasten, neuGedrueckt } from './lauf.js';
+import { ENDE_AB, alleTot, keineTasten, neuGedrueckt, pausiere } from './lauf.js';
+import { gewonnen, neuerRunstand } from './run.js';
+import './platzhalterboss.js';
 
 // phase: siehe lauf.js
 export function neuesSpiel(startwert, phase = 'offen') {
@@ -21,6 +23,8 @@ export function neuesSpiel(startwert, phase = 'offen') {
     gehalten: Array.from({ length: PLAETZE }, keineTasten),
     neu: Array.from({ length: PLAETZE }, keineTasten),
     pause: null,
+    run: neuerRunstand(),
+    boss: null,
     zufall: neuerZufall(startwert),
     naechsteId: 1,
     welt: null,
@@ -45,7 +49,7 @@ function fuegeSpielerHinzu(z, platz) {
   const s = {
     platz, x, y, altX: x, altY: y, radius: 26,
     id: neueId(z), team: 'spieler', leben: SPIELER_LEBEN, maxLeben: SPIELER_LEBEN, tot: false, schonBis: 0,
-    slots: leereSlots(),
+    slots: leereSlots(), verbesserungen: [],
   };
   z.spieler.push(s);
   z.spieler.sort((a, b) => a.platz - b.platz);
@@ -84,12 +88,13 @@ export function spielSchritt(z, eingaben) {
     if (neu.start && z.spieler.length) z.phase = 'laeuft';
     return;
   }
-  if (z.phase === 'verloren') {
+  if (z.phase === 'verloren' || z.phase === 'gewonnen') {
     merkePositionen(z);
     z.still++;
-    if (neu.a && z.still >= VERLOREN_AB) neuerRun(z, eingaben);
+    if (neu.a && z.still >= ENDE_AB) neuerRun(z, eingaben);
     return;
   }
+  if (pausiere(z)) return;
   if (z.pause) {
     merkePositionen(z);
     z.pause.still++;
@@ -108,5 +113,7 @@ export function spielSchritt(z, eingaben) {
   rechneBrennen(z);
   rechneSchilde(z);
   z.gegner = lebende(z.gegner);
-  if (z.phase === 'laeuft' && alleTot(z)) z.phase = 'verloren';
+  if (z.phase !== 'laeuft') return;
+  if (gewonnen(z)) z.phase = 'gewonnen';
+  else if (alleTot(z) && z.run.siegAm === null) z.phase = 'verloren';
 }

@@ -5,10 +5,13 @@
 //   waende          [{x, y, b, h}], x/y = linke obere Ecke, oder eckwand([...]) aus formen.js
 //   ausgang         {x, y, radius} oder null
 //   gegnerplaetze   [{x, y}]: hier darf ein Gegner erscheinen
+//   boss            Name des Bosses, setzt neueArena(...) aus bosse.js selbst
 //   einrichtung     [...]: feste, zerstörbare und explosive Dinge, siehe einrichtung.js
 import { stelleEinrichtungAuf } from './einrichtung.js';
 import { lebende } from './schaden.js';
 import { melde } from './systeme.js';
+import { stelleBossAuf } from './bosse.js';
+import { geheWeiter } from './run.js';
 import { richteKamera } from './kamera.js';
 
 const DICKE = 40;
@@ -45,6 +48,7 @@ export function wechsleWelt(z) {
   if (!z.naechsteWelt) return;
   z.welt = z.naechsteWelt;
   z.naechsteWelt = null;
+  geheWeiter(z);
   z.gegner = [];
   z.geschosse = [];
   stelleEinrichtungAuf(z);
@@ -52,7 +56,9 @@ export function wechsleWelt(z) {
     const p = startplatz(z, s.platz);
     s.x = s.altX = p.x; s.y = s.altY = p.y;
   }
+  z.boss = null;
   melde(z, 'neueWelt', {});
+  stelleBossAuf(z);
   richteKamera(z, true);
 }
 

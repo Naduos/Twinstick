@@ -31,6 +31,7 @@ export function leseController(pad) {
     ablegen: gedrueckt(knopf.x),
     geben: gedrueckt(knopf.y),
     a: mitspielenGedrueckt(pad),
+    pause: !!pad.buttons[startTaste(pad)]?.pressed,
     start: !!pad.buttons[startTaste(pad)]?.pressed,
   };
 }

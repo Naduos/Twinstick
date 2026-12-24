@@ -35,6 +35,8 @@
 | `gestorben` | `ziel, von` | Leben ist auf 0 |
 | `geschossAnWand` | `geschoss` | eine Wand oder Einrichtung hat ein Geschoss gestoppt |
 | `einrichtungZerstoert` | `ding, von` | Einrichtung ist kaputt, Explosives erst beim Knall |
+| `bossBesiegt` | `sorte, x, y, von, letzter` | alle Teile eines Bosses sind besiegt. `letzter`: damit ist der Run gewonnen |
+| `neueVerbesserung` | `spieler, sorte` | ein Spieler hat eine Verbesserungskarte bekommen |
 
 ## Besondere Geschosse, Schild und Brennen
 
@@ -67,10 +69,11 @@ Alles dazu steht in `gegenstaende.js`, die Felder stehen oben in der Datei.
 
 ## Tasten und Pause
 
-- `z.neu[s.platz].aufheben` ist nur in dem Schritt `true`, in dem die Taste neu gedrückt wird. Das gibt es auch für `schulterL`, `schulterR`, `a`, `start`, `fertig`, `ablegen`, `geben`, `klick` und `rechtsklick`. Gehaltene Tasten stehen in `eingaben`.
+- `z.neu[s.platz].aufheben` ist nur in dem Schritt `true`, in dem die Taste neu gedrückt wird. Das gibt es auch für `schulterL`, `schulterR`, `a`, `start`, `fertig`, `ablegen`, `geben`, `klick`, `rechtsklick` und `pause`. Gehaltene Tasten stehen in `eingaben`.
 - `maleTaste(ctx, 'aufheben', s.platz, x, y)` aus `pixel/tasten.js` malt die Taste klein, passend zu Controller oder Tastatur.
 - `haltAn(z, s.platz)` aus `lauf.js` hält das Spiel für beide an, `weiter(z)` lässt es weiterlaufen. Solange läuft `pause(z, eingaben)` statt `schritt`, und `z.pause.platz` sagt, wer angehalten hat.
 
+- Start oder Esc hält das Spiel an, dieselbe Taste lässt es weiterlaufen, egal wer sie drückt. Dann ist `z.pause.taste` `true`. Auch hier läuft `pause(z, eingaben)`, dort gehört das Pausemenü hin, und `weiter(z)` beendet es. Ist schon ein anderes Menü offen, passiert nichts.
 - `eingaben[platz].zeiger` ist der Mauszeiger auf dem Bildschirm, mit Controller `null`.
 
 ## Einrichtung
@@ -85,14 +88,44 @@ Alles dazu steht in `gegenstaende.js`, die Felder stehen oben in der Datei.
 - `z.einrichtung` ist nach jeder Zerstörung ein neues Array. Wer sich Wege merkt, kann daran sehen, dass sich etwas geändert hat.
 - `einrichtungsbild(art, { b, h, teile, licht })` aus `einrichtungsbild.js` meldet das Bild an. Risse, Aufblitzen, Blinken und Trümmer entstehen daraus von selbst.
 
-## Start und Niederlage
+## Start, Sieg und Niederlage
 
 `z.phase` sagt, was gerade ist, Genaueres steht in `lauf.js`:
 
 - `'start'`: Startbildschirm, es läuft noch nichts.
 - `'laeuft'`: mitten im Run. Niemand kann einsteigen.
 - `'verloren'`: alle sind tot. Kein `schritt` läuft mehr, `z.schritt` bleibt stehen und `z.still` zählt weiter. A oder Leertaste baut danach alles neu auf, mit neuer Map. Alle `start` und `neuerSpieler` laufen dann noch einmal.
+- `'gewonnen'`: der letzte Boss ist seit 3 Sekunden besiegt. Sonst wie `'verloren'`.
 - `'offen'`: nur für Tests. `neuesSpiel(1)` hat keinen Startbildschirm, jeder kann jederzeit dazukommen, und es gibt keine Niederlage.
+
+## Ablauf eines Runs
+
+`z.run` und alles zu Stationen steht in `run.js`. Ein Run hat 8 Stationen: drei Level und ein Boss, das zweimal. Jede neue Map ist von selbst eine Station weiter.
+
+- `station(z)` sagt, was gerade dran ist: `abschnitt`, `art` (`level` oder `boss`), `level`, `levelImRun` (1 bis 6, gut für alles, was schwerer wird) und `letzte`.
+- `naechsteStation(z)` sagt dasselbe für die Map, die als Nächstes kommt, nach dem letzten Boss `null`. `level` entscheidet damit: Bei `art: 'boss'` kommt `setzeWelt(z, neueArena(z, abschnitt))`, sonst ein normales Level.
+- Stirbt der letzte Boss, nimmt kein Spieler mehr Schaden, und 3 Sekunden später ist der Run gewonnen.
+
+## Bosse
+
+`boss('walze', { name, abschnitt, arena, aufstellen })` aus `bosse.js` meldet einen Boss mit seiner Arena an, die Felder stehen oben in der Datei.
+
+- Ein Boss ist ein normaler Gegner aus `neuerGegner(...)` mit eigener `art`. Bewegen und malen macht sein Bereich.
+- `z.boss` ist `null` oder `{ sorte, ids }` mit allen Teilen, die noch leben.
+- Hat ein Abschnitt noch keinen Boss, steht dort ein einfacher Platzhalter.
+- `dist/index.html#boss1` und `#boss2` führen direkt in die Arena des Abschnitts.
+
+## Verbesserungen
+
+`verbesserung('sorte', {...})` aus `verbesserungen.js` meldet eine Karte an, `gibVerbesserung(z, s, 'sorte')` gibt sie einem Spieler. Sie kann Schüsse ändern, Schaden abfangen, jeden Schritt etwas tun und auf Ereignisse reagieren. Alle Felder stehen oben in der Datei.
+
+## Rekorde und Lautstärke
+
+Beides bleibt im Browser gespeichert und gehört nicht in `z`. Nur beim Malen und für Töne benutzen, nie in den Spielregeln.
+
+- `rekorde()` aus `rekorde.js` gibt `allein` und `zuZweit`, je mit `zeit` (Schritte), `station` und `besiegt`. `letztesErgebnis()` ist der gerade beendete Run und sagt in `neu`, welche Rekorde er gebrochen hat.
+- Testräume mit `#` zählen nicht, und auch kein Run, in dem statt eines Bosses eine normale Map kam.
+- `lautstaerke()` und `setzeLautstaerke(0 bis 10)` aus `einstellungen.js`. `klang` benutzt sie noch nicht, das kommt mit 4.2.
 
 ## Map
 

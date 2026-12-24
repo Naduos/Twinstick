@@ -26,6 +26,7 @@ export function horcheAufTastatur(canvas) {
 
 export const leertaste = () => tasten.has('Space');
 export const eingabetaste = () => tasten.has('Enter') || tasten.has('NumpadEnter');
+export const pausentaste = () => tasten.has('Escape');
 
 function zeiger() {
   const r = flaeche.getBoundingClientRect();
@@ -44,6 +45,7 @@ export function leseTastatur(roboter) {
     aufheben: tasten.has('KeyF'),
     a: leertaste(),
     start: eingabetaste(),
+    pause: pausentaste(),
     fertig: eingabetaste(),
     ablegen: tasten.has('KeyR'),
     geben: tasten.has('KeyG'),

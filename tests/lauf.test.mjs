@@ -4,7 +4,7 @@ import '../src/roboter/index.js';
 import '../src/level/index.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
 import { verletze } from '../src/kern/schaden.js';
-import { VERLOREN_AB } from '../src/kern/lauf.js';
+import { ENDE_AB } from '../src/kern/lauf.js';
 import { LEER } from '../src/kern/eingabe/format.js';
 import { kann } from '../src/kern/pixel/schrift.js';
 import { leseController } from '../src/kern/eingabe/controller.js';
@@ -48,7 +48,7 @@ test('Alle tot: alles steht still, erst ein neuer Druck auf A startet neu', () =
   spielSchritt(z, [LEER, LEER]);
   assert.equal(z.phase, 'verloren');
   const vorher = JSON.stringify([z.schritt, z.gegner.map((g) => [g.x, g.y])]), welt = JSON.stringify(z.welt);
-  warte(z, VERLOREN_AB + 50, [A, LEER]);           // A schon zu früh gedrückt und gehalten
+  warte(z, ENDE_AB + 50, [A, LEER]);           // A schon zu früh gedrückt und gehalten
   assert.equal(z.phase, 'verloren');
   assert.equal(JSON.stringify([z.schritt, z.gegner.map((g) => [g.x, g.y])]), vorher);
   spielSchritt(z, [LEER, LEER]);
@@ -63,7 +63,7 @@ test('Alle tot: alles steht still, erst ein neuer Druck auf A startet neu', () =
 test('Nach der Niederlage kann der zweite Spieler mit A dazukommen', () => {
   const z = run([A, null]);
   toete(z, z.spieler[0]);
-  warte(z, VERLOREN_AB + 1, [LEER, null]);
+  warte(z, ENDE_AB + 1, [LEER, null]);
   spielSchritt(z, [LEER, A]);
   assert.deepEqual([z.phase, z.spieler.length], ['laeuft', 2]);
 });

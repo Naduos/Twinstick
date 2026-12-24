@@ -5,6 +5,7 @@ import { abprallrichtung, inWand, kreiseTreffen } from './kollision.js';
 import { melde } from './systeme.js';
 import { explodiere, schussAnEinrichtung, wandDazwischen } from './einrichtung.js';
 import { neueId, verletze } from './schaden.js';
+import { aendereSchuss } from './verbesserungen.js';
 import { zuendeAn } from './wirkungen.js';
 
 const SUCHWEITE = 450;                // so weit sieht ein verfolgendes Geschoss
@@ -24,10 +25,13 @@ const SUCHWEITE = 450;                // so weit sieht ein verfolgendes Geschoss
 // abprallen    so oft prallt es von Wänden ab
 // verfolgen    wie stark es zum nächsten Gegner lenkt: 2 ist leicht, 8 ist stark
 // brennen      { schaden, dauer }: zündet Getroffene an, bei einer Explosion alle im Kreis, siehe wirkungen.js
-export function schiesse(z, {
-  x, y, richtung, team, schaden = 0, tempo, radius = 5, reichweite = null, durchWaende = false, zaehltAls = 1, farbe = '#ffffff', von = null,
-  aussehen = 'schuss', explosion = null, bogen = false, durchschlag = 0, abprallen = 0, verfolgen = 0, brennen = null,
-}) {
+export function schiesse(z, angaben) {
+  const schuss = { ...angaben };
+  aendereSchuss(z, schuss);
+  const {
+    x, y, richtung, team, schaden = 0, tempo, radius = 5, reichweite = null, durchWaende = false, zaehltAls = 1, farbe = '#ffffff', von = null,
+    aussehen = 'schuss', explosion = null, bogen = false, durchschlag = 0, abprallen = 0, verfolgen = 0, brennen = null,
+  } = schuss;
   if (bogen && reichweite === null) throw new Error('Ein Geschoss mit bogen braucht eine reichweite');
   const g = {
     id: neueId(z), x, y, altX: x, altY: y, richtung: { x: richtung.x, y: richtung.y },
