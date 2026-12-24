@@ -41,6 +41,6 @@ gegnerArt({
   },
   malePixel(ctx, z, g, x, y) {
     const arm = g.zustand === 'ausholen' ? -1 : g.zustand === 'schlagen' ? 1 : 0;
-    maleKoerper(ctx, g, x, y, arm, (r) => schlaeger(r, g.staerke, g.wach, arm));
+    maleKoerper(ctx, g, x, y, arm, (r) => schlaeger(r, g, arm));
   },
 });

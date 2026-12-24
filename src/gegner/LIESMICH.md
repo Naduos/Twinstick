@@ -9,6 +9,14 @@
 
 Gegner stehen still, bis sie auf dem Bildschirm sind. Danach jagen sie den nächsten lebenden Spieler, auch um Wände herum.
 
+## Stärker im Lauf des Runs
+
+`steigerung.js` rechnet das beim Aufstellen aus, die Grundwerte in `staerken.js` gelten für Level 1.
+
+- Bis Level 6 steigen Leben gleichmäßig auf das Doppelte und Schaden auf 120 %.
+- Zu zweit haben alle 30 % mehr Leben, auch wenn ein Spieler tot ist.
+- `g.panzer` ist die Farbreihe des Panzers: im ersten Abschnitt `gegner` (Rostrot), ab Level 4 `violett`. Neue Bilder nehmen sie über `panzerfarbe(...)` aus `bilder/panzer.js` und schreiben sie in den Namen des Bildes.
+
 ## Neue Gegnerart
 
 1. Eigene Datei anlegen und dort `gegnerArt({ name, neu, handle, malePixel })` aufrufen. Vorlage: `schlaeger.js`
