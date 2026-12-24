@@ -55,8 +55,9 @@ function pruefeSlot(slot, g) {
   const waffe = slot === 'standardwaffe';
   const sauber = { sorte: g.sorte, seltenheit: waffe ? 'haeufig' : stufe(g.seltenheit) };
   if (waffe) sauber.plaetze = WAFFENPLAETZE.includes(g.plaetze) ? g.plaetze : WAFFENPLAETZE[0];
-  sauber.erweiterungen = (g.erweiterungen ?? []).filter((e) => alleSorten('erweiterung').includes(e?.sorte) && passtHinein(e, g))
+  sauber.erweiterungen = (g.erweiterungen ?? []).filter((e) => alleSorten('erweiterung').includes(e?.sorte))
     .map((e) => ({ sorte: e.sorte, seltenheit: stufe(e.seltenheit) })).slice(0, plaetzeIn(sauber));
+  sauber.erweiterungen = sauber.erweiterungen.filter((e) => passtHinein(e, sauber));      // mit allem, was schon eingebaut ist
   return sauber;
 }
 
