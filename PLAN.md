@@ -23,7 +23,7 @@ Tools. Beide Roboter starten gleich ausgerüstet.
 
 | Slot | Anzahl | Inhalt |
 |---|---|---|
-| Standardwaffe | 1 | schießt automatisch in Richtung des rechten Sticks; immer dieselbe Waffe, wird durch Erweiterungen individualisiert |
+| Standardwaffe | 1 | schießt dauerhaft in Richtung des rechten Sticks oder der Maus, ganz ohne Taste; immer dieselbe Waffe, wird durch Erweiterungen individualisiert |
 | Schulter | 2 | aktive Fähigkeiten, zum Beispiel Raketenwerfer oder Schildgenerator; ausgelöst mit L1 und R1 |
 | Rücken | 1 | passive Fähigkeiten |
 
@@ -53,7 +53,8 @@ Waffe oder des Tools ab:
 | meisterlich | 4 |
 | legendär | 5 |
 
-Die Standardwaffe beginnt mit 3 Slots und erhält pro Spielabschnitt automatisch
+Die Standardwaffe schießt 3 Mal pro Sekunde mit je 10 Schaden, etwa einen halben
+Bildschirm weit und mit ganz leichter Streuung. Sie beginnt mit 3 Slots und erhält pro Spielabschnitt automatisch
 einen dazu.
 
 **Ablauf eines Runs:**
@@ -203,7 +204,7 @@ erreichen, oder beide sterben.
 | Schritt | Paket | Bereich | Inhalt | Baut auf |
 |---|---|---|---|---|
 | 1 | 2.0 (fertig) | `kern` | Gemeinsame Grundlage: Geschosse, Schaden (Spieler treffen sich nicht gegenseitig), wie eine Map Ausgang und Gegnerplätze angibt, Kamera folgt dem Lebenden, wenn einer tot ist | Phase 1 |
-| 2 | 2.1 | `waffen` | Standardwaffe schießt automatisch in Richtung des rechten Sticks | 2.0 |
+| 2 | 2.1 (fertig) | `waffen` | Standardwaffe schießt dauerhaft in Richtung des rechten Sticks | 2.0 |
 | 2 | 2.2 | `gegner` | Nahkämpfer, dazu die Grundlage für alle Gegner | 2.0 |
 | 2 | 2.8 | `kern` | Schräge Wände: Bisher kann der Kern nur rechteckige Wände, runde und trichterförmige Räume und gekurvte Gänge brauchen mehr | 2.0 |
 | 2 | 2.7 | `roboter` | Leben, Lebensanzeige, Tod, Wiederkommen mit halben Leben, Niederlage | 2.0 |
