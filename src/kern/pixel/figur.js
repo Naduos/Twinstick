@@ -54,15 +54,30 @@ function farbeVon(t, x, y, d, cos, sin, px, py) {
   return reihe[stufe(ton)];
 }
 
+// Kasten um ein Teil. Außerhalb muss man es nicht nachrechnen, das spart bei großen Bildern fast alles.
+function umkasten(t) {
+  if (t.form === 'vieleck') {
+    const xs = t.punkte.map((p) => p[0]), ys = t.punkte.map((p) => p[1]);
+    return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  }
+  const x = t.x ?? 0, y = t.y ?? 0;
+  if (t.form === 'linie') { const d = t.dick / 2; return [Math.min(x, t.x2) - d, Math.min(y, t.y2) - d, Math.max(x, t.x2) + d, Math.max(y, t.y2) + d]; }
+  const r = t.form === 'kreis' ? t.r : t.form === 'ring' ? t.r + t.dick / 2 : null;
+  const u = r ?? (t.dreh ? Math.hypot(t.b, t.h) / 2 : t.b / 2), v = r ?? (t.dreh ? u : t.h / 2);
+  return [x - u, y - v, x + u, y + v];
+}
+
 // Ergebnis: { b, h, farben } mit einer Farbe oder null pro Pixel.
 export function baue(b, h, teile, winkel = 0, umriss = true) {
   const cos = Math.cos(winkel), sin = Math.sin(winkel);
-  const farben = new Array(b * h).fill(null);
+  const farben = new Array(b * h).fill(null), kaesten = teile.map(umkasten);
   for (let py = 0; py < h; py++) {
     for (let px = 0; px < b; px++) {
       const wx = px + 0.5 - b / 2, wy = py + 0.5 - h / 2;
       const x = wx * cos + wy * sin, y = wy * cos - wx * sin;
       for (let i = teile.length - 1; i >= 0; i--) {
+        const k = kaesten[i];
+        if (x < k[0] || y < k[1] || x > k[2] || y > k[3]) continue;
         const t = teile[i], d = FORMEN[t.form](t, x, y);
         if (d >= 0) continue;
         farben[py * b + px] = farbeVon(t, x, y, d, cos, sin, px, py);
