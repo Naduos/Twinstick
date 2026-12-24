@@ -1,6 +1,6 @@
 # level
 
-`neueBasis(z.zufall)` aus `basis.js` erzeugt eine Map für die Basis. Mit `setzeWelt(z, ...)` wird sie eingesetzt. Gleicher Zufall ergibt dieselbe Map.
+`neueBasis(z.zufall)` aus `basis.js` erzeugt eine Map für die Basis. Mit `setzeWelt(z, ...)` wird sie eingesetzt. `neueBasis(z.zufall, { gefaengnis: true })` ist das erste Level eines Runs: Es beginnt in Zellen, einen Startaufzug gibt es dann nicht. Gleicher Zufall ergibt dieselbe Map.
 
 Alles liegt auf einem Raster aus Feldern mit 40 Pixeln. Außerhalb von Räumen und Gängen ist alles massive Wand.
 
@@ -11,13 +11,16 @@ Zusätzlich zum Format aus `src/kern/welt.js`, alles in Pixeln, Rechtecke als `{
 | Feld | Inhalt |
 |---|---|
 | `biom` | `'basis'` |
-| `raeume` | Rechteck, `id`, `form` (`rechteck`, `l`, `rund`, `ellipse`, `trichter`), `flaeche`, `hauptweg` (true/false), `tueren` |
+| `raeume` | Rechteck, `id`, `typ` (`gefaengnis`, `lager`, `computer`, `fabrik`, `kommando`, `waffenlager`, `schatzraum`, `aussicht`), `form` (`rechteck`, `l`, `rund`, `ellipse`, `trichter`), `flaeche`, `hauptweg` (true/false), `tueren` |
 | `raeume[].tueren` | Rechteck der Öffnung in der Wand, `seite` (0 rechts, 1 unten, 2 links, 3 oben), dazu `gang` (id) oder `aufzug` (`'start'`, `'ausgang'`) |
 | `gaenge` | `id`, `breite`, `laenge`, `stuecke` (Rechtecke), `enden` (je `{raum}` oder `{gang}`), Anzahl `kurven`, `winkel`, `kreuzungen` |
-| `aufzuege` | erst Start, dann Ausgang: Rechteck der Kabine, `zweck`, `raum`, `seite`, `tuer` (Rechteck) |
+| `aufzuege` | erst Start (fehlt im ersten Level), dann Ausgang: Rechteck der Kabine, `zweck`, `raum`, `seite`, `tuer` (Rechteck) |
 | `gegnerplaetze` | `x`, `y`, dazu `raum` oder `gang` (id) |
+| `einrichtung` | Dinge nach dem Format aus `src/kern/einrichtung.js` |
+| `foerderbaender` | Stücke `{x, y, viertel}`: Mitte und Laufrichtung (0 rechts, 1 unten, 2 links, 3 oben) |
+| `startplaetze` | nur im ersten Level: je eine offene Zelle pro Spieler |
 
-`x, y, b, h` eines Raums ist das Rechteck um ihn herum. Bei runden Räumen, L und Trichtern ist ein Teil davon Wand, also freie Stellen mit `inWand` prüfen.
+`x, y, b, h` eines Raums ist das Rechteck um ihn herum. Bei runden Räumen, L und Trichtern ist ein Teil davon Wand, also freie Stellen mit `inWand` prüfen, oder mit `imWeg`, wenn auch Einrichtung zählt.
 
 ## Ausgang
 
@@ -32,6 +35,11 @@ Die Abfahrt beginnt, wenn alle Lebenden ganz im Aufzug stehen und im Raum davor 
 - `raeume.js`: Größe, Form, Türplätze und runde Wände der Räume
 - `gaenge.js`: Wegsuche, Kurven, Winkel, Kreuzungen
 - `aufzug.js`, `gegnerplaetze.js`, `wege.js` (misst Entfernungen), `bild.js`
+- `einrichten.js`: verteilt die Raumtypen und richtet Räume und breite Gänge ein
+- `raumtypen/`: eine Datei pro Raumtyp, dort steht, was in den Raum kommt
+- `einrichter.js`: stellt Gruppen auf, hält Türen und Wege frei
+- `gruppen.js`: Dinge, die zusammenstehen. `dinge.js`: Größe, Haltbarkeit und Explosion jedes Dings
+- `foerderband.js`: schiebt und malt Förderbänder
 - `abfahrt.js`: Regeln am Ausgang, `abfahrtbild.js`: Tür, Lampen, Abdunkeln, Levelnummer
 
 Passt etwas nicht, zum Beispiel kein Platz für den Aufzug, verwirft `neueBasis` die Map und baut eine neue.
