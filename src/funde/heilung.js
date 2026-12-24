@@ -1,5 +1,6 @@
 // Heilgegenstände: Sie liegen in Räumen oder fallen von Gegnern. Drüberfahren heilt sofort.
 // z.heilungen = [{ id, x, y, radius }], s.geheilt = { am, menge } ist nur fürs Bild.
+import { imGebiet } from '../kern/gebiete.js';
 import { imWeg } from '../kern/kollision.js';
 import { neueId } from '../kern/schaden.js';
 import { waehle, zufall, zufallGanz } from '../kern/zufall.js';
@@ -21,7 +22,7 @@ export function lasseHeilungFallen(z, x, y) {
 
 // Alle Stellen eines Raums, die ein Roboter von einer Tür aus erreicht. So liegt nichts hinter Regalen oder Gittern fest.
 export function erreichbar(z, r) {
-  const frei = (x, y) => x >= r.x && x <= r.x + r.b && y >= r.y && y <= r.y + r.h && !imWeg(z, x, y, ROBOTER);
+  const frei = (x, y) => imGebiet(r, { x, y }) && !imWeg(z, x, y, ROBOTER);
   for (const t of r.tueren) {
     const [nx, ny] = [[-1, 0], [0, -1], [1, 0], [0, 1]][t.seite];         // von der Tür in den Raum hinein
     const start = { x: t.x + t.b / 2 + nx * (t.b / 2 + FELD), y: t.y + t.h / 2 + ny * (t.h / 2 + FELD) };
@@ -43,7 +44,7 @@ export function erreichbar(z, r) {
 // Alle Räume außer dem, in dem die Spieler beginnen
 export function raeumeOhneStart(z) {
   const { start, startplaetze } = z.welt;
-  const amStart = (r) => [start, ...(startplaetze ?? [])].some((p) => p.x >= r.x && p.x <= r.x + r.b && p.y >= r.y && p.y <= r.y + r.h);
+  const amStart = (r) => [start, ...(startplaetze ?? [])].some((p) => imGebiet(r, p));
   return (z.welt.raeume ?? []).filter((r) => !amStart(r));
 }
 
