@@ -9,10 +9,10 @@ import { schalteTesthilfeEin } from './testhilfe.js';
 import { schalteBosstestEin } from './platzhalterboss.js';
 import { werteAus } from './rekorde.js';
 import { SICHT_B, SICHT_H, TAKT } from './werte.js';
-import { neuesSpiel, spielSchritt } from './spiel.js';
+import { mitMenue, neuesSpiel, spielSchritt } from './spiel.js';
 import { male, passeAn } from './bild.js';
 import { horcheAufTastatur } from './eingabe/tastatur.js';
-import { leseEingaben } from './eingabe/plaetze.js';
+import { leseEingaben, setzeAufPlatz1 } from './eingabe/plaetze.js';
 import { vibriereBeiTreffer } from './eingabe/vibration.js';
 
 export function starteSpiel() {
@@ -34,14 +34,25 @@ export function starteSpiel() {
     return { x: r.left + (s.x - z.kamera.x + SICHT_B / 2) * f, y: r.top + (s.y - z.kamera.y + SICHT_H / 2) * f };
   };
 
+  // Wer gerade was drücken darf, siehe plaetze.js
+  const lies = () => {
+    const menue = mitMenue(), start = z.phase === 'start';
+    return leseEingaben(aufBildschirm, {
+      offen: menue ? start && z.beitritt : z.phase !== 'laeuft',
+      menue: menue && (z.phase !== 'laeuft' || !!z.pause?.taste),
+      alle: menue && start && !z.beitritt,
+    });
+  };
+
   let zuletzt = performance.now(), rest = 0;
   function bild(jetzt) {
     rest += Math.min(0.1, Math.max(0, (jetzt - zuletzt) / 1000));  // nach einer Pause nicht nachholen
     zuletzt = jetzt;
     while (rest >= TAKT) {
-      const vorher = z.phase;
-      spielSchritt(z, leseEingaben(aufBildschirm, z.phase !== 'laeuft'));
-      if (vorher === 'laeuft' && z.phase !== 'laeuft') werteAus(z, !location.hash);     // Testräume zählen nicht
+      const vorher = z.phase, { beitritt } = z;
+      spielSchritt(z, lies());
+      if (z.beitritt && !beitritt) setzeAufPlatz1();
+      if (vorher === 'laeuft' && (z.phase === 'verloren' || z.phase === 'gewonnen')) werteAus(z, !location.hash);     // Testräume zählen nicht
       vibriereBeiTreffer();
       rest -= TAKT;
     }

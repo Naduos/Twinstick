@@ -1,5 +1,5 @@
 import { SICHT_B, SICHT_H } from '../werte.js';
-import { einheit } from './format.js';
+import { einheit, richtungen } from './format.js';
 
 const tasten = new Set();
 const maus = { x: 0, y: 0, links: false, rechts: false };
@@ -36,8 +36,12 @@ function zeiger() {
 // roboter: Position des Roboters auf dem Bildschirm in Pixeln (oder null)
 export function leseTastatur(roboter) {
   const an = (...namen) => (namen.some((n) => tasten.has(n)) ? 1 : 0);
+  const bewegen = einheit(an('KeyD', 'ArrowRight') - an('KeyA', 'ArrowLeft'), an('KeyS', 'ArrowDown') - an('KeyW', 'ArrowUp'));
   return {
-    bewegen: einheit(an('KeyD', 'ArrowRight') - an('KeyA', 'ArrowLeft'), an('KeyS', 'ArrowDown') - an('KeyW', 'ArrowUp')),
+    bewegen,
+    ...richtungen(bewegen),
+    waehlen: leertaste() || eingabetaste(),
+    zurueck: pausentaste() || maus.rechts,
     zielen: roboter ? einheit(maus.x - roboter.x, maus.y - roboter.y) : { x: 0, y: 0 },
     feuern: maus.links,
     schulterL: tasten.has('KeyQ'),
