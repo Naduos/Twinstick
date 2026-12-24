@@ -1,4 +1,4 @@
-// Verteilt Plätze für Gegner: 2 bis 5 pro Raum, je nach Größe. In etwa der Hälfte der Gänge
+// Verteilt Plätze für Gegner: 2 bis 5 pro Raum, je nach Größe, aber keine in Türräumen. In etwa der Hälfte der Gänge
 // stehen auch welche: 1 in schmalen, 1 bis 2 in breiten.
 import { waehle, zufall, zufallGanz } from '../kern/zufall.js';
 import { imWeg } from '../kern/kollision.js';
@@ -7,13 +7,13 @@ import { bandUnter } from './foerderband.js';
 
 const PLATZ = 40;               // so viel Luft bis zur Wand
 const PLATZ_GANG = 34;          // der größte Gegner hat Radius 31, der schmalste Gang ist 80 breit
-const UNTEREINANDER = 110;
+export const UNTEREINANDER = 110;
 const ZUM_AUFZUG = 420;         // direkt vor dem Startaufzug steht niemand
 
-const weitGenug = (a, b, d) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2 >= d * d;
+export const weitGenug = (a, b, d) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2 >= d * d;
 
 // Auf Förderbändern steht auch niemand, sonst würden wartende Gegner weggeschoben.
-const belegt = (welt, x, y, platz) => imWeg({ welt, einrichtung: welt.einrichtung }, x, y, platz) || Boolean(bandUnter({ welt }, { x, y }));
+export const belegt = (welt, x, y, platz = PLATZ) => imWeg({ welt, einrichtung: welt.einrichtung }, x, y, platz) || Boolean(bandUnter({ welt }, { x, y }));
 
 // Gegner kommen erst ab dem zweiten Raum: alle Gänge, die vom Gefängnis bis dorthin führen
 function gaengeAmGefaengnis(welt) {
@@ -28,18 +28,26 @@ function gaengeAmGefaengnis(welt) {
   return liste;
 }
 
+// So viele Gegner passen zur Größe eines Raums: 2 bis 5
+export const gegnerzahl = (r) => 2 + Math.min(3, Math.floor((r.flaeche - 460000) / 350000));
+
+// Sucht zufällige Stellen in einem Raum. Es können weniger als anzahl sein, wenn der Platz nicht reicht.
+export function sucheStellen(q, r, anzahl, passt) {
+  const hier = [];
+  for (let versuch = 0; versuch < 200 && hier.length < anzahl; versuch++) {
+    const p = { x: Math.round(r.x + zufall(q) * r.b), y: Math.round(r.y + zufall(q) * r.h) };
+    if (passt(p) && hier.every((g) => weitGenug(g, p, UNTEREINANDER))) hier.push(p);
+  }
+  return hier;
+}
+
+// In Türräumen steht noch niemand, dort tauchen die Gegner erst auf (tuerraeume.js).
 export function verteileGegner(q, welt) {
   const plaetze = [], ruhig = gaengeAmGefaengnis(welt);
   for (const r of welt.raeume) {
-    if (r.typ === 'gefaengnis') continue;
-    const anzahl = 2 + Math.min(3, Math.floor((r.flaeche - 460000) / 350000));
-    const hier = [];
-    for (let versuch = 0; versuch < 200 && hier.length < anzahl; versuch++) {
-      const p = { x: Math.round(r.x + zufall(q) * r.b), y: Math.round(r.y + zufall(q) * r.h) };
-      if (belegt(welt, p.x, p.y, PLATZ) || !weitGenug(p, welt.start, ZUM_AUFZUG)) continue;
-      if (hier.every((g) => weitGenug(g, p, UNTEREINANDER))) hier.push({ ...p, raum: r.id });
-    }
-    plaetze.push(...hier);
+    if (r.typ === 'gefaengnis' || welt.tuerraeume.some((t) => t.raum === r.id)) continue;
+    const hier = sucheStellen(q, r, gegnerzahl(r), (p) => !belegt(welt, p.x, p.y) && weitGenug(p, welt.start, ZUM_AUFZUG));
+    plaetze.push(...hier.map((p) => ({ ...p, raum: r.id })));
   }
   for (const g of welt.gaenge) {
     if (ruhig.has(g.id) || zufall(q) < 0.5) continue;

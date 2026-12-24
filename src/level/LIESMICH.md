@@ -16,6 +16,7 @@ Zusätzlich zum Format aus `src/kern/welt.js`, alles in Pixeln, Rechtecke als `{
 | `gaenge` | `id`, `breite`, `laenge`, `stuecke` (Rechtecke), `enden` (je `{raum}` oder `{gang}`), Anzahl `kurven`, `winkel`, `kreuzungen` |
 | `aufzuege` | erst Start (fehlt im ersten Level), dann Ausgang: Rechteck der Kabine, `zweck`, `raum`, `seite`, `tuer` (Rechteck) |
 | `gegnerplaetze` | `x`, `y`, dazu `raum` oder `gang` (id) |
+| `tuerraeume` | `raum` (id), `eingang`, `luken`, `wellen`, Genaueres oben in `tuerraeume.js` |
 | `einrichtung` | Dinge nach dem Format aus `src/kern/einrichtung.js` |
 | `foerderbaender` | Stücke `{x, y, viertel}`: Mitte und Laufrichtung (0 rechts, 1 unten, 2 links, 3 oben) |
 | `startplaetze` | nur im ersten Level: je eine offene Zelle pro Spieler |
@@ -27,6 +28,15 @@ Zusätzlich zum Format aus `src/kern/welt.js`, alles in Pixeln, Rechtecke als `{
 `z.level` enthält `nummer` (ab 1, zählt pro Run), `seit` (Schritt, in dem das Level begann) und `abfahrt` (Schritt, in dem die Aufzugtür zuging, sonst `null`).
 
 Die Abfahrt beginnt, wenn alle Lebenden ganz im Aufzug stehen und im Raum davor kein Gegner mehr lebt. Bis die neue Map da ist, nehmen die Spieler keinen Schaden. Die kleine Levelnummer steht unter der Minimap. Ihre Stelle ist `KLEIN` in `abfahrtbild.js`.
+
+## Türräume
+
+2 bis 4 Räume pro Level: immer der Schatzraum und der letzte Raum, dazu bis zu 2 zufällige. Der erste Raum ist nie einer. Dort steht in `gegnerplaetze` niemand.
+
+- Der Spielstand steht in `z.tuerraeume` und `z.auftritte`, die Felder oben in `tueren.js` und `auftritte.js`.
+- Solange ein Raum wartet, ist genau eine Tür offen. Kommt jemand von einer anderen Seite, wechselt sie, aber nur, wenn niemand im Raum ist.
+- Eine geschlossene Tür besteht aus dünnen Wänden in `z.welt.waende` mit dem Feld `tuer`. Sie hält auch Explosionen auf.
+- Neue Gegnerarten in `AUFTRITT` in `tuerraeume.js` eintragen: `teleport`, `luke` oder `decke`.
 
 ## Dateien
 
@@ -40,6 +50,7 @@ Die Abfahrt beginnt, wenn alle Lebenden ganz im Aufzug stehen und im Raum davor 
 - `einrichter.js`: stellt Gruppen auf, hält Türen und Wege frei
 - `gruppen.js`: Dinge, die zusammenstehen. `dinge.js`: Größe, Haltbarkeit und Explosion jedes Dings
 - `foerderband.js`: schiebt und malt Förderbänder
+- `tuerraeume.js`: wählt Türräume, Luken und Wellen, `tueren.js`: Regeln, `auftritte.js`: Auftauchen, `tuerbild.js` und `auftrittbild.js`: Bilder
 - `abfahrt.js`: Regeln am Ausgang, `abfahrtbild.js`: Tür, Lampen, Abdunkeln, Levelnummer
 
 Passt etwas nicht, zum Beispiel kein Platz für den Aufzug, verwirft `neueBasis` die Map und baut eine neue.

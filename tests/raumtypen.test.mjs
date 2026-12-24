@@ -63,7 +63,7 @@ test('Jeder Raum und der Ausgang sind mit Einrichtung erreichbar, auch alle Gegn
       assert.ok(erreicht({ x: g.x - 10, y: g.y - 10, b: 20, h: 20 }), name);
       assert.equal(bandUnter({ welt: w }, g), undefined, name);
     }
-    for (const r of w.raeume) if (r.typ !== 'gefaengnis') assert.ok(w.gegnerplaetze.filter((g) => g.raum === r.id).length >= 2, `${name}: ${r.typ}`);
+    for (const r of w.raeume) if (r.typ !== 'gefaengnis' && !w.tuerraeume.some((t) => t.raum === r.id)) assert.ok(w.gegnerplaetze.filter((g) => g.raum === r.id).length >= 2, `${name}: ${r.typ}`);
   });
 });
 
@@ -121,7 +121,7 @@ test('Ein Run beginnt im Gefängnis, beide Roboter stehen frei', () => {
 
 test('Das Förderband schiebt Spieler und Gegner, man kann dagegen anfahren', () => {
   const z = neuesSpiel(1);
-  setzeWelt(z, { ...z.welt, waende: [], raeume: [], gaenge: [], aufzuege: [], einrichtung: [], startplaetze: null, gegnerplaetze: [], start: { x: 1000, y: 1000 }, foerderbaender: [{ x: 1000, y: 1000, viertel: 0 }] });
+  setzeWelt(z, { ...z.welt, waende: [], raeume: [], gaenge: [], aufzuege: [], tuerraeume: [], einrichtung: [], startplaetze: null, gegnerplaetze: [], start: { x: 1000, y: 1000 }, foerderbaender: [{ x: 1000, y: 1000, viertel: 0 }] });
   spielSchritt(z, [LEER, null]);
   const [s] = z.spieler, g = neuerGegner(z, { art: 'puppe', x: 960, y: 1000, radius: 20, leben: 10 });
   s.x = 960;

@@ -94,7 +94,8 @@ test('In jedem Raum stehen 2 bis 5 Gegner, aber nicht direkt am Startaufzug', ()
   jede((w, nr) => {
     for (const r of w.raeume) {
       const n = w.gegnerplaetze.filter((g) => g.raum === r.id).length;
-      assert.ok(n >= 2 && n <= 5, `${nr}: ${n} in Raum ${r.id}`);
+      if (w.tuerraeume.some((t) => t.raum === r.id)) assert.equal(n, 0, nr);
+      else assert.ok(n >= 2 && n <= 5, `${nr}: ${n} in Raum ${r.id}`);
     }
     for (const g of w.gegnerplaetze) assert.ok((g.x - w.start.x) ** 2 + (g.y - w.start.y) ** 2 >= 400 ** 2, nr);
   });
