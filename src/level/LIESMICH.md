@@ -19,6 +19,12 @@ Zusätzlich zum Format aus `src/kern/welt.js`, alles in Pixeln, Rechtecke als `{
 
 `x, y, b, h` eines Raums ist das Rechteck um ihn herum. Bei runden Räumen, L und Trichtern ist ein Teil davon Wand, also freie Stellen mit `inWand` prüfen.
 
+## Ausgang
+
+`z.level` enthält `nummer` (ab 1, zählt pro Run), `seit` (Schritt, in dem das Level begann) und `abfahrt` (Schritt, in dem die Aufzugtür zuging, sonst `null`).
+
+Die Abfahrt beginnt, wenn alle Lebenden ganz im Aufzug stehen und im Raum davor kein Gegner mehr lebt. Bis die neue Map da ist, nehmen die Spieler keinen Schaden. Die kleine Levelnummer steht unter der Minimap. Ihre Stelle ist `KLEIN` in `abfahrtbild.js`.
+
 ## Dateien
 
 - `basis.js`: Ablauf. Erst eine Kette von Räumen, dann Abzweigungen, dann Rundwege, zuletzt der Ausgang am Raum mit dem weitesten Weg
@@ -26,18 +32,19 @@ Zusätzlich zum Format aus `src/kern/welt.js`, alles in Pixeln, Rechtecke als `{
 - `raeume.js`: Größe, Form, Türplätze und runde Wände der Räume
 - `gaenge.js`: Wegsuche, Kurven, Winkel, Kreuzungen
 - `aufzug.js`, `gegnerplaetze.js`, `wege.js` (misst Entfernungen), `bild.js`
+- `abfahrt.js`: Regeln am Ausgang, `abfahrtbild.js`: Tür, Lampen, Abdunkeln, Levelnummer
 
 Passt etwas nicht, zum Beispiel kein Platz für den Aufzug, verwirft `neueBasis` die Map und baut eine neue.
 
 ## Bilder
 
-`bilder/index.js` enthält fertige Pixelbilder. `maleEinrichtung(ctx, 'fass', x, y, viertel)` malt eines mit der Mitte bei `(x, y)`, `viertel` dreht um je 90 Grad. `groesseVon('fass')` gibt die Größe in der Welt, zum Beispiel für die Kollision. Bisher benutzt das Spiel nur die beiden Aufzüge.
+`bilder/index.js` enthält fertige Pixelbilder. `maleEinrichtung(ctx, 'fass', x, y, viertel)` malt eines mit der Mitte bei `(x, y)`, `viertel` dreht um je 90 Grad. `groesseVon('fass')` gibt die Größe in der Welt, zum Beispiel für die Kollision. Bisher benutzt das Spiel nur die Aufzüge mit Tür und Lampen.
 
 - Lager, Waffenlager, Schatzraum: `kiste`, `kisteGross`, `fass`, `explosivfass`, `regal`, `waffenstaender`, `munition`, `truhe`, `truheOffen`, `heilung`
 - Computerraum, Kommandozentrale: `konsole`, `serverschrank`, `kartentisch`, `sessel`
 - Fabrikanlage: `generator`, `tank`, `foerderband`, `presse`
 - Aussichtsplattform: `fenster`, `fernrohr`
 - Gefängnis: `gitter`, `zellentuerOffen`, `pritsche`
-- Überall: `tuer`, `tuerOffen`, `aufzug`, `aufzugStart`, `truemmer`
+- Überall: `tuer`, `tuerOffen`, `aufzug`, `aufzugStart`, `aufzugtuer` (eine Hälfte), `lampeAus`, `lampeAn`, `lampeRot`, `truemmer`
 
 `gitter` und `foerderband` kann man alle 128 Pixel nahtlos aneinanderreihen.
