@@ -46,7 +46,9 @@ function stelleKultisten(q, altar, frei) {
   return da.map((p) => ({ ...p, ...mitStaerke(KULTIST) }));
 }
 
-// Sucht Gruppen aus, bis alle Gegner verteilt sind: [{ gruppe, anzahl }]. Jede weitere hat mit einer davor eine Art gemeinsam,
+const passen = (gruppen, a, b) => (a.mit ? a.mit.some((name) => gruppen[name] === b) : [...artenVon(a)].some((art) => artenVon(b).has(art)));
+
+// Sucht Gruppen aus, bis alle Gegner verteilt sind: [{ gruppe, anzahl }]. Jede weitere passt zu einer davor,
 // so stehen nie zu viele Arten auf einmal da. stufe: 0 am Anfang bis 1 am Ausgang
 function sucheGruppen(q, gruppen, soll, stufe, erste) {
   const jede = soll / Math.max(1, Math.min(3, Math.round(soll / PRO_GRUPPE))), wahl = [];
@@ -58,7 +60,7 @@ function sucheGruppen(q, gruppen, soll, stufe, erste) {
   if (erste) nimm(erste);
   while (rest() > 0 && wahl.length < HOECHSTENS) {
     const offen = Object.values(gruppen).filter((g) => !g.selten && !wahl.some((w) => w.gruppe === g) && rest() >= Math.max(g.ab ?? 0, festeZahl(g)));
-    const passt = offen.filter((g) => !wahl.length || wahl.some((w) => [...artenVon(w.gruppe)].some((art) => artenVon(g).has(art))));
+    const passt = offen.filter((g) => !wahl.length || wahl.some((w) => passen(gruppen, w.gruppe, g)));
     if (!passt.length) break;
     nimm(waehleNachOrt(q, passt, stufe));
   }
@@ -113,7 +115,7 @@ export function verteileGegner(q, welt, hilfe, levelImRun) {
   // Wellen in den Beutekammern: alle kommen aus Kokons, die schon vorher dort liegen
   let ausKokons = 0;
   for (const t of welt.tuerraeume) {
-    const r = welt.raeume.find((o) => o.id === t.raum), belegt = [], anzahl = 2 + Math.min(3, Math.floor(r.flaeche / 330000));
+    const r = welt.raeume.find((o) => o.id === t.raum), belegt = [], anzahl = 2 + Math.min(1, Math.floor(r.flaeche / 330000));
     const plan = WELLEN[level] ?? Array.from({ length: zufallGanz(q, 2, 3) }, () => waehle(q, Object.values(gruppen).filter((o) => !o.selten && !o.ab)));
     for (const g of plan) {
       const stellen = hilfe.sucheStellen(q, r, hilfe.vermehre(q, anzahl, hilfe.mehrGegner(levelImRun)), (p) => frei(p) && belegt.every((b) => weitWeg(b, p, ZUR_WELLE)));

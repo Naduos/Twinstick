@@ -62,7 +62,7 @@ export function rechneRituale(z) {
       const raum = z.welt.raeume.find((o) => o.id === r.raum);
       if (!lebende(z.spieler).some((s) => imGebiet(raum, s))) continue;
       r.zustand = 'laeuft';
-      for (const g of da) g.wach = true;
+      da.forEach((g, i) => { g.wach = true; g.bis = z.schritt + 40 + i * 45; });      // sie zaubern nacheinander
       melde(z, 'geraeusch', { name: 'biom1-ritual', x: r.x, y: r.y });
     }
     const vorher = r.stand;

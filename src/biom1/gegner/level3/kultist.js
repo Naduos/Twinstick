@@ -11,7 +11,7 @@ import { beide, kopf } from '../rasse.js';
 import { eigenerGegner } from '../werte.js';
 
 const SCHADEN = 30, WELLE = 20;
-const WEITE = 540, ZAUBERN = 40, PAUSE = 110;
+const WEITE = 540, ZAUBERN = 40, PAUSE = 110, ABSTAND = 50;
 
 const teile = (wirkt) => [
   ...beide((s) => [linie(-2, s * 3, -10, s * 12, 1.5, 'chitin', 5)]), vieleck([[4, -6], [-6, -10], [-17, -8], [-14, -3.5], [-20, 0], [-14, 3.5], [-17, 8], [-6, 10], [4, 6]], 'fleisch', 2),
@@ -24,7 +24,8 @@ const teile = (wirkt) => [
 ];
 
 function zaubere(z, g, spieler) {
-  if (g.runde++ % 2) beschwoereWelle(z, g, (g.schaden / SCHADEN) * WELLE);
+  // Zwei Wellen kurz hintereinander ließen keine Lücke mehr, dann kommt ein Kreis
+  if (g.runde++ % 2 && z.biom1.wellen.every((w) => z.schritt - w.ab > ABSTAND)) beschwoereWelle(z, g, (g.schaden / SCHADEN) * WELLE);
   else beschwoereKreise(z, g, spieler.filter((s) => (s.x - g.x) ** 2 + (s.y - g.y) ** 2 < (WEITE + 120) ** 2));
 }
 
