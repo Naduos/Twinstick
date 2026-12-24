@@ -2,3 +2,4 @@
 
 - [x] Phase 1: Fahren und Zielen in 360 Grad
 - [x] Pixelgrafik für den Spieler-Roboter. Baut auf der Pixelgrafik in `kern` auf
+- [x] Paket 2.7: Leben, Lebensanzeige, Tod, Wiederkommen mit halben Leben. Baut auf 2.0 und der Vorarbeit in `kern` auf
