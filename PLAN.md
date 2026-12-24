@@ -402,12 +402,16 @@ einen Raumcode.
 - **Kamera:** Die gemeinsame Kamera gilt auch online, beide sehen dasselbe Bild.
 - **Verbindung:** direkt zwischen den beiden Computern, gefunden über freie Vermittler ohne Konto. In
   manchen Netzen kann das scheitern. Ein eigener Vermittler lässt sich später ergänzen.
-- **Verzögerung:** klein und gleichmäßig für beide, dafür springt nichts. Hakt das Internet, hält das
-  Spiel kurz an.
+- **Verzögerung:** klein und gleichmäßig für beide, dafür springt nichts. Sie passt sich der Leitung an und
+  ändert sich selten. Hakt das Internet, hält das Spiel kurz an.
+- **Gleicher Spielstand:** Sind die beiden Spiele doch einmal verschieden, gilt automatisch der Stand von
+  Spieler 1. Bei Spieler 2 kann das Bild dabei kurz springen.
+- **Steuerung:** Jeder steuert mit dem Gerät, das er zuletzt benutzt hat, und kann mitten im Run wechseln.
 - **Abbruch:** Das Spiel hält an. Der andere kommt mit demselben Code zurück, oder man spielt ohne ihn weiter.
 - **Pause, Umbau-Menü und Verbesserungskarten** halten auch online für beide an, und jeder sieht auch die
   Hälfte des anderen.
 - **Einstellungen:** Lautstärke, Vibration und Vollbild ändert online jeder nur für sich.
+  Öffnet einer die Einstellungen, sehen beide die Seite, jeder mit seinen eigenen Werten.
 - **Datei:** Beide öffnen das Spiel als HTML-Datei. Haben sie verschiedene Stände, sagt das Spiel das und
   verbindet nicht.
 - **Rekorde:** Online-Runs zählen zu "zu zweit", jeder speichert sie auf seinem Computer.
@@ -576,7 +580,7 @@ Aufteilung: Erst baut ein Claude 4.0. Danach nimmt einer 4.1 und 4.4, der andere
 
 | Schritt | Paket | Bereich | Inhalt | Baut auf |
 |---|---|---|---|---|
-| 1 | 5.0 | `kern` | Gemeinsame Grundlage: Das Spiel nimmt Eingaben von einem anderen Computer an, wartet auf beide und merkt, wenn die Spielstände auseinanderlaufen. Einstellungen gelten nur für den eigenen Computer. Dazu eine Testverbindung ohne Internet, mit der 5.1 und 5.2 getrennt gebaut werden können | Phase 4 |
+| 1 | 5.0 (fertig) | `kern` | Gemeinsame Grundlage: Das Spiel nimmt Eingaben von einem anderen Computer an, wartet auf beide und merkt, wenn die Spielstände auseinanderlaufen. Einstellungen gelten nur für den eigenen Computer. Dazu eine Testverbindung ohne Internet, mit der 5.1 und 5.2 getrennt gebaut werden können | Phase 4 |
 | 2 | 5.1 | `online` | Echte Verbindung mit Raumcode, Prüfung, ob beide dieselbe Fassung der HTML-Datei haben | 5.0 |
 | 2 | 5.2 | `anzeige` | Menü: Raum erstellen, mit Code beitreten, Fehlermeldungen | 5.0 |
 | 3 | 5.3 | `online` | Abbruch: anhalten, mit demselben Code zurückkommen oder allein weiterspielen | 5.1 |
