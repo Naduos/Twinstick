@@ -7,3 +7,4 @@
 - [x] Paket 4.5: Geräusche des Kerkermeisters
 - [x] Geräusche der Drohnenlaser beim Kerkermeister. Baut auf 4.5 auf
 - [x] Geräusche für Kettenblitz und Splitter. Baut auf 3.7 und den neuen Erweiterungen in `waffen` auf
+- [ ] Paket 5.4: Geräusche für den Countdown nach einem Online-Abbruch. Baut auf 5.3 auf (in Arbeit)
