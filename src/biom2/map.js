@@ -32,7 +32,7 @@ function versuche(q, mehr, hilfe, ausDemLoch) {
     breite, hoehe, start: { x: start.x, y: start.y }, waende: baueGelaende(q, plan, breite, hoehe), einrichtung: [],
     gelaende: {
       wege: [...plan.wege, ...(ausDemLoch ? [{ halb: 90, punkte: [start, start.tor] }] : [])].map(({ halb, punkte }) => ({ halb, punkte: punkte.map(({ x, y }) => ({ x, y })) })),
-      schneisen: [], teiche: [], platten: [], duester: [],
+      schneisen: [], teiche: [], platten: [], duester: [], strassen: [], plaetze: [], flecken: [],
     },
   };
   verteileTypen(q, plan);
