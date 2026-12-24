@@ -187,3 +187,8 @@ test('In einer Map wachsen viele verschiedene Dinge auf verschiedenen Böden', (
     assert.ok(new Set(m.gelaende.flecken.map((f) => f.art)).size >= 5);
   }
 });
+
+test('Sporenpilze kann man nicht zerstören', () => {
+  const pilze = maps.flatMap((m) => m.einrichtung.filter((d) => d.art === 'sporenpilz'));
+  assert.ok(pilze.length > 0 && pilze.every((d) => !d.haelt));
+});

@@ -24,7 +24,6 @@ system({
   bei: {
     neueWelt(z) { z.giftwolken = []; stelleSchnapperAuf(z); gegner.neueWelt(z); },
     gestorben: gegner.gestorben,
-    getroffen: gegner.getroffen,
   },
   schritt(z) { if (z.welt.biom === NAME) { rechneSporen(z); rechneSchnapper(z); } gegner.schritt(z); },
   zeichnen: [

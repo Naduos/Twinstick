@@ -10,13 +10,13 @@ import { art } from './art.js';
 import { maleKoerper, stacheln, tonVon } from './bild.js';
 
 export const REICHT = 1100;                          // fast der ganze Bildschirm (Wunsch von Nadu)
-const OEFFNET = 54, STRAHLT = 150, PAUSE = 110;      // Schritte
+const OEFFNET = 84, STRAHLT = 180, PAUSE = 110;      // Schritte
 const BREIT = 7;
-// Fest ausgerechnete Drehungen, ohne sin und cos: Der Strahl beginnt 0,6 neben dem Spieler und wandert 0,008 pro Schritt.
-// Ist der Spieler weiter weg als FERN, sind es 0,34 und 0,0045. Sonst käme der Strahl dort zu schnell an.
+// Fest ausgerechnete Drehungen, ohne sin und cos: Der Strahl beginnt 0,6 neben dem Spieler und wandert 0,005 pro Schritt.
+// Ist der Spieler weiter weg als FERN, sind es 0,34 und 0,003. Sonst käme der Strahl dort zu schnell an.
 const FERN = 560;
 const SEITE = [{ c: 0.8253356149, s: 0.5646424734 }, { c: 0.9427546655, s: 0.3334870921 }];
-const WANDERT = [{ c: 0.9999680002, s: 0.0079999147 }, { c: 0.9999898750, s: 0.0044999848 }];
+const WANDERT = [{ c: 0.9999875000, s: 0.0049999792 }, { c: 0.9999955000, s: 0.0029999955 }];
 
 function dreheUm(v, { c, s }, seite) {
   const x = v.x * c - v.y * s * seite, y = v.y * c + v.x * s * seite, l = Math.sqrt(x * x + y * y);

@@ -8,7 +8,6 @@ import './dornenschleuder.js';
 import './rankenpeitscher.js';
 import './wurzler.js';
 import { maleStrahlen } from './bluetenauge.js';
-import { fangeSchuesseAb, schuetzeVonVorne } from './blattwaechter.js';
 import './leuchtmotte.js';
 import { trefferAmKoerper } from './giftschlange.js';
 import { maleGiftAmBoden, maleGiftOben, rechneGift } from './gift.js';
@@ -23,8 +22,7 @@ export const gegner = {
   start(z) { leere(z); z.hausgegner = []; z.hausAb = 0; },
   neueWelt(z) { leere(z); schickeInsHaus(z); },
   gestorben(z, { ziel }) { teile2(z, ziel); },
-  getroffen: schuetzeVonVorne,
-  schritt(z) { rechneGift(z); rechneHaeuser(z); fangeSchuesseAb(z); trefferAmKoerper(z); },
+  schritt(z) { rechneGift(z); rechneHaeuser(z); trefferAmKoerper(z); },
   unten(ctx, z, bild) { maleGiftAmBoden(ctx, z, bild); maleHaeuser(ctx, z, bild); },
   oben(ctx, z, bild) { maleStrahlen(ctx, z, bild); maleGiftOben(ctx, z, bild); maleHeilung(ctx, z, bild); },
 };

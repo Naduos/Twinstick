@@ -13,7 +13,6 @@ export const DINGE = {
   schilf: { r: 10, haelt: 'leicht' },
   // mittel
   pilzgruppe: { r: 14, hoch: true, haelt: 'mittel' },
-  sporenpilz: { r: 13, hoch: true, haelt: 'mittel' },            // stößt Giftwolken aus, siehe sporen.js
   trichter: { r: 17, hoch: true, haelt: 'mittel' },
   morchel: { r: 13, hoch: true, haelt: 'mittel' },
   kapsel: { r: 18, hoch: true, haelt: 'mittel' },
@@ -27,6 +26,7 @@ export const DINGE = {
   riesenpilz: { r: 25, hoch: true },
   riesenpilzPink: { r: 25, hoch: true },
   riesenpilzBlau: { r: 28, hoch: true },
+  sporenpilz: { r: 13, hoch: true },                             // stößt Giftwolken aus, siehe sporen.js
   schnapper: { r: 11 },                                          // Schüsse fliegen darüber, siehe schnapper.js
   mauer: { b: 48, h: 13, hoch: true },
   saeule: { r: 10, hoch: true },

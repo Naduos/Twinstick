@@ -10,7 +10,7 @@ import { maleWarnkreis } from '../../kern/pixel/explosion.js';
 import { FLACH, RUND, imKreis, kreis } from '../formteile.js';
 import { imBild } from './bild.js';
 
-export const WOLKE = 85, SPUR = 24;                  // Radius
+export const WOLKE = 125, SPUR = 24;                  // Radius
 export const WOLKE_LIEGT = 180, SPUR_LIEGT = 110, FLUG = 54;         // Schritte
 const TAKT = 30, HOCH = 90;
 
