@@ -8,6 +8,8 @@
 - 2 XInput-Controller, zusätzlich Tastatur und Maus
 - Man kann auch allein spielen
 - Grafik: 2D von oben
+- Grafikstil: düstere Pixelgrafik mit groben Pixeln und wenigen Farben, nicht
+  comicartig. Alles wird in 2D gezeichnet, es gibt keine 3D-Modelle.
 - Die Roboter bewegen sich direkt und flink
 - Bewegen und Schießen gehen stufenlos in 360 Grad
 - Phasen und Bereiche wie unten
@@ -277,4 +279,4 @@ mit wenig Inhalt.
   `anzeige`
 - **Spur 2:** Grafik, Effekte und Sound für `level`, `gegner` und `bosse`
 - Schwierigkeit gemeinsam testen und anpassen.
-- **Vorher klären:** Wie genau soll der düstere Sci-Fi-Stil aussehen?
+- Der Grafikstil steht fest, siehe "Beschlossen".
