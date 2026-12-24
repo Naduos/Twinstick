@@ -105,9 +105,16 @@ unterschiedlich groß sein.
 - **Raumtypen:** Gefängnis, Lagerraum, Computerraum, Schatzraum, Fabrikanlage,
   Kommandozentrale, Waffenlager und Aussichtsplattform. Danach richtet sich, was in
   den Räumen steht.
-- **Einrichtung:** Ein Teil ist zerstörbar und hat eigene Lebenspunkte. Manches
-  explodiert und macht Schaden um sich herum, auch an den Spielern. Das gilt auch,
-  wenn der Mitspieler es zerschossen hat.
+- **Einrichtung:** Ein Teil ist zerstörbar. Dabei zählen Schüsse, nicht der Schaden:
+  leichte Dinge halten 2 Schüsse aus, mittlere 5 und schwere 10. Manche Waffen, zum
+  Beispiel Raketenwerfer, zählen als mehrere Schüsse. Nur Schüsse der Spieler und
+  Explosionen beschädigen Einrichtung. Hohe Dinge halten Schüsse auf, über niedrige
+  fliegen sie hinweg. Man sieht Treffer am Aufblitzen und Schäden an Rissen. Trümmer
+  bleiben bis zum nächsten Level liegen, man kann darüberfahren.
+- **Explosive Einrichtung:** Sie blinkt kurz und explodiert dann, auch wenn der
+  Mitspieler sie zerschossen hat. Der Schaden ist im ganzen Kreis gleich und trifft auch
+  die Spieler, ein Explosivfass macht 30. Nur Wände schützen davor. Jede Explosion
+  zerstört alles Zerstörbare im Kreis, Fässer zünden sich so nacheinander.
 - **Türen:** In 2 bis 4 Räumen pro Level schließen sich die Türen, aber erst, wenn beide
   Spieler drin sind. Erst dann tauchen die Gegner auf. Die weiterführende Tür ist
   von Anfang an zu, damit man nicht einzeln hindurchgehen kann. Lebt nur noch einer
@@ -265,7 +272,7 @@ erreichen, oder beide sterben.
 | 2 | 2.1 (fertig) | `waffen` | Standardwaffe schießt dauerhaft in Richtung des rechten Sticks | 2.0 |
 | 2 | 2.2 (fertig) | `gegner` | Nahkämpfer, dazu die Grundlage für alle Gegner | 2.0 |
 | 2 | 2.8 (fertig) | `kern` | Schräge und runde Wände für runde und trichterförmige Räume und gekurvte Gänge | 2.0 |
-| 2 | 2.12 | `kern` | Grundlage für die Einrichtung: Dinge mit Lebenspunkten, die man zerschießen kann und die explodieren können (auch mit Schaden an Spielern), dazu ein eigener Startplatz pro Spieler | 2.0 |
+| 2 | 2.12 (fertig) | `kern` | Grundlage für die Einrichtung: Dinge mit Lebenspunkten, die man zerschießen kann und die explodieren können (auch mit Schaden an Spielern), dazu ein eigener Startplatz pro Spieler | 2.0 |
 | 2 | 2.7 (fertig) | `roboter` | Leben, Lebensanzeige, Tod, Wiederkommen mit halben Leben, Niederlage | 2.0 |
 | 3 | 2.3 (fertig) | `gegner` | Fernkämpfer | 2.0, 2.2 |
 | 3 | 2.4 (fertig) | `gegner` | Explodierer, die Explosion verletzt auch andere Gegner | 2.0, 2.2 |
