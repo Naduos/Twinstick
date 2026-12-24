@@ -148,8 +148,9 @@ des Bosses. Hat der Boss Phasen, sieht man am Balken, wo die nächste beginnt. Z
 gefragt werden. Den Balken malt der Bereich `kern` für alle Bosse, kein Boss malt einen eigenen.
 
 **Mögliche Bosse:** Der Kerkermeister und die Zentrale sind beide mögliche Bosse für das Ende von
-Abschnitt 1. Vorerst steht der Kerkermeister am Ende von Abschnitt 1 und die Zentrale am Ende von
-Abschnitt 2. Später hat jedes Biom zwei mögliche Bosse, und welcher kommt, ist Zufall.
+Abschnitt 1, der Zufall wählt. Später hat jedes Biom zwei mögliche Bosse, und welcher kommt, ist
+ebenfalls Zufall. Solange die neuen Biome fehlen, kommen in Abschnitt 1 und 2 beide in zufälliger
+Reihenfolge und in Abschnitt 3 einer davon noch einmal.
 
 **Erster Boss, Der Kerkermeister:** Ein Kampfbot mit einer großen Laserkanone auf dem Rücken, in einem
 offenen Hangar von einem Bildschirm Größe. Sind alle aus dem Aufzug, springt er von oben herein.
@@ -210,9 +211,8 @@ einen dazu.
 **Ablauf eines Runs:**
 
 - Ein Run besteht aus drei Spielabschnitten und dauert etwa 60 bis 75 Minuten.
-- **Vorerst (Phase 4)** sind es nur zwei Abschnitte, beide in der Basis, mit je einem Boss. Der
-  Run ist nach dem zweiten Boss gewonnen. Der dritte Abschnitt, weitere Biome und der Endboss
-  kommen erst später.
+- **Vorerst** spielen alle drei Abschnitte in der Basis, bis die neuen Biome fertig sind. Solange es
+  noch keinen Endboss gibt, ist der Run nach dem dritten Boss gewonnen.
 - Der erste Abschnitt ist eine Sci-Fi-Basis. Der zweite und dritte sind die Biome aus Phase 6 in
   zufälliger Reihenfolge: das Biom von Robert und das Biom von Naduos.
 - Jeder Abschnitt besteht aus 3 Einzelleveln und endet mit einem
@@ -233,6 +233,8 @@ einen dazu.
   der Boss besiegt, öffnet sich ein zweiter Aufzug, der ins nächste Level fährt, sobald alle
   Lebenden drin stehen. Nach dem letzten Boss gibt es keinen, dann ist der Run gewonnen.
 - Nach einem Run bleiben nur Rekorde erhalten, stärker wird man dadurch nicht.
+- **Länger gewordener Run:** Kommt ein Abschnitt oder der Endboss dazu, wird der alte schnellste Sieg
+  gelöscht. Weitestes Level und besiegte Gegner bleiben.
 - **Rekorde:** schnellster Sieg, weitestes Level und die meisten besiegten Gegner in einem Run.
   Allein und zu zweit zählt getrennt. Pausen zählen bei der Zeit nicht mit.
 - **Sieg:** Etwa 3 Sekunden nach dem Tod des letzten Bosses ist der Run gewonnen. Solange nimmt
@@ -248,10 +250,11 @@ einen dazu.
 - **Lampen am Aufzug:** eine pro lebendem Spieler. Sie sind rot, solange im letzten Raum
   Gegner leben, danach leuchtet jede, sobald ihr Spieler im Aufzug steht.
 - **Levelnummer:** am Levelanfang kurz groß in der Mitte, danach klein unter der Minimap.
-  Die Level zählen durch, vorerst von 1 bis 6. In der Arena steht dort der Name des Bosses.
+  Die Level zählen durch, von 1 bis 9. In der Arena steht dort der Name des Bosses.
 - Ganz am Schluss kommt zusätzlich zu den drei Bossen ein Endboss. Es gibt zwei mögliche, einen von
   Robert und einen von Naduos, jeder mit eigener fester Arena, und der Zufall wählt. Nach dem dritten
-  Boss geht es direkt zu ihm, mit vollen Leben, Karte und Verbesserung wie nach jedem Boss.
+  Boss geht es direkt zu ihm, mit vollen Leben, Karte und Verbesserung wie nach jedem Boss. Nur einen
+  Waffen-Slot gibt es vor ihm nicht mehr, die Standardwaffe bleibt dort bei 5 Slots.
 - **Automatische Verbesserungen (Phase 6):** Nach jedem Boss bekommen beide fest etwas mehr maximale
   Leben und etwas mehr Regeneration pro 5 besiegte Gegner, zusätzlich zur Karte und zum Waffen-Slot.
 
@@ -657,7 +660,7 @@ Zum Schluss spielt ihr zusammen.
 
 | Schritt | Paket | Bereich | Inhalt | Baut auf |
 |---|---|---|---|---|
-| 1 | 6.0 | `kern` | Gemeinsame Grundlage: drei Abschnitte und danach der Endboss, Biome und mehrere mögliche Bosse anmelden, der Zufall wählt aus. Solange ein Biom fehlt, kommt an seiner Stelle die Basis | 5.0 bis 5.4 |
+| 1 | 6.0 (fertig) | `kern` | Gemeinsame Grundlage: drei Abschnitte und danach der Endboss, Biome und mehrere mögliche Bosse anmelden, der Zufall wählt aus. Solange ein Biom fehlt, kommt an seiner Stelle die Basis | 5.0 bis 5.4 |
 | 2 | 6.1 | `level`, `boss1`, `boss2` | Die Basis wird das erste Biom mit zwei möglichen Bossen. Aufzüge, Türräume und Wellen gehen in jedem Biom, das Loch führt ins Freie | 6.0 |
 | 2 | 6.2 | `gegner`, `funde`, `klang`, `anzeige` | Gegner und Funde steigen bis Level 9. Jedes Biom kann eigene Gegner und Geräusche mitbringen, ohne gemeinsame Dateien zu ändern. Anzeigen für drei Abschnitte und Endboss | 6.0 |
 | 3 | 6.3 | `biom1` | Biom von Robert: Kartengenerator, Einrichtung und Grafik | 6.1 |
