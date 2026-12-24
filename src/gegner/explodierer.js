@@ -43,5 +43,5 @@ gegnerArt({
       wechsle(z, g, 'zuenden', ZUENDEN);
     } else jage(z, g, lage);
   },
-  malePixel(ctx, z, g, x, y) { maleExplodierer(ctx, g, x, y, zuendet(g) && blinkt(z, g)); },
+  malePixel(ctx, z, g, x, y) { maleExplodierer(ctx, z, g, x, y, zuendet(g) ? (blinkt(z, g) ? 'hell' : 'dunkel') : null); },
 });

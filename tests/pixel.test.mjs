@@ -9,6 +9,7 @@ import { BILD, oberkoerper } from '../src/roboter/teile.js';
 import { schlaeger } from '../src/gegner/bilder/schlaeger.js';
 import { springer } from '../src/gegner/bilder/springer.js';
 import { EINRICHTUNG } from '../src/level/bilder/index.js';
+import { DINGE } from '../src/level/dinge.js';
 import { testraum } from '../src/kern/testhilfe.js';
 
 const erlaubt = new Set([...Object.values(REIHEN).flat(), UMRISS]);
@@ -97,4 +98,13 @@ test('Schläger und Springer sehen in jeder Stärke, Haltung und Panzerfarbe and
     }
   }
   assert.equal(gesehen.size, 72);
+});
+
+test('Was explodieren kann, ist rot', () => {
+  for (const [art, { explosiv }] of Object.entries(DINGE)) {
+    if (!explosiv) continue;
+    const { b, h, teile } = EINRICHTUNG[art], { farben } = baue(b, h, teile(), 0);
+    const anteil = farben.filter((f) => REIHEN.rot.includes(f)).length / farben.filter((f) => f && f !== UMRISS).length;
+    assert.ok(anteil > 0.4, `${art}: ${Math.round(anteil * 100)} % rot`);
+  }
 });

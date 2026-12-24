@@ -41,9 +41,9 @@ export const LAGER = {
     ]),
     { form: 'kasten', y: -4, b: 40, h: 1.6, farbe: 'gelb', ton: 2 },
   ] },
-  munition: { b: 22, h: 16, teile: () => [
-    { form: 'kasten', b: 18, h: 12, ecke: 1, farbe: 'oliv', ton: 2 },
-    { form: 'kasten', y: 0.5, b: 14, h: 7, farbe: 'oliv', ton: 0, flach: true },
+  munition: { b: 22, h: 16, teile: () => [                           // rot wie alles, was explodiert
+    { form: 'kasten', b: 18, h: 12, ecke: 1, farbe: 'rot', ton: 3 },
+    { form: 'kasten', y: 0.5, b: 14, h: 7, farbe: 'rot', ton: 0, flach: true },
     ...[-5, -2.5, 0, 2.5, 5].flatMap((x) => [{ form: 'kasten', x, y: 0.8, b: 1.3, h: 5, farbe: 'gelb', ton: 3, flach: true }, { form: 'kasten', x, y: -1.8, b: 1.3, h: 1, farbe: 'orange', ton: 5, flach: true }]),
   ] },
   truhe: { b: 32, h: 24, teile: () => [
