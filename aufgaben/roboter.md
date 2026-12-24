@@ -4,4 +4,4 @@
 - [x] Pixelgrafik für den Spieler-Roboter. Baut auf der Pixelgrafik in `kern` auf
 - [x] Paket 2.7: Leben, Lebensanzeige, Tod, Wiederkommen mit halben Leben. Baut auf 2.0 und der Vorarbeit in `kern` auf
 - [x] Paket 3.1: Slots einbauen, ausbauen, tauschen und umstecken, Tools sieht man am Roboter. Baut auf 3.0 auf
-- [ ] Lichter für Seltenheit und Erweiterungen mit festen Plätzen auf den Modulen. Baut auf 3.1 auf (in Arbeit)
+- [x] Lichter für Seltenheit und Erweiterungen mit festen Plätzen auf den Modulen. Baut auf 3.1 auf

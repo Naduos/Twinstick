@@ -1,5 +1,7 @@
 // Aussehen des Spieler-Roboters in Bildpunkten, nach rechts zeigend.
-import { halterungen, toolteile, waffenpunkte } from './slotteile.js';
+import { baue } from '../kern/pixel/figur.js';
+import { setzeLichter } from './lichter.js';
+import { halterungen, toolteile } from './slotteile.js';
 
 const wrack = (teile) => teile.map((t) => ({ ...t, ton: Math.max(0, t.ton - 2), flach: false, farbe: t.flach ? 'kette' : t.farbe }));
 
@@ -25,11 +27,16 @@ export function oberkoerper(farbe, tot, slots = null) {
     ...toolteile(slots),
     { form: 'kasten', x: 9.5, y: 0, b: 9, h: 3, farbe: 'metall', ton: 3 },                        // Standardwaffe
     { form: 'kasten', x: 13.5, y: 0, b: 2.4, h: 4.2, farbe: 'metall', ton: 2 },
-    ...waffenpunkte(slots),
     { form: 'kreis', r: 6.2, farbe: 'metall', ton: 3, rund: true },
     { form: 'kasten', x: 3, y: 0, b: 4, h: 4.6, ecke: 1, farbe: 'metall', ton: 1 },
     { form: 'kreis', x: 0.4, r: 2.9, farbe, ton: 3, flach: true },
     { form: 'kreis', x: 0.4, r: 1.7, farbe, ton: 5, flach: true },
   ];
   return tot ? wrack(teile) : teile;
+}
+
+// Fertig gedrehter Oberkörper mit Lichtern. Am Wrack sind sie aus.
+export function oberkoerperbild(farbe, tot, slots, winkel) {
+  const bild = baue(34, 34, oberkoerper(farbe, tot, slots), winkel);
+  return tot ? bild : setzeLichter(bild, slots, winkel);
 }
