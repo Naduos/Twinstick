@@ -3,4 +3,4 @@
 - [x] Paket 4.6: Die Zentrale, zweiter Boss mit Sendehalle, Störbot, Grafik und Geräuschen. Baut auf 4.0 und 4.1 auf
 - [x] Leben und Angriffe der Zentrale nach Testkämpfen anpassen. Baut auf 4.6 auf
 - [x] Deutlich weniger Geschosse in beiden Phasen. Baut auf 4.6 auf
-- [ ] Paket 5.3, Teil boss2: Online-Abbruch, allein weiter und Zurückkommen. Baut auf 5.1 auf (in Arbeit)
+- [x] Paket 5.3, Teil boss2: Online-Abbruch, allein weiter und Zurückkommen. Baut auf 5.1 auf

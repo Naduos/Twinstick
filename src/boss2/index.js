@@ -1,5 +1,5 @@
 import { system } from '../kern/systeme.js';
-import { beendeKampf, rechneKampf } from './kampf.js';
+import { beendeKampf, einerWeg, rechneKampf } from './kampf.js';
 import { rechneStoerbots } from './stoerbot.js';
 import './steuerung.js';
 import { maleMonitore, malePlatten, maleTuer } from './bilder/hallenbild.js';
@@ -13,6 +13,7 @@ system({
   bei: {
     neueWelt(z) { z.zentrale = null; },
     bossBesiegt: beendeKampf,
+    spielerWeg: einerWeg,
     getroffen(z, { ziel }) {
       if (z.zentrale?.id === ziel.id) z.zentrale.getroffenAm = z.schritt;
       if (ziel.art === 'stoerbot') ziel.getroffenAm = z.schritt;

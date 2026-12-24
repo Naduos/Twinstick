@@ -148,6 +148,15 @@ export function beiTreffer(z, { ziel, weg, von }) {
   wechsle(z, b, 'stirbt');
 }
 
+// Online-Abbruch: Wer allein weiterspielt, kämpft sofort gegen einen Boss für einen, der Anteil der Leben bleibt.
+export function einerWeg(z) {
+  const b = z.kerkermeister, g = b && bossVonHier(z);
+  if (!g || g.maxLeben === LEBEN) return;
+  g.leben /= LEBEN_ZU_ZWEIT;
+  g.maxLeben = LEBEN;
+  schickeWeg(z, b);
+}
+
 export function beiTod(z, { ziel }) {
   if (ziel.art !== DROHNE) return;
   z.knalle.push({ id: ziel.id, x: ziel.x, y: ziel.y, radius: 60, ab: z.schritt });

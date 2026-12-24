@@ -1,5 +1,5 @@
 import { system } from '../kern/systeme.js';
-import { beendeKampf, beiTod, beiTreffer, rechneKampf } from './kampf.js';
+import { beendeKampf, beiTod, beiTreffer, einerWeg, rechneKampf } from './kampf.js';
 import { maleHangar, maleTuer } from './bilder/hangarbild.js';
 import { maleBoss, maleRisse, maleSprung, maleUmriss } from './bilder/bossbild.js';
 import { maleDrohnen, maleHeilstrahlen } from './bilder/drohnenbild.js';
@@ -15,6 +15,7 @@ system({
     getroffen: beiTreffer,
     gestorben: beiTod,
     bossBesiegt: beendeKampf,
+    spielerWeg: einerWeg,
   },
   schritt: rechneKampf,
   zeichnen: [
