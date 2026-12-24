@@ -142,6 +142,14 @@ export function beginneKampf(z, b, g) {
   if (globalThis.location?.hash === '#boss2') gibTestausruestung(z);
 }
 
+// Online-Abbruch: Wer allein weiterspielt, kämpft sofort gegen einen Boss für einen, der Anteil der Leben bleibt.
+export function einerWeg(z) {
+  const g = bossVonHier(z);
+  if (!g || g.maxLeben === LEBEN) return;
+  g.leben /= LEBEN_ZU_ZWEIT;
+  g.maxLeben = LEBEN;
+}
+
 export function rechneKampf(z) {
   const b = z.zentrale, g = b && bossVonHier(z);
   if (b && b.totAm !== null) knalleAmTank(z, b);

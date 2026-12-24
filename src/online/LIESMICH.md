@@ -13,7 +13,18 @@ Der Bereich meldet sich beim Kern als Verbinder an (`src/kern/netz/raum.js`). Da
 2. Danach reden die Browser direkt miteinander. Über die Vermittler laufen keine Spieldaten.
 3. Beide schicken sich ein Hallo mit ihrer Rolle und der Fassung ihrer Datei. Passt alles, geht das Spiel los.
 
-Die Verbindung zu den Vermittlern bleibt beim Spielen offen, damit ein Dritter „Raum ist voll“ erfährt.
+Die Verbindung zu den Vermittlern bleibt beim Spielen offen, damit ein Dritter „Raum ist voll“ erfährt und damit sich beide nach einem Abriss wiederfinden.
+
+## Wenn die Leitung mitten im Run weg ist
+
+Der Kern ruft `bleibe(lage)` auf. `lage()` gibt `{ platz, allein }`: welcher Spieler hier sitzt und ob er schon allein weiterspielt.
+
+- Der Raum bleibt mit demselben Code offen, bei Spieler 1 und bei Spieler 2. Beide suchen sich von selbst wieder, ohne Zeitgrenze.
+- Wer sein Fenster geschlossen hat, tritt ganz normal mit dem Code bei, auch Spieler 1.
+- Wer noch wartet, kommt zu dem, der schon allein spielt. Warten beide, kommt Spieler 2 zu Spieler 1. Spielen beide allein, bleiben sie getrennt.
+- Steht die Leitung wieder, kommt `melde.verbunden(leitung, { gast, platz })`. Beim Gast ist `gast` true, `platz` ist sein Platz, und der Spielstand kommt vom anderen.
+- Geht ein Fenster zu, merkt der andere das sofort. Stürzt der Browser ab, dauert es etwa 10 Sekunden. Wer in dieser Zeit schon wieder beitritt, wartet kurz, statt „Raum ist voll“ zu sehen.
+- Passt die Datei des anderen nicht, erfährt es mitten im Run nur er selbst.
 
 ## Gründe für `melde.fehler(grund)`
 

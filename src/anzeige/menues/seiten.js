@@ -4,8 +4,12 @@
 //               nurStart: Der Knopf A reicht nicht, damit niemand den Run aus Versehen beginnt
 //   zurueck     was B, Esc und die rechte Maustaste tun
 //   quer        die Punkte stehen nebeneinander
+//   flaeche     die Punkte stehen in Zeilen und Spalten
+// Die Seiten für online stehen in onlineseiten.js.
 import { LAUTSTAERKE_MAX, lautstaerke, schalteVollbild, setzeLautstaerke, setzeVibration, vibration } from '../../kern/einstellungen.js';
 import { beginneRun, insMenueBitte, neuerRunBitte, oeffneBeitritt, weiter } from '../../kern/lauf.js';
+import { mitVerbinder } from '../../kern/netz/raum.js';
+import { ONLINESEITEN, zuOnline } from './onlineseiten.js';
 
 export const REGLER = { x: 264, schritt: 9 };          // zehn Felder nebeneinander
 
@@ -23,12 +27,14 @@ function klickAufRegler(z, x) {
 const zeile = (text, y, mehr) => ({ text, x: 90, y: y - 14, b: 300, h: 28, ...mehr });
 
 export const SEITEN = {
+  ...ONLINESEITEN,
   haupt: {
     punkte: () => [
-      punkt('Spielen', 240, 112, 164, (z, m) => { oeffneBeitritt(z); m.seite = 'beitritt'; }),
-      punkt('Rekorde', 240, 140, 164, zu('rekorde')),
-      punkt('Einstellungen', 240, 168, 164, zu('einstellungen')),
-    ],
+      ['Spielen', (z, m) => { oeffneBeitritt(z); m.seite = 'beitritt'; }],
+      ...(mitVerbinder() ? [['Online', zuOnline]] : []),
+      ['Rekorde', zu('rekorde')],
+      ['Einstellungen', zu('einstellungen')],
+    ].map(([text, tun], i, alle) => (alle.length > 3 ? punkt(text, 240, 102 + i * 26, 164, tun) : punkt(text, 240, 112 + i * 28, 164, tun))),
   },
   beitritt: {
     punkte: () => [punkt('Run starten', 240, 150, 150, (z) => { if (z.spieler.length) beginneRun(z); }, { nurStart: true })],

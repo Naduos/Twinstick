@@ -16,7 +16,7 @@ import { imWeg, inWand } from '../src/kern/kollision.js';
 import { SIEG_NACH, bossStation } from '../src/kern/run.js';
 import { verletze } from '../src/kern/schaden.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
-import { system } from '../src/kern/systeme.js';
+import { melde, system } from '../src/kern/systeme.js';
 import { setzeWelt } from '../src/kern/welt.js';
 
 const gehoert = [];
@@ -194,4 +194,21 @@ test('Stirbt die Zentrale, enden Störung und Angriffe, und der Run ist gewonnen
 test('Gleicher Zufall und gleiche Eingaben ergeben denselben Kampf', () => {
   const einer = () => { const z = imKampf(); laufe(z, 700); bringeAuf(z, 0.5); laufe(z, 700); return JSON.stringify(z); };
   assert.equal(einer(), einer());
+});
+
+// Wie der Kern, wenn einer nach einem Online-Abbruch allein weiterspielt
+function gehtWeg(z, platz) {
+  const spieler = z.spieler.find((s) => s.platz === platz);
+  z.spieler = z.spieler.filter((s) => s !== spieler);
+  z.abwesend = { spieler };
+  melde(z, 'spielerWeg', { spieler });
+  return spieler;
+}
+
+test('Online-Abbruch: Wer allein weiterspielt, kämpft sofort wie allein', () => {
+  const z = imKampf();
+  bringeAuf(z, 0.8);
+  gehtWeg(z, 0);
+  assert.equal(zentrale(z).maxLeben, LEBEN);
+  assert.ok(Math.abs(zentrale(z).leben - LEBEN * 0.8) < 1);
 });

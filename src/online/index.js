@@ -4,4 +4,6 @@ import { meldeVerbinderAn } from '../kern/netz/raum.js';
 import { eigeneFassung } from './fassung.js';
 import { neuerVerbinder } from './verbinder.js';
 
-meldeVerbinderAn(neuerVerbinder({ tritt: joinRoom, sockets: getRelaySockets, fassung: eigeneFassung() }));
+const verbinder = neuerVerbinder({ tritt: joinRoom, sockets: getRelaySockets, fassung: eigeneFassung() });
+meldeVerbinderAn(verbinder);
+globalThis.addEventListener?.('pagehide', () => verbinder.fensterZu());
