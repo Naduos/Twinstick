@@ -1,6 +1,6 @@
 # waffen: Standardwaffe, Tools und Erweiterungen
 
-- `standardwaffe.js` meldet die Waffe an. Sie steckt als Gegenstand in `s.slots.standardwaffe` und hat 3 Plätze (`plaetze`). Was sie gerade tut, steht in `s.feuer`.
+- `standardwaffe.js` meldet die Waffe an. Sie steckt als Gegenstand in `s.slots.standardwaffe` und hat in Abschnitt 1 3 Plätze (`plaetze`), mit jedem neuen Abschnitt einen mehr. Was sie gerade tut, steht in `s.feuer`.
 - Alle Werte kommen aus `werteVon(...)`. Ein neuer Wert muss auch bei der Waffe stehen, sonst wirkt eine Erweiterung nicht darauf.
 - Jede Erweiterung hat eine eigene Datei in `erweiterungen/`, dazu eine Zeile in `erweiterungen/index.js`. `platine([...])` macht das Bild.
 - `schussbild.js`: Aussehen der Schüsse, je nach eingebauten Erweiterungen.
