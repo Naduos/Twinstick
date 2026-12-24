@@ -1,5 +1,6 @@
 import { SICHT_B, SICHT_H } from '../werte.js';
 import { einheit, richtungen } from './format.js';
+import { fuegeEin, tippe } from './tippen.js';
 
 const tasten = new Set();
 const maus = { x: 0, y: 0, links: false, rechts: false };
@@ -10,9 +11,11 @@ export function horcheAufTastatur(canvas) {
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault();
+    if (tippe(e)) { e.preventDefault(); return; }
     tasten.add(e.code);
   });
   addEventListener('keyup', (e) => tasten.delete(e.code));
+  addEventListener('paste', (e) => fuegeEin(e.clipboardData?.getData('text')));
   addEventListener('blur', () => { tasten.clear(); maus.links = maus.rechts = false; });
   addEventListener('mousemove', (e) => { maus.x = e.clientX; maus.y = e.clientY; });
   const merke = (an) => (e) => {

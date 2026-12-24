@@ -26,6 +26,7 @@ export function beginneOnline({ leitung, platz, geber = platz === 0, behalten = 
   if (sitzung) sitzung.leitung.schliesse();
   if (geber && !behalten) {
     const neu = neuesSpiel(crypto.getRandomValues(new Uint32Array(1))[0], 'start');
+    neu.online = {};
     vorbereiten?.(neu);
     uebernimm(spiel, alsText(neu));
   }
@@ -44,6 +45,9 @@ export function beendeOnline() {
   setzeAufPlatz(sitzung.platz);
   erlaubeEinstellungen(null);
   sitzung = null;
+  spiel.online = null;
+  // Im Startmenü sitzt danach wieder niemand auf einem Platz.
+  if (spiel.phase === 'start') Object.assign(spiel, { beitritt: false, spieler: [] });
 }
 
 // Mitten im Run endet ein Online-Spiel nicht von selbst, im Startmenü schon, siehe raum.js

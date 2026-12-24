@@ -169,6 +169,8 @@ Verschickt werden nur die Eingaben, beide Computer rechnen dasselbe Spiel. Die R
 - `sitzung.js`: `beginneOnline({ leitung, platz })` und `beendeOnline()`. Dort steht auch, was eine `leitung` können muss. Mit `behalten: true` geht ein laufendes Spiel mit einer neuen Leitung weiter.
 - `onlineStand()` aus `sitzung.js` ist zum Anzeigen da: `wartet` sind die Sekunden, die das Spiel schon steht, `getrennt` sagt, ob die Verbindung weg ist, `gegangen`, ob der andere sie selbst beendet hat. Ohne Online-Spiel ist es `null`.
 - `raum.js` verbindet Menü und Verbindung. `anzeige` ruft `erstelleRaum()`, `trittRaumBei(code)` und `verlasseRaum()` auf und liest `raumstand()`. `online` meldet sich mit `meldeVerbinderAn(...)` an. Geht vor dem Start Spieler 2, steht der Raum bei Spieler 1 wieder auf `wartet`, mit demselben Code. Geht Spieler 1, bekommt Spieler 2 den Fehler `raumZu`.
+- `z.online` ist `null` oder in einem Online-Spiel ein Objekt, das bei "Neuer Run" und "Ins Menü" erhalten bleibt. Das dürfen auch Spielregeln lesen.
+- `eingabe/tippen.js`: Buchstaben tippen, mit Strg+V einfügen und `kopiere(text)`. Das bleibt auf dem eigenen Computer.
 - Nichts davon in Spielregeln benutzen, es gehört nicht zu `z`. Nur Menüpunkte und Malen dürfen es lesen und aufrufen.
 - Online ist ein Menü auf beiden Computern offen. Was nur einen Computer betrifft, zum Beispiel die Lautstärke, muss durch `einstellungen.js` gehen. Das ändert nur etwas, wo gedrückt wurde.
 - Ist ein Fenster verdeckt oder minimiert, rechnet der Browser dort nicht weiter, und der andere wartet.
