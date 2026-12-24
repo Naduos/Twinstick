@@ -30,6 +30,9 @@ export const lenke = (von, nach, anteil) => normiert(von.x + (nach.x - von.x) * 
 // Dreht um einen kleinen Winkel, etwa so groß wie w im Bogenmaß
 export const drehe = (r, w) => normiert(r.x - r.y * w, r.y + r.x * w);
 
+// Wo ein Spieler in so vielen Schritten ist, wenn er weiterfährt wie jetzt
+export const vorhalt = (s, schritte) => ({ x: s.x + (s.x - s.altX) * schritte, y: s.y + (s.y - s.altY) * schritte });
+
 export function abstandZurStrecke(p, a, b) {
   const dx = b.x - a.x, dy = b.y - a.y, l2 = dx * dx + dy * dy;
   const t = l2 ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2)) : 0;

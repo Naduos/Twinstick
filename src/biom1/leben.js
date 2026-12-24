@@ -4,6 +4,7 @@ import { streu } from '../kern/pixel/farben.js';
 import { bildplan } from './boden/index.js';
 import { opferteile } from './bilder/bau.js';
 import { wertBei } from './feld.js';
+import { liegtNoch } from './ritual.js';
 import { imBild } from './zustand.js';
 
 const ABSTAND = 5;                                   // jeder fünfte Punkt einer Ader leuchtet
@@ -35,7 +36,7 @@ export function maleAdern(ctx, z, bild) {
 // Der Roboter auf dem Altar zuckt, Funken sprühen.
 export function maleOpfer(ctx, z, bild) {
   for (const d of z.einrichtung) {
-    if (d.art !== 'biom1-altar' || !imBild(bild, d)) continue;
+    if (d.art !== 'biom1-altar' || !imBild(bild, d) || !liegtNoch(z, d)) continue;
     const takt = Math.floor(z.schritt / 4), zuckt = streu(Math.floor(takt / 9), d.id, 83) < 0.45 ? (takt % 2 ? 1 : -1) * PIXEL * 0.6 : 0;
     maleFigur(ctx, figur('biom1/opfer', 44, 40, opferteile), d.x + zuckt, d.y, 2);
     maleSchein(ctx, d.x, d.y, 34, 'violett', 0.25 + 0.15 * Math.sin(z.schritt / 22));

@@ -35,10 +35,12 @@ function gebiet(r) {
   return { b: g, h: g, farben };
 }
 
+export const maleSaeurekreis = (ctx, x, y, radius) => { const r = Math.round(radius / PIXEL); maleFigur(ctx, figurAus(`biom1/saeurekreis/${r}`, () => gebiet(r)), x, y); };
+
 wurfsorte('saeure', {
   hoch: 60, groesse: 14,
   teile: () => [kreis(0, 0, 3.4, 'gruen', 3, RUND), kreis(-1, -1, 1.2, 'gruen', 5, FLACH), kreis(-4, 1, 1.4, 'gruen', 2, FLACH)],
-  warne(ctx, w) { const r = Math.round(w.radius / PIXEL); maleFigur(ctx, figurAus(`biom1/saeurekreis/${r}`, () => gebiet(r)), w.x, w.y); },
+  warne(ctx, w) { maleSaeurekreis(ctx, w.x, w.y, w.radius); },
   lande(z, w) {
     const opfer = lebende(z.spieler).filter((s) => (s.x - w.x) ** 2 + (s.y - w.y) ** 2 < (w.radius + s.radius * 0.6) ** 2 && !wandDazwischen(z, w, s));
     for (const s of opfer) if (verletze(z, s, w.schaden, w.von)) verschleime(z, s, KLEBT);

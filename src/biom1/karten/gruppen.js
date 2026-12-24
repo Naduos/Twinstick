@@ -3,6 +3,7 @@
 //   dazu    damit wird aufgefüllt, bis genug da sind, der Reihe nach
 //   hinten  diese Arten stehen weiter weg vom Weg, auf dem man kommt
 //   selten  kommt nicht zufällig, sondern nur an bestimmten Stellen
+//   manchmal  diese Art steht ab und zu dabei, dafür fehlt der Letzte
 //   ab      nur, wenn für die Gruppe mindestens so viele Gegner da sind
 //   hoechstens   mehr werden es in dieser Gruppe nicht, für den Rest kommt eine andere dazu
 //   wo      0 = am Anfang des Levels, 1 = am Ausgang: Dort kommt sie am häufigsten vor
@@ -27,6 +28,24 @@ export const GRUPPEN = {
     jaeger: { fest: [['biom1-loewe', 1], ['biom1-skorpion', 2]], dazu: ['biom1-skorpion'], hoechstens: 3, wo: 0.7 },
     koloss: { fest: [['biom1-koloss2', 1]], dazu: ['biom1-kampfbot2'], selten: true },
   },
+  3: {
+    jagdtrupp: { fest: [['biom1-krieger', 1], ['biom1-spucker', 1]], dazu: ['biom1-krieger', 'biom1-krieger', 'biom1-spucker'], hinten: ['biom1-spucker'], manchmal: 'biom1-kultist', hoechstens: 5, wo: 0.5 },
+    brutkammer: { fest: [['biom1-arbeiterin', 1], ['biom1-larven', 1]], dazu: ['biom1-larven'], hinten: ['biom1-arbeiterin'], hoechstens: 3, wo: 0.5 },
+    kaeferplage: { dazu: ['biom1-rollkaefer', 'biom1-springkaefer'], wo: 0.2 },
+    kaeferwerfer: { fest: [['biom1-kaeferwerfer', 1], ['biom1-krieger', 2]], dazu: ['biom1-krieger'], hinten: ['biom1-kaeferwerfer'], manchmal: 'biom1-kultist', hoechstens: 3, wo: 0.9 },
+    drohnenrotte: { fest: [['biom1-drohne', 2], ['biom1-springkaefer', 1]], dazu: ['biom1-springkaefer', 'biom1-springkaefer', 'biom1-drohne'], hoechstens: 6, wo: 1 },
+    bautrupp: { fest: [['biom1-arbeiterin', 1]], dazu: ['biom1-rollkaefer', 'biom1-rollkaefer', 'biom1-arbeiterin'], hinten: ['biom1-arbeiterin'], hoechstens: 7, wo: 0 },
+    diener: { dazu: ['biom1-springkaefer', 'biom1-rollkaefer'], hoechstens: 5, selten: true },
+  },
+};
+
+// Wellen in den Beutekammern der Reihe nach. Ohne eigene Liste würfelt gegner.js.
+export const WELLEN = {
+  3: [
+    { dazu: ['biom1-springkaefer', 'biom1-rollkaefer'] },
+    { dazu: ['biom1-krieger', 'biom1-spucker', 'biom1-krieger'] },
+    { fest: [['biom1-drohne', 1]], dazu: ['biom1-drohne', 'biom1-springkaefer', 'biom1-springkaefer'] },
+  ],
 };
 
 export const artenVon = (g) => new Set([...(g.fest ?? []).map(([art]) => art), ...g.dazu]);

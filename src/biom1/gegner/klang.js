@@ -3,6 +3,9 @@ import { eck, geraeusche, rausch } from '../../kern/klaenge.js';
 
 const scheppern = (tief, laut) => ({ laut, schichten: [rausch(5200 * tief, 500 * tief, 0.3, 2, 0.7), eck(300 * tief, 50 * tief, 0.25, 2, 0.5), rausch(3000 * tief, 900, 0.08, 1.4, 0.5, { t: 0.12 }), eck(900 * tief, 700 * tief, 0.06, 1.2, 0.25, { t: 0.2 })] });
 
+// Panzer eines Insekts bricht. hoch: 1 ist ein Krieger, mehr klingt kleiner
+const knirschen = (hoch, laut) => ({ laut, schichten: [rausch(3800 * hoch, 500 * hoch, 0.22, 1.8, 0.8), eck(560 * hoch, 90, 0.22, 1.7, 0.35), ...[0.04, 0.09, 0.15].map((t) => rausch(5600, 2600, 0.03, 1, 0.55, { t }))] });
+
 geraeusche({
   'biom1-kampfbot': { laut: 0.09, schichten: [eck(760, 210, 0.07, 2, 0.5), rausch(5000, 1500, 0.05, 1.5, 0.4)] },
   'biom1-kampfbotTod': scheppern(1.4, 0.16),
@@ -42,4 +45,33 @@ geraeusche({
   'biom1-laser': { laut: 0.18, schichten: [eck(330, 270, 1.9, 0.5, 0.4), eck(334, 276, 1.9, 0.5, 0.35), rausch(4600, 3800, 1.9, 0.5, 0.3)] },
   'biom1-wolke': { laut: 0.16, schichten: [rausch(700, 3800, 0.38, 1, 0.6, { a: 0.1 }), eck(620, 210, 0.36, 1.2, 0.25)] },
   'biom1-stich': { laut: 0.2, schichten: [rausch(5800, 900, 0.1, 2, 0.8), eck(240, 70, 0.14, 2, 0.5, { t: 0.03 })] },
+
+  'biom1-kriegerTod': knirschen(1, 0.22),
+  'biom1-spuckerTod': { laut: 0.2, schichten: [rausch(1500, 220, 0.25, 1.8, 0.8), eck(620, 110, 0.2, 1.8, 0.35), rausch(5200, 3000, 0.06, 1, 0.4)] },
+  'biom1-kultistTod': { laut: 0.24, schichten: [eck(740, 70, 0.6, 1.4, 0.4), eck(746, 74, 0.6, 1.4, 0.3), rausch(3600, 500, 0.3, 1.8, 0.6)] },
+  'biom1-arbeiterinTod': knirschen(0.85, 0.22),
+  'biom1-drohneTod': { laut: 0.26, schichten: [rausch(4300, 500, 0.35, 1.7, 0.7), eck(980, 90, 0.4, 1.4, 0.4), ...[0.06, 0.12, 0.18].map((t) => eck(210, 180, 0.04, 1, 0.4, { t }))] },
+  'biom1-rollkaeferTod': knirschen(1.5, 0.15),
+  'biom1-springkaeferTod': knirschen(1.8, 0.13),
+  'biom1-platzkaeferTod': { laut: 0.12, schichten: [rausch(2100, 300, 0.1, 1.8, 0.8)] },
+  'biom1-larveTod': { laut: 0.14, schichten: [rausch(1500, 280, 0.12, 1.8, 0.8), eck(430, 120, 0.09, 1.6, 0.35)] },
+  'biom1-kaeferwerferTod': knirschen(0.6, 0.3),
+  'biom1-erweckter': { laut: 0.13, schichten: [eck(540, 120, 0.13, 1.9, 0.5), eck(812, 180, 0.1, 1.9, 0.25), rausch(3000, 800, 0.06, 1.5, 0.35)] },
+  'biom1-erweckterTod': { laut: 0.36, schichten: [rausch(2200, 90, 0.9, 1.7, 0.9), eck(660, 30, 1.1, 1.4, 0.5), eck(130, 28, 0.9, 1.6, 0.6, { t: 0.1 })] },
+  'biom1-klinge': { laut: 0.18, schichten: [rausch(7200, 2400, 0.13, 1.8, 0.8), eck(1900, 900, 0.07, 1.6, 0.2)] },
+  'biom1-lauern': { laut: 0.11, schichten: [0, 0.07, 0.13, 0.18, 0.22].map((t) => rausch(5200, 4200, 0.025, 1, 0.7, { t })) },
+  'biom1-vorstoss': { laut: 0.18, schichten: [rausch(900, 5200, 0.18, 1.3, 0.8), eck(180, 520, 0.14, 1.4, 0.3)] },
+  'biom1-schwirren': { laut: 0.16, schichten: [eck(120, 260, 0.42, 0.7, 0.5, { a: 0.1 }), eck(127, 268, 0.42, 0.7, 0.4, { a: 0.1 }), rausch(3000, 5200, 0.42, 0.8, 0.25, { a: 0.1 })] },
+  'biom1-kugel': { laut: 0.12, schichten: [rausch(1300, 2600, 0.3, 0.9, 0.7, { a: 0.05 }), eck(300, 460, 0.22, 1, 0.25)] },
+  'biom1-panzer': { laut: 0.18, schichten: [rausch(3000, 600, 0.1, 2, 0.8), eck(640, 320, 0.1, 1.8, 0.4), eck(520, 260, 0.08, 1.6, 0.25, { t: 0.09 })] },
+  'biom1-huepf': { laut: 0.09, schichten: [eck(280, 760, 0.1, 1.4, 0.5), rausch(2600, 4600, 0.05, 1.2, 0.4)] },
+  'biom1-einspinnen': { laut: 0.12, schichten: [rausch(2200, 5400, 0.5, 0.8, 0.5, { a: 0.15 }), eck(520, 880, 0.4, 0.9, 0.15, { a: 0.1 })] },
+  'biom1-beschwoeren': { laut: 0.16, schichten: [eck(220, 660, 0.9, 0.7, 0.35, { a: 0.3 }), eck(330, 990, 0.9, 0.7, 0.25, { a: 0.3 }), rausch(1800, 4600, 0.9, 0.7, 0.2, { a: 0.4 })] },
+  'biom1-einschlag': { laut: 0.26, schichten: [eck(990, 60, 0.4, 1.8, 0.5), rausch(3800, 260, 0.35, 1.8, 0.8)] },
+  'biom1-welle': { laut: 0.2, schichten: [eck(160, 420, 0.7, 1, 0.45), rausch(700, 3400, 0.7, 1, 0.5, { a: 0.05 })] },
+  'biom1-rakete': { laut: 0.2, schichten: [rausch(1500, 4200, 0.35, 1.2, 0.8), eck(110, 240, 0.25, 1.4, 0.4)] },
+  'biom1-ritual': { laut: 0.26, schichten: [eck(73, 73, 1.8, 0.6, 0.5, { a: 0.3 }), eck(110, 110, 1.8, 0.6, 0.35, { a: 0.4 }), eck(155, 155, 1.6, 0.6, 0.25, { a: 0.6 }), rausch(600, 1500, 1.6, 0.6, 0.3, { a: 0.6 })] },
+  'biom1-puls': { laut: 0.2, schichten: [eck(92, 46, 0.35, 1.4, 0.7), eck(311, 293, 0.6, 1, 0.2), rausch(400, 160, 0.3, 1.4, 0.5)] },
+  'biom1-ritualende': { laut: 0.22, schichten: [eck(310, 40, 1.1, 0.9, 0.5), eck(465, 60, 1.1, 0.9, 0.3), rausch(2400, 200, 0.9, 1.2, 0.4)] },
+  'biom1-erwachen': { laut: 0.36, schichten: [eck(48, 190, 1.2, 0.7, 0.6, { a: 0.2 }), rausch(300, 3800, 1, 0.8, 0.7, { a: 0.2 }), rausch(3200, 90, 0.8, 1.6, 0.9, { t: 0.95 }), eck(110, 26, 0.8, 1.6, 0.6, { t: 0.95 })] },
 });
