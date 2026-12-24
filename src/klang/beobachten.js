@@ -54,7 +54,7 @@ export function neuerBeobachter(ton) {
     for (const [zustand, name] of [['schlagen', 'schlag'], ['springen', 'sprung']]) {
       for (const g of neu(zustand, z.gegner.filter((o) => o.zustand === zustand), (o) => o.id)) ton(name, { x: g.x, y: g.y, hoehe: GROESSE[g.staerke] ?? 1, wer: g.id });
     }
-    for (const a of neu('auftritte', (z.auftritte ?? []).filter((o) => o.da), (o) => `${o.ab}/${o.x}/${o.y}`)) ton(AUFTRITT[a.wie] ?? 'teleport', a);
+    for (const a of neu('auftritte', (z.auftritte ?? []).filter((o) => o.da), (o) => `${o.ab}/${o.x}/${o.y}`)) ton(AUFTRITT[a.wie] ?? (tonVon(a.wie) ? a.wie : 'teleport'), a);
   }
 
   // Zweiter Boss. Ohne Ort klingt es in der ganzen Halle gleich laut.

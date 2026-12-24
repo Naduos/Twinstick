@@ -2,6 +2,7 @@
 import { imWeg } from '../kern/kollision.js';
 import { waehle, zufall, zufallGanz } from '../kern/zufall.js';
 import { baueGelaende, schiebePlan } from './gelaende.js';
+import { besetzePlaetze, besetzeWellen } from './gegner/index.js';
 import { bildschirme, richteEin, verteileTypen } from './einrichten.js';
 import { FELD, NORMALE, STAMM, neuerPlan, weitVon } from './plan.js';
 
@@ -61,6 +62,8 @@ function versuche(q, mehr, hilfe, ausDemLoch) {
   welt.tuerraeume = kaempfe(q, welt, plan, mehr, hilfe, frei, (t) => { const k = da(t.x + t.b / 2, t.y + t.h / 2); return k < 0 ? Infinity : wege.weit[k]; });
   if (!welt.tuerraeume) return null;
   welt.gegnerplaetze = gegner(q, welt, plan, mehr, hilfe, frei);
+  besetzePlaetze(q, welt, frei);
+  besetzeWellen(q, welt);
   return welt;
 }
 
