@@ -7,7 +7,7 @@ import { RADIUS, abstand } from './boden.js';
 
 export const HEILT = 25;
 export const PRO_LEVEL = 3;            // so viele liegen in Räumen, jede in einem anderen
-export const VOM_GEGNER = 1 / 18;      // Chance pro Gegner
+export const VOM_GEGNER = 1 / 18;      // Chance pro Gegner, wenn er keine eigene heilungschance hat
 const FELD = 40, ROBOTER = 26;
 
 export const legeHeilung = (z, x, y) => z.heilungen.push({ id: neueId(z), x, y, altX: x, altY: y, radius: RADIUS });
@@ -52,7 +52,7 @@ export function verteileHeilungen(z) {
 }
 
 export function vielleichtVomGegner(z, { ziel }) {
-  if (ziel.team === 'gegner' && zufall(z.zufall) < VOM_GEGNER) legeHeilung(z, ziel.x, ziel.y);
+  if (ziel.team === 'gegner' && zufall(z.zufall) < (ziel.heilungschance ?? VOM_GEGNER)) legeHeilung(z, ziel.x, ziel.y);
 }
 
 // Wer volle Leben hat, lässt sie liegen. Stehen beide darauf, bekommt sie, wer näher dran ist.

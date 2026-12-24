@@ -27,6 +27,20 @@ export const TOENE = {
   stoerungAn: { laut: 0.26, schichten: [eck(880, 110, 0.5, 0.9, 0.45), eck(932, 104, 0.5, 0.9, 0.35), rausch(9000, 2500, 0.45, 1.2, 0.4)] },
   stoerungAus: { laut: 0.2, schichten: melodie([[220, 0.07], [440, 0.07], [880, 0.28]]) },
 
+  // Der Kerkermeister: alles tief und lang ausklingend, damit er schwer wirkt
+  kerkerDucken: { laut: 0.3, schichten: [rausch(900, 2600, 0.3, 0.9, 0.5, { a: 0.05 }), eck(75, 42, 0.32, 0.8, 0.6), eck(310, 180, 0.14, 1.6, 0.14, { t: 0.02 })] },
+  kerkerAbsprung: { laut: 0.42, schichten: [eck(95, 30, 0.4, 1.8, 0.9), rausch(3200, 260, 0.5, 2, 0.8), rausch(600, 2400, 0.45, 1.6, 0.35, { t: 0.08, a: 0.06 })] },
+  kerkerLandung: { laut: 0.6, schichten: [
+    eck(82, 20, 0.75, 1.7, 1), eck(48, 24, 0.95, 1.4, 0.7), rausch(2600, 130, 0.7, 2.2, 0.9),
+    eck(410, 380, 0.26, 2.4, 0.14, { t: 0.03 }), eck(655, 610, 0.2, 2.4, 0.09, { t: 0.05 }), rausch(1500, 300, 0.6, 1.6, 0.35, { t: 0.18 }),      // Blech und Schutt
+  ] },
+  kerkerLaden: { laut: 0.3, schichten: [eck(42, 168, 1.5, 0.35, 0.5, { a: 0.5 }), eck(63, 338, 1.5, 0.35, 0.28, { a: 0.8 }), rausch(300, 3800, 1.5, 0.35, 0.16, { a: 1 })] },
+  kerkerLaser: { laut: 0.55, schichten: [eck(120, 34, 0.62, 0.9, 0.9), eck(61, 40, 0.75, 0.9, 0.7), rausch(6500, 700, 0.62, 1, 0.8), eck(900, 240, 0.3, 1.8, 0.2)] },
+  kerkerDecke: { laut: 0.5, schichten: [eck(105, 46, 1.4, 0.7, 0.8), eck(53, 38, 1.5, 0.7, 0.7), rausch(4500, 900, 1.35, 0.7, 0.7), rausch(500, 180, 1.8, 0.9, 0.6, { t: 0.2, a: 0.4 })] },
+  truemmerFall: { laut: 0.5, schichten: [eck(100, 26, 0.45, 1.9, 0.9), rausch(2300, 190, 0.6, 2.1, 1), rausch(1700, 500, 0.35, 1.9, 0.4, { t: 0.2 })] },
+  wachdrohne: { laut: 0.12, schichten: [eck(760, 210, 0.12, 2.2, 0.5), rausch(6000, 2400, 0.06, 2.4, 0.3)] },
+  drohnenheilung: { laut: 0.12, schichten: [eck(294, 440, 0.5, 1, 0.3, { a: 0.1 }), eck(441, 660, 0.5, 1.2, 0.2, { a: 0.15 })] },
+
   // Nahkampf
   schlag: { laut: 0.18, schichten: [rausch(1600, 5200, 0.09, 0.8, 0.4, { a: 0.03 }), eck(170, 60, 0.12, 2, 0.6, { t: 0.05 })] },
   sprung: { laut: 0.16, schichten: [eck(130, 560, 0.2, 1.3, 0.45), rausch(2200, 6500, 0.18, 1.6, 0.3)] },

@@ -7,3 +7,4 @@
 - [x] Neues Dropsystem: etwa 20 Funde pro Level, am Anfang seltener gute, gleichmäßige Steigerung bis Level 6, Legendäres erst ab Level 4. Vorgezogen aus 4.3, baut auf 3.6 auf
 - [x] Paket 4.3: Der erste Boss lässt zwei Erweiterungen fallen, mehr Gegner bringen etwas mehr Funde. Baut auf 4.0 auf
 - [x] Normale Gegner im Bosskampf lassen nur Heilung fallen. Baut auf 4.3 auf
+- [x] Ein Gegner darf eine eigene Chance auf Heilung haben. Baut auf 4.3 auf

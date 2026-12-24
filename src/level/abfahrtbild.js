@@ -40,7 +40,7 @@ export function tuerZu(z, a) {
 
 export function maleAusgang(ctx, z, bild) {
   const a = ausgangsaufzug(z);
-  if (!a || !imBild(bild, a)) return;
+  if (!a || a.loch || !imBild(bild, a)) return;
   for (const l of lampen(z, a)) maleEinrichtung(ctx, l.art, l.x, l.y);
   const zu = tuerZu(z, a);
   if (!zu) return;

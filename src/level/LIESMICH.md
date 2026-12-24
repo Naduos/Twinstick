@@ -38,6 +38,7 @@ Wer eine Arena baut, muss Folgendes beachten:
 - Unten und rechts in der Mitte eine gerade Außenwand lassen, 40 dick, und davor Platz zum Fahren. Schräge Wände schneidet `arena.js` nicht auf.
 - `start` ersetzt der Aufzug unten. `z.welt.breite` und `hoehe` sind mit Aufzügen 240 größer als die Arena, den Boss also mit festen Zahlen aufstellen. Die Arena selbst verschiebt sich nicht.
 - Will eine Arena die Aufzüge woanders, bringt sie eigene `aufzuege` ohne `raum` mit, samt Kabinen, Öffnungen, `start` und `ausgang`.
+- Mit `loch: { x, y, b, h, seite, tuer }` ist statt des rechten Aufzugs ein Loch in der Wand der Ausgang. Es liegt in der Arena, bleibt zu, bis der Boss besiegt ist, und sein Bild malt der Bereich des Bosses.
 - `#boss1` und `#boss2` zeigen die Arena mit Aufzügen.
 
 ## Türräume
