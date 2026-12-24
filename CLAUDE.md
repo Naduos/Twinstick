@@ -20,6 +20,8 @@ wenn alle Pakete, auf denen es aufbaut, auf `main` gemergt sind.
 startet, stellt er immer Rückfragen zur Umsetzung. Er beginnt erst, wenn der Nutzer
 das Paket ausdrücklich freigibt. Das gilt für beide Claudes.
 
+**Jedes neue Paket bekommt einen eigenen Thread.** Das gilt für beide Claudes.
+
 ## Steht fest
 
 - Twin-Stick-Shooter für 2 Spieler im Koop, an einem Bildschirm und online
