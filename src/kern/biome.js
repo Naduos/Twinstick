@@ -6,8 +6,8 @@
 //   ...        alles Weitere ist freiwillig: name, uebergang, tuer, auftritte und ausblick, siehe src/level/LIESMICH.md
 // })
 //
-// Die Basis ist immer der erste Abschnitt. In den zweiten und dritten kommen die angemeldeten Biome in zufälliger
-// Reihenfolge. Solange eins fehlt, steht dort die Basis, siehe auswahl.js. Welches gerade dran ist, sagt station(z).biom.
+// Die Basis ist immer der erste Abschnitt, "biom1" der zweite und "biom2" der dritte. Solange eins fehlt, steht dort
+// die Basis, siehe auswahl.js. Welches gerade dran ist, sagt station(z).biom.
 // Der Name bleibt im Code. Was es für ein Biom ist, steht nur in seinem eigenen Bereich.
 export const BASIS = 'basis';
 

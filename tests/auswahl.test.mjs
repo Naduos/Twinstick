@@ -47,19 +47,19 @@ test('Gleicher Startwert, gleicher Run', () => {
   for (const s of RUNS.slice(0, 20)) assert.deepEqual(neuesSpiel(s).run, neuesSpiel(s).run);
 });
 
-test('Ein Biom: Es kommt an zweiter oder dritter Stelle, ohne eigenen Boss mit einem aus der Basis', () => {
-  biom('eins', { map: () => leererRaum() });
-  assert.throws(() => biom('eins', {}), /schon/);
+test('Ein Biom: Es kommt immer an seiner Stelle, ohne eigenen Boss mit einem aus der Basis', () => {
+  biom('biom1', { map: () => leererRaum() });
+  assert.throws(() => biom('biom1', {}), /schon/);
   assert.throws(() => biom(BASIS, {}), /schon/);
-  assert.deepEqual(verschiedene(alle().map((r) => r.biome)), ['basis,basis,eins', 'basis,eins,basis']);
+  assert.deepEqual(verschiedene(alle().map((r) => r.biome)), ['basis,biom1,basis']);
   for (const { bosse } of alle()) assert.ok(bosse.every((b) => 'ab'.includes(b)) && bosse[0] !== bosse[1]);
 });
 
-test('Zwei Biome: beide kommen in zufälliger Reihenfolge, jedes mit einem seiner Bosse', () => {
-  biom('zwei', { map: () => leererRaum() });
-  neuerBoss('e1', { biom: 'eins' }); neuerBoss('e2', { biom: 'eins' }); neuerBoss('z1', { biom: 'zwei' });
-  assert.deepEqual(verschiedene(alle().map((r) => r.biome)), ['basis,eins,zwei', 'basis,zwei,eins']);
-  const erlaubt = { [BASIS]: ['a', 'b'], eins: ['e1', 'e2'], zwei: ['z1'] };
+test('Zwei Biome: beide kommen immer in derselben Reihenfolge, jedes mit einem seiner Bosse', () => {
+  biom('biom2', { map: () => leererRaum() });
+  neuerBoss('e1', { biom: 'biom1' }); neuerBoss('e2', { biom: 'biom1' }); neuerBoss('z1', { biom: 'biom2' });
+  assert.deepEqual(verschiedene(alle().map((r) => r.biome)), ['basis,biom1,biom2']);
+  const erlaubt = { [BASIS]: ['a', 'b'], biom1: ['e1', 'e2'], biom2: ['z1'] };
   for (const [name, bosse] of Object.entries(erlaubt)) {
     assert.deepEqual(verschiedene(alle().map((r) => r.bosse[r.biome.indexOf(name)])), bosse);
   }
