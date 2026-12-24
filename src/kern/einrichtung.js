@@ -43,16 +43,19 @@ function raeumeWeg(z, ding, von) {
   melde(z, 'einrichtungZerstoert', { ding, von });
 }
 
-// Trifft ein Schuss ein hohes Ding? Nur Schüsse der Spieler beschädigen es.
+// Ein Schuss trifft ein Ding. Nur Schüsse der Spieler beschädigen es.
+export function beschaedige(z, ding, g) {
+  if (g.team !== 'spieler' || !(ding.rest > 0)) return;
+  ding.getroffenAm = z.schritt;
+  ding.rest = Math.max(0, ding.rest - g.zaehltAls);
+  if (ding.rest === 0) zerstoere(z, ding, g.von);
+}
+
+// Trifft ein Schuss ein hohes Ding?
 export function schussAnEinrichtung(z, g) {
   const ding = haeltSchuss(z, g.x, g.y, g.radius);
-  if (!ding) return false;
-  if (g.team === 'spieler' && ding.rest > 0) {
-    ding.getroffenAm = z.schritt;
-    ding.rest = Math.max(0, ding.rest - g.zaehltAls);
-    if (ding.rest === 0) zerstoere(z, ding, g.von);
-  }
-  return true;
+  if (ding) beschaedige(z, ding, g);
+  return !!ding;
 }
 
 export function wandDazwischen(z, a, b) {

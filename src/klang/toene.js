@@ -5,6 +5,8 @@ import { eck, eigeneNamen, eigenesGeraeusch, melodie, rausch } from '../kern/kla
 export const TOENE = {
   // Schüsse der Spieler
   schuss: { laut: 0.08, schichten: [eck(880, 160, 0.11, 3, 0.5), rausch(9000, 3000, 0.04, 3, 0.4)] },
+  strahl: { laut: 0.09, schichten: [eck(1700, 620, 0.13, 1.6, 0.4), eck(860, 300, 0.15, 1.6, 0.35), rausch(10500, 5000, 0.09, 2, 0.35)] },
+  strahlSchwer: { laut: 0.28, schichten: [eck(760, 95, 0.42, 1.3, 0.6), eck(384, 60, 0.46, 1.3, 0.45), rausch(9000, 1400, 0.36, 1.5, 0.5)] },
   rakete: { laut: 0.24, schichten: [rausch(2500, 9000, 0.5, 1.6, 0.6, { a: 0.03 }), eck(110, 330, 0.4, 1.5, 0.35)] },
   splitter: { laut: 0.05, schichten: [rausch(9500, 5200, 0.06, 2.4, 0.5), eck(1900, 1300, 0.05, 2.4, 0.25)] },
   blitz: { laut: 0.13, schichten: [rausch(9000, 3500, 0.13, 1.8, 0.6), eck(1400, 260, 0.1, 1.6, 0.35), eck(1900, 420, 0.07, 2, 0.25, { t: 0.05 })] },

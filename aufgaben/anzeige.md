@@ -11,4 +11,4 @@
 - [x] Am Abschnittsanfang steht der Name des Bioms (aus `level`) statt "Abschnitt 2". Baut auf 6.1 und 6.2 auf
 - [x] Minimap für Gebiete in jeder Form, rote Punkte auch in Gängen. Vorarbeit für 6.3 und 6.4, baut auf 2.11 und 6.1 auf
 - [x] Entwicklermenü im Startmenü und Pausemenü, mit fertigen Ausrüstungen. Baut auf 4.2 und dem Teil in `kern` auf
-- [ ] (in Arbeit) Umbau-Menü: zeigt die Fläche vorher und nachher und Keywords, die eine Erweiterung mitbringt. Baut auf 3.5 und der Grundlage für den Strahl auf
+- [x] Umbau-Menü: zeigt die Fläche vorher und nachher und Keywords, die eine Erweiterung mitbringt. Baut auf 3.5 und der Grundlage für den Strahl auf

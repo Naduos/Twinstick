@@ -73,6 +73,12 @@ Panzerung, Reparatur und Schild wirkt. Weitschuss gibt es nicht mehr. Weitere ko
 - **Größe** (Fläche): macht Explosionen von Raketen und Granaten 30 bis 53 % größer. Zukünftige Waffen mit Fläche
   bekommen auch das Keyword Fläche.
 - **Langzeit** (Dauer): Der Schild hält 40 bis 70 % länger.
+- **Strahl** (Projektil, fertig): Aus jedem Schuss wird ein kurzer Strahl in der Farbe des Spielers. Er trifft sofort und
+  geht durch alle Gegner bis zur Wand. Dafür macht er 30 bis 5 % weniger Schaden und hat 30 bis 5 % weniger Fläche.
+  Einrichtung stoppt ihn, mit Durchschlag geht er durch 1 bis 4 Dinge. Mit Zielsucher biegt er sich zum Gegner.
+  Raketen- und Granatwerfer lösen damit an jedem getroffenen Gegner eine Explosion aus, der Zielkreis fällt weg.
+  Er gibt der Waffe das Keyword Fläche dazu: Größe und künftige Effekte mit Fläche wirken dann auch auf ihn.
+  Er soll mit allen künftigen Projektilen funktionieren.
 
 Erweiterungen kann man wieder aus einem Slot entfernen, aber dann sind sie
 verloren.

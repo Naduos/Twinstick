@@ -6,6 +6,7 @@ import { melde } from './systeme.js';
 import { explodiere, schussAnEinrichtung, wandDazwischen } from './einrichtung.js';
 import { neueId, verletze } from './schaden.js';
 import { aendereSchuss } from './verbesserungen.js';
+import { dreheZu, merkeStrahl, verfolgeStrahl } from './strahl.js';
 import { BLITZWEITE, friereEin, springeUeber, zuendeAn } from './wirkungen.js';
 
 const SUCHWEITE = SICHT_B;            // so weit sieht ein verfolgendes Geschoss
@@ -37,6 +38,9 @@ const GOLDEN = { c: -0.7373688780783197, s: 0.6754902942615238 };
 // blitz        { anzahl, anteil }: vom Getroffenen springt ein Blitz auf so viele andere über, mit brennen und frost
 // gruppe       eine neueId(z) für alle Geschosse eines Fächers: Nur das erste macht einem Ziel vollen Schaden,
 //              jedes weitere 25 %. Gilt auch für ihre Explosionen
+// strahl       halbe Breite in Pixeln: Es wird ein Strahl, der sofort alles bis zur Wand trifft, siehe strahl.js.
+//              Er geht durch alle Gegner, und jeder löst explosion, splitter und blitz aus. durchschlag zählt hier nur
+//              Einrichtung. Mit explosion knallt es auch am Ende. radius, reichweite und bogen gelten nicht
 export function schiesse(z, angaben) {
   const schuss = { ...angaben };
   aendereSchuss(z, schuss);
@@ -47,13 +51,13 @@ function fliegeLos(z, schuss) {
   const {
     x, y, richtung, team, schaden = 0, tempo, radius = 5, reichweite = null, durchWaende = false, zaehltAls = 1, farbe = '#ffffff', von = null,
     aussehen = 'schuss', explosion = null, bogen = false, durchschlag = 0, abprallen = 0, verfolgen = 0, brennen = null,
-    frost = null, splitter = null, blitz = null, gruppe = null,
+    frost = null, splitter = null, blitz = null, gruppe = null, strahl = null,
   } = schuss;
   if (bogen && reichweite === null) throw new Error('Ein Geschoss mit bogen braucht eine reichweite');
   const g = {
     id: neueId(z), x, y, altX: x, altY: y, richtung: { x: richtung.x, y: richtung.y },
     team, schaden, tempo, radius, rest: reichweite, weit: reichweite, durchWaende, zaehltAls, farbe, von, weg: false,
-    aussehen, explosion, bogen, durchschlag, abprallen, verfolgen, brennen, frost, splitter, blitz, gruppe, schon: [],
+    aussehen, explosion, bogen, durchschlag, abprallen, verfolgen, brennen, frost, splitter, blitz, gruppe, strahl, schon: [],
   };
   z.geschosse.push(g);
   return g;
@@ -147,7 +151,7 @@ function pruefe(z, g, vorher) {
 
 // Lenkt zu dem Ziel, das am genauesten in Flugrichtung liegt und nicht hinter einer Wand steht.
 // Nicht zum nächsten: Sonst zieht ein naher Gegner am Rand die Schüsse von dem weg, auf den man zielt.
-function lenke(z, g) {
+function sucheZiel(z, g) {
   let best = null;
   for (const o of zieleVon(z, g)) {
     if (o.tot || g.schon.includes(o.id)) continue;
@@ -156,21 +160,31 @@ function lenke(z, g) {
     const genau = (dx * g.richtung.x + dy * g.richtung.y) / d;       // 1 = genau voraus, 0 = seitlich
     if (genau <= 0 || (best && genau <= best.genau)) continue;
     if (!g.durchWaende && wandDazwischen(z, g, o)) continue;
-    best = { genau, x: dx / d, y: dy / d };
+    best = { genau, ziel: o };
   }
-  if (!best) return;
-  const f = Math.min(1, g.verfolgen * TAKT), x = g.richtung.x + (best.x - g.richtung.x) * f, y = g.richtung.y + (best.y - g.richtung.y) * f;
-  const l = Math.sqrt(x * x + y * y);
-  g.richtung = { x: x / l, y: y / l };
+  return best?.ziel ?? null;
+}
+
+// Alle Treffer eines Strahls auf einmal. Erst steht der ganze Weg fest, dann kommt der Schaden:
+// So löst auch jemand noch seine Explosion aus, den schon die Explosion vor ihm zerstört hat.
+function strahle(z, g) {
+  g.weg = true;
+  const weg = verfolgeStrahl(z, g, { ziele: zieleVon(z, g), suche: () => sucheZiel(z, g), imBild: (o) => imBild(z, o) });
+  merkeStrahl(z, g, weg);
+  if (g.explosion) g.gruppe ??= neueId(z);        // mehrere Explosionen am selben Ziel: nur die erste zählt voll
+  for (const { ziel, richtung } of weg.treffer) trifftZiel(z, { ...g, x: ziel.x, y: ziel.y, richtung, durchschlag: 0 }, ziel);
+  if (weg.ende) stoppe(z, g, weg.ende);
 }
 
 export function bewegeGeschosse(z) {
   for (const g of z.geschosse) {
+    if (g.strahl) { strahle(z, g); continue; }
     let weg = g.tempo * TAKT;
     if (g.rest !== null) weg = Math.min(weg, g.rest);
     // In kleinen Stücken, damit schnelle Geschosse nichts überspringen.
     const teile = Math.max(1, Math.ceil(weg / Math.max(2, g.radius)));
-    if (g.verfolgen > 0) lenke(z, g);
+    const ziel = g.verfolgen > 0 && sucheZiel(z, g);
+    if (ziel) dreheZu(g, ziel, Math.min(1, g.verfolgen * TAKT));
     pruefe(z, g, { x: g.x, y: g.y });
     for (let i = 0; i < teile && !g.weg; i++) {
       const vorher = { x: g.x, y: g.y };

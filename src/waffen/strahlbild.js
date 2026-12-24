@@ -9,11 +9,12 @@ import { PIXEL, maleSchein } from '../kern/pixel/bilder.js';
 import { REIHEN, SPIELERREIHE, streu } from '../kern/pixel/farben.js';
 
 const HELL = 3;                       // Schritte in voller Breite, danach wird er dünner
-const LICHTABSTAND = 64;              // Pixel zwischen zwei Lichtscheinen
+const LICHTABSTAND = 36;              // Pixel zwischen zwei Lichtscheinen, bei vielen Strahlen mehr
 
-// Ein Band entlang des Wegs. breite(l) und quer(l): halbe Breite und Abstand zur Mitte in Bildpunkten, l = Weg bis dorthin
-function band(ctx, punkte, farbe, breite, quer = () => 0) {
-  let weg = 0;
+// Ein Band entlang des Wegs. breite(l) und versatz(l): halbe Breite und Abstand zur Mitte in Bildpunkten, l = Weg bis dorthin
+function band(ctx, punkte, farbe, breite, versatz = () => 0) {
+  let weg = 0, offen = null;           // offen: [x, y, b, h] in Bildpunkten, wächst, solange es gleich weitergeht
+  const male = () => { if (offen) ctx.rect(offen[0] * PIXEL, offen[1] * PIXEL, offen[2] * PIXEL, offen[3] * PIXEL); offen = null; };
   ctx.fillStyle = farbe;
   ctx.beginPath();
   for (let i = 1; i < punkte.length; i++) {
@@ -24,10 +25,18 @@ function band(ctx, punkte, farbe, breite, quer = () => 0) {
     for (let k = 0; k < n; k++) {
       const hier = weg + (l * k) / n, b = breite(hier) * schraeg;
       if (b <= 0) continue;
-      const x = Math.round(ax + (dx * k) / n), y = Math.round(ay + (dy * k) / n), v = quer(hier) * schraeg * seite, dick = Math.max(1, Math.round(2 * b));
-      if (flach) ctx.rect(x * PIXEL, Math.round(y + v - dick / 2) * PIXEL, PIXEL, dick * PIXEL);
-      else ctx.rect(Math.round(x + v - dick / 2) * PIXEL, y * PIXEL, dick * PIXEL, PIXEL);
+      const x = Math.round(ax + (dx * k) / n), y = Math.round(ay + (dy * k) / n), v = versatz(hier) * schraeg * seite, dick = Math.max(1, Math.round(2 * b));
+      const quer = Math.round((flach ? y : x) + v - dick / 2), laengs = flach ? x : y;
+      const [l0, q0, ln, qn] = flach ? [0, 1, 2, 3] : [1, 0, 3, 2];
+      if (offen && offen[q0] === quer && offen[qn] === dick && (laengs === offen[l0] + offen[ln] || laengs === offen[l0] - 1)) {
+        offen[l0] = Math.min(offen[l0], laengs);
+        offen[ln]++;
+      } else {
+        male();
+        offen = flach ? [x, quer, 1, dick] : [quer, y, dick, 1];
+      }
     }
+    male();
     weg += l;
   }
   ctx.fill();
@@ -52,11 +61,11 @@ const WAFFEN = {
   },
   granate(male, reihe, b, alter) {
     const kugel = (l) => { const t = ((l + alter * 2) % 20) / 10 - 1; return Math.sqrt(Math.max(0, 1 - t * t)); };
-    male(reihe[2], (l) => b * (0.45 + 0.55 * kugel(l)));
-    male(reihe[3], (l) => b * (0.3 + 0.5 * kugel(l)));
-    male(reihe[4], (l) => b * (0.2 + 0.36 * kugel(l)));
-    male(reihe[5], (l) => b * 0.3 * kugel(l));
-    male(reihe[5], (l) => ((l + alter * 2) % 20 < 1.5 ? b * 0.8 : 0));
+    male(reihe[2], (l) => b * (0.25 + 0.85 * kugel(l)));
+    male(reihe[3], (l) => b * (0.15 + 0.7 * kugel(l)));
+    male(reihe[4], (l) => b * (0.12 + 0.5 * kugel(l)));
+    male(reihe[5], (l) => b * (0.08 + 0.3 * kugel(l)));
+    male(reihe[5], (l) => ((l + alter * 2) % 20 < 1.5 ? b * 0.75 : 0));
   },
 };
 
@@ -86,21 +95,22 @@ function maleFunken(ctx, reihe, { x, y }, gross, alter, nr) {
   }
 }
 
-function maleLicht(ctx, punkte, reihe, radius, staerke) {
+function maleLicht(ctx, punkte, reihe, radius, staerke, abstand) {
   let rest = 0;
   for (let i = 1; i < punkte.length; i++) {
     const a = punkte[i - 1], dx = punkte[i].x - a.x, dy = punkte[i].y - a.y, l = Math.hypot(dx, dy);
-    for (; rest < l; rest += LICHTABSTAND) maleSchein(ctx, a.x + (dx * rest) / l, a.y + (dy * rest) / l, radius, reihe, staerke);
+    for (; rest < l; rest += abstand) maleSchein(ctx, a.x + (dx * rest) / l, a.y + (dy * rest) / l, radius, reihe, staerke);
     rest -= l;
   }
 }
 
 export function maleStrahlen(ctx, z) {
+  const abstand = LICHTABSTAND * Math.max(1, z.strahlen.length / 3);
   for (const g of z.strahlen) {
     const alter = z.schritt - g.ab, reihe = SPIELERREIHE[FARBEN.indexOf(g.farbe)] ?? 'rot';
     const rest = alter < HELL ? 1 : 1 - (alter - HELL) / (STRAHLDAUER - HELL), b = Math.max(0.5, (g.breite / PIXEL) * rest);
     const male = (farbe, breite, quer) => band(ctx, g.punkte, farbe, breite, quer);
-    maleLicht(ctx, g.punkte, reihe, Math.round(g.breite / PIXEL) + 12, 0.4 * rest);
+    maleLicht(ctx, g.punkte, reihe, Math.round(g.breite / PIXEL) + 12, 0.3 * rest, abstand);
     (WAFFEN[g.aussehen] ?? WAFFEN.sonst)(male, REIHEN[reihe], b, alter, g.id);
     maleRand(male, g, b, alter);
     [...g.treffer, ...(g.ende ? [g.ende] : [])].forEach((p, i) => maleFunken(ctx, reihe, p, g.breite / PIXEL + 2, alter, g.id + i));
