@@ -15,6 +15,11 @@ Die Phase ändert sich nur, wenn die Nutzer das sagen.
 
 Alles andere steht in `PLAN.md`. Offene Punkte nicht selbst entscheiden, sondern fragen.
 
+## Grundregeln für beide Claudes
+
+1. **Nur umsetzen, was die Nutzer schreiben.** Keine eigenen Annahmen treffen.
+2. **Wenn etwas unklar ist, nachfragen.**
+
 ## Dateien
 
 - `PLAN.md`: gemeinsamer Plan mit Entscheidungen, Bereichen und Meilensteinen.
