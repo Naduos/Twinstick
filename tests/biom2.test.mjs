@@ -149,10 +149,41 @@ test('Der Schnapper warnt, trifft den gezeigten Kreis und macht Pause', () => {
   laufe(z, schnapper.PAUSE);
   assert.equal(s.maxLeben - s.leben, schnapper.SCHADEN, 'ruht erst einmal');
 
+  const x = imBiom([{ ...pflanze }]);
+  stelle(x, 100, 100);
+  const gegner = { id: 7, art: 'laeufer', x: 1560, y: 1500, radius: 24, leben: 50, maxLeben: 50, team: 'gegner' };
+  x.gegner = [gegner];
+  schnapper.rechneSchnapper(x);
+  assert.equal(x.schnapper[0].zustand, 'lauert', 'Gegner lassen ihn kalt');
+  stelle(x, 1610, 1500);
+  schnapper.rechneSchnapper(x);
+  x.schritt += schnapper.WARNUNG;
+  schnapper.rechneSchnapper(x);
+  assert.equal(x.schnapper[0].zustand, 'beisst');
+  assert.equal(gegner.leben, 50, 'trifft auch im Weg stehende Gegner nicht');
+
   const y = imBiom([{ ...pflanze }]);
   stelle(y, 1600, 1500);
   laufe(y, 5);
   stelle(y, 1600, 1700);
   laufe(y, schnapper.WARNUNG);
   assert.equal(y.spieler[0].leben, y.spieler[0].maxLeben, 'ausweichen klappt');
+});
+
+test('Ein Dorf hat einen Schrein, mindestens vier Häuser und zu jedem Eingang eine Straße', () => {
+  for (const m of maps) {
+    for (const r of m.raeume.filter((o) => o.typ === 'dorf')) {
+      const hier = m.einrichtung.filter((d) => d.x > r.x && d.y > r.y && d.x < r.x + r.b && d.y < r.y + r.h), haeuser = hier.filter((d) => /haus/.test(d.art));
+      assert.equal(hier.filter((d) => d.art === 'schrein').length, 1);
+      assert.ok(haeuser.length >= 4, `${haeuser.length} Häuser`);
+      for (const h of haeuser) assert.ok(m.gelaende.strassen.some((s) => weit(s.punkte[0], h) <= h.radius + 2));
+    }
+  }
+});
+
+test('In einer Map wachsen viele verschiedene Dinge auf verschiedenen Böden', () => {
+  for (const m of maps) {
+    assert.ok(new Set(m.einrichtung.map((d) => d.art)).size >= 25);
+    assert.ok(new Set(m.gelaende.flecken.map((f) => f.art)).size >= 5);
+  }
 });

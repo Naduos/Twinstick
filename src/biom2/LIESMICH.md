@@ -13,7 +13,7 @@ schließen sich mit Ranken, dort kommen die Gegner in Wellen.
 | --- | --- |
 | `lichtung`, `riesig` | Pilze, Pflanzen, ein paar Gefahren |
 | `pilzkreis` | Schatzraum, einmal pro Level, möglichst in einer Sackgasse |
-| `dorf` | düsteres Aliendorf, 1 bis 2 pro Level, mehr als doppelt so viele Gegner |
+| `dorf` | düsteres Aliendorf, 1 bis 2 pro Level, mehr als doppelt so viele Gegner: Pflanzenwall ringsum, Platz mit Schrein, überwucherte Wege, Pilz-, Waben- und Schneckenhäuser |
 | `garten` | viele Schnapper |
 | `teich` | nicht befahrbar, Schüsse fliegen darüber |
 | `ruine`, `absturz` | Mauern und Säulen, Raumschiffwrack |
@@ -25,12 +25,14 @@ schließen sich mit Ranken, dort kommen die Gegner in Wellen.
   4 Sekunden lang 6 Schaden pro Sekunde. Zerschossen kommt keine mehr. Werte oben in `sporen.js`.
 - **Schnapper**: warnt gut eine halbe Sekunde, 15 Schaden, 2 Sekunden Pause, unzerstörbar.
   Werte oben in `schnapper.js`.
-- Beide treffen Spieler und Gegner. Explodierende Pilze gibt es auf Wunsch von Nadu nicht.
+- Die Giftwolke trifft Spieler und Gegner, der Schnapper greift nur Spieler an und zeigt vorher eine rote Fläche. Explodierende Pilze gibt es auf Wunsch von Nadu nicht.
 
 ## Dateien
 
 - `map.js` baut die Map aus `plan.js` (Grundriss), `gelaende.js` (Dickicht) und `einrichten.js` (Raumtypen).
-- `dinge.js` Größe und Haltbarkeit, `bilder.js` Bilder der Einrichtung.
+- `dorf.js` baut das Dorf, `dorfbilder.js` malt es.
+- `dinge.js` Größe und Haltbarkeit, `bilder.js` und `pflanzen.js` Bilder der Einrichtung, `formteile.js` Helfer dafür.
+- Was wo wächst, steht in `PFLANZEN` in `einrichten.js`. Dazu gehört jeweils ein eigener Boden, `FLECKEN` in `boden.js`.
 - `boden.js` Boden, Dickicht, Wasser und der Blick durch das Loch.
 - `uebergang.js` Baum und Ranken, `luft.js` Sporen und Glühwürmchen (nur Deko), `klang.js` Geräusche.
 

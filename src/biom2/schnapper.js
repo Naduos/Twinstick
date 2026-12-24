@@ -1,10 +1,11 @@
 // Schnappende Pflanzen. Kommt jemand nah heran, richten sie sich auf und schnappen dorthin, wo er gerade war.
-// Der Kreis am Boden zeigt vorher, wo es weh tut. Sie treffen auch Gegner und gehen nicht kaputt.
+// Die rote Fläche am Boden zeigt vorher, wo es weh tut. Sie greifen nur Spieler an und gehen nicht kaputt.
 // z.schnapper = [{ x, y, zustand: 'lauert' | 'zielt' | 'beisst' | 'ruht', ab, zx, zy, rx, ry }]   (zx, zy) Ziel, (rx, ry) Richtung
 import { SICHT_B, SICHT_H } from '../kern/werte.js';
 import { lebende, verletze } from '../kern/schaden.js';
 import { melde } from '../kern/systeme.js';
-import { PIXEL, figur, gedreht, maleFigur, maleSchein } from '../kern/pixel/bilder.js';
+import { REIHEN, raster } from '../kern/pixel/farben.js';
+import { PIXEL, figur, figurAus, gedreht, maleFigur, maleSchein } from '../kern/pixel/bilder.js';
 import { maleWarnkreis } from '../kern/pixel/explosion.js';
 
 export const SCHADEN = 15, REICHWEITE = 165, BISS = 50;             // BISS: Radius des Kreises
@@ -20,7 +21,7 @@ export function stelleSchnapperAuf(z) {
 function wechsle(z, p, zustand) { p.zustand = zustand; p.ab = z.schritt; }
 
 export function rechneSchnapper(z) {
-  const alle = [...lebende(z.spieler), ...lebende(z.gegner)];
+  const alle = lebende(z.spieler);
   for (const p of z.schnapper) {
     const seit = z.schritt - p.ab;
     if (p.zustand === 'lauert') {
@@ -58,8 +59,24 @@ const GLIED = () => [{ form: 'kreis', r: 3.4, farbe: 'gruen', ton: 2 }];
 
 const imBild = (o, bild) => o.x > bild.links - 200 && o.x < bild.links + SICHT_B + 200 && o.y > bild.oben - 200 && o.y < bild.oben + SICHT_H + 200;
 
+// Rote Fläche: Sie füllt sich von innen, ist sie voll, schnappt die Pflanze zu.
+const STUFEN = 6;
+const flaeche = (n) => figurAus(`bissflaeche/${n}`, () => {
+  const r = Math.round(BISS / PIXEL), g = 2 * r + 2, farben = Array.from({ length: g * g }, (_, i) => {
+    const px = i % g, py = Math.floor(i / g), d = Math.hypot(px + 0.5 - g / 2, py + 0.5 - g / 2);
+    return d > r ? null : d < (r * n) / STUFEN ? REIHEN.rot[3] : raster(px, py) < 0.7 ? REIHEN.rot[2] : REIHEN.rot[1];
+  });
+  return { b: g, h: g, farben };
+});
+
 export function maleBisswarnung(ctx, z, bild) {
-  for (const p of z.schnapper) if (p.zustand === 'zielt' && imBild(p, bild)) maleWarnkreis(ctx, p.zx, p.zy, BISS);
+  for (const p of z.schnapper) {
+    if (p.zustand !== 'zielt' || !imBild(p, bild)) continue;
+    ctx.globalAlpha = 0.6;
+    maleFigur(ctx, flaeche(Math.min(STUFEN, Math.floor(((z.schritt - p.ab) / WARNUNG) * (STUFEN + 1)))), p.zx, p.zy);
+    ctx.globalAlpha = 1;
+    maleWarnkreis(ctx, p.zx, p.zy, BISS);
+  }
 }
 
 export function maleSchnapper(ctx, z, bild) {
