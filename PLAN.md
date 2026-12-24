@@ -438,6 +438,10 @@ einen Raumcode.
   neuen Run begonnen, ist man erst beim Run danach dabei.
 - **Beide spielen getrennt weiter:** Jeder behält seinen Run. Zurück geht es nur mit dem Code, und wer
   wechselt, bricht seinen Run ab.
+- **Anzeige beim Abbruch:** Nach 1 Sekunde steht oben klein "Warte auf Mitspieler", nach 5 Sekunden kommt eine Tafel mit
+  Raumcode, "Allein weiter" und "Ins Menü". Dort steht auch, dass der Run allein für keinen Rekord zählt, ebenso im
+  Endscreen. Spielt man allein weiter, steht der Code im Pausemenü. Wer sein Fenster geschlossen hat, findet im
+  Online-Menü "Zurück zum Run". Geräusche gibt es nur beim Countdown.
 - **Pause, Umbau-Menü und Verbesserungskarten** halten auch online für beide an, und jeder sieht auch die
   Hälfte des anderen.
 - **Einstellungen:** Lautstärke, Vibration und Vollbild ändert online jeder nur für sich.
@@ -622,7 +626,7 @@ Aufteilung: Erst baut ein Claude 4.0. Danach nimmt einer 4.1 und 4.4, der andere
 | 2 | 5.1 (fertig) | `online` | Echte Verbindung mit Raumcode, Prüfung, ob beide dieselbe Fassung der HTML-Datei haben | 5.0 |
 | 2 | 5.2 (fertig) | `anzeige` | Menü: Raum erstellen, mit Code beitreten, Fehlermeldungen | 5.0 |
 | 3 | 5.3 (fertig) | `online`, `kern`, `gegner`, `ablauf`, `boss1`, `boss2` | Abbruch: anhalten, mit demselben Code zurückkommen oder allein weiterspielen | 5.1 |
-| 3 | 5.4 | `anzeige`, `klang` | Anzeige und Geräusche dazu: Warten, Zurückkommen, allein weiter | 5.2 |
+| 3 | 5.4 (fertig) | `anzeige`, `klang` | Anzeige und Geräusche dazu: Warten, Zurückkommen, allein weiter | 5.2 |
 | 4 | 5.5 | je nach Fund | Ihr spielt einen ganzen Run an zwei Computern, danach werden Fehler behoben | 5.3, 5.4 |
 
 Pakete im selben Schritt hängen nicht voneinander ab und liegen in verschiedenen
