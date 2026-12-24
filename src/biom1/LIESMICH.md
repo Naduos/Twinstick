@@ -8,7 +8,13 @@ Abschnitt 2 eines Runs, Level 4 bis 6. Direkt starten mit `dist/index.html#biom1
 2. **Wüste:** krumme Schluchten, mal schmal, mal breit, mit Treibsand. Zum Ende hin mehr Hügel, Kokons und Fraßspuren. Der Ausgang ist der Eingang des Baus.
 3. **Insektenbau:** in der Mitte ein Kern aus verwachsenen Kammern, außen Tunnel. Kammerarten: `start`, `brut` (Eier), `schleim` (bremst alle), `kult` (Opferaltar), `beute` (Türen und Wellen aus Kokons). Nur eine Beutekammer hat Truhen, eine andere ist die letzte vor dem Boss. Dahinter versperrt Haut den Ausgang, bis sie geschafft ist.
 
-Eigene Gegner fehlen noch (Paket 6.5), so lange kommen die der Basis.
+## Gegner
+
+- `gegner/level1/`: jeder Gegner in einer eigenen Datei, angemeldet mit `eigenerGegner` aus `gegner/werte.js`. Leben und Schaden stehen dort so, wie sie in diesem Level gelten, allein gespielt. Jeder hat nur eine Stärke.
+- `gegner/fernkampf.js`: alle Schützen. `kurven.js`: Schüsse im Bogen. `wuerfe.js`: Geworfenes mit Kreis am Boden. `hilfen.js` und `bild.js`: Gemeinsames
+- `karten/gruppen.js`: feste Gruppen. `karten/gegner.js` stellt pro Gebiet eine bis drei davon auf, zum Ausgang hin mehr. Dort steht auch, wie viele Gegner ein Level hat.
+- Einzeln testen: `dist/index.html#gegner-biom1-koloss`
+- Level 2 und 3 bekommen in Teil 2 und 3 eigene Gegner, so lange stehen dort die aus Level 1.
 
 ## So entsteht eine Map
 
