@@ -73,9 +73,12 @@ export function neuerBeobachter(ton) {
     einmal('kerkerAbsprung', ['springt', 'stirbt'].includes(b?.zustand) && !amBoden);
     einmal('kerkerLandung', b?.zustand === 'steht' || (b?.zustand === 'stirbt' && seit >= 80));
     einmal('kerkerDecke', b?.zustand === 'decke' && seit >= 50);
-    if (neu('kerkerLaden', (b?.laser ?? []).filter((o) => !o.zweite), (o) => o.ab).length) ton('kerkerLaden', b.ort);
+    if (neu('kerkerLaden', (b?.laser ?? []).filter((o) => o.nr === 1), (o) => o.ab).length) ton('kerkerLaden', b.ort);
     if (neu('kerkerLaser', (b?.laser ?? []).filter((o) => z.schritt >= o.feuerAb), (o) => o.feuerAb).length) ton('kerkerLaser', b.ort);
     for (const d of neu('truemmerFall', z.einrichtung.filter((o) => o.truemmer), (o) => o.id)) ton('truemmerFall', d);
+    const lader = z.gegner.filter((o) => o.art === 'wachdrohne' && o.laser), wann = (o) => `${o.id}/${o.laser.feuerAb}`;
+    for (const g of neu('drohnenladen', lader, wann)) ton('drohnenladen', g);
+    for (const g of neu('drohnenlaser', lader.filter((o) => z.schritt >= o.laser.feuerAb), wann)) ton('drohnenlaser', g);
     for (const g of neu('drohnenheilung', z.gegner.filter((o) => o.heilt), (o) => o.id)) ton('drohnenheilung', g);
   }
 

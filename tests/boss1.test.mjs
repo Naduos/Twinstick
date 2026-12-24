@@ -5,7 +5,7 @@ import '../src/waffen/index.js';
 import '../src/level/index.js';
 import '../src/funde/index.js';
 import '../src/boss1/index.js';
-import { DROHNEN, LASER, LEBEN, LEBEN_ZU_ZWEIT, SPRUNG } from '../src/boss1/zahlen.js';
+import { DROHNEN, DROHNENLASER, LASER, LEBEN, LEBEN_ZU_ZWEIT, SPRUNG } from '../src/boss1/zahlen.js';
 import { STERBEN } from '../src/boss1/kampf.js';
 import { LOCH } from '../src/boss1/hangar.js';
 import { abstand, drohnen, liegende } from '../src/boss1/zustand.js';
@@ -25,7 +25,7 @@ import { setzeWelt } from '../src/kern/welt.js';
 const gehoert = [], treffer = [];
 const horcher = neuerBeobachter((name) => { assert.ok(TOENE[name], name); gehoert.push(name); });
 system({ name: 'horcher', reihenfolge: 1000, bei: horcher.bei, schritt: horcher.schritt });
-system({ name: 'mitschrift', reihenfolge: 1001, bei: { getroffen: (z, { ziel, weg }) => { if (ziel.team === 'spieler') treffer.push({ id: ziel.id, weg }); } } });
+system({ name: 'mitschrift', reihenfolge: 1001, bei: { getroffen: (z, { ziel, weg, von }) => { if (ziel.team === 'spieler') treffer.push({ id: ziel.id, weg, von }); } } });
 
 const laufe = (z, n) => { for (let i = 0; i < n; i++) spielSchritt(z, z.spieler.length > 1 ? [LEER, LEER] : [LEER, null]); };
 function bis(z, fertig, hoechstens = 3000) {
@@ -140,6 +140,38 @@ test('Drohnen kommen 15 Sekunden nach ihrem Tod wieder', () => {
   bis(z, () => drohnen(z).length === 4, 200);
 });
 
+test('Drohnen schießen schmale Laser: höchstens zwei auf einmal, 20 Schaden, die Bahn steht am Ende fest', () => {
+  const z = imKampf(), b = z.kerkermeister, laden = () => drohnen(z).filter((g) => g.laser);
+  zaeheDrohnen(z);
+  bis(z, () => laden().length);
+  const [g] = laden(), { laser: l } = g, ort = { x: g.x, y: g.y };
+  bis(z, () => z.schritt > l.feuerAb - DROHNENLASER.fest);
+  const fest = { ...l.r };
+  bis(z, () => z.schritt >= l.bis - 1);
+  assert.deepEqual([l.r, g.x, g.y], [fest, ort.x, ort.y]);
+  assert.ok(gehoert.includes('drohnenladen') && gehoert.includes('drohnenlaser'));
+  let meiste = 0;
+  for (let i = 0; i < 1500; i++) {
+    laufe(z, 1);
+    meiste = Math.max(meiste, laden().length);
+    if (b.zustand === 'springt') assert.equal(laden().length, 0);
+  }
+  assert.equal(meiste, DROHNENLASER.zugleich);
+  const ihre = treffer.filter((t) => t.von !== b.id);
+  assert.ok(ihre.length > 2);
+  assert.ok(ihre.every((t) => t.weg === 20));
+  assert.equal(z.geschosse.filter((s) => s.team === 'gegner').length, 0);
+});
+
+test('Wer die Drohne abschießt, verhindert ihren Schuss', () => {
+  const z = imKampf(false);
+  bis(z, () => drohnen(z).some((g) => g.laser));
+  const g = drohnen(z).find((o) => o.laser), { feuerAb } = g.laser;
+  verletze(z, g, 1e6, z.spieler[0].id);
+  bis(z, () => z.schritt > feuerAb + DROHNENLASER.feuer);
+  assert.ok(!treffer.some((t) => t.von === g.id));
+});
+
 // Welchen Teil seines Schadens heilen die Drohnen, wenn niemand eine abschießt?
 function heilanteil(zwei, treffer) {
   const z = imKampf(zwei), g = boss(z);
@@ -164,7 +196,7 @@ test('Die Drohnen heilen spürbar, aber nie so viel, wie er abbekommt', () => {
   assert.ok(gehoert.includes('drohnenheilung'));
 });
 
-test('Ab der Hälfte: Schuss an die Decke, drei Trümmer, weniger Drohnen, doppelter Laser', () => {
+test('Ab der Hälfte: Schuss an die Decke, drei Trümmer, weniger Drohnen, dreifacher Laser', () => {
   const z = imKampf(), b = z.kerkermeister;
   bringeAuf(z, 0.49);
   laufe(z, 2);
@@ -172,7 +204,10 @@ test('Ab der Hälfte: Schuss an die Decke, drei Trümmer, weniger Drohnen, doppe
   bis(z, () => b.zustand === 'springt');
   assert.equal(liegende(z).length, 3);
   bis(z, () => drohnen(z).length === 3);
-  bis(z, () => b.laser.length === 2);
+  bis(z, () => b.laser.length);
+  const strahlen = new Set();
+  bis(z, () => { for (const l of b.laser) strahlen.add(l.feuerAb); return !b.laser.length; });
+  assert.equal(strahlen.size, 3);
   assert.ok(boss(z).leben <= boss(z).maxLeben / 2);
   laufe(z, 1200);
   assert.ok(boss(z).leben <= boss(z).maxLeben / 2);

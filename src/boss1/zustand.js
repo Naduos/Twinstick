@@ -8,7 +8,7 @@
 //   blick        dorthin zeigt die Kanone, koerper: dorthin schaut der Rumpf. Er dreht sich nur im Sprung
 //   wut          true ab der zweiten Phase
 //   schuesse     so oft schießt er noch, bevor er springt, und ab wann der nächste Schuss lädt: naechster
-//   laser        [{ ab, feuerAb, bis, ziel, r, zweite, schon }], r ist die Richtung der Bahn
+//   laser        [{ ab, feuerAb, bis, ziel, r, nr, schon }], r ist die Richtung der Bahn, nr der wievielte Strahl direkt nacheinander
 //   brocken      [{ x, y, sorte, ab, trifft }]: Trümmer, die gerade fallen. Liegende stehen in z.einrichtung
 //   runden       Sprünge, seit alle Trümmer weg sind
 //   neueDrohnen  Schritte, in denen je eine Drohne nachkommt

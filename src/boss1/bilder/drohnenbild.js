@@ -33,7 +33,7 @@ export function maleDrohnen(ctx, z, bild) {
   for (const g of drohnen(z)) {
     if (g.x < -100) continue;
     const p = bild.pos(g), ziel = g.heilt ? b.ort : da.length ? da.reduce((a, s) => (abstand(s, g) < abstand(a, g) ? s : a)) : b.ort;
-    maleDrohne(ctx, p, richtung(g, ziel), g.heilt, null, g.getroffenAm != null && z.schritt - g.getroffenAm < 4);
+    maleDrohne(ctx, p, g.laser?.r ?? richtung(g, ziel), g.heilt, null, g.getroffenAm != null && z.schritt - g.getroffenAm < 4);
   }
 }
 
