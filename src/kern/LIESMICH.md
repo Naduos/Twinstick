@@ -128,6 +128,7 @@ Menüs meldet ein Bereich mit `menue(z, eingaben)` an. Das läuft im Startmenü 
 - Der erste Abschnitt ist immer die Basis (`BASIS`). Sie ist nicht angemeldet, ihre Maps macht `level`.
 - In Abschnitt 2 und 3 kommen die angemeldeten Biome in zufälliger Reihenfolge. Fehlt eins, steht dort die Basis.
 - Ein Biom ohne eigenen Boss bekommt einen aus der Basis.
+- Mit `boden(welt, x0, y0, g)` malt ein Biom Boden und Wände selbst. Es gibt `g * g` Farben wie `'#1c2727'` zurück, Reihe für Reihe, für die Bildpunkte ab `(x0, y0)`. Ein Bildpunkt ist `PIXEL` groß. Ohne `boden` sieht es aus wie in der Basis.
 - Ein Biom bringt alles in seinem eigenen Bereich mit und ändert dafür keine Datei in `gegner`, `klang` oder `level`.
 
 ### Eigene Gegner eines Bioms
