@@ -687,7 +687,7 @@ Zum Schluss spielt ihr zusammen.
 | 3 | 6.3 (fertig) | `biom1` | Biom von Robert: Kartengenerator, Einrichtung und Grafik | 6.1 |
 | 3 | 6.4 (fertig) | `biom2` | Biom von Naduos: Kartengenerator, Einrichtung und Grafik | 6.1 |
 | 4 | 6.5 | `biom1` | Biom von Robert: eigene Gegner | 6.2, 6.3 |
-| 4 | 6.6 | `biom2` | Biom von Naduos: eigene Gegner | 6.2, 6.4 |
+| 4 | 6.6 (fertig) | `biom2` | Biom von Naduos: eigene Gegner | 6.2, 6.4 |
 | 5 | 6.7 | `boss3` | Biom von Robert: erster Boss mit Arena | 6.2, 6.3 |
 | 5 | 6.8 | `boss5` | Biom von Naduos: erster Boss mit Arena | 6.2, 6.4 |
 | 6 | 6.9 | `boss4` | Biom von Robert: zweiter Boss mit Arena | 6.2, 6.3 |
