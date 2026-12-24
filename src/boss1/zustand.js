@@ -4,7 +4,7 @@
 //   seit         Schritt, in dem der Zustand begann
 //   ab           Schritt, in dem alle aus dem Aufzug heraus waren, vorher null
 //   ort          hier steht er, beim Springen die Stelle des Absprungs
-//   nach         hier landet er
+//   nach         hier landet er, null solange er am Boden ist
 //   blick        dorthin zeigt die Kanone, koerper: dorthin schaut der Rumpf. Er dreht sich nur im Sprung
 //   wut          true ab der zweiten Phase
 //   schuesse     so oft schießt er noch, bevor er springt, und ab wann der nächste Schuss lädt: naechster

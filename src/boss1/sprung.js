@@ -1,4 +1,4 @@
-// Der Sprung auf den weiter entfernten Spieler. Der Umriss steht vom Absprung an fest.
+// Der Sprung auf den weiter entfernten Spieler. Erst duckt er sich. Hebt er ab, erscheint der Umriss und steht fest.
 import { bewegeKreis } from '../kern/kollision.js';
 import { bebe } from '../kern/kamera.js';
 import { lebende, verletze } from '../kern/schaden.js';
@@ -9,20 +9,18 @@ import { zerbrich } from './truemmer.js';
 
 // So lange duckt er sich noch und ist verwundbar
 export const absprung = (b) => (b.wut ? SPRUNG.duckenWut : SPRUNG.ducken);
-export const UNSICHTBAR_AB = 20;               // so lange nach dem Absprung sieht man ihn noch
-export const sprungdauer = (b) => (b.wut ? SPRUNG.dauerWut : SPRUNG.dauer);
+export const UNSICHTBAR_AB = 14;               // so lange nach dem Absprung sieht man ihn noch
+export const sprungdauer = (b) => absprung(b) + SPRUNG.luft;
 
-export function springe(z, b) {
+export function springe(z, b) { wechsle(z, b, 'springt'); }
+
+// In der Luft brennt er auch nicht weiter.
+export function hebeAb(z, b, g) {
   const da = lebende(z.spieler);
   const ziel = da.length ? da.reduce((a, s) => (abstand(s, b.ort) > abstand(a, b.ort) ? s : a)) : MITTE;
   b.nach = imHangar(ziel, SPRUNG.umriss - 10);
-  wechsle(z, b, 'springt');
-}
-
-// In der Luft brennt er auch nicht weiter.
-export function hebeAb(z, g, dauer) {
   bebe(z, 5, 14);
-  for (const o of [g, ...drohnen(z)]) { setzeHin(o, { x: FORT, y: FORT }); o.schonBis = z.schritt + dauer; }
+  for (const o of [g, ...drohnen(z)]) { setzeHin(o, { x: FORT, y: FORT }); o.schonBis = z.schritt + SPRUNG.luft; }
 }
 
 export function lande(z, b, g) {
