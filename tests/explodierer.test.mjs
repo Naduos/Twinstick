@@ -8,6 +8,7 @@ import { leererRaum, setzeWelt } from '../src/kern/welt.js';
 import { verletze } from '../src/kern/schaden.js';
 import { LEER } from '../src/kern/eingabe/format.js';
 import { EXPLODIERER } from '../src/gegner/staerken.js';
+import { maleExplosionen } from '../src/gegner/explosionen.js';
 
 function spiel(waende = [], start = { x: 1280, y: 720 }) {
   const z = neuesSpiel(1), welt = leererRaum();
@@ -70,6 +71,36 @@ test('Kettenreaktion: der nächste explodiert kurz danach', () => {
   assert.deepEqual([z.gegner.length, c.leben], [1, 100]);
   warte(z, 10);
   assert.equal(c.leben, 80);
+});
+
+// Ersatz für die Leinwand des Browsers: zählt nur, wie oft gemalt wird
+function leinwandErsatz() {
+  const ctx = {
+    gemalt: 0, globalAlpha: 1, canvas: { width: 1280, height: 720 },
+    getTransform: () => ({ a: 1, d: 1, e: 0, f: 0 }), setTransform() {}, save() {}, restore() {}, fillRect() {},
+    drawImage(bild, x, y, b, h) { assert.ok([x, y, b, h].every(Number.isFinite), `${[x, y, b, h]}`); ctx.gemalt++; },
+  };
+  return ctx;
+}
+
+test('Eine Kettenreaktion lässt sich in jeder Stärke und in jedem Schritt malen', (t) => {
+  const vorher = globalThis.document;
+  globalThis.document = { createElement: () => ({ getContext: leinwandErsatz }) };
+  t.after(() => { globalThis.document = vorher; });
+  for (const staerke of Object.keys(EXPLODIERER)) {
+    const z = spiel(), a = auf(z, { x: 800, y: 400, staerke });
+    auf(z, { x: 880, y: 400, staerke }).leben = 1;       // die erste Explosion zerstört ihn sicher
+    verletze(z, a, 999, z.spieler[0].id);
+    let gewartet = 0;
+    for (let n = 0; n < 60; n++) {
+      warte(z, 1);
+      const ctx = leinwandErsatz();
+      maleExplosionen(ctx, z);
+      if (z.explosionen.some((e) => !e.knall)) { gewartet++; assert.ok(ctx.gemalt >= 3); }
+    }
+    assert.ok(gewartet > 0, staerke);
+    assert.equal(z.explosionen.length, 0);
+  }
 });
 
 test('Wände schützen', () => {

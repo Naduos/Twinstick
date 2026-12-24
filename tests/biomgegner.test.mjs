@@ -3,7 +3,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import '../src/roboter/index.js';
 import '../src/gegner/index.js';
-import { AUFTRITT } from '../src/level/tuerraeume.js';
 import { biom } from '../src/kern/biome.js';
 import { alleArten, artVon, artenIn, gegnerArt } from '../src/kern/gegner/arten.js';
 import { jage } from '../src/kern/gegner/verhalten.js';
@@ -81,6 +80,7 @@ test('Doppelte Namen fallen sofort auf', () => {
   assert.throws(() => geraeusche({ testruf: {} }));
 });
 
-test('Die Basis taucht so auf, wie es bei jeder Art steht', () => {
-  for (const [art, wie] of Object.entries(AUFTRITT)) assert.deepEqual(artVon({ art }).auftritt, wie, art);
+test('Jede Art sagt, wie sie in Türräumen auftaucht, ohne Angabe per Teleport', () => {
+  const wie = (art) => artVon({ art }).auftritt;
+  assert.deepEqual(['schlaeger', 'springer', 'explodierer', 'einzelschuetze', 'testtierA'].map(wie), [['luke'], ['decke'], ['luke', 'decke'], ['teleport'], ['teleport']]);
 });

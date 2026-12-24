@@ -27,6 +27,6 @@ export function rechneExplosionen(z) {
 export function maleExplosionen(ctx, z) {
   for (const e of z.explosionen) {
     if (e.knall) maleExplosion(ctx, e.x, e.y, e.radius, z.schritt - e.ab);
-    else maleExplodierer(ctx, { ...e, radius: e.groesse, wach: true }, e.x, e.y, true);
+    else maleExplodierer(ctx, z, { ...e, radius: e.groesse, wach: true }, e.x, e.y, 'hell');
   }
 }
