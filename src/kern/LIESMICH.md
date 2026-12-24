@@ -14,10 +14,34 @@
 
 ## Nützlich
 
-- `setzeWelt(z, welt)` setzt eine neue Map ein. Format: `src/kern/welt.js`
 - `bewegeKreis(z, objekt, dx, dy)` bewegt etwas und lässt es an Wänden gleiten.
 - `bild.pos(objekt)` gibt beim Malen die weiche Position. Klappt für jedes Objekt mit `x` und `y` in einer Liste direkt in `z`.
 - `s.ziel` ist die Zielrichtung eines Roboters (Länge 1), `eingaben[s.platz].feuern` sagt, ob geschossen wird.
+
+## Schaden und Geschosse
+
+- `neuerGegner(z, { art, x, y, radius, leben })` aus `schaden.js` stellt einen Gegner in `z.gegner`. Jeder Bereich steuert und malt nur seine eigenen `art`-Namen. Tote Gegner verschwinden von selbst.
+- `schiesse(z, {...})` aus `geschosse.js` feuert ein Geschoss ab. Wände und der Bildschirmrand stoppen es. `reichweite` ist freiwillig, `durchWaende: true` ist für Modifier. Schüsse von außerhalb des Bildschirms verschwinden sofort.
+- `verletze(z, ziel, menge, von)` aus `schaden.js` zieht Leben ab, auch bei Nahkampf und Explosionen. Spieler sind danach 0,5 Sekunden geschützt.
+- `von` ist immer eine `id`, nie das Objekt selbst, sonst ist der Spielstand kein sauberes JSON.
+- Ein toter Spieler bleibt mit `tot: true` in `z.spieler`. Die Kamera folgt dann dem Lebenden.
+
+| Ereignis | Daten | Wann |
+|---|---|---|
+| `neueWelt` | keine | neue Map steht, auch beim Spielstart. Hier Gegner aufstellen |
+| `spielerDabei` | `spieler` | jemand spielt neu mit |
+| `getroffen` | `ziel, menge, von` | ein Treffer hat gezählt |
+| `gestorben` | `ziel, von` | Leben ist auf 0 |
+| `geschossAnWand` | `geschoss` | eine Wand hat ein Geschoss gestoppt |
+
+## Map
+
+`setzeWelt(z, welt)` gilt ab dem nächsten Schritt, auch aus `start(z)` heraus. In `start(z)` ist `z.welt` noch leer.
+Das Format mit `ausgang` und `gegnerplaetze` steht oben in `src/kern/welt.js`.
+
+## Testen
+
+`dist/index.html#test` stellt Zielpuppen auf. Die rote schießt.
 
 ## Befehle
 

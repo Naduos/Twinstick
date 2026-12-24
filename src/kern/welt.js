@@ -1,4 +1,13 @@
-// Eine Welt ist: { breite, hoehe, start: {x, y}, waende: [{x, y, b, h}] }
+// Eine Welt (Map) ist reines JSON:
+//   breite, hoehe
+//   start           {x, y}: hier erscheinen die Spieler
+//   waende          [{x, y, b, h}], x/y = linke obere Ecke
+//   ausgang         {x, y, radius} oder null
+//   gegnerplaetze   [{x, y}]: hier darf ein Gegner erscheinen
+import { lebende } from './schaden.js';
+import { melde } from './systeme.js';
+import { richteKamera } from './kamera.js';
+
 const DICKE = 40;
 
 // Leerer Raum zum Testen, bis der Bereich "level" echte Maps erzeugt.
@@ -12,22 +21,35 @@ export function leererRaum(breite = 2560, hoehe = 1440) {
       { x: 0, y: DICKE, b: DICKE, h: hoehe - 2 * DICKE },
       { x: breite - DICKE, y: DICKE, b: DICKE, h: hoehe - 2 * DICKE },
     ],
+    ausgang: null,
+    gegnerplaetze: [],
   };
 }
 
 const startplatz = (z, platz) => ({ x: z.welt.start.x + (platz ? 45 : -45), y: z.welt.start.y });
 
-// Setzt eine neue Map ein und stellt alle Spieler an den Start.
+// Bestellt eine neue Map. Sie gilt ab dem nächsten Schritt, damit nichts mittendrin wechselt.
 export function setzeWelt(z, welt) {
-  z.welt = welt;
+  z.naechsteWelt = { ausgang: null, gegnerplaetze: [], ...welt };
+}
+
+// Macht der Kern selbst: Map wechseln, aufräumen, Spieler an den Start, 'neueWelt' melden.
+export function wechsleWelt(z) {
+  if (!z.naechsteWelt) return;
+  z.welt = z.naechsteWelt;
+  z.naechsteWelt = null;
+  z.gegner = [];
+  z.geschosse = [];
   for (const s of z.spieler) {
     const p = startplatz(z, s.platz);
     s.x = s.altX = p.x; s.y = s.altY = p.y;
   }
+  melde(z, 'neueWelt', {});
+  richteKamera(z, true);
 }
 
-// Neue Spieler erscheinen beim Mitspieler, sonst am Start.
+// Neue Spieler erscheinen beim lebenden Mitspieler, sonst am Start.
 export function platzFuerNeuen(z, platz) {
-  const anderer = z.spieler[0];
+  const anderer = lebende(z.spieler)[0];
   return anderer ? { x: anderer.x, y: anderer.y } : startplatz(z, platz);
 }
