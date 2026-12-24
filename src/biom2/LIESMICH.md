@@ -36,9 +36,29 @@ schließen sich mit Ranken, dort kommen die Gegner in Wellen.
 - `boden.js` Boden, Dickicht, Wasser und der Blick durch das Loch.
 - `uebergang.js` Baum und Ranken, `luft.js` Sporen und Glühwürmchen (nur Deko), `klang.js` Geräusche.
 
-## Für die nächsten Pakete
+## Gegner
 
-Eigene Gegner (6.6) mit `biom: 'biom2'` anmelden, siehe "Eigene Gegner eines Bioms" in
-`src/kern/LIESMICH.md`. Bis dahin kämpfen hier die Gegner der Basis. Im `dorf` sollen Pilzgegner
-leben: `welt.gegnerplaetze[].raum` nennt die Nummer des Raums. Wie Gegner erscheinen und welche
-Arten es gibt, vorher Nadu fragen.
+Zwölf Arten in `gegner/`, jede in einer eigenen Datei. Alle Werte stehen in `gegner/werte.js`.
+
+| Art | Was sie tut |
+| --- | --- |
+| Pilzkrieger | schlägt mit der Keule im großen Halbkreis |
+| Sporenwerfer | wirft Giftkugeln, die Wolke trifft nur Spieler |
+| Pilzschamane | heilt andere, greift nicht an |
+| Pilzmutter | setzt alle 4 Sekunden 2 bis 3 Pilzlinge auf einmal ab, höchstens 4 leben gleichzeitig. Sie wartet, bis Platz für 2 ist. Pilzlinge sind sehr schnell, aber schwach, und lassen nichts fallen |
+| Teilpilz | zerfällt in zwei Kleine |
+| Dornenschleuder | verschießt Dornen im Kreis |
+| Rankenpeitscher | zieht Getroffene heran |
+| Wurzler | gräbt sich ein, ist dann unverwundbar, und kommt unter dem Spieler hoch |
+| Blütenauge | steht still, schwenkt nach einer Warnung einen Strahl fast über den ganzen Bildschirm |
+| Blattwächter | stellt sich zwischen Spieler und Gegner, bekommt von vorne 80 % weniger Schaden |
+| Leuchtmotte | fliegt über Einrichtung hinweg und schießt |
+| Giftschlange | hinterlässt Gift, auch ihr Körper ist verwundbar |
+
+- **Wo:** Pilzwesen kommen überall vor, im `dorf` leben nur sie (`IM_DORF`, `UEBERALL` in `verteilen.js`).
+  Mutter, Schamane und Blattwächter sind etwa halb so häufig.
+- **Lichtungen:** Die meisten sieht man, ein Viertel ist als Pilz oder Pflanze getarnt und erwacht,
+  wenn jemand nah kommt oder sie trifft (`art.js`).
+- **Ranken-Räume:** Pilze und Pflanzen wachsen aus dem Boden, Tiere springen aus dem Dickicht (`auftritt.js`).
+- **Dorf:** Ein Teil steht draußen, der Rest kommt nach und nach aus den Häusern (`haeuser.js`).
+- `bild.js` sind Helfer zum Malen, `gift.js` rechnet Wolken und Kugeln.
