@@ -12,7 +12,8 @@ export function nische({ zweck, raum, seite, kante, mitte, breit, hinein }) {
   };
   return {
     aufzug: { zweck, raum, seite, ...kasten(TUER, TUER + TIEF), tuer: kasten(0, TUER) },
-    formen: [{ art: 'kasten', ...kasten(0, TUER + TIEF), hart: true, vorrang: 1 }, { art: 'kasten', ...kasten(-hinein, 0), gebiet: raum, hart: true }],
+    formen: [{ art: 'kasten', ...kasten(0, TUER + TIEF), hart: true, vorrang: 1 }, { art: 'kasten', ...kasten(-hinein, 0), gebiet: raum, hart: true },
+      { art: 'kasten', ...kasten(-hinein, TUER + TIEF), hart: true, naht: true }],
     vor: kasten(-hinein, 0),
   };
 }

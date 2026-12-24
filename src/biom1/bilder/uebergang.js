@@ -15,7 +15,8 @@ import { FLACH, RUND, kreis, vieleck } from './teile.js';
 
 // Bild über Tür und Nische zusammen. farbe(u, v, x, y): u von 0 (vorn) bis 1 (hinten), v von -1 bis 1 quer dazu
 function maleNische(ctx, name, a, farbe) {
-  const { tuer: t, seite } = a, x0 = Math.min(a.x, t.x), y0 = Math.min(a.y, t.y), b = Math.max(a.x + a.b, t.x + t.b) - x0, h = Math.max(a.y + a.h, t.y + t.h) - y0;
+  const { tuer: t, seite } = a, rand = name === 'tor' || name === 'loch' ? 0 : 2 * PIXEL;       // Fels und Bau wackeln am Rand, da soll nichts hervorschauen
+  const x0 = Math.min(a.x, t.x) - rand, y0 = Math.min(a.y, t.y) - rand, b = Math.max(a.x + a.b, t.x + t.b) + rand - x0, h = Math.max(a.y + a.h, t.y + t.h) + rand - y0;
   const pb = Math.round(b / PIXEL), ph = Math.round(h / PIXEL);
   const f = figurAus(`biom1/${name}/${seite}/${pb}x${ph}`, () => ({
     b: pb, h: ph,
@@ -44,9 +45,11 @@ const NISCHEN = {
     if (rand < 0.1) return dunkel(REIHEN.gegner, 2.4 - u * 2, x, y);
     return dunkel(REIHEN.kette, 1.9 - u * 2.4, x, y);
   },
+  // Zwischen den Felsen wird es nach hinten finster
   spalt: (u, v, x, y) => {
-    const schatten = u * 2.2 + Math.abs(v) ** 3 * 1.2;
-    return u < 0.1 && zittern(x, y) + 0.5 > u * 10 ? null : dunkel(REIHE.sand, 2.4 - schatten, x, y);
+    if (u < 0.12 && zittern(x, y) + 0.5 > u * 8) return null;
+    const t = 3 - u * 4.2 - Math.abs(v) ** 3 * 1.4 + (rauschen(x / 9, y / 9, 77) - 0.5) * 1.6;
+    return t < 0.2 ? dunkel(REIHE.fels, 0.9 + t * 0.5, x, y) : dunkel(REIHE.sand, t, x, y);
   },
   // Ausgefressener Rand, dahinter leuchtet es violett
   nest: (u, v, x, y) => {

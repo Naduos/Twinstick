@@ -43,8 +43,11 @@ export const BAU = {
 };
 
 export const opferteile = () => [
-  linie(-8, 7, -17, 13, 3, 'kette', 3), linie(8, 7, 16, 14, 3, 'metall', 3), linie(-8, -7, -16, -13, 3, 'metall', 3), linie(8, -8, 16, -13, 3, 'kette', 3),
-  kasten(0, 8.5, 22, 6, 'kette', 3, { ecke: 1 }), kasten(0, -8.5, 22, 6, 'kette', 3, { ecke: 1 }), kasten(0, 0, 20, 15, 'metall', 3, { ecke: 4, rost: 0.6 }),
-  vieleck([[-6, -4], [3, -6], [8, 0], [3, 5], [-5, 4]], 'kette', 0, FLACH), linie(-4, 0, 5, 2, 1.2, 'orange', 3, FLACH), linie(0, -4, 3, 4, 1.2, 'gelb', 3, FLACH), linie(-3, 3, 2, -3, 1, 'blau', 4, FLACH),
-  ...[[-15, -12, -3, -2], [16, -13, 5, -3], [15, 13, 5, 3], [-16, 12, -5, 4]].map(([x, y, x2, y2]) => linie(x, y, x2, y2, 1.6, 'knochen', 4)),
+  // abgerissene Arme und Kabel, Ketten, Rumpf mit aufgebrochener Mitte und noch glimmendem Auge
+  linie(-9, 9, -18, 15, 3.4, 'metall', 4), linie(10, 9, 19, 14, 3.4, 'metall', 4), linie(-9, -9, -18, -14, 2.2, 'orange', 2), linie(9, -9, 18, -15, 2.2, 'blau', 2),
+  kasten(0, 10.5, 27, 7, 'kette', 4, { ecke: 1 }), kasten(0, -10.5, 27, 7, 'kette', 4, { ecke: 1 }), kasten(0, 0, 25, 18, 'metall', 4, { ecke: 4, rost: 0.5 }),
+  vieleck([[-9, -5], [0, -7], [5, -1], [1, 6], [-8, 5]], 'kette', 0, FLACH), linie(-7, 1, 2, 3, 1.4, 'orange', 3, FLACH), linie(-3, -5, 0, 4, 1.4, 'gelb', 3, FLACH), linie(-6, 3, -1, -3, 1, 'blau', 4, FLACH),
+  kreis(8, 0, 3.6, 'metall', 1), kreis(8, 0, 2, 'blau', 4, FLACH),
+  // festgezurrt von Krallen
+  linie(-4, -17, -5, -9, 2.4, 'knochen', 4), linie(5, -17, 4, -9, 2.4, 'knochen', 4), linie(-4, 17, -5, 9, 2.4, 'knochen', 4), linie(5, 17, 4, 9, 2.4, 'knochen', 4),
 ];

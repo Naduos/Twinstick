@@ -24,7 +24,7 @@ const ARTEN = {
   // Wüste
   brocken: { r: 13, hoch: true },
   stein: { r: 6 },
-  kristall: { r: 14, hoch: true, haelt: 'mittel' },
+  kristall: { r: 14, hoch: true, haelt: 'mittel', aufrecht: true },
   pflanze: { r: 9, haelt: 'leicht' },
   rippen: { b: 84, h: 36, haelt: 'schwer' },
   schaedel: { b: 40, h: 24, hoch: true, haelt: 'schwer' },
@@ -46,7 +46,8 @@ export const istEi = (d) => d.art.startsWith('biom1-ei');
 export const EIGENE = Object.keys(ARTEN).filter((art) => !ARTEN[art].basis);
 
 // Ding für welt.einrichtung, (x, y) ist die Mitte
-export function ding(art, x, y, viertel = 0) {
+export function ding(art, x, y, drehung = 0) {
+  const viertel = ARTEN[art].aufrecht ? 0 : drehung;
   const { r, b, h, hoch, haelt, explosiv } = ARTEN[art], quer = viertel % 2;
   return {
     art: nameVon(art), x: Math.round(x), y: Math.round(y), viertel, ...(r ? { radius: r * PIXEL } : { b: (quer ? h : b) * PIXEL, h: (quer ? b : h) * PIXEL }),

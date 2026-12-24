@@ -2,7 +2,7 @@
 import { PIXEL, figur, maleFigur, maleSchein } from '../kern/pixel/bilder.js';
 import { streu } from '../kern/pixel/farben.js';
 import { melde } from '../kern/systeme.js';
-import { FLACH, RUND, gedreht, kreis, linie } from './bilder/teile.js';
+import { RUND, gedreht, kreis, linie } from './bilder/teile.js';
 import { kokonteile } from './bilder/wueste.js';
 import { imBild } from './zustand.js';
 
@@ -13,7 +13,7 @@ const bild = (l, stufe) => figur(`biom1/kokon/${l}/${stufe}`, 48, 48, () => gedr
 const fetzen = (t) => Array.from({ length: 12 }, (_, i) => {
   const w = i * 0.52 + streu(i, 1, 82) * 0.4, r = 8 + 20 * Math.sqrt(t) * (0.5 + 0.5 * streu(i, 2, 82)), x = Math.cos(w) * r, y = Math.sin(w) * r;
   return i % 3 ? linie(x, y, x + Math.cos(w + 1) * 5, y + Math.sin(w + 1) * 5, 2 * (1 - t) + 0.6, 'knochen', 4) : kreis(x, y, 3 * (1 - t) + 0.5, 'violett', 3, RUND);
-}).concat(kreis(0, 0, 9 * (1 - t), 'violett', 4, FLACH));
+}).concat(t < 0.4 ? [kreis(0, 0, 6 * (1 - t), 'violett', 4, RUND)] : []);
 
 // Noch ruhende Kokons: alle Wellen, die noch nicht begonnen haben, und Gegner, die gleich an der Reihe sind
 export function maleRuhende(ctx, z, sicht) {

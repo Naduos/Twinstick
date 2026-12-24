@@ -16,7 +16,7 @@ export function neueAdern(welt) {
     }
   };
   for (const r of welt.raeume) {
-    const kult = r.art === 'kult', anzahl = kult ? 4 : r.art === 'schleim' ? 0 : 2, s = saat + r.id * 31, dreh = streu(s, 1, 213) * 6.3;
+    const kult = r.art === 'kult', anzahl = kult ? 4 : r.art === 'schleim' ? 0 : r.art === 'beute' ? 2 : 1, s = saat + r.id * 31, dreh = streu(s, 1, 213) * 6.3;
     const gross = Math.sqrt(r.flaeche) / PIXEL;
     for (let n = 0; n < anzahl; n++) {
       const w = dreh + (n / anzahl) * 6.283, ab = kult ? 24 : -gross * 0.42;

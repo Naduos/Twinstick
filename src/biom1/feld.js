@@ -5,6 +5,7 @@
 //   weich    so rund wachsen Formen ineinander, 0 = gar nicht
 //   formen   Boden: { art: 'kasten', x, y, b, h }, { art: 'oval', x, y, rx, ry } (x/y = Mitte)
 //            oder { art: 'weg', punkte: [[x, y, r], ...] }. Dazu gebiet (Name) und rau (wie weit der Rand wackelt)
+//            naht: true deckt nur die Fuge zwischen zwei Formen zu und gehört zu keinem Gebiet
 //   inseln   Fels mitten im Boden, dieselben Formen
 //   seiten   nur Level 1: { gebiet: [rechts, unten, links, oben] }, true = Wand der Station: gerade, ohne Wackeln
 import { eckwand } from '../kern/formen.js';
@@ -168,6 +169,7 @@ export function gebieteAus({ b, h, nb, werte }, formen) {
       let nah = Infinity;
       formen.forEach((f, n) => {
         const k = kaesten[n];
+        if (f.naht) return;
         if (Math.max(k.x0 - x, x - k.x1, k.y0 - y, y - k.y1) > nah) return;
         const d = abstandZurForm(f, x, y) - (f.vorrang ?? 0);
         if (d < nah) { nah = d; wem[j * b + i] = f.gebiet ?? null; }

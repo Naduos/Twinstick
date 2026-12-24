@@ -28,7 +28,7 @@ export function maleAdern(ctx, z, bild) {
   for (const p of leuchtpunkte(z.welt)) {
     if (!imBild(bild, p, 40)) continue;
     const hell = Math.sin(z.schritt / 22 - p.i / 9);
-    if (hell > 0) maleSchein(ctx, p.x, p.y, p.r, 'violett', Math.round(hell * 6) / 6 * 0.75);
+    if (hell > 0) maleSchein(ctx, p.x, p.y, p.r, 'violett', Math.round(hell * 6) / 6 * 0.5);
   }
 }
 
@@ -37,7 +37,7 @@ export function maleOpfer(ctx, z, bild) {
   for (const d of z.einrichtung) {
     if (d.art !== 'biom1-altar' || !imBild(bild, d)) continue;
     const takt = Math.floor(z.schritt / 4), zuckt = streu(Math.floor(takt / 9), d.id, 83) < 0.45 ? (takt % 2 ? 1 : -1) * PIXEL * 0.6 : 0;
-    maleFigur(ctx, figur('biom1/opfer', 40, 36, opferteile), d.x + zuckt, d.y, 2);
+    maleFigur(ctx, figur('biom1/opfer', 44, 40, opferteile), d.x + zuckt, d.y, 2);
     maleSchein(ctx, d.x, d.y, 34, 'violett', 0.25 + 0.15 * Math.sin(z.schritt / 22));
     if (streu(Math.floor(takt / 3), d.id, 84) < 0.4) {
       const w = streu(takt, d.id, 85) * 6.283, r = 10 + streu(takt, d.id, 86) * 26;
