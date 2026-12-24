@@ -29,12 +29,13 @@ gegenstand('reparatur', {
 });
 
 // von === ziel.id: Ein Explodierer hat sich selbst gesprengt, das zählt nicht.
+// ziel.anteil: Manche kleinen Gegner zählen nur zum Teil, bei 0.2 sind fünf davon wie einer.
 export function zaehleTote(z, { ziel, von }) {
   if (ziel.team !== 'gegner' || von === ziel.id) return;
   for (const s of z.spieler) {
     const g = s.slots.ruecken;
     if (s.tot || g?.sorte !== 'reparatur') continue;
-    g.gezaehlt = (g.gezaehlt ?? 0) + 1;
+    g.gezaehlt = Math.round(((g.gezaehlt ?? 0) + (ziel.anteil ?? 1)) * 100) / 100;
     const w = werteVon(g), menge = Math.round(w.heilung);
     if (g.gezaehlt < w.gegner) continue;
     g.gezaehlt = 0;

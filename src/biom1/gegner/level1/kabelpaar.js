@@ -18,10 +18,10 @@ const GEDULD = 130, WARNEN = 30, ZIEHEN = 64, PAUSE = 60;
 const SCHNELLER = 2.05;                // so viel schneller ziehen sie
 const DICK = 5, WIRBEL = 0.075;        // Bogenmaß pro Schritt
 
-const teile = (dazu) => [
-  kasten(-1, -7, 13, 4, 'kette', 3, { ecke: 1 }), kasten(-1, 7, 13, 4, 'kette', 3, { ecke: 1 }), vieleck(vieleckig(7.6), 'gegner', 3, { rost: 0.6 }),
+const teile = ({ unten = [], oben = [] }) => [
+  ...unten, kasten(-1, -7, 13, 4, 'kette', 3, { ecke: 1 }), kasten(-1, 7, 13, 4, 'kette', 3, { ecke: 1 }), vieleck(vieleckig(7.6), 'gegner', 3, { rost: 0.6 }),
   vieleck([[-6, -5], [0, -6.5], [1, -2], [-5, 0]], 'huelle', 3, { rost: 0.4 }), kreis(-2, 1, 4.6, 'kette', 1), ring(-2, 1, 3.3, 1.5, 'gelb', 3), kreis(-2, 1, 1.7, 'blau', 5, FLACH),
-  linie(-6, 4, -11, 7, 1.6, 'metall', 3), ...dazu, ...auge(4.6, 0, 1.3),
+  linie(-6, 4, -11, 7, 1.6, 'metall', 3), ...oben, ...auge(4.6, 0, 1.3),
 ];
 
 const partnerVon = (z, g) => (g.partner === null ? null : z.gegner.find((o) => o.id === g.partner && !o.tot) ?? null);
@@ -69,7 +69,7 @@ function fuehre(z, a, b, spieler, lang) {
   }
 }
 // lang: so lang ist das Kabel, lose: so lang ist es, wenn nur noch einer lebt
-export const kabelpaar = ({ lang, lose, dazu = [], ...werte }) => eigenerGegner({
+export const kabelpaar = ({ lang, lose, adern = 2, dazu = {}, ...werte }) => eigenerGegner({
   radius: 22,
   neu(z, g) {
     const p = z.gegner.findLast((o) => o !== g && o.art === g.art && !o.tot && o.partner === null && abstand(o, g) < SUCHEN);
@@ -84,10 +84,10 @@ export const kabelpaar = ({ lang, lose, dazu = [], ...werte }) => eigenerGegner(
     else if (g.id < p.id) fuehre(z, g, p, lage.spieler, lang);
   },
   malePixel(ctx, z, g, x, y) {
-    maleGegner(ctx, g, x, y, 'steht', 36, () => teile(dazu));
+    maleGegner(ctx, g, x, y, 'steht', 40, () => teile(dazu));
     if (g.zustand === 'warnen' || partnerVon(z, g)?.zustand === 'warnen') maleSchein(ctx, x, y, 22, 'blau', z.schritt % 8 < 4 ? 0.9 : 0.4);
   },
-  kabel: { lose, adern: dazu.length ? 3 : 2 },
+  kabel: { lose, adern },
   ...werte,
 });
 

@@ -21,9 +21,9 @@ const NACHBEBEN = 22;                  // Schritte, die man die Risse im Boden s
 const DANEBEN = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7]];
 
 // schlag: 0 = steht, 1 = Arme am Boden, -1 = holt aus
-export const kolossteile = (schlag, dazu = []) => {
+export const kolossteile = (schlag, { unten = [], oben = [] } = {}) => {
   const t = [
-    kasten(-5, -14, 22, 8, 'kette', 2, { ecke: 2 }), kasten(-5, 14, 22, 8, 'kette', 2, { ecke: 2 }), vieleck(vieleckig(16, -3), 'gegner', 2, { rost: 0.6 }),
+    ...unten, kasten(-5, -14, 22, 8, 'kette', 2, { ecke: 2 }), kasten(-5, 14, 22, 8, 'kette', 2, { ecke: 2 }), vieleck(vieleckig(16, -3), 'gegner', 2, { rost: 0.6 }),
     kasten(-10, 0, 9, 20, 'huelle', 2, { ecke: 2, rost: 0.6 }), ...[-5, 0, 5].map((y) => kasten(-10, y, 5, 1.4, 'kette', 0, FLACH)), vieleck(vieleckig(9, 1), 'gegner', 3, { rost: 0.5 }),
   ];
   for (const s of [-1, 1]) {
@@ -34,7 +34,7 @@ export const kolossteile = (schlag, dazu = []) => {
       kasten(x - 3, y, 3, 9, 'gegner', 3),
     );
   }
-  return [...t, kabel(-4, 10, 2, 16), ...dazu, ...auge(4.5, 0, 2.6)];
+  return [...t, kabel(-4, 10, 2, 16), ...oben, ...auge(4.5, 0, 2.6)];
 };
 
 const landeplatz = (z, g, ziel) => {

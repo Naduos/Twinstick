@@ -1,5 +1,5 @@
 // Geworfenes fliegt im hohen Bogen über alles hinweg und landet dort, wo der Kreis am Boden ist.
-// z.biom1.wuerfe: { sorte, vonX, vonY, x, y, ab, dauer, radius, schaden, von }
+// z.biom1.wuerfe: { sorte, vonX, vonY, x, y, ab, dauer, radius, schaden, von }, dazu alles Weitere, was die Sorte braucht
 import { PIXEL, figur, maleFigur } from '../../kern/pixel/bilder.js';
 
 const sorten = new Map();
@@ -9,9 +9,9 @@ const DREHUNGEN = 8;
 // groesse, teile(): Bild des fliegenden Dings, hoch: Höhe in Pixeln
 export const wurfsorte = (name, s) => sorten.set(name, { hoch: 120, groesse: 24, ...s });
 
-export function wirf(z, g, sorte, ziel, { dauer, radius, schaden = g.schaden, vorn = g.radius }) {
+export function wirf(z, g, sorte, ziel, { dauer, radius, schaden = g.schaden, vorn = g.radius, ...mehr }) {
   z.biom1.wuerfe.push({
-    sorte, vonX: g.x + g.blick.x * vorn, vonY: g.y + g.blick.y * vorn, x: ziel.x, y: ziel.y, ab: z.schritt, dauer, radius, schaden, von: g.id,
+    ...mehr, sorte, vonX: g.x + g.blick.x * vorn, vonY: g.y + g.blick.y * vorn, x: ziel.x, y: ziel.y, ab: z.schritt, dauer, radius, schaden, von: g.id,
   });
 }
 

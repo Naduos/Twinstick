@@ -5,7 +5,8 @@
 //   hautAuf    Schritt, in dem die Haut vor dem Boss aufging, sonst null
 //   wuerfe     was gerade durch die Luft fliegt, siehe gegner/wuerfe.js
 //   tanks      besiegte Tankbots, die gleich explodieren, siehe gegner/level1/tankbot.js
-export const leer = () => ({ wuerfe: [], tanks: [], platzend: [], geplatzt: [], imSand: [0, 0], hautAuf: null });
+//   pfuetzen   Säure am Boden, siehe gegner/saeure.js
+export const leer = () => ({ pfuetzen: [], wuerfe: [], tanks: [], platzend: [], geplatzt: [], imSand: [0, 0], hautAuf: null });
 export const hier = (z) => z.welt.biom === 'biom1' && Boolean(z.welt.bauplan);
 
 export const LANGSAMER = 0.35;         // Schleim am Boden und aus Eiern: 35 % langsamer
