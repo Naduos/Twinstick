@@ -164,6 +164,15 @@ einen dazu.
 - Nach jedem Boss bekommt jeder Spieler drei zufällige Verbesserungskarten und wählt eine
   davon. Das kostet nichts. Die Karten bringen nur besondere Effekte, die die Spielweise
   verändern, keine einfachen Werte.
+- **Verbesserungskarten:** Etwa 2 Sekunden nach dem Tod des Bosses stehen beide mit vollen Leben da, dann
+  hält das Spiel an. Beide wählen gleichzeitig, jeder auf seiner Bildschirmhälfte und aus seinen eigenen
+  drei Karten. Beide dürfen dieselbe nehmen. Bis dahin nimmt kein Spieler mehr Schaden. Nach dem letzten
+  Boss gibt es keine Karten.
+- **Erste Karten:** Vorerst sind es nur vier, weitere kommen in Phase 6.
+  - Notfallkern: überlebt einmal pro Level einen tödlichen Treffer, mit 25 Leben und 2 Sekunden Schutz.
+  - Brandspur: Feuer hinter dem Roboter, liegt 2 Sekunden, 10 Schaden pro Sekunde, nur an Gegnern.
+  - Drohne: kreist um den Roboter und schießt 2 Mal pro Sekunde mit 5 Schaden.
+  - Speed-Boost: fährt dauerhaft 25 % schneller.
 - Boss-Arenen sind fest gebaut, jeder Boss hat seine eigene. Man kommt in einem Aufzug an. Ist
   der Boss besiegt, öffnet sich ein zweiter Aufzug, der ins nächste Level fährt, sobald alle
   Lebenden drin stehen. Nach dem letzten Boss gibt es keinen, dann ist der Run gewonnen.
@@ -480,7 +489,7 @@ zum Sieg.
 | 2 | 4.1 (fertig) | `level` | Drei Level, dann die Boss-Arena, danach der nächste Abschnitt. Die Zahl der Gegner steigt im Lauf des Runs | 4.0 |
 | 2 | 4.2 | `anzeige`, `klang` | Richtiges Startmenü, Pausemenü und Endscreen für Sieg und Niederlage, Rekorde anzeigen, Lautstärke einstellen | 4.0 |
 | 2 | 4.3 (fertig) | `gegner`, `funde` | Gegner bekommen im Lauf des Runs mehr Leben und minimal mehr Schaden. Funde von Bossen. Die neuen Fundchancen sind schon fertig (vorgezogen) | 4.0 |
-| 3 | 4.4 | `ablauf` | Nach dem Boss volle Leben für beide und die Wahl aus drei Verbesserungskarten, dazu die Karten selbst | 4.0, 4.1 |
+| 3 | 4.4 (fertig) | `ablauf`, `klang` | Nach dem Boss volle Leben für beide und die Wahl aus drei Verbesserungskarten, dazu die Karten selbst | 4.0, 4.1 |
 | 3 | 4.5 | `boss1` | Erster Boss mit Arena, Grafik und Geräuschen | 4.0, 4.1 |
 | 3 | 4.6 | `boss2` | Zweiter Boss mit Arena, Grafik und Geräuschen. Lebensbalken und Leben zu zweit wie bei allen Bossen, siehe "Leben der Bosse" und "Bosse" | 4.0, 4.1 |
 
@@ -509,6 +518,7 @@ Aufteilung: Erst baut ein Claude 4.0. Danach nimmt einer 4.1 und 4.4, der andere
 - **Spur 1:** `waffen` (mehr Tools und Erweiterungen), `funde`
 - **Spur 2:** `level` (dritter Abschnitt, mehr Biome und Endboss-Arenen), `gegner`, weitere
   Bosse und der Endboss
+- Weitere Verbesserungskarten (`ablauf`), in Phase 4 gibt es nur vier.
 - **Vorher klären:** Welche Biome, Gegner und Bosse soll es geben?
 
 ### Phase 7: Feinschliff
