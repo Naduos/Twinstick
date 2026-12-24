@@ -9,7 +9,7 @@ import { inReichweite, ziel } from './aufheben.js';
 const HEILZEIT = 50;                   // Schritte, die man "+25" sieht
 
 export const farbeVon = (g) => SELTENHEITEN[g.seltenheit].farbe;
-const bildVon = (g) => figur(`gegenstand/${g.sorte}`, 18, 18, beschreibung(g).teile ?? (() => []));
+const bildVon = (g) => figur(`gegenstand/${g.sorte}`, 28, 18, beschreibung(g).teile ?? (() => []));
 const puls = (z, id) => Math.sin((z.schritt + id * 17) / 22);
 
 const HEILUNG = () => [

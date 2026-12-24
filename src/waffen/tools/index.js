@@ -20,7 +20,7 @@ export function beendeTools(s) {
 export function neueTools(s) {
   beendeTools(s);
   s.panzer = neuerPanzer();
-  s.geheilt = null;                   // letzte Heilung durch die Reparatur
+  s.repariert = null;                   // letzte Heilung durch die Reparatur
 }
 
 export function rechneTools(z, s, eingabe) {

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import '../src/roboter/index.js';
 import '../src/waffen/index.js';
+import '../src/funde/index.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
 import { leererRaum, setzeWelt } from '../src/kern/welt.js';
 import { neuerGegner, verletze } from '../src/kern/schaden.js';
@@ -198,6 +199,7 @@ test('Reparatur: nach je 5 getöteten Gegnern beider Spieler 20 Leben, Selbstspr
   assert.equal(s.leben, 50);
   toete(t.id);
   assert.deepEqual([s.leben, t.leben], [70, 100]);
+  assert.equal(s.geheilt ?? null, null);            // gehört zu den Heilgegenständen aus funde
   s.leben = 95;
   for (let i = 0; i < 5; i++) toete(s.id);
   assert.equal(s.leben, 100);
@@ -240,4 +242,11 @@ test('Animationen laufen beim Benutzen und enden in Ruhe', () => {
   assert.notEqual(slotname(s.slots, animationen(z, s)), ruhe);
   lauf(z, 60 * 12 + 1);
   assert.equal(slotname(s.slots, animationen(z, s)), ruhe);
+});
+
+test('Am Boden ist jedes Tool ganz zu sehen, nichts ist am Rand abgeschnitten', () => {
+  for (const sorte of [...alleSorten('schulter'), ...alleSorten('ruecken')]) {
+    const zahl = (b, h) => baue(b, h, beschreibung({ sorte }).teile()).farben.filter(Boolean).length;
+    assert.equal(zahl(28, 18), zahl(40, 40), sorte);
+  }
 });
