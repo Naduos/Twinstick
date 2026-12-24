@@ -211,7 +211,7 @@ test('Streuschuss: 3, 5, 7, 9 Schüsse als Fächer, mit höherer Stufe etwas bre
   const faecher = STUFEN.map((stufe) => schuesse(mit(['streuschuss', stufe]).z, 1).map(grad).sort((a, b) => a - b));
   assert.deepEqual(faecher.map((f) => f.length), [3, 5, 7, 9]);
   const breite = faecher.map((f) => f.at(-1) - f[0]), abstand = faecher.map((f, i) => breite[i] / (f.length - 1));
-  [16, 20, 24, 28].forEach((b, i) => assert.ok(Math.abs(breite[i] - b) < 1, `${breite[i]}`));
+  [32, 40, 48, 56].forEach((b, i) => assert.ok(Math.abs(breite[i] - b) < 0.2, `${breite[i]}`));
   for (let i = 1; i < 4; i++) assert.ok(abstand[i] < abstand[i - 1]);
 });
 

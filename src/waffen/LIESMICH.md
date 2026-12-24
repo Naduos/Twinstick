@@ -16,7 +16,7 @@
 | Durchschlag, Gegner | Projektil | 1 | 2 | 3 | 4 |
 | Brennen, pro Sekunde, 3 Sekunden lang | Projektil | 5 | 6,25 | 7,5 | 8,75 |
 | Zielsucher, `verfolgen` | Projektil | 2 | 2,5 | 3 | 3,5 |
-| Streuschuss, Schüsse als Fächer (Breite in Grad) | Projektil | 3 (16) | 5 (20) | 7 (24) | 9 (28) |
+| Streuschuss, Schüsse als Fächer (Breite in Grad) | Projektil | 3 (32) | 5 (40) | 7 (48) | 9 (56) |
 | Splitter, beim Treffer, je 30 % Schaden | Projektil | 2 | 3 | 4 | 5 |
 | Kettenblitz, Sprünge, je 40 % Schaden | Projektil | 1 | 2 | 3 | 4 |
 | Frost, 2 Sekunden lang langsamer | Projektil | 20 % | 25 % | 30 % | 35 % |
