@@ -39,19 +39,12 @@ Ereignisse) und `index.html`. Dort gelten eigene Regeln, siehe unten.
 
 ## So kommen wir uns nicht in die Quere (Vorschlag)
 
-1. **Nur eigene Dateien ändern.** Jeder Claude ändert nur den Ordner und die
-   Aufgabendatei seines Bereichs.
-2. **Bereiche reden nur über den Kern.** `src/spieler/` importiert nichts aus
-   `src/gegner/` und umgekehrt. Beispiel: Die Waffe legt ein Geschoss an, der
-   Kern erkennt den Treffer und meldet `treffer`, der Gegner zieht sich Leben ab.
-3. **Testhilfen statt Warten.** Bereich A testet gegen einfache Zielpuppen,
-   Bereich B gegen einfache Testspieler. Beide liegen im Kern.
-4. **Der Kern ändert sich nur einzeln.** Braucht jemand etwas Neues im Kern,
-   gibt es dafür einen eigenen kleinen Pull Request, der nichts anderes enthält.
-   Er wird zuerst gemergt, dann holt der andere `main`.
-5. **Eine Aufgabe, ein Branch, ein Pull Request.** Namen wie `a3-upgrades` oder
-   `b2-wellen`. Vor jeder Aufgabe `main` holen, nach jeder Aufgabe mergen.
-6. **`main` ist immer spielbar.** Vor dem Mergen kurz starten und prüfen.
+Die Arbeitsregeln für beide Claudes stehen in `CLAUDE.md` unter "Regeln gegen
+Merge-Konflikte". Die Grundidee: Jede Datei gehört genau einem Bereich, und die
+Bereiche reden nur über den Kern miteinander.
+
+Beispiel: Die Waffe legt ein Geschoss an, der Kern erkennt den Treffer und
+meldet `treffer`, der Gegner zieht sich Leben ab.
 
 ### Was der Kern festlegt
 
@@ -86,4 +79,6 @@ Ein Meilenstein ist fertig, wenn ihr beide ihn zusammen gespielt habt.
 - [ ] Objekte, Geschosse, Kollision und Ereignisse
 - [ ] Beide Bereiche als leere Module angemeldet
 - [ ] Zielpuppe und Testspieler
+- [ ] Automatische Prüfung bei jedem Pull Request: schlägt an, wenn er Dateien
+  aus mehr als einem Bereich ändert
 - [ ] Läuft über GitHub Pages
