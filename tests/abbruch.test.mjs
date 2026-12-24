@@ -246,3 +246,20 @@ test('Solange das Spiel steht, bekommt nur steht() die Eingaben, gehaltene Taste
   a.eingabe = { ...LEER, waehlen: true }; s.laufe(20);
   assert.deepEqual(kam, [true]);
 });
+
+for (const da of [false, true]) {
+  test(`Allein ins Menü, ${da ? 'während der andere zuschaut' : 'danach kommt der andere'}: Beide stehen wieder im gemeinsamen Raum`, () => {
+    const s = imRun(), [a, b] = s.pc;
+    s.reisse(); s.laufe(320); a.k.spieleAllein();
+    if (da) { s.reisse(false); s.bis(() => b.zustand() === 'zuschauer'); }
+    const ziel = a.z.schritt + 30;
+    for (let i = 0; i < 60; i++) { s.laufe(1); for (const p of s.pc) if (p.z.schritt === ziel && p.z.abwesend && !p.neu) { p.neu = true; Object.assign(p.z, { phase: 'verloren', still: 100 }); p.k.insMenueBitte(p.z); } }
+    if (!da) {
+      assert.deepEqual([a.z.phase, a.k.raumstand().zustand], ['start', 'wartet']);
+      s.reisse(false);
+    }
+    s.bis(() => s.pc.every((p) => p.z.phase === 'start' && p.k.raumstand().zustand === 'verbunden' && p.z.spieler.length === 2), 'beide im Raum');
+    gleich(s);
+    assert.deepEqual(s.pc.map((p) => [p.zustand(), p.z.abwesend]), [[null, null], [null, null]]);
+  });
+}
