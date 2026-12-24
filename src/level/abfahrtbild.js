@@ -75,8 +75,7 @@ export function maleDunkel(ctx, z) {
 // In der Arena steht statt der Nummer der Name des Bosses.
 export const levelname = (z) => (z.welt.boss ? bossVon(z.welt.boss).name : `Level ${z.level.nummer}`);
 
-// Name des Bioms im ersten Level eines Abschnitts. Gemalt wird er noch nicht: Dort steht "Abschnitt 1" aus "anzeige".
-// Was dort stehen soll, ist noch offen, siehe PLAN.md.
+// Im ersten Level eines Abschnitts steht der Name des Bioms darüber.
 export const abschnittsname = (z) => (z.welt.boss || station(z).level > 1 ? null : biomDaten(z).name ?? null);
 
 export function maleNummer(ctx, z) {
@@ -86,4 +85,6 @@ export function maleNummer(ctx, z) {
   if (seit >= NUMMER_GROSS || z.phase === 'verloren') return;
   ctx.globalAlpha = Math.min(1, (NUMMER_GROSS - seit) / NUMMER_WEG);
   maleText(ctx, text, SICHT_B / 2, SICHT_H / 2 - 170, 'mint', 5);       // knapp über dem Aufzug
+  const biom = abschnittsname(z);
+  if (biom) maleText(ctx, biom, SICHT_B / 2, SICHT_H / 2 - 266, 'gelb', 3);
 }

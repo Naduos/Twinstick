@@ -256,8 +256,9 @@ einen dazu.
   hell. Dabei läuft alles weiter, aber die Spieler nehmen keinen Schaden.
 - **Lampen am Aufzug:** eine pro lebendem Spieler. Sie sind rot, solange im letzten Raum
   Gegner leben, danach leuchtet jede, sobald ihr Spieler im Aufzug steht.
-- **Abschnitte:** Am Anfang von Level 1, 4 und 7 steht kurz groß "Abschnitt 1", 2 oder 3 über der Levelnummer. Der
-  Name des Bioms steht nirgends. Noch offen: Robert möchte dort den Namen des Bioms sehen, in der Basis "Die Basis". Beim Endboss steht in Pausemenü, Endscreen und Rekorden "Endboss".
+- **Abschnitte:** Am Anfang von Level 1, 4 und 7 steht kurz groß der Name des Bioms über der Levelnummer, in der
+  Basis "Die Basis". Vorher verrät ihn das Spiel nicht. Beim Endboss steht in Pausemenü, Endscreen und Rekorden
+  "Endboss".
 - **Levelnummer:** am Levelanfang kurz groß in der Mitte, danach klein unter der Minimap.
   Die Level zählen durch, von 1 bis 9. In der Arena steht dort der Name des Bosses.
 - Ganz am Schluss kommt zusätzlich zu den drei Bossen ein Endboss. Es gibt zwei mögliche, einen von

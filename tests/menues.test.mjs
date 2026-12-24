@@ -11,7 +11,6 @@ import { PIXEL } from '../src/kern/pixel/bilder.js';
 import { kann, textbreite } from '../src/kern/pixel/schrift.js';
 import { STATIONEN } from '../src/kern/run.js';
 import { system } from '../src/kern/systeme.js';
-import { abschnittstext } from '../src/anzeige/abschnitt.js';
 import { aufteilung } from '../src/anzeige/menues/endscreen.js';
 import { menueVon } from '../src/anzeige/menues/logik.js';
 import { REGLER, SEITEN } from '../src/anzeige/menues/seiten.js';
@@ -196,19 +195,4 @@ test('Zeit und Station als Text', () => {
   assert.equal(zeittext(60 * 247 + 59), '4:07');
   assert.equal(zeittext(60 * 3852), '1:04:12');
   assert.deepEqual(Array.from({ length: STATIONEN }, (_, i) => stationstext(i + 1)), ['Level 1', 'Level 2', 'Level 3', 'Boss 1', 'Level 4', 'Level 5', 'Level 6', 'Boss 2', 'Level 7', 'Level 8', 'Level 9', 'Boss 3', 'Endboss']);
-});
-
-test('"Abschnitt 2" steht nur kurz am Anfang von Level 1, 4 und 7', () => {
-  const gesehen = {};
-  for (let nummer = 1; nummer <= STATIONEN; nummer++) {
-    const z = neuesSpiel(1);
-    spielSchritt(z, [LEER, null]);
-    z.run.nummer = nummer;
-    z.level.seit = z.schritt;
-    const text = abschnittstext(z);
-    if (text) { gesehen[nummer] = text; assert.ok(kann(text) && textbreite(text, 3) < 480); }
-    z.level.seit = z.schritt - 120;
-    assert.equal(abschnittstext(z), null);
-  }
-  assert.deepEqual(gesehen, { 1: 'Abschnitt 1', 5: 'Abschnitt 2', 9: 'Abschnitt 3' });
 });
