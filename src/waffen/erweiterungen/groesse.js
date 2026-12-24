@@ -2,8 +2,9 @@ import { gegenstand } from '../../kern/gegenstaende.js';
 import { platine } from './platine.js';
 
 // Wirkt auf alles mit Fläche. Neue Waffen brauchen dafür das Keyword flaeche, ihr Wert kommt hier dazu.
+// Der Name steht groß da, weil die Pixelschrift aus ß zwei Zeichen macht und sich dann in der Breite verrechnet.
 gegenstand('groesse', {
-  name: 'Größe', art: 'erweiterung', keywords: ['flaeche'],
+  name: 'GRÖSSE', art: 'erweiterung', keywords: ['flaeche'],
   mehr: { explosionsradius: 0.3 },
   teile: platine([
     { form: 'kreis', r: 2, farbe: 'gruen', ton: 5 },
