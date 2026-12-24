@@ -67,7 +67,11 @@ einen dazu.
 - Ganz am Schluss kommt zusätzlich zu den drei Bossen ein Endboss in einer von
   mehreren Arenen.
 
-**Maps:** Die Maps werden prozedural generiert.
+**Maps:** Die Maps werden prozedural generiert. Ihr Aufbau ist unterschiedlich, je
+nach Biom oder Karte.
+
+**Erste Gegner:** Zum Testen drei Typen, in der Basis sind alle drei Roboter:
+Nahkampf, Fernkampf und einer, der nahe kommt und dann explodiert.
 
 **Ziel:** Bis zum Endboss überleben, stark genug werden und ihn besiegen.
 
@@ -97,7 +101,10 @@ vorbereitet. Man findet sich über einen Raumcode.
   man? (planen wir später)
 - [ ] Wie lange dauert ein Run?
 - [ ] Bleibt nach einem Run etwas erhalten?
-- [ ] Wie sind die Maps aufgebaut: Räume mit Gängen oder offene Flächen?
+- [ ] Wie sind die Maps der Basis aufgebaut: Räume mit Gängen oder offene Flächen?
+- [ ] Müssen beide Spieler am Ausgang stehen, oder reicht einer?
+- [ ] Können sich die Spieler gegenseitig treffen?
+- [ ] Verletzt die Explosion eines Gegners auch andere Gegner?
 - [ ] Werden auch Boss- und Endboss-Arenen generiert, oder sind sie fest gebaut?
 - [ ] Welche Keywords gibt es?
 - [ ] Welche Biome, Gegner und Bosse gibt es?
@@ -150,11 +157,27 @@ die Kamera scrollt mit.
 **Ergebnis:** Zu zweit durch ein prozedural generiertes Level der Sci-Fi-Basis kämpfen und den Ausgang
 erreichen, oder beide sterben.
 
-- **Spur 1:** `roboter` (Leben, Tod), `waffen` (Standardwaffe)
+- **Spur 1:** `waffen` (Standardwaffe), `gegner` (erste drei Gegner)
 - **Spur 2:** `level` (Map-Generator für die Basis, der Ausgang ist immer
-  erreichbar), `gegner` (erste Gegner)
-- **Vorher klären:** Wie sind die Maps aufgebaut? Wie sehen die ersten Gegner aus,
-  und was tun sie?
+  erreichbar), `roboter` (Leben, Tod)
+- **Vorher klären:** Aufbau der Basis-Maps, Ausgang, gegenseitiges Treffen und
+  Explosionen, siehe "Noch offen"
+
+#### Einzelpakete für Phase 2 (Vorschlag)
+
+| Paket | Bereich | Inhalt | Braucht |
+|---|---|---|---|
+| 2.0 | `kern` | Gemeinsame Grundlage: Geschosse, Schaden, und wie eine Map Ausgang und Gegnerplätze angibt | Phase 1 |
+| 2.1 | `waffen` | Standardwaffe schießt automatisch in Richtung des rechten Sticks | 2.0 |
+| 2.2 | `gegner` | Nahkämpfer, dazu die Grundlage für alle Gegner | 2.0 |
+| 2.3 | `gegner` | Fernkämpfer | 2.2 |
+| 2.4 | `gegner` | Explodierer | 2.2 |
+| 2.5 | `level` | Map-Generator für die Basis, der Ausgang ist immer erreichbar | 2.0 |
+| 2.6 | `level` | Ausgang: Wer ihn erreicht, kommt auf eine neu generierte Map | 2.5 |
+| 2.7 | `roboter` | Leben, Lebensanzeige, Tod, Wiederkommen mit halben Leben, Niederlage | 2.0 |
+
+Erst baut ein Claude 2.0. Danach nimmt einer 2.1 bis 2.4 und der andere 2.5 bis
+2.7. So arbeiten nie beide am selben Bereich. Zum Schluss spielt ihr zusammen.
 
 ### Phase 3: Ausrüstung
 
