@@ -9,6 +9,8 @@ import { alleSorten, beschreibung, freiePlaetze, neuerGegenstand, passtHinein, w
 import { baue } from '../src/kern/pixel/figur.js';
 import { neuesFeuer } from '../src/waffen/standardwaffe.js';
 import { aussehenVon } from '../src/waffen/schussbild.js';
+import { bossStation } from '../src/kern/run.js';
+import { leererRaum, setzeWelt } from '../src/kern/welt.js';
 
 const ziele = (w) => ({ ...LEER, zielen: stick(Math.cos(w), Math.sin(w)) });
 
@@ -114,6 +116,23 @@ test('Doppelschuss: zwei Schüsse kurz hintereinander auf einer Linie, zusammen 
   for (const g of alle) nah(g.schaden, 7.5);
   const [g] = schuesse(mit(['doppelschuss', 'legendaer'], ['doppelschuss', 'haeufig']).z, 1);
   nah(g.schaden * 3, 23.75);
+});
+
+test('Mit dem zweiten Abschnitt bekommt die Standardwaffe einen Platz dazu, Erweiterungen bleiben', () => {
+  const z = neuesSpiel(1), schritt = () => spielSchritt(z, [LEER, LEER]);
+  schritt();
+  const waffen = z.spieler.map((s) => s.slots.standardwaffe), drin = neuerGegenstand(z, 'mehrSchaden');
+  waffen[0].erweiterungen.push(drin);
+  const plaetze = [];
+  z.run.nummer = 1;
+  while (z.run.nummer < bossStation(2)) {
+    setzeWelt(z, leererRaum());
+    z.phase = 'laeuft';
+    schritt();
+    plaetze.push(waffen.map((w) => w.plaetze));
+  }
+  assert.deepEqual(plaetze, [3, 3, 3, 4, 4, 4, 4].map((n) => waffen.map(() => n)));
+  assert.deepEqual(waffen[0].erweiterungen, [drin]);
 });
 
 test('Auch volle Waffen mit 6 legendären Plätzen verlieren keinen Schuss', () => {

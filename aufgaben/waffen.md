@@ -6,4 +6,4 @@
 - [x] Paket 3.4: alle sechs Tools (Raketenwerfer, Granatwerfer, Schildgenerator, Sprint, Panzerung, Reparatur) und die Erweiterung Verstärkung, mit Sprites und Animationen. Baut auf 3.0, 3.1 und 3.2 auf
 - [x] Heilung der Reparatur und Heilgegenstände kommen sich im Bild nicht in die Quere. Baut auf 3.3 und 3.4 auf
 - [x] Klarere Bilder für Mehr Schaden und Doppelschuss. Baut auf 3.2 auf
-- [ ] Standardwaffe bekommt mit jedem neuen Abschnitt einen Slot dazu: 3 in Abschnitt 1, 4 in Abschnitt 2. Baut auf 3.2 und 4.0 auf (in Arbeit)
+- [x] Standardwaffe bekommt mit jedem neuen Abschnitt einen Slot dazu: 3 in Abschnitt 1, 4 in Abschnitt 2. Baut auf 3.2 und 4.0 auf
