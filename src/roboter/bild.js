@@ -2,6 +2,7 @@ import { PIXEL, gedreht, maleFigur, maleSchein } from '../kern/pixel/bilder.js';
 import { SPIELERREIHE } from '../kern/pixel/farben.js';
 import { maleExplosion } from '../kern/pixel/explosion.js';
 import { geschuetzt } from './leben.js';
+import { slotname } from './slotteile.js';
 import { fahrwerk, oberkoerper } from './teile.js';
 
 const BLINKEN = 5;                    // Schritte zwischen hell und blass
@@ -14,7 +15,7 @@ function maleEinen(ctx, z, s, bild) {
   if (blass) ctx.globalAlpha = 0.3;
   maleFigur(ctx, gedreht(`fahrwerk/${wie}/${lauf}`, 30, s.fahrt, () => fahrwerk(farbe, lauf, s.tot)), x, y, 3);
   if (!s.tot && !blass) maleSchein(ctx, x, y, 22, farbe, 0.16);
-  maleFigur(ctx, gedreht(`oberkoerper/${wie}`, 34, s.ziel, () => oberkoerper(farbe, s.tot)), x, y, 1);
+  maleFigur(ctx, gedreht(`oberkoerper/${wie}/${slotname(s.slots)}`, 34, s.ziel, () => oberkoerper(farbe, s.tot, s.slots)), x, y, 1);
   ctx.globalAlpha = 1;
 }
 
