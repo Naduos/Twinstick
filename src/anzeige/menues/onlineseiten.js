@@ -7,6 +7,7 @@ import { holeGetippt, lausche } from '../../kern/eingabe/tippen.js';
 import { PIXEL } from '../../kern/pixel/bilder.js';
 import { beginneRun, oeffneBeitritt } from '../../kern/lauf.js';
 import { raumstand, verlasseRaum } from '../../kern/netz/raum.js';
+import { letzterRun } from '../abbruch/letzterRun.js';
 import { BUCHSTABEN, CODELAENGE, alsGast, codeAus, geheRaus, kopiereCode, meinPlatz, nochmal, oeffneRaum, sucheRaum } from './raum.js';
 
 const MITTE = 240, SPALTEN = 6, VERBINDEN = BUCHSTABEN.length + 1;
@@ -38,7 +39,11 @@ const TASTENFELD = [
 
 export const ONLINESEITEN = {
   online: {
-    punkte: () => [punkt('Erstellen', 122, 150, oeffneRaum), punkt('Beitreten', 150, 150, zumCode)],
+    punkte: () => {
+      const code = letzterRun(), liste = [['Erstellen', oeffneRaum, 'Neuen Raum öffnen'], ['Beitreten', zumCode, 'Mit einem Code']];
+      if (code) liste.unshift(['Zurück zum Run', () => sucheRaum(code), `Raum ${code}`]);
+      return liste.map(([text, tun, dazu], i) => ({ ...(code ? punkt(text, 114 + i * 26, 178, tun) : punkt(text, 122 + i * 28, 150, tun)), dazu }));
+    },
     zurueck: (z, m) => geh(z, m, 'haupt', 1),
   },
   warten: { punkte: () => (raumstand().code ? [punkt('Kopieren', 148, 120, kopiereCode)] : []), zurueck: verlasse },

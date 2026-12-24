@@ -19,7 +19,7 @@ const knallName = (radius) => (radius < 117 ? 'knallKlein' : radius < 143 ? 'kna
 export const piept = (rest) => rest > 0 && (rest > 21 ? rest % 10 === 4 : rest % 6 === 2);
 
 export function neuerBeobachter(ton) {
-  let bekannt = new Map(), phase = null, abgelegt = new Set(), menue = null, wahl = null, seite = null, regler = null;
+  let bekannt = new Map(), phase = null, abgelegt = new Set(), menue = null, wahl = null, seite = null, regler = null, sekunden = 0;
 
   // Alles aus der Liste, was beim letzten Mal noch nicht da war. Beim allerersten Mal ist nichts neu.
   function neu(name, liste, schluessel) {
@@ -150,6 +150,14 @@ export function neuerBeobachter(ton) {
     if (regler.schalter !== a.schalter) ton('menueFertig');
   }
 
+  // Nach einem Online-Abbruch zählt es 3, 2, 1, dann geht es weiter. Ist der andere wieder weg, endet es ohne Ton.
+  function countdown(z) {
+    const vorher = sekunden;
+    sekunden = Math.ceil((z.countdown ?? 0) / 60);
+    if (sekunden && sekunden !== vorher) ton('countdown');
+    if (vorher && !sekunden && z.phase === 'laeuft' && !z.abwesend) ton('countdownEnde');
+  }
+
   return {
     // Einmal pro Rechenschritt, nach allen Bereichen und bevor die Geschosse fliegen.
     // Sonst wären Schüsse direkt vor einer Wand schon wieder weg.
@@ -166,6 +174,7 @@ export function neuerBeobachter(ton) {
       umbau(z);
       kartenwahl(z);
       menues(z);
+      countdown(z);
     },
 
     bei: {

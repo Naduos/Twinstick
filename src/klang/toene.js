@@ -76,6 +76,10 @@ export const TOENE = {
   truhe: { laut: 0.2, schichten: [rausch(1500, 3200, 0.14, 1, 0.4), ...melodie([[262, 0.09], [392, 0.09], [523, 0.09], [784, 0.34]]).map((s) => ({ ...s, t: s.t + 0.12 }))] },
   heilung: { laut: 0.16, schichten: melodie([[523, 0.07], [784, 0.2]]) },
 
+  // Weiter nach einem Online-Abbruch: 3, 2, 1, los
+  countdown: { laut: 0.16, schichten: [eck(523, 523, 0.12, 1.2, 0.4)] },
+  countdownEnde: { laut: 0.18, schichten: [eck(1047, 1047, 0.32, 1.4, 0.4)] },
+
   // Umbau-Menü, dazu kommen einbau und ablegen von oben
   menueAuf: { laut: 0.13, schichten: melodie([[330, 0.05], [440, 0.14]]) },
   menueZu: { laut: 0.13, schichten: melodie([[440, 0.05], [330, 0.14]]) },
