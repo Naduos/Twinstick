@@ -12,7 +12,7 @@ import { neuerGegner, verletze } from '../src/kern/schaden.js';
 import { imWeg } from '../src/kern/kollision.js';
 import { schiesse } from '../src/kern/geschosse.js';
 import { beschreibung } from '../src/kern/gegenstaende.js';
-import { SELTEN, anteile, neueBeute } from '../src/funde/beute.js';
+import { LEGENDAER_AB, LETZTES_LEVEL, SELTEN, anteile, neueBeute } from '../src/funde/beute.js';
 import { kannOeffnen, truheVor, verriegelt } from '../src/funde/truhen.js';
 import { WERKZEUGKISTEN } from '../src/funde/werkzeugkiste.js';
 
@@ -73,7 +73,7 @@ test('Ein aufhebbarer Fund geht vor, die Truhe bleibt dann zu', () => {
   assert.equal(z.einrichtung.find((e) => e.id === andere.id).art, 'truhe');
 });
 
-test('Gegner eines Levels lassen im Schnitt etwa 5 Funde fallen, zähe am häufigsten', () => {
+test('Gegner eines Levels lassen im Schnitt etwa 15 Funde fallen, zähe am häufigsten', () => {
   const je = { schwach: 0, mittel: 0, zaeh: 0 };
   let summe = 0;
   const LEVEL = 60;
@@ -86,25 +86,34 @@ test('Gegner eines Levels lassen im Schnitt etwa 5 Funde fallen, zähe am häufi
       je[staerke] += z.funde.length; summe += z.funde.length;
     }
   }
-  assert.ok(Math.abs(summe / LEVEL - 5) < 0.9, `${summe / LEVEL}`);
+  assert.ok(Math.abs(summe / LEVEL - 15) < 1.5, `${summe / LEVEL}`);
   assert.ok(je.schwach < je.mittel && je.mittel < je.zaeh, JSON.stringify(je));
 });
 
-test('Seltenheit: Anteile stimmen, Truhen sind besser, mit jedem Level wird Seltenes häufiger', () => {
+test('Seltenheit: Anteile stimmen im ersten und letzten Level, dazwischen wird Seltenes häufiger', () => {
   for (const quelle of ['gegner', 'truhe']) {
-    const z = neuesSpiel(1), zahl = {}, N = 6000;
-    let tools = 0;
-    for (let i = 0; i < N; i++) {
-      const g = neueBeute(z, quelle);
-      zahl[g.seltenheit] = (zahl[g.seltenheit] ?? 0) + 1;
-      assert.ok(beschreibung(g).art !== 'standardwaffe');
-      if (beschreibung(g).art !== 'erweiterung') tools++;
+    for (const [stand, nummer] of [['anfang', 1], ['ende', LETZTES_LEVEL], ['ende', LETZTES_LEVEL + 3]]) {
+      const z = neuesSpiel(1), zahl = {}, N = 6000;
+      z.level.nummer = nummer;
+      let tools = 0;
+      for (let i = 0; i < N; i++) {
+        const g = neueBeute(z, quelle);
+        zahl[g.seltenheit] = (zahl[g.seltenheit] ?? 0) + 1;
+        assert.ok(beschreibung(g).art !== 'standardwaffe');
+        if (beschreibung(g).art !== 'erweiterung') tools++;
+      }
+      for (const [s, p] of Object.entries(SELTEN[quelle][stand])) {
+        if (p === 0) assert.equal(zahl[s], undefined, `${quelle} ${s}`);
+        else assert.ok(Math.abs((zahl[s] / N) * 100 - p) < 2.5, `${quelle} ${nummer} ${s} ${zahl[s]}`);
+      }
+      assert.ok(Math.abs(tools / N - 1 / 5) < 0.03);
     }
-    for (const [s, p] of Object.entries(SELTEN[quelle])) assert.ok(Math.abs((zahl[s] / N) * 100 - p) < 2.5, `${quelle} ${s} ${zahl[s]}`);
-    assert.ok(Math.abs(tools / N - 1 / 3) < 0.03);
-    for (let n = 1; n < 12; n++) {
+    for (let n = 1; n < LETZTES_LEVEL; n++) {
       const a = anteile(quelle, n), b = anteile(quelle, n + 1);
-      assert.ok(b.haeufig < a.haeufig && b.meisterlich > a.meisterlich && b.legendaer > a.legendaer);
+      assert.ok(Math.abs(Object.values(a).reduce((x, y) => x + y) - 1) < 1e-9);
+      assert.ok(b.haeufig < a.haeufig && b.selten > a.selten && b.meisterlich > a.meisterlich);
+      if (n < LEGENDAER_AB) assert.equal(a.legendaer, 0);
+      assert.ok(n + 1 < LEGENDAER_AB || b.legendaer > a.legendaer);
     }
   }
 });
