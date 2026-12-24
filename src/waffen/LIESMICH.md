@@ -2,6 +2,7 @@
 
 - `standardwaffe.js` meldet die Waffe an. Sie steckt als Gegenstand in `s.slots.standardwaffe` und hat in Abschnitt 1 3 Plätze (`plaetze`), mit jedem neuen Abschnitt einen mehr. Was sie gerade tut, steht in `s.feuer`.
 - Alle Werte kommen aus `werteVon(...)`. Ein neuer Wert muss auch bei der Waffe stehen, sonst wirkt eine Erweiterung nicht darauf.
+- Die Waffe schießt automatisch weiter, solange `feuern` in der Eingabe an ist: rechter Stick ausgelenkt oder linke Maustaste gehalten. Sonst schießt sie nicht.
 - Die Waffe zielt von sich aus leicht mit (`verfolgen: 2`), so stark wie ein häufiger Zielsucher. Eingebaute Zielsucher werden dazu addiert. Für Tools gilt das nicht.
 - Jede Erweiterung hat eine eigene Datei in `erweiterungen/`, dazu eine Zeile in `erweiterungen/index.js`. `platine([...])` macht das Bild.
 - `schussbild.js`: Aussehen der Schüsse, je nach eingebauten Erweiterungen.

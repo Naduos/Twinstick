@@ -12,16 +12,30 @@ import { aussehenVon } from '../src/waffen/schussbild.js';
 import { bossStation } from '../src/kern/run.js';
 import { leererRaum, setzeWelt } from '../src/kern/welt.js';
 
-const ziele = (w) => ({ ...LEER, zielen: stick(Math.cos(w), Math.sin(w)) });
+const ziele = (w) => ({ ...LEER, zielen: stick(Math.cos(w), Math.sin(w)), feuern: true });
 
-test('Schießt dauerhaft 3 Mal pro Sekunde, auch ohne Taste und mit losgelassenem Stick', () => {
+test('Schießt 3 Mal pro Sekunde, solange der Stick ausgelenkt ist', () => {
   const z = neuesSpiel(1);
   const ids = new Set();
   for (let i = 0; i < 600; i++) {
-    spielSchritt(z, [i === 0 ? ziele(0) : LEER, null]);
+    spielSchritt(z, [ziele(0), null]);
     for (const g of z.geschosse) { ids.add(g.id); assert.ok(g.richtung.x > 0.99); }
   }
   assert.equal(ids.size, 30);
+});
+
+test('Schießt nicht mit losgelassenem Stick, und schnelles Antippen macht sie nicht schneller', () => {
+  const schuesse = (eingabe) => {
+    const z = neuesSpiel(1), ids = new Set();
+    for (let i = 0; i < 600; i++) {
+      spielSchritt(z, [eingabe(i), null]);
+      for (const g of z.geschosse) ids.add(g.id);
+    }
+    return ids.size;
+  };
+  assert.equal(schuesse(() => LEER), 0);
+  assert.equal(schuesse((i) => (i < 300 ? ziele(0) : LEER)), 15);
+  assert.ok(schuesse((i) => (i % 4 < 2 ? ziele(0) : LEER)) <= 30);
 });
 
 test('Trifft in allen Richtungen in Reichweite, dahinter nicht, 10 Schaden pro Treffer', () => {

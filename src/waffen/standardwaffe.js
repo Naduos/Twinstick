@@ -1,4 +1,4 @@
-// Die Standardwaffe: ein Gegenstand im Slot "standardwaffe", schießt dauerhaft in Zielrichtung.
+// Die Standardwaffe: ein Gegenstand im Slot "standardwaffe", schießt in Zielrichtung, solange der Stick ausgelenkt ist.
 import { FARBEN, SICHT_B, TAKT } from '../kern/werte.js';
 import { gegenstand, neuerGegenstand, werteVon } from '../kern/gegenstaende.js';
 import { schiesse } from '../kern/geschosse.js';
@@ -85,11 +85,12 @@ function beginneSalve(z, s, w) {
   f.richtung = { x: x / l, y: y / l };        // gilt für die ganze Salve, so liegt sie auf einer Linie
 }
 
-// Schießt dauerhaft in Zielrichtung, ganz ohne Taste.
-export function feuereStandardwaffe(z, s) {
+// Schießt automatisch weiter, solange "feuern" an ist (rechter Stick ausgelenkt oder linke Maustaste).
+// Eine angefangene Salve wird noch fertig geschossen.
+export function feuereStandardwaffe(z, s, feuern) {
   const f = s.feuer, waffe = s.slots.standardwaffe;
   if (!waffe) { f.rest = 0; return; }
-  const neu = f.bereitAb === null || z.schritt >= f.bereitAb;
+  const neu = feuern && (f.bereitAb === null || z.schritt >= f.bereitAb);
   if (!neu && !f.rest) return;
   const w = werteVon(waffe);
   const schiesseFaellige = () => {
