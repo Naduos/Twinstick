@@ -9,7 +9,8 @@ ihr beide zugestimmt habt.
 
 - Twin-Stick-Shooter, lokaler Koop für 2 Spieler an einem Bildschirm
 - 2 XInput-Controller
-- Zwei Claudes arbeiten gleichzeitig, jeder in seinem eigenen Bereich
+- Zwei Claudes arbeiten gleichzeitig, aber immer an unterschiedlichen Bereichen
+- Jeder darf an jedem Bereich arbeiten, nur nacheinander statt gleichzeitig
 
 ## Noch zu entscheiden
 
@@ -24,31 +25,34 @@ ihr beide zugestimmt habt.
 | 7 | Fortschritt | jede Runde startet neu, nur der Highscore bleibt |
 | 8 | Kamera | fester Bildschirm, eine Arena |
 | 9 | Technik | Browserspiel mit JavaScript und Canvas, ohne Build-Schritt, spielbar über GitHub Pages |
-| 10 | Wer nimmt welchen Bereich | Naduos Bereich A, Bruder Bereich B |
 
-## Die zwei Bereiche (Vorschlag)
+## Bereiche (Vorschlag)
 
-| | Bereich A: Spieler | Bereich B: Gegner |
-|---|---|---|
-| Inhalt | Figuren, Waffen, Upgrades, Anzeige im Spiel | Gegner, Wellen, Bosse, Arena |
-| Ordner | `src/spieler/` | `src/gegner/` |
-| Aufgaben | `aufgaben/bereich-a.md` | `aufgaben/bereich-b.md` |
+Kein Bereich gehört fest einer Person. Wer an einem arbeiten will, reserviert
+ihn, und nach dem Mergen ist er wieder frei. So geht das: `CLAUDE.md`, Abschnitt
+"Regeln gegen Merge-Konflikte".
 
-Gemeinsam ist nur `src/kern/` (Spielschleife, Controller, Kollision,
-Ereignisse) und `index.html`. Dort gelten eigene Regeln, siehe unten.
+| Bereich | Inhalt |
+|---|---|
+| `figuren` | Bewegen, Zielen, Leben, Wiederbeleben, Fähigkeiten |
+| `waffen` | Waffen und Schießen |
+| `upgrades` | Upgrades und ihre Auswahl |
+| `gegner` | normale Gegner |
+| `wellen` | Ablauf und Schwierigkeit der Wellen |
+| `bosse` | Bosse |
+| `arena` | Karte und Hindernisse |
+| `anzeige` | Anzeige im Spiel, Menüs, Highscore |
+| `kern` | Spielschleife, Controller, Kollision, Ereignisse, `index.html` |
 
-## So kommen wir uns nicht in die Quere (Vorschlag)
-
-Die Arbeitsregeln für beide Claudes stehen in `CLAUDE.md` unter "Regeln gegen
-Merge-Konflikte". Die Grundidee: Jede Datei gehört genau einem Bereich, und die
-Bereiche reden nur über den Kern miteinander.
+Jeder Bereich hat den Ordner `src/<bereich>/` und die Liste
+`aufgaben/<bereich>.md`. Die Bereiche reden nur über den Kern miteinander.
 
 Beispiel: Die Waffe legt ein Geschoss an, der Kern erkennt den Treffer und
 meldet `treffer`, der Gegner zieht sich Leben ab.
 
 ### Was der Kern festlegt
 
-Diese Punkte werden in Meilenstein 0 gebaut, danach können beide getrennt arbeiten.
+Diese Punkte werden in Meilenstein 0 gebaut, danach können beide gleichzeitig arbeiten.
 
 - **Bereich anmelden:** Jeder Bereich hat eine `index.js` mit
   `start(spiel)`, `update(dt)` und `zeichne(ctx)`. Der Kern ruft sie auf.
@@ -64,21 +68,21 @@ Diese Punkte werden in Meilenstein 0 gebaut, danach können beide getrennt arbei
 
 Ein Meilenstein ist fertig, wenn ihr beide ihn zusammen gespielt habt.
 
-| | Ziel | Bereich A | Bereich B |
-|---|---|---|---|
-| **M0 Fundament** | Zwei Kreise fahren mit zwei Controllern durch eine leere Arena | Ein Claude baut den Kern allein, der andere wartet und prüft | |
-| **M1 Erste spielbare Version** | Zu zweit schießen, eine Welle überleben oder verlieren | A1, A2 | B1, B2 |
-| **M2 Richtige Runde** | Mehrere Wellen, dazwischen Upgrades, am Ende ein Boss | A3, A4 | B3, B4 |
-| **M3 Abwechslung** | Jede Runde fühlt sich anders an | A5, A6 | B5, B6 |
-| **M4 Feinschliff** | Grafik, Sound, Balance, Startmenü | A7 | B7 |
+| | Ziel | Bereiche, die gleichzeitig gehen |
+|---|---|---|
+| **M0 Fundament** | Zwei Kreise fahren mit zwei Controllern durch eine leere Arena | nur `kern`, der andere wartet und prüft |
+| **M1 Erste spielbare Version** | Zu zweit schießen, eine Welle überleben oder verlieren | `figuren`, `waffen`, `gegner`, `wellen` |
+| **M2 Richtige Runde** | Mehrere Wellen, dazwischen Upgrades, am Ende ein Boss | `upgrades`, `anzeige`, `gegner`, `wellen`, `bosse` |
+| **M3 Abwechslung** | Jede Runde fühlt sich anders an | `figuren`, `waffen`, `upgrades`, `gegner`, `bosse`, `arena` |
+| **M4 Feinschliff** | Grafik, Sound, Balance, Startmenü | alle |
 
 ### M0 Fundament
 
 - [ ] Spielschleife, Canvas und leere Arena
 - [ ] Zwei Controller auslesen, Tastatur als Ersatz zum Testen
 - [ ] Objekte, Geschosse, Kollision und Ereignisse
-- [ ] Beide Bereiche als leere Module angemeldet
+- [ ] Alle Bereiche als leere Module angemeldet
 - [ ] Zielpuppe und Testspieler
 - [ ] Automatische Prüfung bei jedem Pull Request: schlägt an, wenn er Dateien
-  aus mehr als einem Bereich ändert
+  außerhalb der Bereiche in seinem Titel ändert
 - [ ] Läuft über GitHub Pages
