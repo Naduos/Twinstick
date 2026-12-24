@@ -61,6 +61,14 @@ export const TOENE = {
   ausbau: { laut: 0.18, schichten: [rausch(6500, 1500, 0.14, 2, 0.6), eck(494, 165, 0.2, 1.6, 0.4)] },
   umstecken: { laut: 0.14, schichten: [eck(392, 520, 0.07, 1.2, 0.4), eck(520, 392, 0.12, 1.6, 0.4, { t: 0.09 })] },
 
+  // Startmenü, Pausemenü und Endscreen, dazu kommen menueWahl, menueFertig und menueZu von oben
+  testton: { laut: 0.2, schichten: melodie([[523, 0.05], [784, 0.12]]) },
+  gitterStoss: { laut: 0.3, schichten: [eck(150, 45, 0.22, 2, 0.6), rausch(3000, 700, 0.18, 2.4, 0.7), eck(740, 700, 0.3, 2, 0.16), eck(1130, 1080, 0.24, 2.2, 0.12)] },
+  gitterBruch: { laut: 0.42, schichten: [
+    rausch(7500, 400, 0.75, 2, 1), eck(130, 30, 0.45, 1.8, 0.6),
+    ...[[0.16, 980], [0.31, 1320], [0.42, 820], [0.6, 1180]].map(([t, hz]) => eck(hz, hz * 0.94, 0.16, 2.2, 0.16, { t })),      // die Stäbe fallen auf den Boden
+  ] },
+
   // Verbesserungskarten
   kartenDa: { laut: 0.18, schichten: melodie([[392, 0.08], [587, 0.08], [784, 0.08], [1175, 0.32]]) },
   karteGenommen: { laut: 0.18, schichten: [...melodie([[523, 0.07], [659, 0.07], [1047, 0.3]]), eck(131, 262, 0.35, 1.4, 0.3)] },
@@ -79,5 +87,6 @@ export const TOENE = {
   // Ablauf
   dabei: { laut: 0.17, schichten: melodie([[440, 0.08], [880, 0.22]]) },
   runBeginnt: { laut: 0.22, schichten: melodie([[196, 0.12], [294, 0.12], [392, 0.12], [587, 0.45]]) },
+  runGewonnen: { laut: 0.24, schichten: melodie([[392, 0.12], [523, 0.12], [659, 0.12], [784, 0.2], [659, 0.1], [1047, 0.7]]) },
   runVerloren: { laut: 0.22, schichten: melodie([[330, 0.2], [262, 0.2], [196, 0.2], [98, 0.7]]) },
 };

@@ -26,11 +26,11 @@ function maleEinen(ctx, z, s, bild) {
 export const maleRoboter = (ctx, z, bild) => z.spieler.forEach((s) => { if (!s.tot) maleEinen(ctx, z, s, bild); });
 export const maleWracks = (ctx, z, bild) => z.spieler.forEach((s) => { if (s.tot) maleEinen(ctx, z, s, bild); });
 
-// Groß für Menüs, nach oben zeigend und in Ruhe
+// Groß für Menüs, nach oben zeigend und in Ruhe. Nach einer Niederlage als Wrack.
 roboterbild((ctx, z, s, x, y, gross) => {
-  const farbe = SPIELERREIHE[s.platz], n = -16;
-  maleGross(ctx, gedreht(`fahrwerk/${farbe}/heil/0`, 30, { x: 0, y: -1 }, () => fahrwerk(farbe, 0, false)), x, y, gross);
-  maleGross(ctx, figurAus(`oberkoerper/${farbe}/heil/${slotname(s.slots)}/${n}`, () => oberkoerperbild(farbe, false, s.slots, n * DREHUNG)), x, y, gross);
+  const wrack = s.tot && z.phase === 'verloren', wie = `${SPIELERREIHE[s.platz]}/${wrack ? 'tot' : 'heil'}`, farbe = SPIELERREIHE[s.platz], n = -16;
+  maleGross(ctx, gedreht(`fahrwerk/${wie}/0`, 30, { x: 0, y: -1 }, () => fahrwerk(farbe, 0, wrack)), x, y, gross);
+  maleGross(ctx, figurAus(`oberkoerper/${wie}/${slotname(s.slots)}/${n}`, () => oberkoerperbild(farbe, wrack, s.slots, n * DREHUNG)), x, y, gross);
 });
 
 // Nur Optik, die Explosion verletzt niemanden. Nach einer Niederlage läuft sie mit z.still zu Ende.
