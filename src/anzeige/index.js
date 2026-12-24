@@ -1,4 +1,5 @@
 import { system } from '../kern/systeme.js';
+import { maleDu } from './eigenerRoboter.js';
 import { erkunde, neueErkundung } from './erkundung.js';
 import './menues/index.js';
 import { maleMinimap } from './minimap.js';
@@ -17,6 +18,7 @@ system({
   schritt: erkunde,
   pause: rechneMenue,
   zeichnen: [
+    { ebene: 80, male: maleDu },
     { ebene: 90, fest: true, male: maleMinimap },
     { ebene: 90, fest: true, male: maleSchulterfelder },
     { ebene: 95, fest: true, male: maleMenue },
