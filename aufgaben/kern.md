@@ -32,3 +32,4 @@
 - [x] Paket 6.2, Teil kern: Grundlage für eigene Gegner und Geräusche jedes Bioms. Baut auf 6.0 auf
 - [x] Nach Paket 6.1: Bosse nur noch über `biom` anmelden, Hinweise für Biome auf den neuen Stand bringen. Baut auf 6.1 auf
 - [x] Splitter und Kettenblitz geben Feuer und Frost voll weiter, ohne Endlosketten. Baut auf der Vorbereitung für neue Erweiterungen auf
+- [x] Ein Biom kann Boden und Wände selbst malen, dazu die Farbe Pink. Baut auf 6.0 auf

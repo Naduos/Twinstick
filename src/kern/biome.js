@@ -2,6 +2,7 @@
 //
 // biom('biom1', {
 //   map        (z, station) => Welt im Format aus welt.js, jedes Mal neu erzeugt. station wie in run.js
+//   boden      (welt, x0, y0, g) => Farben: malt Boden und Wände selbst, siehe LIESMICH.md, freiwillig
 //   ...        alles Weitere ist freiwillig: name, uebergang, tuer, auftritte und ausblick, siehe src/level/LIESMICH.md
 // })
 //
