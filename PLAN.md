@@ -196,6 +196,8 @@ einen dazu.
   kein Spieler mehr Schaden.
 - **Pause:** Start am Controller oder Esc auf der Tastatur hält das Spiel an. Jeder der beiden
   kann es mit derselben Taste fortsetzen.
+  Im Pausemenü gibt es Weiter, Einstellungen, Neuer Run und Ins Menü. Bevor ein Run abgebrochen
+  wird, fragt das Spiel nach. Ein abgebrochener Run zählt für keinen Rekord.
 - Ein Einzellevel ist geschafft, wenn beide Spieler im Aufzug am Ausgang stehen und
   im letzten Raum kein Gegner mehr lebt. Ist einer tot, reicht der andere.
 - **Abfahrt:** Die Aufzugtür geht zu, das Bild wird dunkel und im neuen Level wieder
@@ -315,11 +317,19 @@ Beim Tod explodiert der Roboter, ohne jemanden zu verletzen, und sein Wrack blei
 zum nächsten Level liegen. Der tote Spieler schaut nur zu. Später gibt es verschiedene
 Todesanimationen, je nachdem, durch welchen Gegner oder welche Waffe man gestorben ist.
 
-**Start und Niederlage:** Auf einem einfachen Startbildschirm drückt jeder A oder die
-Leertaste, um dabei zu sein. Start oder Enter beginnt den Run. Mitten im Run kann
-niemand neu einsteigen. Ist der Run verloren, steht alles still, und A oder die
-Leertaste startet einen neuen Run mit neuer Map. Später kommen ein richtiges Startmenü
-und ein richtiger Endscreen mit der Auswahl "Neuer Run" oder "Ins Menü".
+**Startmenü:** Spielen, Rekorde und Einstellungen. Im Hintergrund sitzen beide Roboter in ihren
+Gefängniszellen. Wer "Spielen" wählt, ist Spieler 1, und sein Roboter bricht aus. Der zweite
+bricht aus, sobald der andere mit A oder der Leertaste dazukommt. Start oder Enter beginnt den
+Run, auch allein. Mitten im Run kann niemand neu einsteigen.
+
+**Einstellungen:** Lautstärke, Vibration und Vollbild, im Startmenü und im Pausemenü.
+
+**Alle Menüs** bedienen beide gemeinsam, mit Controller, Tastatur oder Maus.
+
+**Endscreen:** Nach Sieg oder Niederlage steht alles still. Man sieht Zeit, wie weit man gekommen
+ist, besiegte Gegner und neue Rekorde. Dazu für jeden Spieler besiegte Gegner, Schaden gemacht,
+Schaden genommen, Tode und den Roboter mit seiner Ausrüstung. "Neuer Run" startet sofort mit
+denselben Spielern, "Ins Menü" führt zum Startmenü.
 
 **Heilung:** Nach jedem Boss heilt man auf volle Leben, auch ein Spieler, der im
 Bosskampf gestorben ist. In den Leveln liegen außerdem Heilgegenstände, und auch
@@ -345,7 +355,8 @@ Gegnerarten dazu.
 Alle Schüsse, Explosionen und einmaligen Ereignisse haben ein Geräusch. Die Standardwaffe ist
 leise, und die beiden Spieler klingen verschieden hoch. Man hört, ob etwas links oder rechts
 passiert, neben dem Bildschirm wird es leiser. Warntöne gibt es nur vor Explosionen, nicht vor
-anderen Angriffen. Die Lautstärke stellt man später im Startmenü und im Pausemenü ein.
+anderen Angriffen. Die Lautstärke stellt man im Startmenü
+und im Pausemenü von 0 bis 10 ein.
 
 **Kamera:** Ansicht von oben (Top-Down). Die Kamera scrollt mit, ihr Mittelpunkt
 liegt zwischen beiden Spielern. Man kann den Bildschirm nicht verlassen. Um
@@ -500,7 +511,7 @@ zum Sieg.
 |---|---|---|---|---|
 | 1 | 4.0 (fertig) | `kern` | Gemeinsame Grundlage: Abschnitte und Levelfolge, Sieg, wie ein Boss und seine feste Arena angemeldet werden, wie Verbesserungen wirken, Rekorde speichern, Lautstärke, Pause per Taste | Phase 3 |
 | 2 | 4.1 (fertig) | `level` | Drei Level, dann die Boss-Arena, danach der nächste Abschnitt. Die Zahl der Gegner steigt im Lauf des Runs | 4.0 |
-| 2 | 4.2 | `anzeige`, `klang` | Richtiges Startmenü, Pausemenü und Endscreen für Sieg und Niederlage, Rekorde anzeigen, Lautstärke einstellen | 4.0 |
+| 2 | 4.2 (fertig) | `anzeige`, `klang`, `roboter` | Richtiges Startmenü, Pausemenü und Endscreen für Sieg und Niederlage, Rekorde anzeigen, Lautstärke einstellen | 4.0 |
 | 2 | 4.3 (fertig) | `gegner`, `funde` | Gegner bekommen im Lauf des Runs mehr Leben und minimal mehr Schaden. Funde von Bossen. Die neuen Fundchancen sind schon fertig (vorgezogen) | 4.0 |
 | 3 | 4.4 (fertig) | `ablauf`, `klang` | Nach dem Boss volle Leben für beide und die Wahl aus drei Verbesserungskarten, dazu die Karten selbst | 4.0, 4.1 |
 | 3 | 4.5 | `boss1` | Erster Boss mit Arena, Grafik und Geräuschen | 4.0, 4.1 |
