@@ -26,3 +26,17 @@ test('Noch keine Werte gemeldet: Name entscheidet, Fahrt- und Zielrichtung stimm
   assert.equal(leseController(pad(5, 'Wireless Controller', '', [0, 0, 0, 0, 0, 1])).zielen.y, 1);
   assert.equal(leseController(pad(6, 'Xbox Controller', '', [0, 0, 0, 0, 1, 0])).zielen.y, 1);
 });
+
+test('L1 und R1: Standard auf 4 und 5, 8BitDo über Bluetooth auf 6 und 7', () => {
+  const lies = (id, mapping, anzahl, taste) => {
+    const buttons = Array.from({ length: anzahl }, (_, i) => ({ pressed: i === taste }));
+    const { schulterL, schulterR } = leseController({ index: 9, id, mapping, axes: [0, 0, 0, -1, -1, 0], buttons });
+    return [schulterL, schulterR];
+  };
+  const bitdo = '8BitDo Ultimate 2 Wireless (Vendor: 2dc8 Product: 6012)';
+  assert.deepEqual(lies(bitdo, '', 18, 6), [true, false]);
+  assert.deepEqual(lies(bitdo, '', 18, 7), [false, true]);
+  assert.deepEqual(lies(bitdo, '', 18, 4), [false, false]);
+  assert.deepEqual(lies(bitdo, 'standard', 17, 4), [true, false]);
+  assert.deepEqual(lies('Xbox 360 Controller', 'standard', 17, 5), [false, true]);
+});
