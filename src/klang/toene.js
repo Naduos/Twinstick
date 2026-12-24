@@ -20,6 +20,13 @@ export const TOENE = {
   faecherschuetze: { laut: 0.16, schichten: [eck(330, 80, 0.22, 2, 0.5), rausch(5000, 1400, 0.16, 2.4, 0.5)] },
   scharfschuetze: { laut: 0.24, schichten: [eck(1500, 90, 0.32, 2.4, 0.5), rausch(11000, 2200, 0.2, 2.6, 0.6)] },
 
+  // Die Zentrale: Geschosse, Bodenplatten, Störbot
+  zentrale: { laut: 0.12, schichten: [eck(300, 120, 0.13, 2.2, 0.5), eck(620, 240, 0.08, 2.6, 0.25)] },
+  platten: { laut: 0.24, schichten: [rausch(7500, 1200, 0.28, 2, 0.7), eck(98, 49, 0.32, 1.4, 0.6), eck(1480, 190, 0.16, 2, 0.25)] },
+  stoerbot: { laut: 0.22, schichten: [rausch(1400, 6000, 0.24, 1.4, 0.5, { a: 0.02 }), eck(180, 720, 0.3, 1.2, 0.4)] },
+  stoerungAn: { laut: 0.26, schichten: [eck(880, 110, 0.5, 0.9, 0.45), eck(932, 104, 0.5, 0.9, 0.35), rausch(9000, 2500, 0.45, 1.2, 0.4)] },
+  stoerungAus: { laut: 0.2, schichten: melodie([[220, 0.07], [440, 0.07], [880, 0.28]]) },
+
   // Nahkampf
   schlag: { laut: 0.18, schichten: [rausch(1600, 5200, 0.09, 0.8, 0.4, { a: 0.03 }), eck(170, 60, 0.12, 2, 0.6, { t: 0.05 })] },
   sprung: { laut: 0.16, schichten: [eck(130, 560, 0.2, 1.3, 0.45), rausch(2200, 6500, 0.18, 1.6, 0.3)] },

@@ -54,6 +54,16 @@ export function neuerBeobachter(ton) {
     for (const a of neu('auftritte', (z.auftritte ?? []).filter((o) => o.da), (o) => `${o.ab}/${o.x}/${o.y}`)) ton(AUFTRITT[a.wie] ?? 'teleport', a);
   }
 
+  // Zweiter Boss. Ohne Ort klingt es in der ganzen Halle gleich laut.
+  function zentrale(z) {
+    const b = z.zentrale, eins = (wert) => (wert == null ? [] : [wert]);
+    const heiss = (b?.wellen ?? []).filter((w) => z.schritt >= w.heissAb);
+    if (neu('platten', heiss, (w) => `${w.ab}/${w.w}`).length) ton('platten');
+    for (const g of neu('stoerbots', z.gegner.filter((o) => o.art === 'stoerbot'), (o) => o.id)) ton('stoerbot', g);
+    if (neu('stoerungAn', eins(b?.stoerungAb), (n) => n).length) ton('stoerungAn');
+    if (neu('stoerungAus', eins(b?.stoerungBis), (n) => n).length) ton('stoerungAus');
+  }
+
   function spieler(z) {
     const mit = (feld) => z.spieler.filter((s) => s[feld]);
     for (const s of neu('schild', mit('schild'), (o) => `${o.id}/${o.schild.bis}`)) ton('schildAn', s);
@@ -125,7 +135,7 @@ export function neuerBeobachter(ton) {
   return {
     // Einmal pro Rechenschritt, nach allen Bereichen und bevor die Geschosse fliegen.
     // Sonst wären Schüsse direkt vor einer Wand schon wieder weg.
-    schritt(z) { schuesse(z); explosionen(z); gegner(z); spieler(z); funde(z); level(z); },
+    schritt(z) { schuesse(z); explosionen(z); gegner(z); zentrale(z); spieler(z); funde(z); level(z); },
 
     // Einmal pro Bild: Start, Ende und alle Menüs, denn dann läuft kein Schritt.
     bild(z) {
