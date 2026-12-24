@@ -1,7 +1,18 @@
 import { stick } from './format.js';
 
 // Standardbelegung für XInput: 0 = A, 4 = L1, 5 = R1
-export const alleController = () => [...(navigator.getGamepads?.() ?? [])].filter((p) => p?.connected);
+let gesperrt = false;
+export const controllerGesperrt = () => gesperrt;
+
+export function alleController() {
+  if (gesperrt) return [];
+  try {
+    return [...(navigator.getGamepads?.() ?? [])].filter((p) => p?.connected);
+  } catch {                           // z. B. in der Vorschau einer App verboten
+    gesperrt = true;
+    return [];
+  }
+}
 
 export function leseController(pad) {
   const zielen = stick(pad.axes[2] ?? 0, pad.axes[3] ?? 0);

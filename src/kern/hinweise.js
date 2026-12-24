@@ -1,6 +1,7 @@
 // Zeigt, wie man mitspielt. Ersetzt später der Bereich "anzeige".
 import { system } from './systeme.js';
 import { FARBEN, SICHT_B, SICHT_H } from './werte.js';
+import { controllerGesperrt } from './eingabe/controller.js';
 import { platzStatus } from './eingabe/plaetze.js';
 
 system({
@@ -8,6 +9,13 @@ system({
   zeichnen: [{
     ebene: 100, fest: true,
     male(ctx) {
+      if (controllerGesperrt()) {
+        ctx.font = '600 24px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffd166';
+        ctx.fillText('Diese Vorschau sperrt Controller. Öffne die Datei in Chrome, Edge oder Firefox.', SICHT_B / 2, 60);
+        ctx.textAlign = 'left';
+      }
       platzStatus().forEach((status, i) => {
         if (status === 'dabei') return;
         const text = status === 'frei'
