@@ -7,3 +7,4 @@
 - [x] Heilung der Reparatur und Heilgegenstände kommen sich im Bild nicht in die Quere. Baut auf 3.3 und 3.4 auf
 - [x] Klarere Bilder für Mehr Schaden und Doppelschuss. Baut auf 3.2 auf
 - [x] Standardwaffe bekommt mit jedem neuen Abschnitt einen Slot dazu: 3 in Abschnitt 1, 4 in Abschnitt 2. Baut auf 3.2 und 4.0 auf
+- [ ] Die Standardwaffe zielt von sich aus leicht mit, so stark wie ein häufiger Zielsucher. Eingebaute Zielsucher kommen dazu. Baut auf 3.2 auf (in Arbeit)
