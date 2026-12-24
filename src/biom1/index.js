@@ -3,6 +3,7 @@ import { biom } from '../kern/biome.js';
 import { system } from '../kern/systeme.js';
 import './bilder/index.js';
 import './bremse.js';
+import './gegner/index.js';
 import './klang.js';
 import { maleTuer } from './bilder/membran.js';
 import { ausblick, uebergang } from './bilder/uebergang.js';
