@@ -23,15 +23,17 @@ export function fahrwerk(farbe, lauf, tot) {
 }
 
 // slots: Ausrüstung des Spielers, ohne sie sind alle Halterungen leer
-export function oberkoerper(farbe, tot, slots = null) {
+// bilder: Nummern der Animationen aus animationen(). Bei der Standardwaffe ist es der Rückstoß in Bildpunkten.
+export function oberkoerper(farbe, tot, slots = null, bilder = {}) {
+  const zurueck = bilder.standardwaffe ?? 0;
   const teile = [
     ...halterungen(farbe),
-    ...toolteile(slots),
-    { form: 'kasten', x: 10, y: 0.5, b: 11, h: 5, farbe: 'metall', ton: 3 },                     // Standardwaffe
+    ...toolteile(slots, bilder),
+    { form: 'kasten', x: 10 - zurueck, y: 0.5, b: 11, h: 5, farbe: 'metall', ton: 3 },                     // Standardwaffe
     { form: 'kreis', r: 6.2, farbe: 'metall', ton: 3, rund: true },
     { form: 'kasten', x: 3, y: 0, b: 4, h: 4.6, ecke: 1, farbe: 'metall', ton: 1 },
-    { form: 'kasten', x: 4.5, y: 0.5, b: 5, h: 5, farbe: 'metall', ton: 0, flach: true },          // Fassung für das große Licht
-    LEISTEN.standardwaffe,
+    { form: 'kasten', x: 4.5 - zurueck, y: 0.5, b: 5, h: 5, farbe: 'metall', ton: 0, flach: true },          // Fassung für das große Licht
+    { ...LEISTEN.standardwaffe, x: LEISTEN.standardwaffe.x - zurueck },
     { form: 'kreis', x: 0.4, r: 2.9, farbe, ton: 3, flach: true },
     { form: 'kreis', x: 0.4, r: 1.7, farbe, ton: 5, flach: true },
   ];
@@ -39,7 +41,7 @@ export function oberkoerper(farbe, tot, slots = null) {
 }
 
 // Fertig gedrehter Oberkörper mit Lichtern. Am Wrack sind sie aus.
-export function oberkoerperbild(farbe, tot, slots, winkel) {
-  const bild = baue(BILD, BILD, oberkoerper(farbe, tot, slots), winkel);
-  return tot ? bild : setzeLichter(bild, slots, winkel);
+export function oberkoerperbild(farbe, tot, slots, winkel, bilder = {}) {
+  const bild = baue(BILD, BILD, oberkoerper(farbe, tot, slots, bilder), winkel);
+  return tot ? bild : setzeLichter(bild, slots, winkel, bilder.standardwaffe ?? 0);
 }

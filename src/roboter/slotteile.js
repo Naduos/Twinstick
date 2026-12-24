@@ -37,19 +37,23 @@ export function halterungen(farbe) {
   return teile;
 }
 
-export function toolteile(slots) {
+// Welches Bild seiner Animation jedes Tool gerade zeigt, als { slot: nr }
+export const animationen = (z, s) => Object.fromEntries(Object.entries(s.slots)
+  .map(([slot, g]) => [slot, (g && beschreibung(g).animation?.(z, s, g)) || 0]));
+
+export function toolteile(slots, bilder = {}) {
   const teile = [];
   for (const [slot, ort] of Object.entries(SLOTORTE)) {
     const g = slots?.[slot];
     if (!g || slot === 'standardwaffe') continue;
-    teile.push(...(beschreibung(g).teile?.() ?? []).map((t) => verschiebe(t, ort)));
+    teile.push(...(beschreibung(g).teile?.(bilder[slot] ?? 0) ?? []).map((t) => verschiebe(t, ort)));
     teile.push(LEISTEN[slot]);
   }
   return teile;
 }
 
 // Für jedes Aussehen ein eigener Name, damit das fertige Bild gemerkt werden kann.
-export const slotname = (slots) => Object.keys(SLOTORTE).map((slot) => {
+export const slotname = (slots, bilder = {}) => Object.keys(SLOTORTE).map((slot) => {
   const g = slots[slot];
-  return g ? [slot === 'standardwaffe' ? '' : `${g.sorte}:${g.seltenheit}`, ...g.erweiterungen.map((e) => e.seltenheit)].join('+') : '-';
+  return g ? [slot === 'standardwaffe' ? '' : `${g.sorte}:${g.seltenheit}`, ...g.erweiterungen.map((e) => e.seltenheit)].join('+') + (bilder[slot] ? `#${bilder[slot]}` : '') : '-';
 }).join('|');

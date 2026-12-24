@@ -1,0 +1,59 @@
+// Gemeinsames für alle Schulter-Tools: Auslösen, Cooldown und Doppelschuss.
+// Ein Tool meldet sich mit schultertool('name', {...}) an:
+//   druecke(z, s, g, w, slot)      Taste neu gedrückt und Tool bereit. w = fertige Werte
+//   schuss(z, s, w, slot, weite)   ein einzelner Schuss, nur für Tools mit Projektil
+// Der Cooldown steht im Gegenstand (benutztAm, bereitAb), so wandert er beim Umstecken mit.
+import { TAKT } from '../../kern/werte.js';
+import { SLOTS, werteVon } from '../../kern/gegenstaende.js';
+import { PIXEL } from '../../kern/pixel/bilder.js';
+
+export const SCHULTERN = Object.keys(SLOTS).filter((slot) => SLOTS[slot].art === 'schulter');
+const SALVENABSTAND = 8;              // Schritte zwischen den Schüssen eines Doppelschusses
+const VORN = 24, SEITLICH = 8 * PIXEL;
+
+const tools = new Map();
+export const schultertool = (sorte, t) => tools.set(sorte, t);
+
+export const bereit = (z, g) => z.schritt >= (g.bereitAb ?? 0);
+
+// schussrate: so oft pro Sekunde, wie bei der Standardwaffe. Darauf wirkt Schnellfeuer.
+export function verbrauche(z, g, w) {
+  g.benutztAm = z.schritt;
+  g.bereitAb = z.schritt + Math.round(1 / (w.schussrate * TAKT));
+}
+
+// Schritte seit dem letzten Benutzen und bis zum nächsten, für die Animationen
+export const seit = (z, g) => (g.benutztAm === undefined ? Infinity : z.schritt - g.benutztAm);
+export const bis = (z, g) => (g.bereitAb ?? 0) - z.schritt;
+
+// Hier kommen Schüsse aus der Schulter heraus.
+export function schultermuendung(s, slot) {
+  const seite = slot === 'schulterL' ? SEITLICH : -SEITLICH;
+  return { x: s.x + s.ziel.x * VORN + s.ziel.y * seite, y: s.y + s.ziel.y * VORN - s.ziel.x * seite };
+}
+
+// Alle Schüsse einer Salve, der erste sofort. weite: nur beim Granatwerfer
+export function feuere(z, s, g, w, slot, weite = null) {
+  verbrauche(z, g, w);
+  for (let i = 0; i < w.schuesse; i++) s.nachschub.push({ ab: z.schritt + i * SALVENABSTAND, sorte: g.sorte, w, slot, weite });
+}
+
+// Fertige Werte in dem Format, das schiesse() im Kern braucht. Der ganze Schaden steckt in der Explosion.
+export const knallWerte = (w) => ({
+  tempo: w.tempo, schaden: 0, durchschlag: w.durchschlag, verfolgen: w.verfolgen,
+  explosion: { radius: w.explosionsradius, schaden: (w.schaden * w.salvenschaden) / w.schuesse },
+  brennen: w.brennen > 0 ? { schaden: w.brennen, dauer: Math.round(w.brenndauer / TAKT) } : null,
+});
+
+// Pro Drücken nur einmal. Wer zu früh drückt, löst nichts aus.
+export function rechneSchultern(z, s) {
+  for (const slot of SCHULTERN) {
+    const g = s.slots[slot], tool = g && tools.get(g.sorte);
+    if (tool && z.neu[s.platz][slot] && bereit(z, g)) tool.druecke(z, s, g, werteVon(g), slot);
+  }
+}
+
+export function rechneNachschub(z, s) {
+  for (const n of s.nachschub) if (z.schritt >= n.ab) tools.get(n.sorte).schuss(z, s, n.w, n.slot, n.weite);
+  s.nachschub = s.nachschub.filter((n) => z.schritt < n.ab);
+}

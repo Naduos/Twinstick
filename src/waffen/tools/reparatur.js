@@ -1,0 +1,60 @@
+// Heilt schubweise: Nach je 5 getöteten Gegnern, egal welcher Spieler sie getötet hat.
+import { gegenstand, werteVon } from '../../kern/gegenstaende.js';
+import { PIXEL, figur, maleFigur, maleSchein } from '../../kern/pixel/bilder.js';
+import { maleText } from '../../kern/pixel/schrift.js';
+
+const DAUER = 50;                     // Schritte, die man die Heilung sieht
+
+gegenstand('reparatur', {
+  name: 'Reparatur', art: 'ruecken',
+  keywords: ['leben'],
+  werte: { heilung: 20, gegner: 5 },   // so viel Heilung nach je so vielen getöteten Gegnern
+  besser: { heilung: 'mehr' },
+  // 1 und 2: der Greifarm schweißt
+  animation(z, s) {
+    const a = s.geheilt ? z.schritt - s.geheilt.ab : DAUER;
+    return a < DAUER ? 1 + (Math.floor(a / 5) % 2) : 0;
+  },
+  teile(nr = 0) {
+    const arm = [3, -1, 1][nr], teile = [
+      { form: 'kasten', x: 0.5, b: 5, h: 12, ecke: 1.2, farbe: 'metall', ton: 2 },
+      { form: 'kasten', x: 0.9, y: -2.6, b: 1.4, h: 5, farbe: 'gruen', ton: nr ? 5 : 4, flach: true },
+      { form: 'kasten', x: 0.9, y: -2.6, b: 4.4, h: 1.4, farbe: 'gruen', ton: nr ? 5 : 4, flach: true },
+      { form: 'linie', x: -0.5, y: 5, x2: 2.4, y2: arm, dick: 1.6, farbe: 'gelb', ton: 3 },
+      { form: 'kreis', x: -0.5, y: 5, r: 1.5, farbe: 'metall', ton: 4 },
+    ];
+    if (nr) teile.push({ form: 'kreis', x: 2.4, y: arm, r: nr === 1 ? 1.8 : 1.2, farbe: 'feuer', ton: 5, flach: true });
+    return teile;
+  },
+});
+
+// von === ziel.id: Ein Explodierer hat sich selbst gesprengt, das zählt nicht.
+export function zaehleTote(z, { ziel, von }) {
+  if (ziel.team !== 'gegner' || von === ziel.id) return;
+  for (const s of z.spieler) {
+    const g = s.slots.ruecken;
+    if (s.tot || g?.sorte !== 'reparatur') continue;
+    g.gezaehlt = (g.gezaehlt ?? 0) + 1;
+    const w = werteVon(g), menge = Math.round(w.heilung);
+    if (g.gezaehlt < w.gegner) continue;
+    g.gezaehlt = 0;
+    s.leben = Math.min(s.maxLeben, s.leben + menge);
+    s.geheilt = { ab: z.schritt, menge };
+  }
+}
+
+const plus = () => figur('heilplus', 9, 9, () => [
+  { form: 'kasten', b: 7, h: 2.9, farbe: 'gruen', ton: 4, flach: true },
+  { form: 'kasten', b: 2.9, h: 7, farbe: 'gruen', ton: 4, flach: true },
+]);
+
+export function maleHeilung(ctx, z, bild) {
+  for (const s of z.spieler) {
+    const a = s.geheilt ? z.schritt - s.geheilt.ab : DAUER;
+    if (s.tot || a >= DAUER) continue;
+    const { x, y } = bild.pos(s);
+    maleSchein(ctx, x, y, 26, 'gruen', 0.6 * (1 - a / DAUER));
+    maleFigur(ctx, plus(), x - 9 * PIXEL, y - 50 - a * 0.5);
+    maleText(ctx, `${s.geheilt.menge}`, x + 3 * PIXEL, y - 50 - a * 0.5, 'gruen');
+  }
+}

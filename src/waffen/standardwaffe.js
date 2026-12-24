@@ -26,6 +26,11 @@ gegenstand('standardwaffe', {
     brenndauer: 3,                    // Sekunden
     verfolgen: 0,                     // 2 ist leicht, 8 ist stark
   },
+  // Rückstoß: So viele Bildpunkte steckt das Rohr gerade weiter hinten.
+  animation(z, s) {
+    const alter = s.feuer.zuletzt === null ? Infinity : z.schritt - s.feuer.zuletzt;
+    return alter < 3 ? 2 : alter < 6 ? 1 : 0;
+  },
   teile: () => [
     { form: 'kasten', x: -4, y: 0, b: 7, h: 8, ecke: 1, farbe: 'metall', ton: 2, rost: 0.2 },
     { form: 'kasten', x: 3, y: 0, b: 11, h: 3.4, farbe: 'metall', ton: 3 },

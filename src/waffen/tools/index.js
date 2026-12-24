@@ -1,0 +1,43 @@
+// Alle Tools. Jedes hat eine eigene Datei und meldet sich dort selbst an.
+import './raketenwerfer.js';
+import './schildgenerator.js';
+import { rechneNachschub, rechneSchultern } from './schulter.js';
+import { rechneZielen } from './granatwerfer.js';
+import { rechneSprint } from './sprint.js';
+import { neuerPanzer, rechnePanzerung } from './panzerung.js';
+
+export { maleZielkreise } from './granatwerfer.js';
+export { maleSprint } from './sprint.js';
+export { maleHeilung, zaehleTote } from './reparatur.js';
+
+// Was die Tools gerade tun, steht beim Spieler. Nur Cooldown und Zähler stehen im Gegenstand.
+export function beendeTools(s) {
+  s.nachschub = [];                   // Schüsse, die noch kommen
+  s.zielt = {};                       // Schulter: Zielkreis des Granatwerfers
+  s.sprint = null;
+}
+
+export function neueTools(s) {
+  beendeTools(s);
+  s.panzer = neuerPanzer();
+  s.geheilt = null;                   // letzte Heilung durch die Reparatur
+}
+
+export function rechneTools(z, s, eingabe) {
+  rechnePanzerung(s);
+  if (s.tot) { beendeTools(s); return; }
+  rechneZielen(z, s, eingabe);
+  rechneSchultern(z, s);
+  rechneSprint(z, s);
+  rechneNachschub(z, s);
+}
+
+// Auch während man umbaut, sollen die Leben schon stimmen. Ein angefangener Wurf ist danach abgebrochen.
+export function pausiereTools(s) {
+  rechnePanzerung(s);
+  s.zielt = {};
+}
+
+export function merkePanzertreffer(z, { ziel }) {
+  if (ziel.team === 'spieler' && ziel.panzer) ziel.panzer.getroffenAm = z.schritt;
+}

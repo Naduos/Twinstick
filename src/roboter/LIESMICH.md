@@ -24,5 +24,13 @@ Erweiterungen stecken noch darin. `funde` muss es dann auf den Boden legen, sons
 `teile` aus `gegenstand(...)` wird direkt auf den Slot gemalt, Mitte bei (0, 0), nach rechts zeigend.
 
 - Schulter: höchstens etwa 13 breit und 7 hoch. Für die linke Schulter zeichnen (außen ist oben), rechts wird gespiegelt.
+- Nach vorn und hinten darf in einer Animation etwas überstehen, zum Beispiel Feuer, höchstens bis 14.
 - Rücken: höchstens etwa 6 breit und 13 hoch, hinten ist links.
 - Außen, am Rücken hinten, kommt von selbst eine 3 Bildpunkte breite dunkle Leiste darüber. Dort sitzen das große Licht für die Seltenheit und die Reihe kleiner Lichter für die Erweiterungen. Wichtiges also weiter innen zeichnen.
+
+### Animation
+
+`animation(z, s, g)` im Gegenstand gibt eine Nummer zurück, 0 ist Ruhe. Der Roboter malt dann `teile(nr)`. Jedes Bild
+wird für jede Richtung einmal gerechnet und gemerkt, darum nur wenige Bilder und keine Dauerbewegung in Ruhe.
+`teile()` ohne Nummer ist das ruhende Bild, so liegt das Tool auch am Boden. Bei der Standardwaffe ist die Nummer der
+Rückstoß in Bildpunkten.
