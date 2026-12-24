@@ -43,7 +43,8 @@ function verteileTypen(q, welt) {
   if (!nimm('schatzraum', (r) => !r.hauptweg)) return false;
   if (!nimm('aussicht', (r) => passtAussicht(neuerEinrichter(q, welt, r)))) return false;
   if (!nimm('kommando', (r) => r.flaeche >= KOMMANDO_AB)) return false;
-  for (let n = zufallGanz(q, 3, 4), i = 0; i < n; i++) if (!nimm('fabrik', (r) => r.flaeche >= FABRIK_AB) && i < 2) return false;
+  // Sechs Räume bleiben übrig, damit auch Lager, Computerraum und Waffenlager je zweimal vorkommen.
+  for (let n = Math.min(zufallGanz(q, 2, 3), offen.length - 2 * HAEUFIG.length), i = 0; i < n; i++) if (!nimm('fabrik', (r) => r.flaeche >= FABRIK_AB) && i < 2) return false;
   offen.forEach((r, i) => { r.typ = HAEUFIG[i % HAEUFIG.length]; });
   return true;
 }

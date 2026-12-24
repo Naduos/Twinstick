@@ -1,8 +1,8 @@
-// Steht in der Arena, solange es für den Abschnitt noch keinen echten Boss gibt.
+// Steht in der Arena, solange es noch keinen passenden echten Boss gibt.
 // Er bewegt sich nicht und schießt jede Sekunde auf den nächsten Spieler.
-// "#boss1" und "#boss2" hinter der Adresse führen direkt in die Arena des Abschnitts, auch bei echten Bossen.
-import { boss, neueArena, PLATZHALTER } from './bosse.js';
-import { bossStation } from './run.js';
+// "#boss1" hinter der Adresse führt direkt zum Boss mit nummer 1, "#endboss1" zum Endboss mit nummer 1.
+import { boss, bossMitNummer, neueArena, PLATZHALTER } from './bosse.js';
+import { STATIONEN, bossStation } from './run.js';
 import { schiesse } from './geschosse.js';
 import { lebende, neuerGegner } from './schaden.js';
 import { system } from './systeme.js';
@@ -13,7 +13,6 @@ const ART = 'platzhalterboss', LEBEN = 600;
 
 boss(PLATZHALTER, {
   name: 'Platzhalter',
-  abschnitt: null,
   arena() {
     const welt = leererRaum();
     return { ...welt, start: { x: welt.breite / 2, y: welt.hoehe / 2 + 340 } };
@@ -49,10 +48,16 @@ system({
   }],
 });
 
-export function schalteBosstestEin(abschnitt) {
+export function schalteBosstestEin(nummer, endboss = false) {
   system({
     name: 'bosstest',
     reihenfolge: 500,
-    start(z) { z.run.nummer = bossStation(abschnitt) - 1; setzeWelt(z, neueArena(z, abschnitt)); },
+    start(z) {
+      const sorte = bossMitNummer(nummer, endboss), abschnitt = nummer === 1 ? 1 : 2;
+      if (endboss) z.run.endboss = sorte;
+      else z.run.bosse[abschnitt - 1] = sorte;
+      z.run.nummer = (endboss ? STATIONEN : bossStation(abschnitt)) - 1;
+      setzeWelt(z, neueArena(z));
+    },
   });
 }

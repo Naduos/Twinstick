@@ -1,17 +1,17 @@
 // Aussehen der Schüsse der Standardwaffe. Jede eingebaute Erweiterung verändert das Bild,
-// die Spielerfarbe bleibt. Schnellfeuer und Doppelschuss sieht man an der Zahl der Schüsse.
+// die Spielerfarbe bleibt. Schnellfeuer, Doppelschuss und Streuschuss sieht man an der Zahl der Schüsse.
 import { geschossbild } from '../kern/geschossbild.js';
 
 const JA_NEIN = [false, true];
 const MAX_DICKE = 3;                  // dicker wird das Bild nicht, egal wie viele Mehr Schaden darin stecken
 
-const nameVon = ({ dicke, weit, spitz, feuer, sucher }) =>
-  `standard/${dicke}${weit ? 'w' : ''}${spitz ? 's' : ''}${feuer ? 'f' : ''}${sucher ? 'z' : ''}`;
+const nameVon = ({ dicke, spitz, feuer, sucher, eis, blitz, splitter }) =>
+  `standard/${dicke}${spitz ? 's' : ''}${feuer ? 'f' : ''}${sucher ? 'z' : ''}${eis ? 'e' : ''}${blitz ? 'b' : ''}${splitter ? 'k' : ''}`;
 
 function teile(a, farbe, r) {
-  const d = r * (1 + a.dicke * 0.4), hinten = a.weit ? -13 : -8, schweif = a.feuer ? 'feuer' : farbe;
+  const d = r * (1 + a.dicke * 0.4), schweif = a.feuer ? 'feuer' : farbe;
   const liste = [
-    { form: 'linie', x: hinten, y: 0, x2: 0, y2: 0, dick: d * 1.1, farbe: schweif, ton: 3, flach: true },
+    { form: 'linie', x: -8, y: 0, x2: 0, y2: 0, dick: d * 1.1, farbe: schweif, ton: 3, flach: true },
     { form: 'linie', x: -4, y: 0, x2: 1, y2: 0, dick: d * 2, farbe, ton: 4, flach: true },
     { form: 'linie', x: -2, y: 0, x2: 1, y2: 0, dick: d * 1.1, farbe, ton: 5, flach: true },
   ];
@@ -23,12 +23,24 @@ function teile(a, farbe, r) {
   if (a.sucher) {                     // zwei Steuerflossen
     for (const s of [-1, 1]) liste.push({ form: 'vieleck', punkte: [[-1, s * d], [-4, s * (d + 3.4)], [-6, s * (d + 3.4)], [-5, s * d]], farbe: 'mint', ton: 4, flach: true });
   }
+  if (a.eis) {                        // Eiskristalle rund um die Spitze
+    for (const s of [-1, 1]) liste.push({ form: 'vieleck', punkte: [[-1, s * d], [1, s * (d + 2.6)], [3, s * d * 0.6]], farbe: 'blau', ton: 5, flach: true });
+    liste.push({ form: 'vieleck', punkte: [[1, -1.2], [4.6, 0], [1, 1.2]], farbe: 'blau', ton: 5, flach: true });
+  }
+  if (a.blitz) {                      // ein Funke zuckt am Schweif entlang
+    const y = d + 1;
+    for (const [x1, y1, x2, y2] of [[-11, -y, -8, y], [-8, y, -5, -y], [-5, -y, -2, y]]) liste.push({ form: 'linie', x: x1, y: y1, x2, y2, dick: 0.9, farbe: 'violett', ton: 5, flach: true });
+  }
+  if (a.splitter) {                   // Kerben: Der Schuss ist zum Zerbrechen gemacht
+    for (const x of [-4, -1]) liste.push({ form: 'linie', x, y: -d - 0.6, x2: x + 1.4, y2: d + 0.6, dick: 0.9, farbe: 'metall', ton: 1, flach: true });
+    liste.push({ form: 'kasten', x: 1.6, y: 0, b: 1.6, h: d * 1.6, farbe: 'metall', ton: 5, flach: true });
+  }
   return liste;
 }
 
 for (let dicke = 0; dicke <= MAX_DICKE; dicke++) {
-  for (const weit of JA_NEIN) for (const spitz of JA_NEIN) for (const feuer of JA_NEIN) for (const sucher of JA_NEIN) {
-    const a = { dicke, weit, spitz, feuer, sucher };
+  for (const spitz of JA_NEIN) for (const feuer of JA_NEIN) for (const sucher of JA_NEIN) for (const eis of JA_NEIN) for (const blitz of JA_NEIN) for (const splitter of JA_NEIN) {
+    const a = { dicke, spitz, feuer, sucher, eis, blitz, splitter };
     geschossbild(nameVon(a), { groesse: 30, umriss: false, teile: (farbe, r) => teile(a, farbe, r) });
   }
 }
@@ -36,7 +48,8 @@ for (let dicke = 0; dicke <= MAX_DICKE; dicke++) {
 export function aussehenVon(waffe) {
   const zahl = (sorte) => waffe.erweiterungen.filter((e) => e.sorte === sorte).length;
   return nameVon({
-    dicke: Math.min(MAX_DICKE, zahl('mehrSchaden')), weit: zahl('weitschuss') > 0, spitz: zahl('durchschlag') > 0,
+    dicke: Math.min(MAX_DICKE, zahl('mehrSchaden')), spitz: zahl('durchschlag') > 0,
     feuer: zahl('brennen') > 0, sucher: zahl('zielsucher') > 0,
+    eis: zahl('frost') > 0, blitz: zahl('kettenblitz') > 0, splitter: zahl('splitter') > 0,
   });
 }

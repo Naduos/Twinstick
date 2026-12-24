@@ -31,11 +31,15 @@
 |---|---|---|
 | `neueWelt` | keine | neue Map steht, auch beim Spielstart. Hier Gegner aufstellen |
 | `spielerDabei` | `spieler` | jemand spielt neu mit |
+| `spielerWeg` | `spieler` | online: der andere ist weg und du spielst allein weiter. Sein Roboter ist schon aus `z.spieler` heraus |
+| `spielerZurueck` | `spieler` | er steigt wieder ein, kurz vor `neueWelt` |
 | `getroffen` | `ziel, menge, weg, von` | ein Treffer hat gezählt, `weg` sind die wirklich verlorenen Leben |
 | `gestorben` | `ziel, von` | Leben ist auf 0 |
 | `geschossAnWand` | `geschoss` | eine Wand oder Einrichtung hat ein Geschoss gestoppt |
 | `einrichtungZerstoert` | `ding, von` | Einrichtung ist kaputt, Explosives erst beim Knall |
 | `bossBesiegt` | `sorte, x, y, von, letzter` | alle Teile eines Bosses sind besiegt. `letzter`: damit ist der Run gewonnen |
+| `geraeusch` | `name, x, y, hoehe, wer` | selbst auslösen: spielt ein Geräusch, nur `name` ist Pflicht |
+| `blitz` | `x, y` | ein Kettenblitz ist übergesprungen |
 | `neueVerbesserung` | `spieler, sorte` | ein Spieler hat eine Verbesserungskarte bekommen |
 
 ## Besondere Geschosse, Schild und Brennen
@@ -48,12 +52,18 @@
 | `bogen: true` | fliegt über jede Einrichtung, aber nicht über Gegner und Wände. Braucht `reichweite` |
 | `durchschlag: 2` | fliegt durch 2 Gegner hindurch |
 | `abprallen: 3` | prallt 3 Mal von Wänden ab, nicht von Einrichtung |
-| `verfolgen: 5` | lenkt zum nächsten Gegner vor ihm, 2 ist leicht, 8 ist stark |
+| `verfolgen: 5` | lenkt zu dem Gegner, der am genauesten in Flugrichtung liegt, 2 ist leicht, 8 ist stark |
 | `brennen: { schaden, dauer }` | zündet Getroffene an, mit `explosion` alle im Kreis. Schaden pro Sekunde, Dauer in Schritten |
-| `aussehen: 'rakete'` | Bild, es gibt `schuss`, `rakete` und `granate`. Neue mit `geschossbild(...)` aus `geschossbild.js` |
+| `frost: { anteil, dauer }` | macht Getroffene langsamer, mit `explosion` alle im Kreis. `anteil: 0.2` ist 20 % langsamer |
+| `splitter: { anzahl, anteil }` | beim Treffer fliegen Splitter weiter, jeder mit diesem Anteil vom Schaden. Mit `explosion` fliegen sie rundum |
+| `blitz: { anzahl, anteil }` | springt vom Getroffenen auf so viele andere über, höchstens 240 weit |
+| `gruppe: neueId(z)` | gleiche Zahl für alle Geschosse eines Fächers: Am selben Ziel macht nur das erste vollen Schaden, jedes weitere 25 % |
+| `aussehen: 'rakete'` | Bild, es gibt `schuss`, `rakete`, `granate` und `splitter`. Neue mit `geschossbild(...)` aus `geschossbild.js` |
 
 - `gibSchild(z, ziel, { leben, dauer })` aus `schaden.js` gibt einen Schild rundum. Gemalt wird er vom Kern. Ereignisse: `schildGetroffen` (`ziel, menge, von`) und `schildWeg` (`ziel`).
 - `zuendeAn(z, ziel, { schaden, dauer }, von)` aus `wirkungen.js` zündet etwas ohne Geschoss an.
+- Splitter und Blitz geben `brennen` und `frost` des Schusses voll weiter. Sie lösen selbst nie Splitter oder Blitze aus, damit keine Endlosketten entstehen.
+- Frost wirkt nur auf Gegner mit `friert: true` in `neuerGegner(...)`. Ihr Bereich rechnet beim Fahren selbst `tempo * tempofaktor(z, g)` aus `wirkungen.js`. Bosse haben `friert` nicht.
 - `explodiere(z, { x, y, radius, schaden, von, nurGegner })` aus `einrichtung.js` macht eine Explosion mit Bild. Bei Waffen der Spieler immer `nurGegner: true`.
 
 ## Gegenstände und Slots
@@ -104,23 +114,47 @@ Menüs meldet ein Bereich mit `menue(z, eingaben)` an. Das läuft im Startmenü 
 
 ## Ablauf eines Runs
 
-`z.run` und alles zu Stationen steht in `run.js`. Ein Run hat 8 Stationen: drei Level und ein Boss, das zweimal. Jede neue Map ist von selbst eine Station weiter.
+`z.run` und alles zu Stationen steht in `run.js`. Ein Run hat 13 Stationen: drei Level und ein Boss, das dreimal, dann der Endboss. Solange keiner angemeldet ist, sind es 12. Jede neue Map ist von selbst eine Station weiter.
 
-- `station(z)` sagt, was gerade dran ist: `abschnitt`, `art` (`level` oder `boss`), `level`, `levelImRun` (1 bis 6, gut für alles, was schwerer wird) und `letzte`.
-- `naechsteStation(z)` sagt dasselbe für die Map, die als Nächstes kommt, nach dem letzten Boss `null`. `level` entscheidet damit: Bei `art: 'boss'` kommt `setzeWelt(z, neueArena(z, abschnitt))`, sonst ein normales Level.
+- `station(z)` sagt, was gerade dran ist: `abschnitt`, `art` (`level` oder `boss`), `level`, `levelImRun` (1 bis 9, gut für alles, was schwerer wird), `biom`, `endboss` und `letzte`. Der Endboss gehört noch zu Abschnitt 3, seine `art` ist auch `boss`.
+- `naechsteStation(z)` sagt dasselbe für die Map, die als Nächstes kommt, nach dem letzten Boss `null`. `level` entscheidet damit: Bei `art: 'boss'` kommt `setzeWelt(z, neueArena(z))`, sonst ein normales Level.
+- Was in einem Run vorkommt, würfelt `auswahl.js` am Anfang aus. Es steht in `z.run.biome`, `z.run.bosse` und `z.run.endboss`.
 - Stirbt der letzte Boss, nimmt kein Spieler mehr Schaden, und 3 Sekunden später ist der Run gewonnen.
+
+## Biome
+
+`biom('biom1', { map })` aus `biome.js` meldet ein Biom an. Wie die Map aussehen muss und was es sonst mitbringen kann (Übergänge, Türen, Wellen, den Blick durch das Loch), steht in `src/level/LIESMICH.md` unter "Ein Biom bauen".
+
+- Der erste Abschnitt ist immer die Basis (`BASIS`). Sie ist nicht angemeldet, ihre Maps macht `level`.
+- In Abschnitt 2 und 3 kommen die angemeldeten Biome in zufälliger Reihenfolge. Fehlt eins, steht dort die Basis.
+- Ein Biom ohne eigenen Boss bekommt einen aus der Basis.
+- Ein Biom bringt alles in seinem eigenen Bereich mit und ändert dafür keine Datei in `gegner`, `klang` oder `level`.
+
+### Eigene Gegner eines Bioms
+
+`gegnerArt({ name, biom: 'biom1', auftritt, staerken, neu, handle, malePixel })` aus `gegner/arten.js`, die Felder stehen oben in der Datei. Vorlage: `src/gegner/schlaeger.js`.
+
+- Aufstellen, Aufwachen, Abstand halten, Lebensbalken und die Steigerung im Lauf des Runs macht `gegner` für alle Arten.
+- `gegner/verhalten.js`: `jage` fährt zum Spieler, auch um Wände herum, `fahre` bewegt mit Frost, `wechsle` setzt den Zustand. `gegner/wegsuche.js`: `richtung`, `abstand`, `wegFrei` und `schussFrei`.
+- Ohne `art` stellt `stelleGegnerAuf` eine zufällige Art des jetzigen Bioms auf. `artenIn(biom)` nennt alle. Hat ein Biom noch keine, sind es die der Basis.
+- `artVon({ art }).auftritt` sagt, wie eine Art in Türräumen auftauchen kann. Ein Biom kann auch eigene Arten dafür anmelden.
+
+### Eigene Geräusche
+
+`geraeusche({ name: { laut, schichten } })` aus `klaenge.js`, Beispiele stehen oben in der Datei. Heißt eins wie eine Gegnerart, ist es ihr Schuss, mit `Tod` dahinter ihr Ende. Alles andere spielt `melde(z, 'geraeusch', { name, x, y })`.
 
 ## Bosse
 
-`boss('walze', { name, abschnitt, arena, aufstellen })` aus `bosse.js` meldet einen Boss mit seiner Arena an, die Felder stehen oben in der Datei.
+`boss('walze', { name, biom, arena, aufstellen })` aus `bosse.js` meldet einen Boss mit seiner Arena an, die Felder stehen oben in der Datei.
 
 - Ein Boss ist ein normaler Gegner aus `neuerGegner(...)` mit eigener `art`. Bewegen und malen macht sein Bereich.
 - Den großen Lebensbalken mit Namen malt der Kern für alle Bosse (`bossbalken.js`). Mit `phasen: [0.5]` zeigt er, wo die nächste Phase beginnt. Bis `schonBis` nicht mehr auf `UNVERWUNDBAR` steht, bleibt er weg.
 - `welt.bildrand = { x, y, b, h }` hält die Kamera in einem Teil der Welt fest, zum Beispiel in einer Arena von einem Bildschirm.
 - `bebe(z, stark, dauer)` aus `kamera.js` lässt das Bild beben, wenn etwas Schweres landet oder explodiert.
 - `z.boss` ist `null` oder `{ sorte, ids }` mit allen Teilen, die noch leben.
-- Hat ein Abschnitt noch keinen Boss, steht dort ein einfacher Platzhalter.
-- `dist/index.html#boss1` und `#boss2` führen direkt in die Arena des Abschnitts.
+- `biom: 'basis'` sagt, in welchem Biom er kommen kann. Beim Endboss steht stattdessen `endboss: true`. Gibt es mehrere, wählt der Zufall, und derselbe kommt erst wieder, wenn alle anderen möglichen schon da waren.
+- Gibt es gar keinen passenden Boss, steht dort ein einfacher Platzhalter.
+- Mit `nummer: 3` führt `dist/index.html#boss3` direkt zu ihm, beim Endboss `#endboss3`.
 
 ## Verbesserungen
 
@@ -131,6 +165,7 @@ Menüs meldet ein Bereich mit `menue(z, eingaben)` an. Das läuft im Startmenü 
 Beides bleibt im Browser gespeichert und gehört nicht in `z`. Nur beim Malen und für Töne benutzen, nie in den Spielregeln.
 
 - `rekorde()` aus `rekorde.js` gibt `allein` und `zuZweit`, je mit `zeit` (Schritte), `station` und `besiegt`. `letztesErgebnis()` ist der gerade beendete Run und sagt in `neu`, welche Rekorde er gebrochen hat.
+- `zeit` gilt nur für Runs mit gleich vielen Stationen. Kommt der erste Endboss dazu, fällt die alte Bestzeit von selbst weg.
 - Testräume mit `#` zählen nicht, und auch kein Run, in dem statt eines Bosses eine normale Map kam.
 - `lautstaerke()` und `setzeLautstaerke(0 bis 10)` aus `einstellungen.js`. `vibration()`, `setzeVibration(an)`, `vollbild()` und `schalteVollbild()` stehen auch dort.
 
@@ -167,13 +202,23 @@ Verschickt werden nur die Eingaben, beide Computer rechnen dasselbe Spiel. Die R
 
 - `gleichlauf.js` wartet auf die Eingaben von beiden, passt die Verzögerung an die Leitung an und vergleicht jede Sekunde die Spielstände. Sind sie verschieden, gilt der von Spieler 1.
 - `sitzung.js`: `beginneOnline({ leitung, platz })` und `beendeOnline()`. Dort steht auch, was eine `leitung` können muss. Mit `behalten: true` geht ein laufendes Spiel mit einer neuen Leitung weiter.
-- `onlineStand()` aus `sitzung.js` ist zum Anzeigen da: `wartet` sind die Sekunden, die das Spiel schon steht, `getrennt` sagt, ob die Verbindung weg ist. Ohne Online-Spiel ist es `null`.
-- `raum.js` verbindet Menü und Verbindung. `anzeige` ruft `erstelleRaum()`, `trittRaumBei(code)` und `verlasseRaum()` auf und liest `raumstand()`. `online` meldet sich mit `meldeVerbinderAn(...)` an.
+- `onlineStand()` aus `sitzung.js` ist zum Anzeigen da: `wartet` sind die Sekunden, die das Spiel schon steht, `getrennt` sagt, ob die Verbindung weg ist, `gegangen`, ob der andere sie selbst beendet hat. Ohne Online-Spiel ist es `null`.
+- `raum.js` verbindet Menü und Verbindung. `anzeige` ruft `erstelleRaum()`, `trittRaumBei(code)` und `verlasseRaum()` auf und liest `raumstand()`. `online` meldet sich mit `meldeVerbinderAn(...)` an. Geht vor dem Start Spieler 2, steht der Raum bei Spieler 1 wieder auf `wartet`, mit demselben Code. Geht Spieler 1, bekommt Spieler 2 den Fehler `raumZu`.
+- `z.online` ist `null` oder in einem Online-Spiel ein Objekt, das bei "Neuer Run" und "Ins Menü" erhalten bleibt. Das dürfen auch Spielregeln lesen.
+- `eingabe/tippen.js`: Buchstaben tippen, mit Strg+V einfügen und `kopiere(text)`. Das bleibt auf dem eigenen Computer.
 - Nichts davon in Spielregeln benutzen, es gehört nicht zu `z`. Nur Menüpunkte und Malen dürfen es lesen und aufrufen.
 - Online ist ein Menü auf beiden Computern offen. Was nur einen Computer betrifft, zum Beispiel die Lautstärke, muss durch `einstellungen.js` gehen. Das ändert nur etwas, wo gedrückt wurde.
 - Ist ein Fenster verdeckt oder minimiert, rechnet der Browser dort nicht weiter, und der andere wartet.
 
-Ausprobieren ohne Internet: `dist/index.html#onlinetest` zeigt zwei Spiele nebeneinander, die verbunden sind. Unten stellt man Laufzeit und Schwankung ein. Die blau umrandete Hälfte bekommt Tastatur und Controller, ein Klick wechselt. `#raumtest` ist dasselbe ohne automatische Verbindung, für das Menü, der Code ist `TEST`.
+Bricht die Verbindung mitten im Run ab:
+
+- Das Spiel steht, der Raum bleibt offen und die Verbindung sucht weiter. `raum.js` ruft dafür `bleibe(lage)` am Verbinder auf. Ist der andere zurück, läuft `z.countdown` 3 Sekunden herunter.
+- `abbruch.js` ist zum Anzeigen und Bedienen da: `abbruchStand()` ist `null` oder sagt, ob das Spiel `steht`, im `countdown` ist, du `allein` spielst oder `zuschauer` bist. `spieleAllein()` spielt ohne den anderen weiter, `verlasseRun()` geht ins Startmenü.
+- Solange das Spiel steht, läuft kein Schritt. Eingaben bekommt ein Bereich dann nur über `steht(z, eingabe, neu)` im System. Diese Funktion darf an `z` nichts ändern.
+- `abwesend.js`: `z.abwesend` merkt sich den Roboter dessen, der fehlt. Im nächsten Level nach seiner Rückkehr ist er wieder dabei. Bis dahin rechnet sein Computer nur mit, und das Spiel wartet nicht auf ihn.
+- `lage.js` legt fest, wer beim Zurückkommen welchen Spielstand übernimmt.
+
+Ausprobieren ohne Internet: `dist/index.html#onlinetest` zeigt zwei Spiele nebeneinander, die verbunden sind. Unten stellt man Laufzeit und Schwankung ein. Die blau umrandete Hälfte bekommt Tastatur und Controller, ein Klick wechselt. `#raumtest` ist dasselbe ohne automatische Verbindung, für das Menü, der Code ist `TEST`. "Leitung trennen" probiert den Abbruch aus.
 
 ## Testen
 

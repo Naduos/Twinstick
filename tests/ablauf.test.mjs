@@ -4,6 +4,8 @@ import '../src/roboter/index.js';
 import '../src/ablauf/index.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
 import { neuerGegner, verletze } from '../src/kern/schaden.js';
+import { melde } from '../src/kern/systeme.js';
+import { NACHHOLEN_AB } from '../src/ablauf/nachholen.js';
 import { neueArena } from '../src/kern/bosse.js';
 import { bossStation } from '../src/kern/run.js';
 import { leererRaum, setzeWelt } from '../src/kern/welt.js';
@@ -78,7 +80,7 @@ test('Ein Wrack außerhalb des Bildes: Der Tote steht beim anderen auf', () => {
 
 test('Nach dem letzten Boss gibt es keine Karten', () => {
   const z = run();
-  inArena(z, 2);
+  inArena(z, 3);
   toeteBoss(z);
   warte(z, KARTEN_NACH + 5);
   assert.equal(z.kartenwahl, null);
@@ -219,4 +221,61 @@ test('Ein neuer Run beginnt ohne Karten', () => {
   warte(z, 80);
   spielSchritt(z, [A, LEER]);
   assert.deepEqual([z.phase, z.spieler[0].verbesserungen, z.brandspur, z.nachBoss], ['laeuft', [], [], null]);
+});
+
+// Wie der Kern, wenn einer nach einem Online-Abbruch allein weiterspielt
+function gehtWeg(z, platz) {
+  const spieler = z.spieler.find((s) => s.platz === platz);
+  z.spieler = z.spieler.filter((s) => s !== spieler);
+  z.abwesend = { spieler };
+  melde(z, 'spielerWeg', { spieler });
+  return spieler;
+}
+function kommtZurueck(z) {
+  const { spieler } = z.abwesend;
+  z.abwesend = null;
+  z.spieler.push(spieler);
+  melde(z, 'spielerZurueck', { spieler });
+}
+const nimm = (z, e) => { warte(z, SPERRE + 1); warte(z, 1, e); warte(z, NACHKLANG + 1); };
+
+test('Online-Abbruch: Wer beim Boss fehlte, wählt nach, wenn er zurück ist', () => {
+  const z = run(), b = gehtWeg(z, 1);
+  inArena(z, 1);
+  toeteBoss(z);
+  warte(z, KARTEN_NACH + 1);
+  assert.deepEqual(z.kartenwahl.seiten.map((s) => !!s), [true, false]);
+  nimm(z, [NIMM, LEER]);
+  assert.equal(z.kartenwahl, null);
+  setzeWelt(z, leererRaum());
+  kommtZurueck(z);
+  warte(z, NACHHOLEN_AB - 1);
+  assert.equal(z.kartenwahl, null);
+  warte(z, 2);
+  assert.deepEqual(z.kartenwahl.seiten.map((s) => !!s), [false, true]);
+  assert.ok(z.pause);
+  nimm(z, [LEER, NIMM]);
+  assert.deepEqual([z.kartenwahl, z.pause, b.verbesserungen.length, b.nachholen], [null, null, 1, 0]);
+  warte(z, 200);
+  assert.equal(z.kartenwahl, null);
+});
+
+test('Online-Abbruch: Mitten in der Wahl geht es für den anderen weiter, und die Wahl wird nachgeholt', () => {
+  const z = mitWahl(), b = gehtWeg(z, 1);
+  nimm(z, [NIMM, LEER]);
+  assert.deepEqual([z.kartenwahl, z.pause, b.nachholen], [null, null, 1]);
+
+  const y = mitWahl(), l = gehtWeg(y, 0);
+  warte(y, SPERRE + 1); warte(y, 1, [LEER, NIMM]);
+  assert.deepEqual([l.nachholen, y.spieler[0].verbesserungen.length], [1, 1]);
+
+  const x = mitWahl();
+  warte(x, SPERRE + 1); warte(x, 1, [LEER, NIMM]);
+  assert.equal(gehtWeg(x, 1).nachholen, 0, 'er hatte schon gewählt');
+
+  const w = run();
+  inArena(w, 1);
+  toeteBoss(w);
+  warte(w, 10);
+  assert.equal(gehtWeg(w, 1).nachholen, 1, 'er ging zwischen Sieg und Karten');
 });

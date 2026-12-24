@@ -1,7 +1,8 @@
 import { system } from '../kern/systeme.js';
 import { hebeAuf } from './aufheben.js';
-import { legeHin } from './boden.js';
-import { legeHeilung, sammleHeilung, verteileHeilungen, vielleichtVomGegner } from './heilung.js';
+import { legeHin, nebenFunden } from './boden.js';
+import { haltePlatzFrei } from './platz.js';
+import { lasseHeilungFallen, sammleHeilung, verteileHeilungen, vielleichtVomGegner } from './heilung.js';
 import { beuteVomBoss, beuteVomGegner } from './beute.js';
 import { maleTruhen, maleTruhentext, oeffne, wollenOeffnen } from './truhen.js';
 import { verteileWerkzeugkisten } from './werkzeugkiste.js';
@@ -21,11 +22,13 @@ system({
     },
     gestorben(z, daten) { vielleichtVomGegner(z, daten); beuteVomGegner(z, daten); },
     bossBesiegt: beuteVomBoss,
-    einrichtungZerstoert(z, { ding }) { if (ding.art === 'werkzeugkiste') legeHeilung(z, ding.x, ding.y); },
+    einrichtungZerstoert(z, { ding }) { if (ding.art === 'werkzeugkiste') lasseHeilungFallen(z, ding.x, ding.y); },
     toolAusgebaut(z, { spieler, gegenstand }) { legeHin(z, { gegenstand, x: spieler.x, y: spieler.y }); },
     legeFund: legeHin,
   },
   schritt(z) {
+    haltePlatzFrei(z, z.funde, (f) => nebenFunden(z, f));
+    haltePlatzFrei(z, z.heilungen, () => undefined);
     sammleHeilung(z);
     const oeffnen = wollenOeffnen(z);
     hebeAuf(z);

@@ -6,6 +6,7 @@
 import { TAKT } from '../../kern/werte.js';
 import { SLOTS, werteVon } from '../../kern/gegenstaende.js';
 import { PIXEL } from '../../kern/pixel/bilder.js';
+import { trefferWerte } from '../treffer.js';
 
 export const SCHULTERN = Object.keys(SLOTS).filter((slot) => SLOTS[slot].art === 'schulter');
 const SALVENABSTAND = 8;              // Schritte zwischen den Schüssen eines Doppelschusses
@@ -42,7 +43,7 @@ export function feuere(z, s, g, w, slot, weite = null) {
 export const knallWerte = (w) => ({
   tempo: w.tempo, schaden: 0, durchschlag: w.durchschlag, verfolgen: w.verfolgen,
   explosion: { radius: w.explosionsradius, schaden: (w.schaden * w.salvenschaden) / w.schuesse },
-  brennen: w.brennen > 0 ? { schaden: w.brennen, dauer: Math.round(w.brenndauer / TAKT) } : null,
+  ...trefferWerte(w),
 });
 
 // Pro Drücken nur einmal. Wer zu früh drückt, löst nichts aus.

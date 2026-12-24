@@ -22,4 +22,20 @@ Andere Bereiche importieren hier nichts.
 - `startbild.js`, `tafeln.js`, `endscreen.js` malen die Seiten, `bausteine.js` hat Rahmen, Menüpunkte und Tastenzeile.
 - `szene/`: die beiden Zellen im Startmenü und der Ausbruch. Der Ablauf steht oben in `szene.js`. Dabei kommen die Ereignisse `gitterStoss` und `gitterBruch` mit `{ spieler }`, `klang` macht daraus Geräusche.
 
-Ausprobieren: `dist/index.html#funde`.
+### Online
+
+- `onlineseiten.js`: Erstellen, Code eingeben, Suchen, Fehler und der gemeinsame Raum. `onlinebild.js` malt sie.
+- `raum.js`: was nur an diesem Computer gilt, zum Beispiel der gesuchte Code. Hier stehen auch alle Fehlertexte, ein neuer Grund aus `online` bekommt dort eine Zeile.
+- Vor der Verbindung folgt die Seite `raumstand()`. Danach ist `z.online` gesetzt, das Menü läuft auf beiden Computern gleich, und es gibt nur noch die Seite `bereit`.
+- `../eigenerRoboter.js`: "Du" über dem eigenen Roboter am Anfang des Runs.
+
+### Abbruch mitten im Run (`abbruch/`)
+
+- Was los ist, sagt `abbruchStand()` aus dem Kern. Hier steht nur, wie es aussieht und bedient wird.
+- `tafel.js`: Punkte und Bedienung der Tafel. Sie gilt nur an diesem Computer, darum steht nichts davon in `z`.
+- `bild.js`: kleine Zettel oben im Bild, Tafel und Countdown, mit allen Texten und Zeiten.
+- `letzterRun.js`: merkt sich im Browser den Raumcode für „Zurück zum Run“ im Online-Menü.
+- `z.alleinGespielt`: Jemand hat allein weitergespielt, dann steht im Endscreen, dass der Run kein Rekord ist.
+- „Code kopieren“ steht im Pausemenü, solange der andere fehlt. Schaut er zu, ist das Menü auf beiden Computern offen und muss gleich sein.
+
+Ausprobieren: `dist/index.html#funde`, online mit `dist/index.html#raumtest` (Code `TEST`). Einen Abbruch gibt es dort und bei `#onlinetest` mit „Leitung trennen“.

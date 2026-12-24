@@ -22,3 +22,13 @@
 - [x] Lebensbalken für alle Bosse oben in der Mitte, dazu ein fester Bildausschnitt für Arenen. Baut auf 4.0 auf
 - [x] Das Bild kann beben, wenn etwas Schweres landet (`bebe`). Baut auf 4.0 auf
 - [x] Paket 5.0: Grundlage für online: Eingaben vom anderen Computer, auf beide warten, auseinanderlaufende Spielstände angleichen, Einstellungen nur für den eigenen Computer, Testverbindung ohne Internet. Baut auf Phase 4 auf
+- [x] Vorarbeit für Paket 5.1: Geht einer vor dem Start aus dem Raum, bleibt er für Spieler 1 mit demselben Code offen. Baut auf 5.0 auf
+- [x] Vorarbeit für Paket 5.2: Buchstaben tippen, einfügen und kopieren, `z.online` für die Menüs. Baut auf 5.0 auf
+- [x] Vorbereitung für neue Erweiterungen: Fächer mit halbem Schaden für weitere Treffer, Splitter, Kettenblitz, Frost, Keyword Fläche. Baut auf 3.0 auf
+- [x] Paket 5.3, Teil kern: Anhalten nach einem Online-Abbruch, Countdown, allein weiter, Zuschauen und im nächsten Level einsteigen. Baut auf 5.1 auf
+- [x] Zielhilfe zieht Schüsse nicht mehr zu einem näheren Gegner am Rand, und das Keyword Reichweite fällt weg
+- [x] Weitere Treffer eines Fächers am selben Ziel machen 25 % statt 50 % Schaden. Baut auf der Vorbereitung für neue Erweiterungen auf
+- [x] Paket 6.0: Grundlage für mehr Inhalt: drei Abschnitte und danach der Endboss, Biome und mehrere mögliche Bosse anmelden, der Zufall wählt aus. Baut auf 5.0 bis 5.4 auf
+- [x] Paket 6.2, Teil kern: Grundlage für eigene Gegner und Geräusche jedes Bioms. Baut auf 6.0 auf
+- [x] Nach Paket 6.1: Bosse nur noch über `biom` anmelden, Hinweise für Biome auf den neuen Stand bringen. Baut auf 6.1 auf
+- [x] Splitter und Kettenblitz geben Feuer und Frost voll weiter, ohne Endlosketten. Baut auf der Vorbereitung für neue Erweiterungen auf

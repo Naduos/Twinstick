@@ -2,7 +2,8 @@
 import { PIXEL, figur, figurAus, maleFigur, maleSchein } from '../kern/pixel/bilder.js';
 import { station } from '../kern/run.js';
 import { SICHT_B, SICHT_H } from '../kern/werte.js';
-import { NACHSPIEL, WARNUNG } from './auftritte.js';
+import { ARTEN, NACHSPIEL, WARNUNG } from './auftritte.js';
+import { biomDaten } from './biome.js';
 import { LUKE, blitz, fallend, fallschatten, lichtkreis, luke, staub } from './bilder/auftritte.js';
 
 const FALLEN = 14;                     // so viele Schritte vor der Landung sieht man ihn von oben kommen
@@ -13,6 +14,17 @@ const imBild = (bild, o) => o.x > bild.links - 150 && o.x < bild.links + SICHT_B
 const alterVon = (z, a) => z.schritt - a.ab;
 const kreis = (a) => Math.round(a.radius / PIXEL) + 4;                // etwas größer als der Gegner
 const da = (z, bild, wie) => z.auftritte.filter((a) => a.wie === wie && alterVon(z, a) >= 0 && imBild(bild, a));
+
+// Eigene Arten eines Bioms: t läuft während der Warnung von 0 bis 1 und danach noch bis 1.4 weiter.
+function maleEigene(ctx, z, bild, ebene) {
+  const eigene = biomDaten(z).auftritte;
+  if (!eigene) return;
+  for (const a of z.auftritte) {
+    const male = !ARTEN[a.wie] && eigene[a.wie]?.[ebene];
+    if (!male || alterVon(z, a) < 0 || !imBild(bild, a)) continue;
+    ctx.save(); male(ctx, a, alterVon(z, a) / WARNUNG); ctx.restore();
+  }
+}
 
 export function maleLuken(ctx, z, bild) {
   const violett = station(z).abschnitt > 1;
@@ -28,6 +40,7 @@ export function maleLuken(ctx, z, bild) {
 }
 
 export function maleAuftritteUnten(ctx, z, bild) {
+  maleEigene(ctx, z, bild, 'unten');
   for (const a of da(z, bild, 'teleport').filter((o) => !o.da)) {
     const n = Math.floor(alterVon(z, a) / 4), r = kreis(a), t = (n * 4) / WARNUNG;
     maleSchein(ctx, a.x, a.y, Math.round(r * 2), 'mint', 0.2 + 0.4 * t);
@@ -40,13 +53,14 @@ export function maleAuftritteUnten(ctx, z, bild) {
 }
 
 export function maleAuftritteOben(ctx, z, bild) {
+  maleEigene(ctx, z, bild, 'oben');
   for (const a of da(z, bild, 'decke').filter((o) => !o.da && alterVon(z, o) >= WARNUNG - FALLEN)) {
     const rest = (WARNUNG - alterVon(z, a)) / FALLEN, r = Math.round((a.radius / PIXEL) * (1 + 0.9 * rest));
     maleFigur(ctx, figurAus(`fallend/${r}`, () => fallend(r)), a.x, a.y - rest * 90);
   }
   for (const a of z.auftritte) {
     const n = Math.floor(((alterVon(z, a) - WARNUNG) / NACHSPIEL) * NACHHER), r = Math.round(a.radius / PIXEL);
-    if (!a.da || a.wie === 'luke' || n < 0 || n >= NACHHER || !imBild(bild, a)) continue;
+    if (!a.da || a.wie === 'luke' || !ARTEN[a.wie] || n < 0 || n >= NACHHER || !imBild(bild, a)) continue;
     const [name, mache] = a.wie === 'decke' ? ['staub', staub] : ['blitz', blitz];
     if (a.wie === 'teleport') maleSchein(ctx, a.x, a.y, r * 3, 'mint', 0.6 * (1 - n / NACHHER));
     maleFigur(ctx, figurAus(`${name}/${r}/${n}`, () => mache(r, n / NACHHER)), a.x, a.y);

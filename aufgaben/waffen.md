@@ -7,3 +7,9 @@
 - [x] Heilung der Reparatur und Heilgegenstände kommen sich im Bild nicht in die Quere. Baut auf 3.3 und 3.4 auf
 - [x] Klarere Bilder für Mehr Schaden und Doppelschuss. Baut auf 3.2 auf
 - [x] Standardwaffe bekommt mit jedem neuen Abschnitt einen Slot dazu: 3 in Abschnitt 1, 4 in Abschnitt 2. Baut auf 3.2 und 4.0 auf
+- [x] Die Standardwaffe zielt von sich aus leicht mit, so stark wie ein häufiger Zielsucher. Eingebaute Zielsucher kommen dazu. Baut auf 3.2 auf
+- [x] Die Standardwaffe schießt nur, solange der rechte Stick ausgelenkt ist, dann automatisch weiter. Mit der Maus: linke Maustaste halten. Baut auf 3.2 auf
+- [x] Reichweite ist kein Wert mehr: Alle Waffen schießen bis zum Bildschirmrand, die Erweiterung Weitschuss fällt weg. Baut auf 3.2 und 3.4 auf
+- [x] Sechs neue Erweiterungen (aus Phase 6 vorgezogen): Streuschuss, Splitter, Kettenblitz, Frost, Langzeit und Größe, mit Grafik. Baut auf 3.2, 3.4 und der Vorbereitung in `kern` auf
+- [x] Streuschuss: weitere Treffer am selben Gegner machen 25 % statt 50 % Schaden. Baut auf den sechs neuen Erweiterungen auf
+- [x] Streuschuss fächert doppelt so weit auf: 32, 40, 48, 56 Grad. Baut auf den sechs neuen Erweiterungen auf

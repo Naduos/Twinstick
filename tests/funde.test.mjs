@@ -79,6 +79,35 @@ test('Viele Funde an einer Stelle liegen nebeneinander und nie in der Wand', () 
   }
 });
 
+test('Loot in der Wand oder hinter Einrichtung landet dort, wo ein Roboter hinkommt', () => {
+  const { z, neu, lege } = spiel();
+  // Eine Kammer ohne Eingang oben links, dazu ein Spalt zwischen Wand und Regal, der für Roboter zu eng ist
+  z.welt.waende = [...z.welt.waende, { x: 40, y: 400, b: 400, h: 20 }, { x: 420, y: 40, b: 20, h: 360 }];
+  z.einrichtung = [{ art: 'regal', x: 1200, y: 100, b: 400, h: 60, hoch: true }];
+  for (const [x, y] of [[-50, 700], [20, 700], [200, 200], [1200, 55], [1200, 100], [2560, 1440]]) {
+    lege(neu('werfer'), x, y);
+    const f = z.funde.at(-1);
+    assert.ok(!imWeg(z, f.x, f.y, 26 - 0.1), `${x},${y}`);
+    assert.ok(f.x > 440 || f.y > 420, 'nicht in der Kammer');
+  }
+  assert.ok(!z.funde.some((f) => f.x > 1000 && f.x < 1400 && f.y < 130), 'nicht hinter dem Regal');
+  // Direkt an der Wand rutscht es nur so weit wie nötig
+  lege(neu('werfer'), 1800, 60);
+  assert.ok(Math.abs(z.funde.at(-1).x - 1800) < 1 && z.funde.at(-1).y < 67);
+});
+
+test('Fällt etwas auf Loot oder Heilung, rutschen sie zur Seite', () => {
+  const { z, s, neu, lege } = spiel();
+  lege(neu('werfer'), s.x + 200, s.y);
+  legeHeilung(z, s.x + 200, s.y);
+  z.einrichtung = [{ art: 'brocken', x: s.x + 200, y: s.y, radius: 60, hoch: true }];
+  for (let i = 0; i < 31; i++) spielSchritt(z, [LEER, LEER]);
+  for (const d of [...z.funde, ...z.heilungen]) {
+    assert.ok(!imWeg(z, d.x, d.y, 26 - 0.1));
+    assert.ok(Math.abs(d.x - s.x - 200) < 130 && Math.abs(d.y - s.y) < 130);
+  }
+});
+
 test('Heilung: 25 Leben, nie über das Maximum, bei vollen Leben bleibt sie liegen', () => {
   const { z, s } = spiel(), schritt = () => spielSchritt(z, [LEER, LEER]);
   legeHeilung(z, s.x, s.y); schritt();
@@ -88,6 +117,14 @@ test('Heilung: 25 Leben, nie über das Maximum, bei vollen Leben bleibt sie lieg
   assert.equal(z.heilungen.length, 0);
   s.leben = 90; legeHeilung(z, s.x, s.y); schritt();
   assert.equal(s.leben, 100);
+});
+
+test('Heilung zeigt eine ganze Zahl, auch wenn krumme Leben voll werden', () => {
+  const { z, s } = spiel();
+  s.leben = 87.30000000000001;
+  legeHeilung(z, s.x, s.y); spielSchritt(z, [LEER, LEER]);
+  assert.equal(s.leben, s.maxLeben);
+  assert.equal(s.geheilt.menge, 13);
 });
 
 test('Etwa jeder 18. Gegner lässt Heilung fallen, Spieler nie', () => {

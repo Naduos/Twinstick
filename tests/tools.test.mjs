@@ -42,10 +42,10 @@ test('Alle sechs Tools mit den abgesprochenen Keywords', () => {
   const k = (sorte) => beschreibung({ sorte }).keywords.toSorted().join(' ');
   assert.deepEqual(alleSorten('schulter').toSorted(), ['granatwerfer', 'raketenwerfer', 'schildgenerator', 'sprint']);
   assert.deepEqual(alleSorten('ruecken').toSorted(), ['panzerung', 'reparatur']);
-  assert.equal(k('raketenwerfer'), 'cooldown explosion projektil schaden');
-  assert.equal(k('granatwerfer'), 'cooldown explosion projektil reichweite schaden');
-  assert.equal(k('schildgenerator'), 'cooldown dauer leben reichweite');
-  assert.equal(k('sprint'), 'cooldown reichweite schaden');
+  assert.equal(k('raketenwerfer'), 'cooldown explosion flaeche projektil schaden');
+  assert.equal(k('granatwerfer'), 'cooldown explosion flaeche projektil schaden');
+  assert.equal(k('schildgenerator'), 'cooldown dauer leben');
+  assert.equal(k('sprint'), 'cooldown schaden');
   assert.deepEqual([k('panzerung'), k('reparatur')], ['leben', 'leben']);
   const passt = alleSorten().filter((sorte) => beschreibung({ sorte }).art !== 'erweiterung' && passtHinein({ sorte: 'verstaerkung' }, { sorte }));
   assert.deepEqual(passt.toSorted(), ['panzerung', 'reparatur', 'schildgenerator']);
@@ -248,5 +248,26 @@ test('Am Boden ist jedes Tool ganz zu sehen, nichts ist am Rand abgeschnitten', 
   for (const sorte of [...alleSorten('schulter'), ...alleSorten('ruecken')]) {
     const zahl = (b, h) => baue(b, h, beschreibung({ sorte }).teile()).farben.filter(Boolean).length;
     assert.equal(zahl(28, 18), zahl(40, 40), sorte);
+  }
+});
+
+test('Neue Erweiterungen in Tools: Größe, Langzeit und Streuschuss', () => {
+  const { z, s } = spiel(), neu = (sorte, ...e) => { const g = neuerGegenstand(z, sorte); g.erweiterungen = e.map((n) => neuerGegenstand(z, n)); return g; };
+  const nah = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} statt ${b}`);
+  nah(werteVon(neu('raketenwerfer', 'groesse')).explosionsradius, 135.2);
+  nah(werteVon(neu('granatwerfer', 'groesse')).explosionsradius, 202.8);
+  nah(werteVon(neu('schildgenerator', 'langzeit')).dauer, 7);
+  assert.deepEqual(alleSorten().filter((sorte) => beschreibung({ sorte }).art !== 'erweiterung' && passtHinein({ sorte: 'langzeit' }, { sorte })), ['schildgenerator']);
+  for (const [sorte, schaden] of [['raketenwerfer', 90], ['granatwerfer', 67.5]]) {
+    s.slots.schulterL = neu(sorte, 'streuschuss');
+    z.gegner = [];
+    const g = gegner(z, 125, 0, 1000);
+    g.radius = 45;                                              // so groß, dass alle drei treffen
+    lauf(z, 1, L);
+    lauf(z, 1);
+    assert.equal(new Set(z.geschosse.map((o) => o.gruppe)).size, 1, sorte);
+    assert.equal(z.geschosse.length, 3, sorte);
+    lauf(z, 80);
+    nah(1000 - g.leben, schaden);
   }
 });

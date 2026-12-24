@@ -4,13 +4,20 @@ import { imWeg } from '../kern/kollision.js';
 import { neueId } from '../kern/schaden.js';
 import { waehle, zufall, zufallGanz } from '../kern/zufall.js';
 import { RADIUS, abstand } from './boden.js';
+import { freierPlatz } from './platz.js';
 
 export const HEILT = 25;
-export const PRO_LEVEL = 3;            // so viele liegen in Räumen, jede in einem anderen
+export const PRO_LEVEL = 2;            // so viele liegen in Räumen, jede in einem anderen
 export const VOM_GEGNER = 1 / 18;      // Chance pro Gegner, wenn er keine eigene heilungschance hat
 const FELD = 40, ROBOTER = 26;
 
 export const legeHeilung = (z, x, y) => z.heilungen.push({ id: neueId(z), x, y, altX: x, altY: y, radius: RADIUS });
+
+// Im Spiel fallen gelassen: Sie rutscht dorthin, wo ein Roboter hinkommt.
+export function lasseHeilungFallen(z, x, y) {
+  const p = freierPlatz(z, x, y);
+  legeHeilung(z, p.x, p.y);
+}
 
 // Alle Stellen eines Raums, die ein Roboter von einer Tür aus erreicht. So liegt nichts hinter Regalen oder Gittern fest.
 export function erreichbar(z, r) {
@@ -52,7 +59,7 @@ export function verteileHeilungen(z) {
 }
 
 export function vielleichtVomGegner(z, { ziel }) {
-  if (ziel.team === 'gegner' && zufall(z.zufall) < (ziel.heilungschance ?? VOM_GEGNER)) legeHeilung(z, ziel.x, ziel.y);
+  if (ziel.team === 'gegner' && zufall(z.zufall) < (ziel.heilungschance ?? VOM_GEGNER)) lasseHeilungFallen(z, ziel.x, ziel.y);
 }
 
 // Wer volle Leben hat, lässt sie liegen. Stehen beide darauf, bekommt sie, wer näher dran ist.
@@ -61,8 +68,8 @@ export function sammleHeilung(z) {
     const s = z.spieler.filter((p) => !p.tot && p.leben < p.maxLeben && abstand(p, h) < p.radius + h.radius)
       .sort((a, b) => abstand(a, h) - abstand(b, h))[0];
     if (!s) return true;
-    const menge = Math.min(HEILT, s.maxLeben - s.leben);
-    s.leben += menge;
+    const menge = Math.ceil(Math.min(HEILT, s.maxLeben - s.leben));     // Leben können krumm sein, die Anzeige nicht
+    s.leben = Math.min(s.maxLeben, s.leben + HEILT);
     s.geheilt = { am: z.schritt, menge };
     return false;
   });

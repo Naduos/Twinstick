@@ -6,3 +6,6 @@
 - [x] Paket 4.6: Geräusche für die Zentrale, Bodenplatten und Störbot. Baut auf 3.7 und 4.0 auf
 - [x] Paket 4.5: Geräusche des Kerkermeisters
 - [x] Geräusche der Drohnenlaser beim Kerkermeister. Baut auf 4.5 auf
+- [x] Geräusche für Kettenblitz und Splitter. Baut auf 3.7 und den neuen Erweiterungen in `waffen` auf
+- [x] Paket 5.4: Geräusche für den Countdown nach einem Online-Abbruch. Baut auf 5.3 auf
+- [x] Paket 6.2, Teil klang: Jedes Biom kann eigene Geräusche mitbringen. Baut auf 6.0 und 6.2 (kern) auf

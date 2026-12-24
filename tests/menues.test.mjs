@@ -184,7 +184,7 @@ test('Jeder Roboter bricht nach seinem Beitritt einmal aus', () => {
 test('Texte passen in ihre Felder und überlappen sich nicht', () => {
   for (const [name, seite] of Object.entries(SEITEN)) {
     const punkte = seite.punkte({ spieler: [] });
-    for (const p of punkte) { assert.ok(kann(p.text), p.text); assert.ok(textbreite(p.text, 2) <= p.b - 4, `${name}: ${p.text}`); }
+    for (const p of punkte) { assert.ok(kann(p.text), p.text); assert.ok(textbreite(p.text, p.klein ? 1 : 2) <= p.b - 4, `${name}: ${p.text}`); }
     for (const p of punkte) for (const q of punkte) if (p !== q) assert.ok(p.x + p.b <= q.x || q.x + q.b <= p.x || p.y + p.h <= q.y || q.y + q.h <= p.y, `${name}: ${p.text} und ${q.text}`);
   }
   assert.ok(textbreite('9:59:59', 2) <= 126);
@@ -194,5 +194,5 @@ test('Texte passen in ihre Felder und überlappen sich nicht', () => {
 test('Zeit und Station als Text', () => {
   assert.equal(zeittext(60 * 247 + 59), '4:07');
   assert.equal(zeittext(60 * 3852), '1:04:12');
-  assert.deepEqual(Array.from({ length: STATIONEN }, (_, i) => stationstext(i + 1)), ['Level 1', 'Level 2', 'Level 3', 'Boss 1', 'Level 4', 'Level 5', 'Level 6', 'Boss 2']);
+  assert.deepEqual(Array.from({ length: STATIONEN }, (_, i) => stationstext(i + 1)), ['Level 1', 'Level 2', 'Level 3', 'Boss 1', 'Level 4', 'Level 5', 'Level 6', 'Boss 2', 'Level 7', 'Level 8', 'Level 9', 'Boss 3', 'Endboss']);
 });

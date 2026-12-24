@@ -1,8 +1,13 @@
 import './mehrSchaden.js';
 import './schnellfeuer.js';
-import './weitschuss.js';
 import './doppelschuss.js';
 import './durchschlag.js';
 import './brennen.js';
 import './zielsucher.js';
 import './verstaerkung.js';
+import './streuschuss.js';
+import './splitter.js';
+import './kettenblitz.js';
+import './frost.js';
+import './langzeit.js';
+import './groesse.js';

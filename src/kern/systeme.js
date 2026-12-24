@@ -6,6 +6,8 @@
 //   schritt(z, eingaben)           60 Mal pro Sekunde: Spielregeln
 //   pause(z, eingaben)             statt schritt, solange das Spiel angehalten ist, siehe lauf.js
 //   menue(z, eingaben)             im Startmenü und nach Sieg oder Niederlage, denn dann läuft kein schritt, siehe lauf.js
+//   steht(z, eingabe, neu)         nur online und nur an diesem Computer, solange das Spiel wegen eines Abbruchs steht.
+//                                  neu sind die gerade gedrückten Tasten. z hier nie ändern, siehe netz/abbruch.js
 //   bei: { ereignis(z, daten) }    reagiert auf melde(z, 'ereignis', daten)
 //   zeichnen: [{ ebene, fest, male(ctx, z, bild) }]   nur malen, z nie ändern
 const systeme = [];

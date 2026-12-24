@@ -1,11 +1,13 @@
 // Malt Tür und Lampen am Ausgang, das Abdunkeln und die Levelnummer.
 import { SICHT_B, SICHT_H } from '../kern/werte.js';
 import { bossVon } from '../kern/bosse.js';
+import { station } from '../kern/run.js';
 import { lebende } from '../kern/schaden.js';
 import { UMRISS } from '../kern/pixel/farben.js';
 import { maleText } from '../kern/pixel/schrift.js';
 import { DUNKEL, DUNKEL_AB, HELL, TUER_ZU, ausgangsaufzug, imAufzug, raumLeer, seitAbfahrt } from './abfahrt.js';
 import { inArena } from './arena.js';
+import { biomDaten } from './biome.js';
 import { maleEinrichtung } from './bilder/index.js';
 
 const LAMPENABSTAND = 48;
@@ -41,6 +43,8 @@ export function tuerZu(z, a) {
 export function maleAusgang(ctx, z, bild) {
   const a = ausgangsaufzug(z);
   if (!a || a.loch || !imBild(bild, a)) return;
+  const eigen = biomDaten(z).uebergang?.oben;
+  if (eigen) { ctx.save(); eigen(ctx, z, a, { zu: tuerZu(z, a), lampen: lampen(z, a) }); ctx.restore(); return; }
   for (const l of lampen(z, a)) maleEinrichtung(ctx, l.art, l.x, l.y);
   const zu = tuerZu(z, a);
   if (!zu) return;
@@ -71,6 +75,9 @@ export function maleDunkel(ctx, z) {
 // In der Arena steht statt der Nummer der Name des Bosses.
 export const levelname = (z) => (z.welt.boss ? bossVon(z.welt.boss).name : `Level ${z.level.nummer}`);
 
+// Im ersten Level eines Abschnitts steht der Name des Bioms darüber.
+export const abschnittsname = (z) => (z.welt.boss || station(z).level > 1 ? null : biomDaten(z).name ?? null);
+
 export function maleNummer(ctx, z) {
   if (z.phase === 'start' || !z.welt.aufzuege) return;
   const text = levelname(z), seit = z.schritt - z.level.seit;
@@ -78,4 +85,6 @@ export function maleNummer(ctx, z) {
   if (seit >= NUMMER_GROSS || z.phase === 'verloren') return;
   ctx.globalAlpha = Math.min(1, (NUMMER_GROSS - seit) / NUMMER_WEG);
   maleText(ctx, text, SICHT_B / 2, SICHT_H / 2 - 170, 'mint', 5);       // knapp über dem Aufzug
+  const biom = abschnittsname(z);
+  if (biom) maleText(ctx, biom, SICHT_B / 2, SICHT_H / 2 - 266, 'gelb', 3);
 }

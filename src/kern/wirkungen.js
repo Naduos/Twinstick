@@ -1,5 +1,7 @@
-// Wirkungen, die eine Weile anhalten: Brennen und Schilde. Rechnet der Kern selbst, einmal pro Schritt.
-import { entferneSchild, verletze } from './schaden.js';
+// Wirkungen, die eine Weile anhalten: Brennen, Frost und Schilde. Dazu der Kettenblitz. Rechnet der Kern selbst, einmal pro Schritt.
+import { entferneSchild, neueId, verletze } from './schaden.js';
+import { wandDazwischen } from './einrichtung.js';
+import { melde } from './systeme.js';
 
 export const BRENNTAKT = 30;          // alle halbe Sekunde ein kleiner Schaden
 
@@ -24,6 +26,56 @@ export function rechneBrennen(z) {
     }
     if (o.tot || z.schritt >= b.bis) o.brennt = null;
   }
+}
+
+export const HOECHSTFROST = 0.7;       // langsamer wird niemand, egal wie viel Frost zusammenkommt
+
+// Macht ein Ziel langsamer. anteil: 0.2 = 20 % langsamer, dauer: in Schritten. Es zählt der stärkere Frost und die längere Zeit.
+// Wirkt nur auf Gegner mit friert: true, deren Bereich beim Fahren mit tempofaktor(z, g) rechnet. Bosse haben das nicht.
+export function friereEin(z, ziel, { anteil, dauer }) {
+  if (ziel.tot || !ziel.friert) return;
+  const alt = ziel.frost;
+  ziel.frost = { anteil: Math.min(HOECHSTFROST, Math.max(anteil, alt?.anteil ?? 0)), bis: Math.max(z.schritt + dauer, alt?.bis ?? 0) };
+}
+
+// So schnell ist jemand noch: 1 = normal, 0.8 = 20 % langsamer
+export const tempofaktor = (z, o) => 1 - (o.frost?.anteil ?? 0);
+
+export function rechneFrost(z) {
+  for (const o of z.gegner) if (o.frost && (o.tot || z.schritt >= o.frost.bis)) o.frost = null;
+}
+
+export const BLITZWEITE = 240;         // so weit springt ein Blitz höchstens
+export const BLITZDAUER = 12;          // Schritte, die man ihn sieht
+
+// Springt von { x, y } der Reihe nach zum jeweils nächsten Ziel, nicht durch Wände. Jedes trifft er nur einmal.
+// ziele: wer getroffen werden kann, anzahl: so viele Sprünge, ohne: ids, die er auslässt, weite: so weit reicht der erste Sprung
+// brennen, frost: wirken auf jeden, den er trifft, freiwillig
+// Meldet 'blitz' mit { x, y }, wenn er mindestens einmal gesprungen ist.
+export function springeUeber(z, start, { ziele, anzahl, schaden, von = null, ohne = [], weite = BLITZWEITE, brennen = null, frost = null }) {
+  const schon = [...ohne];
+  let ort = start, reicht = weite;
+  for (let i = 0; i < anzahl; i++) {
+    let best = null, nah = reicht ** 2;
+    for (const o of ziele) {
+      const d = (o.x - ort.x) ** 2 + (o.y - ort.y) ** 2;
+      if (o.tot || schon.includes(o.id) || d > nah || (best && d === nah) || wandDazwischen(z, ort, o)) continue;
+      best = o; nah = d;
+    }
+    if (!best) break;
+    if (i === 0) melde(z, 'blitz', { x: start.x, y: start.y });
+    z.blitze.push({ id: neueId(z), ab: z.schritt, x: ort.x, y: ort.y, x2: best.x, y2: best.y });
+    schon.push(best.id);
+    ort = { x: best.x, y: best.y };
+    reicht = BLITZWEITE;
+    const zaehlt = verletze(z, best, schaden, von) || best.team === 'gegner';   // ein geschützter Spieler fängt kein Feuer
+    if (brennen && zaehlt) zuendeAn(z, best, brennen, von);
+    if (frost && zaehlt) friereEin(z, best, frost);
+  }
+}
+
+export function rechneBlitze(z) {
+  if (z.blitze.length) z.blitze = z.blitze.filter((b) => z.schritt < b.ab + BLITZDAUER);
 }
 
 export function rechneSchilde(z) {

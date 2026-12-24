@@ -1,6 +1,7 @@
 // Malt die Türen der Türräume. Eine offene Tür steckt ganz in der Wand, man sieht sie also nicht.
 import { PIXEL, figur, maleFigur, maleSchein } from '../kern/pixel/bilder.js';
 import { SICHT_B, SICHT_H } from '../kern/werte.js';
+import { biomDaten } from './biome.js';
 import { SCHIEBEN, raumVon } from './tueren.js';
 import { tuerhaelfte } from './bilder/auftritte.js';
 
@@ -19,11 +20,12 @@ function maleTuer(ctx, t, zu, wieWeit) {
 }
 
 export function maleTueren(ctx, z, bild) {
+  const eigen = biomDaten(z).tuer;
   for (const raum of z.tuerraeume) {
     raumVon(z, raum.raum).tueren.forEach((t, i) => {
       const { zu, seit } = raum.tueren[i], teil = Math.min(1, (z.schritt - seit) / SCHIEBEN), wieWeit = zu ? teil : 1 - teil;
       if (wieWeit <= 0 || t.x > bild.links + SICHT_B || t.x + t.b < bild.links || t.y > bild.oben + SICHT_H || t.y + t.h < bild.oben) return;
-      maleTuer(ctx, t, zu, wieWeit);
+      if (eigen) { ctx.save(); eigen(ctx, t, zu, wieWeit); ctx.restore(); } else maleTuer(ctx, t, zu, wieWeit);
     });
   }
 }

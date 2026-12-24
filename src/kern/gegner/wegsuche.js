@@ -1,6 +1,6 @@
 // Findet Wege um Wände und Einrichtung herum. Eine Karte mit Entfernungen zu den Spielern gilt für alle
 // Gegner gemeinsam, deshalb kosten viele Gegner kaum mehr als einer.
-import { haeltSchuss, imWeg, inWand } from '../kern/kollision.js';
+import { haeltSchuss, imWeg, inWand } from '../kollision.js';
 
 const FELD = 24;           // Kantenlänge eines Feldes in Pixeln
 const WEITE = 64;          // Felder in jede Richtung um die Spieler

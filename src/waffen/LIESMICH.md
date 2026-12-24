@@ -2,6 +2,9 @@
 
 - `standardwaffe.js` meldet die Waffe an. Sie steckt als Gegenstand in `s.slots.standardwaffe` und hat in Abschnitt 1 3 Plätze (`plaetze`), mit jedem neuen Abschnitt einen mehr. Was sie gerade tut, steht in `s.feuer`.
 - Alle Werte kommen aus `werteVon(...)`. Ein neuer Wert muss auch bei der Waffe stehen, sonst wirkt eine Erweiterung nicht darauf.
+- Die Waffe schießt automatisch weiter, solange `feuern` in der Eingabe an ist: rechter Stick ausgelenkt oder linke Maustaste gehalten. Sonst schießt sie nicht.
+- Alle Waffen schießen bis zum Bildschirmrand, eine Reichweite als Wert gibt es nicht.
+- Die Waffe zielt von sich aus leicht mit (`verfolgen: 2`), so stark wie ein häufiger Zielsucher. Eingebaute Zielsucher werden dazu addiert. Für Tools gilt das nicht.
 - Jede Erweiterung hat eine eigene Datei in `erweiterungen/`, dazu eine Zeile in `erweiterungen/index.js`. `platine([...])` macht das Bild.
 - `schussbild.js`: Aussehen der Schüsse, je nach eingebauten Erweiterungen.
 
@@ -9,12 +12,22 @@
 |---|---|---|---|---|---|
 | Mehr Schaden | Schaden | +40 % | +50 % | +60 % | +70 % |
 | Schnellfeuer | Cooldown | +40 % | +50 % | +60 % | +70 % |
-| Weitschuss | Reichweite | +40 % | +50 % | +60 % | +70 % |
 | Doppelschuss, zusammen mehr Schaden | Projektil | +50 % | +63 % | +75 % | +88 % |
 | Durchschlag, Gegner | Projektil | 1 | 2 | 3 | 4 |
 | Brennen, pro Sekunde, 3 Sekunden lang | Projektil | 5 | 6,25 | 7,5 | 8,75 |
 | Zielsucher, `verfolgen` | Projektil | 2 | 2,5 | 3 | 3,5 |
+| Streuschuss, Schüsse als Fächer (Breite in Grad) | Projektil | 3 (32) | 5 (40) | 7 (48) | 9 (56) |
+| Splitter, beim Treffer, je 30 % Schaden | Projektil | 2 | 3 | 4 | 5 |
+| Kettenblitz, Sprünge, je 40 % Schaden | Projektil | 1 | 2 | 3 | 4 |
+| Frost, 2 Sekunden lang langsamer | Projektil | 20 % | 25 % | 30 % | 35 % |
+| Größe: Kreis von Explosionen | Fläche | +30 % | +38 % | +45 % | +53 % |
+| Langzeit: Dauer des Schilds | Dauer | +40 % | +50 % | +60 % | +70 % |
 | Verstärkung: Panzerung, Reparatur, Schild | Leben | +40 % | +50 % | +60 % | +70 % |
+
+- **Streuschuss** (`faecher.js`): Trifft ein Fächer denselben Gegner mehrmals, macht der erste Treffer vollen Schaden, jeder weitere 25 %, auch bei Explosionen. Mit Doppelschuss kommt der ganze Fächer zweimal, jeder zählt für sich. Von selbst zielt nur der mittlere Schuss leicht mit, mit eingebautem Zielsucher lenken alle.
+- **Splitter und Kettenblitz** (`treffer.js`): Bei Raketen und Granaten fliegen die Splitter rundum, und der Blitz springt auf Gegner, die die Explosion nicht getroffen hat.
+- **Frost** bremst nur das Fahren, nicht die Geschosse der Gegner, und wirkt nicht auf Bosse. Mehrere zählen zusammen, höchstens 70 %.
+- **Größe** wirkt auf alles mit dem Keyword `flaeche`. Eine neue Waffe mit Fläche braucht das Keyword, und ihr Wert muss in `groesse.js` unter `mehr` stehen.
 
 ## Tools
 
@@ -22,10 +35,10 @@ Jedes Tool hat eine eigene Datei in `tools/`, dazu eine Zeile in `tools/index.js
 
 | Tool | Keywords | Wirkung | Cooldown |
 |---|---|---|---|
-| Raketenwerfer | Projektil, Schaden, Cooldown, Explosion | **60 Schaden**, Kreis 104, fliegt bis zum Bildschirmrand | 4 s |
-| Granatwerfer | Projektil, Schaden, Cooldown, Reichweite, Explosion | **45 Schaden**, Kreis 156, bis 640 weit. Halten schiebt den Zielkreis vor, Loslassen wirft | 5 s |
-| Schildgenerator | Cooldown, Reichweite, Dauer, Leben | **Schild 35** für 5 s, auch für den Mitspieler bis 320 Abstand | 12 s |
-| Sprint | Schaden, Cooldown, Reichweite | 208 weit in Fahrtrichtung, unverwundbar, **25 Schaden** beim Rammen | 4 s |
+| Raketenwerfer | Projektil, Schaden, Cooldown, Explosion, Fläche | **60 Schaden**, Kreis 104, fliegt bis zum Bildschirmrand | 4 s |
+| Granatwerfer | Projektil, Schaden, Cooldown, Explosion, Fläche | **45 Schaden**, Kreis 156, bis zum Bildschirmrand. Halten schiebt den Zielkreis vor, Loslassen wirft | 5 s |
+| Schildgenerator | Cooldown, Dauer, Leben | **Schild 35** für 5 s, auch für den Mitspieler bis 320 Abstand | 12 s |
+| Sprint | Schaden, Cooldown | 208 weit in Fahrtrichtung, unverwundbar, **25 Schaden** beim Rammen | 4 s |
 | Panzerung | Leben | **+50 maximale Leben**, heilt beim Einbauen um so viel | |
 | Reparatur | Leben | nach je 5 getöteten Gegnern **20 Leben** | |
 

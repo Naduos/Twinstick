@@ -1,19 +1,23 @@
 // Testverbindung ohne Internet: zwei Spiele nebeneinander in einem Fenster, als wären es zwei Computer.
 //   dist/index.html#onlinetest   beide verbinden sich von selbst
 //   dist/index.html#raumtest     beide warten auf das Menü: Raum erstellen und mit dem Code TEST beitreten
-// Unten lässt sich einstellen, wie langsam und wie ungleichmäßig die Leitung ist, und sie lässt sich trennen.
+// Unten lässt sich einstellen, wie langsam und wie ungleichmäßig die Leitung ist. Man kann sie auch trennen und wieder
+// verbinden, dann finden sich beide von selbst wieder.
 // Mit zwei Controllern bekommt jede Hälfte einen. Tastatur und ein einzelner Controller gehören der Hälfte,
 // die zuletzt angeklickt wurde.
 import { waehleController } from '../eingabe/controller.js';
 import { schreibe, lies, speichereUnter } from '../speicher.js';
 import { erstelleRaum, meldeVerbinderAn, raumstand, trittRaumBei } from './raum.js';
+import { abbruchStand } from './abbruch.js';
+import { platzBei, wirdGast } from './lage.js';
 import { onlineStand } from './sitzung.js';
 
 export const TESTCODE = 'TEST';
 
 // Eine Hälfte. schicke(nachricht) geht an die andere, zurück kommt die Funktion für deren Nachrichten.
 export function neuerTestverbinder(schicke) {
-  let offen = null, sucht = null, leitung = null;
+  let offen = null, sucht = null, leitung = null, melde = null;      // melde: von wem die Leitung ist
+  let lage = null, bleibt = false;                                   // siehe bleibe in raum.js
 
   function neueLeitung() {
     const davor = [];
@@ -23,31 +27,72 @@ export function neuerTestverbinder(schicke) {
       get beiText() { return beiText; },
       set beiText(fn) { beiText = fn; while (davor.length) fn(davor.shift()); },
       beiEnde: null,
-      schliesse() { if (leitung === this) leitung = null; schicke({ art: 'ende' }); },
+      schliesse() {
+        if (leitung !== this) return;
+        leitung = null;
+        schicke({ art: 'ende', gegangen: true });
+        wiederOffen();
+      },
       kommt(text) { if (beiText) beiText(text); else davor.push(text); },
     };
     return leitung;
   }
 
+  // Wer den Raum erstellt hat, wartet danach wieder mit demselben Code.
+  function wiederOffen() {
+    if (!melde?.erstellt) return;
+    offen = melde.an;
+    offen.code(TESTCODE);
+  }
+
   const empfange = {
     beitritt({ code }) {
       if (!offen || code !== TESTCODE) { schicke({ art: 'keinRaum' }); return; }
-      const melde = offen;
+      melde = { an: offen, erstellt: true };
       offen = null;
-      schicke({ art: 'angenommen' });
-      melde.verbunden(neueLeitung());
+      bleibt = false;
+      schicke({ art: 'angenommen', lage: lage?.() ?? null });
+      melde.an.verbunden(neueLeitung(), { gast: false });
     },
-    angenommen() { const melde = sucht; sucht = null; melde?.verbunden(neueLeitung()); },
-    keinRaum() { const melde = sucht; sucht = null; melde?.fehler('keinRaum'); },
+    // Zwei, die denselben Raum offen halten, sagen sich, was los ist
+    lage({ lage: andere }) {
+      if (!bleibt || !wirdGast(lage(), andere)) return;
+      sucht = offen;
+      schicke({ art: 'beitritt', code: TESTCODE });
+    },
+    angenommen({ lage: andere }) {
+      if (!sucht) { schicke({ art: 'ende', gegangen: true }); return; }
+      melde = { an: sucht, erstellt: false };
+      sucht = offen = null;
+      bleibt = false;
+      melde.an.verbunden(neueLeitung(), { gast: true, platz: platzBei(andere) });
+    },
+    keinRaum() { const wer = sucht; sucht = null; if (!bleibt) wer?.fehler('keinRaum'); },
     text({ text }) { leitung?.kommt(text); },
-    ende() { const alt = leitung; leitung = null; alt?.beiEnde?.(); },
+    ende({ gegangen }) {
+      const alt = leitung;
+      leitung = null;
+      if (!alt) return;
+      alt.beiEnde?.(gegangen);
+      if (bleibt) return;
+      if (melde && !melde.erstellt) melde.an.fehler(gegangen ? 'raumZu' : 'abgebrochen');
+      wiederOffen();
+    },
   };
   return {
     verbinder: {
       erstelle(melde) { offen = melde; melde.code(TESTCODE); schicke({ art: 'offen' }); },
       trittBei(code, melde) { sucht = melde; schicke({ art: 'beitritt', code }); },
-      brichAb() { offen = sucht = null; },
+      brichAb() { offen = sucht = melde = lage = null; bleibt = false; leitung?.schliesse(); },
+      bleibe(neueLage) {
+        lage = neueLage;
+        bleibt = true;
+        offen = melde?.an ?? offen;
+        melde = null;
+        leitung?.schliesse();
+      },
     },
+    gruesse() { if (bleibt) schicke({ art: 'lage', lage: lage() }); },       // immer wieder aufrufen
     empfange: (nachricht) => empfange[nachricht.art]?.(nachricht),
   };
 }
@@ -59,7 +104,7 @@ export function starteTesthaelfte(z, nr, vonSelbst) {
   let dran = nr === 0;
   waehleController((pads) => (pads.length > 1 ? pads.slice(nr, nr + 1) : dran ? pads : []));
 
-  const { verbinder, empfange } = neuerTestverbinder((nachricht) => parent.postMessage({ nr, nachricht }, '*'));
+  const { verbinder, empfange, gruesse } = neuerTestverbinder((nachricht) => parent.postMessage({ nr, nachricht }, '*'));
   meldeVerbinderAn(verbinder);
   addEventListener('message', ({ source, data }) => {
     if (source !== parent) return;
@@ -69,15 +114,23 @@ export function starteTesthaelfte(z, nr, vonSelbst) {
     empfange(data.nachricht);
   });
   addEventListener('pointerdown', () => parent.postMessage({ nr, dran: true }, '*'));
-  setInterval(() => parent.postMessage({ nr, stand: onlineStand() ?? raumstand() }, '*'), 250);
+  setInterval(() => parent.postMessage({ nr, stand: abbruchStand() ?? onlineStand() ?? raumstand() }, '*'), 250);
+  setInterval(gruesse, 1000);
   parent.postMessage({ nr, da: true }, '*');
   if (vonSelbst && nr === 0) erstelleRaum();
 }
 
+const beschreibeAbbruch = (s) => ({
+  steht: `steht seit ${Math.floor(s.seit)} s${s.getrennt ? ', Leitung weg' : ''}${s.darfAllein ? ', darf allein weiter' : ''}`,
+  countdown: `weiter in ${Math.ceil(s.countdown)}`,
+  allein: `spielt allein${s.andererDa ? ', der andere schaut zu' : ''}`,
+  zuschauer: `schaut zu${s.steigtEin ? ', steigt im nächsten Level ein' : ''}`,
+}[s.zustand]);
+
 const beschreibe = (s) => {
   if (!s) return 'lädt';
+  if (s.seit !== undefined) return beschreibeAbbruch(s);
   if (s.zustand) return { aus: 'nicht verbunden', sucht: 'sucht', wartet: `Raum offen, Code ${s.code}`, verbunden: 'verbunden', fehler: `Fehler: ${s.grund}` }[s.zustand];
-  if (s.getrennt) return 'Leitung getrennt';
   if (!s.bereit) return 'holt den Spielstand';
   if (s.wartet > 0.25) return 'wartet auf den anderen';
   return `läuft, Verzögerung ${Math.round((s.verzoegerung * 1000) / 60)} ms, angeglichen: ${s.angeglichen}`;
@@ -116,9 +169,12 @@ export function starteTestseite(art) {
   });
   const gib = (nr, daten) => haelften[nr].rahmen.contentWindow.postMessage(daten, '*');
 
+  let getrennt = false;
+
   // Jede Nachricht kommt später an, aber nie vor einer früheren.
   function leite(nach, nachricht) {
     const h = haelften[nach];
+    if (getrennt) return;
     if (!h.da) { h.davor.push(nachricht); return; }
     const jetzt = performance.now();
     h.frueh = Math.max(h.frueh, jetzt + wert('laufzeit') + Math.random() * wert('schwankung'));
@@ -139,7 +195,11 @@ export function starteTestseite(art) {
       for (const n of haelften[nr].davor.splice(0)) leite(nr, n);
     }
   });
-  el('trennen').addEventListener('click', () => { for (const nr of [0, 1]) gib(nr, { nachricht: { art: 'ende' } }); });
+  el('trennen').addEventListener('click', () => {
+    getrennt = !getrennt;
+    el('trennen').textContent = getrennt ? 'Leitung verbinden' : 'Leitung trennen';
+    if (getrennt) for (const nr of [0, 1]) gib(nr, { nachricht: { art: 'ende', gegangen: false } });
+  });
   el('stoerung').addEventListener('click', () => gib(1, { nachricht: { art: 'stoerung' } }));
   el('haelften').append(...haelften.map((h) => h.rahmen));
 }

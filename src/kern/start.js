@@ -17,14 +17,15 @@ import { leseEigene, leseEingaben, setzeAufPlatz1 } from './eingabe/plaetze.js';
 import { LEER } from './eingabe/format.js';
 import { vibriereBeiTreffer } from './eingabe/vibration.js';
 import { onlineStand, rechneOnline, setzeSpiel } from './netz/sitzung.js';
+import { rechneStehend } from './netz/abbruch.js';
 import { starteTesthaelfte, starteTestseite } from './netz/testverbindung.js';
 
 export function starteSpiel() {
   const onlinetest = /^#(onlinetest|raumtest)([12]?)$/.exec(location.hash);
   if (onlinetest && !onlinetest[2]) { starteTestseite(onlinetest[1]); return; }
   if (location.hash === '#test') schalteTesthilfeEin();
-  const bosstest = /^#boss(\d)$/.exec(location.hash);
-  if (bosstest) schalteBosstestEin(Number(bosstest[1]));
+  const bosstest = /^#(end)?boss(\d)$/.exec(location.hash);
+  if (bosstest) schalteBosstestEin(Number(bosstest[2]), !!bosstest[1]);
   const canvas = document.createElement('canvas');
   document.body.append(canvas);
   const ctx = canvas.getContext('2d');
@@ -71,7 +72,9 @@ export function starteSpiel() {
   function bild(jetzt) {
     const sekunden = Math.max(0, (jetzt - zuletzt) / 1000), vorher = z.phase, online = onlineStand();
     zuletzt = jetzt;
-    const t = online ? rechneOnline(sekunden, () => leseEigene(online.platz, aufBildschirm)) : rechneHier(sekunden);
+    const eigene = () => leseEigene(online.platz, aufBildschirm);
+    const t = online ? rechneOnline(sekunden, eigene) : rechneHier(sekunden);
+    if (online) rechneStehend(sekunden, () => eigene().eingabe);
     if (vorher === 'laeuft' && (z.phase === 'verloren' || z.phase === 'gewonnen')) werteAus(z, !location.hash);     // Testräume zählen nicht
     vibriereBeiTreffer();
     passeAn(canvas);

@@ -6,7 +6,7 @@ import { neuerGegner, verletze } from '../src/kern/schaden.js';
 import { schiesse } from '../src/kern/geschosse.js';
 import { haltAn } from '../src/kern/lauf.js';
 import { SIEG_NACH, STATIONEN, bossStation, naechsteStation, station, stationVon } from '../src/kern/run.js';
-import { PLATZHALTER, UNVERWUNDBAR, boss, bossFuer, neueArena } from '../src/kern/bosse.js';
+import { PLATZHALTER, UNVERWUNDBAR, boss, neueArena } from '../src/kern/bosse.js';
 import { balkenVon } from '../src/kern/bossbalken.js';
 import { gibVerbesserung, verbesserung } from '../src/kern/verbesserungen.js';
 import { leererRaum, setzeWelt } from '../src/kern/welt.js';
@@ -36,11 +36,11 @@ function inArena(z, abschnitt) {
 }
 const toeteBoss = (z) => { for (const id of [...z.boss.ids]) verletze(z, z.gegner.find((g) => g.id === id), 99999, z.spieler[0].id); };
 
-test('Ein Run: drei Level und ein Boss, das zweimal', () => {
+test('Ein Run: drei Level und ein Boss, das dreimal, dann der Endboss', () => {
   const alle = Array.from({ length: STATIONEN }, (_, i) => stationVon(i + 1));
-  assert.deepEqual(alle.map((s) => `${s.abschnitt}${s.art === 'boss' ? 'B' : s.level}`), ['11', '12', '13', '1B', '21', '22', '23', '2B']);
-  assert.deepEqual(alle.map((s) => s.levelImRun), [1, 2, 3, 3, 4, 5, 6, 6]);
-  assert.deepEqual(alle.map((s) => s.letzte), [false, false, false, false, false, false, false, true]);
+  assert.deepEqual(alle.map((s) => `${s.abschnitt}${s.art === 'boss' ? 'B' : s.level}`), ['11', '12', '13', '1B', '21', '22', '23', '2B', '31', '32', '33', '3B', '3B']);
+  assert.deepEqual(alle.map((s) => s.levelImRun), [1, 2, 3, 3, 4, 5, 6, 6, 7, 8, 9, 9, 9]);
+  assert.deepEqual(alle.map((s) => s.endboss), alle.map((s, i) => i === 12));
 });
 
 test('Jede neue Map ist eine Station weiter, eine normale Map statt des Bosses zählt nicht für Rekorde', () => {
@@ -52,7 +52,7 @@ test('Jede neue Map ist eine Station weiter, eine normale Map statt des Bosses z
   assert.equal(z.run.gilt, false);
 });
 
-test('Der erste Boss beendet den Run nicht, der zweite nach 3 Sekunden, solange nimmt niemand Schaden', () => {
+test('Erst der dritte Boss beendet den Run, nach 3 Sekunden, solange nimmt niemand Schaden', () => {
   const z = run();
   besiegtes.length = 0;
   inArena(z, 1);
@@ -60,9 +60,9 @@ test('Der erste Boss beendet den Run nicht, der zweite nach 3 Sekunden, solange 
   toeteBoss(z);
   warte(z, SIEG_NACH + 5);
   assert.equal(z.phase, 'laeuft');
-  inArena(z, 2);
-  toeteBoss(z);
-  assert.deepEqual(besiegtes.map((b) => b.letzter), [false, true]);
+  for (const abschnitt of [2, 3]) { inArena(z, abschnitt); toeteBoss(z); }
+  assert.deepEqual(besiegtes.map((b) => b.letzter), [false, false, true]);
+  assert.equal(naechsteStation(z), null);
   z.spieler[0].schonBis = 0;
   assert.equal(verletze(z, z.spieler[0], 50), false);
   warte(z, SIEG_NACH - 1);
@@ -76,7 +76,7 @@ test('Der erste Boss beendet den Run nicht, der zweite nach 3 Sekunden, solange 
 
 test('Sterben im selben Moment der Boss und alle Spieler, ist der Run gewonnen', () => {
   const z = run();
-  inArena(z, 2);
+  inArena(z, 3);
   for (const s of z.spieler) { s.schonBis = 0; verletze(z, s, 9999); }
   toeteBoss(z);
   warte(z, SIEG_NACH + 1);
@@ -84,10 +84,9 @@ test('Sterben im selben Moment der Boss und alle Spieler, ist der Run gewonnen',
 });
 
 test('Ein Boss aus zwei Teilen ist erst besiegt, wenn beide weg sind', () => {
-  assert.equal(bossFuer(1), PLATZHALTER);
   const teil = (z, x) => neuerGegner(z, { art: 'zwilling', x, y: 300, radius: 20, leben: 10 });
-  boss('zwillinge', { name: 'Zwillinge', abschnitt: 1, arena: () => leererRaum(), aufstellen: (z) => [teil(z, 300), teil(z, 500)] });
-  assert.throws(() => boss('nochEiner', { abschnitt: 1 }), /schon den Boss/);
+  boss('zwillinge', { name: 'Zwillinge', biom: 'basis', arena: () => leererRaum(), aufstellen: (z) => [teil(z, 300), teil(z, 500)] });
+  assert.throws(() => boss('nirgends', {}), /entweder biom oder endboss/);
   const z = run();
   besiegtes.length = 0;
   inArena(z, 1);
@@ -167,6 +166,17 @@ test('Rekorde: allein und zu zweit getrennt, nur Besseres zählt und bleibt gesp
   assert.deepEqual(letztesErgebnis().neu, []);
   vergiss();
   assert.deepEqual(rekorde(), { allein: { zeit: null, station: 3, besiegt: 40 }, zuZweit: { zeit: 8000, station: 8, besiegt: 500 } });
+}));
+
+test('Aus dem kürzeren Run bleibt alles außer dem schnellsten Sieg', () => mitSpeicher((daten) => {
+  const alt = { allein: { zeit: 5000, station: 8, besiegt: 300 }, zuZweit: { zeit: null, station: 4, besiegt: 90 } };
+  daten.set('twinstick.rekorde', JSON.stringify(alt)); vergiss();
+  assert.deepEqual(rekorde(), { ...alt, allein: { ...alt.allein, zeit: null } });
+  werteAus(ende('verloren', 1, { nummer: 9, besiegt: 10 })); vergiss();
+  assert.deepEqual(rekorde().allein, { zeit: null, station: 9, besiegt: 300 });
+  assert.deepEqual(werteAus(ende('gewonnen', 1, { nummer: 12, besiegt: 1, siegAm: 7000 })).neu, ['zeit', 'station']);
+  vergiss();
+  assert.equal(rekorde().allein.zeit, 7000);
 }));
 
 test('Lautstärke bleibt gespeichert, ohne Speicher oder mit kaputten Daten läuft alles weiter', () => {

@@ -1,7 +1,7 @@
 // Pixelbilder der Fernkämpfer. Rumpf und Ketten sind gleich, die Waffe kommt aus der Datei der Art.
 import { PIXEL, gedreht, maleFigur, maleSchein } from '../kern/pixel/bilder.js';
 import { SICHT_B, SICHT_H } from '../kern/werte.js';
-import { schussHaelt } from './wegsuche.js';
+import { schussHaelt } from '../kern/gegner/wegsuche.js';
 import { REIHEN } from '../kern/pixel/farben.js';
 import { panzerfarbe } from './bilder/panzer.js';
 

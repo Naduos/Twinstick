@@ -3,6 +3,7 @@
 Andere Bereiche importieren hier nichts, sondern lösen ein Ereignis aus:
 
 - `melde(z, 'legeFund', { gegenstand, x, y })` legt etwas auf den Boden. `gegenstand` kommt von `neuerGegenstand(...)` aus `src/kern/gegenstaende.js`. Liegt dort schon etwas, rutscht es daneben.
+- Loot und Heilung liegen immer dort, wo ein Roboter vom nächsten Spieler aus hinkommt (`platz.js`), nie in der Wand oder hinter Einrichtung. Geht eine Tür zu oder fällt etwas darauf, rutschen sie an die nächste freie Stelle.
 - Baut `roboter` ein Tool aus (`toolAusgebaut`), landet es von selbst neben dem Spieler.
 
 ## Spielstand
@@ -13,11 +14,11 @@ Andere Bereiche importieren hier nichts, sondern lösen ein Ereignis aus:
 
 ## Woher Funde kommen
 
-- **Gegner:** etwa 15 Funde pro Level, wenn man alle besiegt. Zähe lassen öfter etwas fallen als schwache. Hat ein Level mehr Gegner, sinkt die Chance pro Gegner, bei doppelt so vielen sind es etwa 20 Funde.
-- **Bosse:** zwei Erweiterungen, selten oder meisterlich. Der letzte Boss des Runs lässt nichts fallen. Normale Gegner in der Arena lassen nur Heilung fallen.
+- **Gegner:** etwa 15 Funde pro Level, wenn man alle besiegt. Zähe lassen öfter etwas fallen als schwache. Hat ein Level mehr Gegner, sinkt die Chance pro Gegner, bei doppelt so vielen (Level 6) sind es etwa 20 Funde, in Level 9 etwa 23.
+- **Bosse:** zwei Erweiterungen, die mit jedem Abschnitt besser werden, Legendäres erst ab dem zweiten Boss. Der letzte Boss des Runs lässt nichts fallen. Normale Gegner in der Arena lassen nur Heilung fallen.
 - **Truhen** (`truhe` aus `level`): immer ein Fund. Verriegelt, bis alle Wellen im Schatzraum besiegt sind, dann mit der Aufheben-Taste. Aus `truhe` wird `truheOffen`. Liegt etwas zum Aufheben in Reichweite, geht das vor.
 - **Werkzeugkisten:** 2 pro Level, rot und leuchtend, nach 2 Schüssen liegt Heilung (ein Schraubenschlüssel) da. Normale Kisten sind leer.
-- **Seltenheit:** Im ersten Level ist fast alles häufig, bis Level 6 steigen die Chancen gleichmäßig, danach bleiben sie gleich. Legendäres gibt es erst ab Level 4, also im zweiten Abschnitt. Ein Fünftel der Funde sind Tools.
+- **Seltenheit:** Im ersten Level ist fast alles häufig, bis Level 9 steigen die Chancen gleichmäßig. In Truhen gibt es ab Level 8 nichts Häufiges mehr. Legendäres gibt es erst ab Level 4, also im zweiten Abschnitt. Ein Fünftel der Funde sind Tools.
 - Alle Chancen stehen oben in `beute.js`. Neue Tools und Erweiterungen fallen von selbst mit, sobald sie angemeldet sind.
 
 ## Dateien

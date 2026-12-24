@@ -8,8 +8,8 @@ import './scharfschuetze.js';
 import { maleWarnkreise, zuende } from './explodierer.js';
 import { maleExplosionen, plane, rechneExplosionen } from './explosionen.js';
 import { maleGegner } from './bild.js';
-import { bewegeGegner } from './verhalten.js';
-import { zweiterDabei } from './steigerung.js';
+import { bewegeGegner } from '../kern/gegner/verhalten.js';
+import { zweiterDabei, zweiterWeg } from './steigerung.js';
 import { stelleAuf, stelleTestAuf, testlauf } from './aufstellen.js';
 
 system({
@@ -24,6 +24,7 @@ system({
       for (const p of z.welt.gegnerplaetze) stelleAuf(z, p);
     },
     stelleGegnerAuf(z, daten) { stelleAuf(z, daten); },
+    spielerWeg: zweiterWeg,
     gestorben(z, { ziel, von }) { if (ziel.art === 'explodierer') plane(z, ziel, von); },
   },
   schritt(z) {

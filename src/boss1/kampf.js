@@ -19,7 +19,8 @@ export const AN_DER_WAND = { x: MITTE.x, y: WAND_OBEN + 70 };
 
 boss(ART, {
   name: 'Kerkermeister',
-  abschnitt: 1,
+  biom: 'basis',
+  nummer: 1,
   phasen: [PHASE_2],
   arena,
   aufstellen(z) {
@@ -146,6 +147,15 @@ export function beiTreffer(z, { ziel, weg, von }) {
   Object.assign(b, { moerder: von, laser: [], brocken: [], schuesse: 0, blick: { x: 0, y: -1 } });
   for (const s of z.geschosse) if (s.team === 'gegner') s.weg = true;
   wechsle(z, b, 'stirbt');
+}
+
+// Online-Abbruch: Wer allein weiterspielt, kämpft sofort gegen einen Boss für einen, der Anteil der Leben bleibt.
+export function einerWeg(z) {
+  const b = z.kerkermeister, g = b && bossVonHier(z);
+  if (!g || g.maxLeben === LEBEN) return;
+  g.leben /= LEBEN_ZU_ZWEIT;
+  g.maxLeben = LEBEN;
+  schickeWeg(z, b);
 }
 
 export function beiTod(z, { ziel }) {

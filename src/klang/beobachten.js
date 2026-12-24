@@ -4,14 +4,14 @@
 //   hoehe   1 ist normal, 2 doppelt so hoch
 //   wer     gleiche Geräusche von verschiedenen "wer" klingen auch gleichzeitig beide
 import { lautstaerke, vibration, vollbild } from '../kern/einstellungen.js';
-import { TOENE } from './toene.js';
+import { tonVon } from './toene.js';
 
 const SPIELERHOEHE = [1, 0.8];        // Spieler 2 schießt tiefer
 const GROESSE = { schwach: 1.15, mittel: 1, zaeh: 0.82 };          // zähe Gegner klingen tiefer
 const HAELT = { leicht: 1.25, mittel: 1, schwer: 0.75 };
 const AUFTRITT = { teleport: 'teleport', luke: 'luke', decke: 'landung' };
 
-const EIGENER_KLANG = ['rakete', 'granate', 'drohne'];          // alle anderen Geschosse der Spieler klingen wie die Standardwaffe
+const EIGENER_KLANG = ['rakete', 'granate', 'drohne', 'splitter'];          // alle anderen Geschosse der Spieler klingen wie die Standardwaffe
 
 const knallName = (radius) => (radius < 117 ? 'knallKlein' : radius < 143 ? 'knallMittel' : 'knallGross');
 
@@ -19,7 +19,7 @@ const knallName = (radius) => (radius < 117 ? 'knallKlein' : radius < 143 ? 'kna
 export const piept = (rest) => rest > 0 && (rest > 21 ? rest % 10 === 4 : rest % 6 === 2);
 
 export function neuerBeobachter(ton) {
-  let bekannt = new Map(), phase = null, abgelegt = new Set(), menue = null, wahl = null, seite = null, regler = null;
+  let bekannt = new Map(), phase = null, abgelegt = new Set(), menue = null, wahl = null, seite = null, regler = null, sekunden = 0;
 
   // Alles aus der Liste, was beim letzten Mal noch nicht da war. Beim allerersten Mal ist nichts neu.
   function neu(name, liste, schluessel) {
@@ -35,7 +35,7 @@ export function neuerBeobachter(ton) {
         ton(name, { x: g.x, y: g.y, hoehe: SPIELERHOEHE[s?.platz] ?? 1, wer: g.von });
       } else {
         const a = z.gegner.find((o) => o.id === g.von);
-        ton(TOENE[a?.art] ? a.art : 'einzelschuetze', { x: g.x, y: g.y, hoehe: GROESSE[a?.staerke] ?? 1, wer: g.von });
+        ton(tonVon(a?.art) ? a.art : 'einzelschuetze', { x: g.x, y: g.y, hoehe: GROESSE[a?.staerke] ?? 1, wer: g.von });
       }
     }
   }
@@ -150,6 +150,14 @@ export function neuerBeobachter(ton) {
     if (regler.schalter !== a.schalter) ton('menueFertig');
   }
 
+  // Nach einem Online-Abbruch zählt es 3, 2, 1, dann geht es weiter. Ist der andere wieder weg, endet es ohne Ton.
+  function countdown(z) {
+    const vorher = sekunden;
+    sekunden = Math.ceil((z.countdown ?? 0) / 60);
+    if (sekunden && sekunden !== vorher) ton('countdown');
+    if (vorher && !sekunden && z.phase === 'laeuft' && !z.abwesend) ton('countdownEnde');
+  }
+
   return {
     // Einmal pro Rechenschritt, nach allen Bereichen und bevor die Geschosse fliegen.
     // Sonst wären Schüsse direkt vor einer Wand schon wieder weg.
@@ -166,6 +174,7 @@ export function neuerBeobachter(ton) {
       umbau(z);
       kartenwahl(z);
       menues(z);
+      countdown(z);
     },
 
     bei: {
@@ -179,10 +188,12 @@ export function neuerBeobachter(ton) {
       },
       gestorben(z, { ziel }) {
         if (ziel.team === 'spieler') ton('spielerZerstoert', { x: ziel.x, y: ziel.y, wer: ziel.id });
-        else if (ziel.art !== 'explodierer') ton('gegnerZerstoert', { x: ziel.x, y: ziel.y, hoehe: GROESSE[ziel.staerke] ?? 1 });
+        else if (ziel.art !== 'explodierer') ton(tonVon(`${ziel.art}Tod`) ? `${ziel.art}Tod` : 'gegnerZerstoert', { x: ziel.x, y: ziel.y, hoehe: GROESSE[ziel.staerke] ?? 1 });
       },
       geschossAnWand(z, { geschoss: g }) { if (!g.explosion) ton('wand', g); },
       einrichtungZerstoert(z, { ding: d }) { if (!d.explosiv) ton('bruch', { x: d.x, y: d.y, hoehe: HAELT[d.haelt] ?? 1 }); },
+      geraeusch(z, { name, ...wie }) { ton(name, wie); },
+      blitz(z, ort) { ton('blitz', ort); },
       schildGetroffen(z, { ziel }) { ton('schildGetroffen', ziel); },
       schildWeg(z, { ziel }) { ton('schildWeg', ziel); },
       einbauen(z, { spieler: s }) { ton('einbau', s); },

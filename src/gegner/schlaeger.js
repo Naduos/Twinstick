@@ -1,8 +1,8 @@
 // Schläger: fährt heran, holt sichtbar aus und schlägt nach vorn. Man kann ausweichen.
 import { verletze } from '../kern/schaden.js';
-import { gegnerArt } from './arten.js';
-import { jage, wechsle } from './verhalten.js';
-import { abstand, richtung, schussFrei } from './wegsuche.js';
+import { gegnerArt } from '../kern/gegner/arten.js';
+import { jage, wechsle } from '../kern/gegner/verhalten.js';
+import { abstand, richtung, schussFrei } from '../kern/gegner/wegsuche.js';
 import { maleKoerper, maleSchlagflaeche } from './nahbild.js';
 import { schlaeger } from './bilder/schlaeger.js';
 
@@ -23,6 +23,7 @@ function schlage(z, g, spieler) {
 
 gegnerArt({
   name: 'schlaeger',
+  auftritt: ['luke'],
   neu(z, g) { wechsle(z, g, 'jagen'); },
   handle(z, g, lage) {
     if (g.zustand === 'jagen') {

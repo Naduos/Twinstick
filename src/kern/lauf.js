@@ -7,6 +7,11 @@
 //   'gewonnen'   der letzte Boss ist besiegt, sonst wie 'verloren'
 //   'offen'      nur für Tests: kein Startbildschirm, jeder kann jederzeit dazukommen, keine Niederlage
 //
+// Nach einem Online-Abbruch steht in z.abwesend, wer fehlt, und z.countdown zählt vor dem Weiterspielen, siehe abwesend.js.
+//
+// z.online ist null, wenn nicht online gespielt wird, sonst ein Objekt. Es bleibt bei "Neuer Run" und "Ins Menü" erhalten,
+// Bereiche dürfen sich darin etwas für das ganze Online-Spiel merken.
+//
 // Bedient wird das alles von dem Bereich, der menue(z, eingaben) anmeldet. Gibt es keinen, zum Beispiel in Tests,
 // gilt die einfache Fassung: gleich Beitritt, Start beginnt, und A startet nach dem Ende neu.
 //
@@ -26,15 +31,17 @@ const TASTEN = ['a', 'start', 'aufheben', 'schulterL', 'schulterR', 'fertig', 'a
   'hoch', 'runter', 'links', 'rechts', 'waehlen', 'zurueck'];
 export const keineTasten = () => Object.fromEntries(TASTEN.map((t) => [t, false]));
 
+export function merkeTasten(neu, gehalten, eingabe) {
+  for (const taste of TASTEN) {
+    const jetzt = !!eingabe?.[taste];
+    neu[taste] = jetzt && !gehalten[taste];
+    gehalten[taste] = jetzt;
+  }
+}
+
 // Welche Tasten sind gerade neu gedrückt worden? Eine gehaltene Taste zählt nur einmal.
 export function neuGedrueckt(z, eingaben) {
-  for (let i = 0; i < PLAETZE; i++) {
-    for (const taste of TASTEN) {
-      const jetzt = !!eingaben[i]?.[taste];
-      z.neu[i][taste] = jetzt && !z.gehalten[i][taste];
-      z.gehalten[i][taste] = jetzt;
-    }
-  }
+  for (let i = 0; i < PLAETZE; i++) merkeTasten(z.neu[i], z.gehalten[i], eingaben[i]);
   return { a: z.neu.some((n) => n.a), start: z.neu.some((n) => n.start) };
 }
 

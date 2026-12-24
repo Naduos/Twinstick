@@ -2,7 +2,7 @@
 //
 // z.kartenwahl = null oder {
 //   ab       Schritte, seit die Karten da sind
-//   seiten   pro Platz { platz, karten: [sorte, ...], stelle, genommen, lauf, zeiger } oder null, wenn dort keiner spielt
+//   seiten   pro Platz { platz, karten: [sorte, ...], stelle, genommen, lauf, zeiger } oder null, wenn dort keiner wählt
 //   zu       Schritte, seit alle gewählt haben
 // }
 // genommen ist true, sobald der Spieler die Karte an seiner stelle gewählt hat.
@@ -26,9 +26,11 @@ export function zieheKarten(z, s) {
   return hand;
 }
 
-export function oeffneWahl(z) {
+// nur: Platz, wenn nur einer wählen soll, siehe nachholen.js
+export function oeffneWahl(z, nur = null) {
   const seiten = Array(PLAETZE).fill(null);
   for (const s of z.spieler) {
+    if (nur !== null && s.platz !== nur) continue;
     const karten = zieheKarten(z, s);
     if (karten.length) seiten[s.platz] = { platz: s.platz, karten, stelle: Math.floor(karten.length / 2), genommen: false, lauf: null, zeiger: null };
   }

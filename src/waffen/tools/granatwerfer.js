@@ -1,10 +1,10 @@
 // Taste halten schiebt den Zielkreis nach vorn, beim Loslassen fliegt die Granate dorthin, über Einrichtung hinweg.
 import { FARBEN, SICHT_B, SICHT_H } from '../../kern/werte.js';
 import { gegenstand, werteVon } from '../../kern/gegenstaende.js';
-import { schiesse } from '../../kern/geschosse.js';
 import { inWand } from '../../kern/kollision.js';
 import { PIXEL, maleSchein } from '../../kern/pixel/bilder.js';
 import { REIHEN, SPIELERREIHE } from '../../kern/pixel/farben.js';
+import { schiesseFaecher } from '../faecher.js';
 import { SCHULTERN, bis, feuere, knallWerte, schultermuendung, schultertool, seit } from './schulter.js';
 
 const ANFANG = 120;                   // so weit vorn erscheint der Zielkreis
@@ -14,10 +14,11 @@ const RADIUS = 8;
 
 gegenstand('granatwerfer', {
   name: 'Granatwerfer', art: 'schulter',
-  keywords: ['projektil', 'schaden', 'cooldown', 'reichweite', 'explosion'],
+  keywords: ['projektil', 'schaden', 'cooldown', 'explosion', 'flaeche'],
   werte: {
-    schaden: 45, schussrate: 1 / 5, tempo: 620, reichweite: SICHT_B / 2, explosionsradius: 156,
+    schaden: 45, schussrate: 1 / 5, tempo: 620, explosionsradius: 156,
     schuesse: 1, salvenschaden: 1, durchschlag: 0, brennen: 0, brenndauer: 3, verfolgen: 0,
+    faecher: 0, frost: 0, splitter: 0, blitz: 0,
   },
   besser: { schaden: 'mehr' },
   // 1 und 2: Rückstoß, 3 und 4: die Trommel dreht sich weiter
@@ -41,7 +42,7 @@ gegenstand('granatwerfer', {
   },
 });
 
-// Der Zielkreis bleibt vor Wänden und im Bild stehen.
+// Der Zielkreis bleibt vor Wänden und im Bild stehen. s braucht nur x, y und ziel.
 export function zielweite(z, s, weite) {
   const frei = (d) => {
     const x = s.x + s.ziel.x * d, y = s.y + s.ziel.y * d;
@@ -53,15 +54,15 @@ export function zielweite(z, s, weite) {
 }
 
 schultertool('granatwerfer', {
-  druecke(z, s, g, w, slot) { s.zielt[slot] = { id: g.id, weite: Math.min(ANFANG, w.reichweite) }; },
+  druecke(z, s, g, _, slot) { s.zielt[slot] = { id: g.id, weite: ANFANG }; },
   schuss(z, s, w, slot, weite) {
     const ab = schultermuendung(s, slot), d = zielweite(z, s, weite);
     const dx = s.x + s.ziel.x * d - ab.x, dy = s.y + s.ziel.y * d - ab.y, l = Math.sqrt(dx * dx + dy * dy);
     const nah = d <= 40;              // steht man direkt vor einer Wand, fliegt sie einfach geradeaus
-    schiesse(z, {
+    schiesseFaecher(z, w, {
       ...ab, ...knallWerte(w), richtung: nah ? s.ziel : { x: dx / l, y: dy / l }, reichweite: nah ? 8 : l, bogen: true, radius: RADIUS,
       team: 'spieler', farbe: FARBEN[s.platz], von: s.id, aussehen: 'granate',
-    });
+    }, { aussen: (richtung) => (nah ? {} : { reichweite: Math.max(8, zielweite(z, { ...ab, ziel: richtung }, l)) }) });
   },
 });
 
@@ -72,7 +73,7 @@ export function rechneZielen(z, s, eingabe) {
     if (!ziel) continue;
     if (g?.id !== ziel.id) { s.zielt[slot] = null; continue; }     // inzwischen ausgebaut oder umgesteckt
     const w = werteVon(g);
-    if (eingabe?.[slot]) { ziel.weite = Math.min(w.reichweite, ziel.weite + TEMPO); continue; }
+    if (eingabe?.[slot]) { ziel.weite = Math.min(SICHT_B, ziel.weite + TEMPO); continue; }
     s.zielt[slot] = null;
     feuere(z, s, g, w, slot, ziel.weite);
   }

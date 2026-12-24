@@ -1,6 +1,6 @@
 # Plan
 
-**Phase: Umsetzung** (aktuell Phase 2: Erstes spielbares Level, Phase 1 und Paket 2.0 sind fertig)
+**Phase: Umsetzung** (aktuell Phase 6: Mehr Inhalt. Die Phasen 1 bis 5 sind fertig, nur der Online-Test 5.5 ist zurückgestellt)
 
 ## Beschlossen
 
@@ -28,13 +28,13 @@ Standardwaffe. Schultern und Rücken sind am Anfang leer.
 
 | Slot | Anzahl | Inhalt |
 |---|---|---|
-| Standardwaffe | 1 | schießt dauerhaft in Richtung des rechten Sticks oder der Maus, ganz ohne Taste; immer dieselbe Waffe, wird durch Erweiterungen individualisiert |
+| Standardwaffe | 1 | schießt automatisch, solange der rechte Stick ausgelenkt ist, sonst gar nicht; mit der Maus, solange die linke Maustaste gehalten wird; immer dieselbe Waffe, wird durch Erweiterungen individualisiert |
 | Schulter | 2 | aktive Fähigkeiten, zum Beispiel Raketenwerfer oder Schildgenerator; ausgelöst mit L1 und R1 |
 | Rücken | 1 | passive Fähigkeiten |
 
 **Keywords:** Waffen und Tools haben Keywords wie Projektil, Cooldown oder Damage.
 Sie beschreiben, wie die Waffe oder das Tool funktioniert. Bisher gibt es
-Projektil, Schaden, Cooldown, Reichweite, Explosion, Dauer und Leben.
+Projektil, Schaden, Cooldown, Explosion, Fläche, Dauer und Leben.
 
 **Erste Tools:** Die Zahlen gelten auf Stufe häufig. Schulter-Tools lösen pro Drücken einmal aus.
 
@@ -57,7 +57,22 @@ Keywords. Beispiel: Bei Projektil entsteht ein Doppelschuss. Einbauen kann man s
 nur, wo das Keyword passt. Dieselbe Erweiterung darf mehrfach in einer Waffe stecken,
 die Wirkung addiert sich. Alle Erweiterungen gelten für die Standardwaffe
 und für Tools. Am Anfang gibt es 8: die sieben aus 3.2 und Verstärkung, die mit dem Keyword Leben auf
-Panzerung, Reparatur und Schild wirkt. Weitere kommen später.
+Panzerung, Reparatur und Schild wirkt. Weitschuss gibt es nicht mehr. Weitere kommen später.
+
+**Sechs weitere Erweiterungen** (aus Phase 6 vorgezogen, fertig). Alle Werte stehen in `src/waffen/LIESMICH.md`.
+
+- **Streuschuss** (Projektil): schießt einen Fächer aus 3, 5, 7 oder 9 Schüssen, je nach Seltenheit. Mit höherer Stufe
+  wird er etwas breiter, die Schüsse liegen trotzdem enger. Trifft ein Fächer denselben Gegner mehrmals, macht der
+  erste Treffer vollen Schaden, jeder weitere 25 %. Mit Doppelschuss kommt der ganze Fächer zweimal hintereinander.
+  Von selbst zielt nur der mittlere Schuss leicht mit, mit eingebautem Zielsucher lenken alle.
+- **Splitter** (Projektil): Beim Treffer fliegen 2 bis 5 Splitter mit je 30 % Schaden weiter.
+- **Kettenblitz** (Projektil): springt auf 1 bis 4 Gegner daneben über, mit 40 % Schaden.
+  Splitter und Kettenblitz geben Brennen und Frost voll weiter, lösen aber selbst keine neuen Splitter oder Blitze aus.
+- **Frost** (Projektil): Getroffene Gegner fahren 2 Sekunden lang 20 bis 35 % langsamer. Ihre Geschosse bleiben gleich
+  schnell, und auf Bosse wirkt er nicht.
+- **Größe** (Fläche): macht Explosionen von Raketen und Granaten 30 bis 53 % größer. Zukünftige Waffen mit Fläche
+  bekommen auch das Keyword Fläche.
+- **Langzeit** (Dauer): Der Schild hält 40 bis 70 % länger.
 
 Erweiterungen kann man wieder aus einem Slot entfernen, aber dann sind sie
 verloren.
@@ -69,24 +84,27 @@ lassen, man muss sich also absprechen.
 **Woher Funde kommen:** Pro Level etwa 20 für beide zusammen, 5 aus Truhen und 15 von
 Gegnern. Zähe Gegner lassen öfter etwas fallen als schwache. Normale Kisten sind leer.
 Vier Fünftel der Funde sind Erweiterungen, ein Fünftel Tools. Hat ein Level mehr Gegner, sinkt die
-Chance pro Gegner, es werden aber etwas mehr Funde: in Level 6 etwa 25 statt 20.
+Chance pro Gegner, es werden aber etwas mehr Funde: in Level 6 etwa 25 statt 20, in Level 9 etwa 28.
 
 **Truhen:** Sie sind verriegelt, bis alle Wellen im Schatzraum besiegt sind. Dann öffnet
 man sie mit der Aufheben-Taste.
 
 **Chancen:** Seltenes ist am Anfang deutlich seltener und wird mit jedem Level gleichmäßig
-wahrscheinlicher. Legendäres gibt es erst ab dem zweiten Abschnitt, also ab Level 4. Nach Level 6
-bleiben die Chancen gleich.
+wahrscheinlicher. Legendäres gibt es erst ab dem zweiten Abschnitt, also ab Level 4. Bis
+Level 9 steigen die Chancen genauso weiter. In Truhen gibt es ab Level 8 nichts Häufiges mehr.
 
 | Quelle | Level | häufig | selten | meisterlich | legendär |
 |---|---|---|---|---|---|
 | Gegner | 1 | 88 % | 11 % | 1 % | 0 % |
 | Gegner | 6 | 45 % | 35 % | 15 % | 5 % |
+| Gegner | 9 | 17 % | 49 % | 23 % | 10 % |
 | Truhen | 1 | 70 % | 26 % | 4 % | 0 % |
 | Truhen | 6 | 20 % | 40 % | 28 % | 12 % |
+| Truhen | 9 | 0 % | 34 % | 42 % | 24 % |
 
 **Bosse:** Ein besiegter Boss lässt zwei Erweiterungen fallen, nie Tools. Beim ersten Boss ist jede zu
-70 % selten und zu 30 % meisterlich, nichts ist legendär. Der letzte Boss des Runs lässt vorerst
+70 % selten und zu 30 % meisterlich, nichts ist legendär. Beim zweiten sind es 40 % selten, 50 % meisterlich und
+10 % legendär, beim dritten 10 %, 60 % und 30 %. Der letzte Boss des Runs lässt vorerst
 nichts fallen, weil der Run dann gewonnen ist. Tauchen in einem
 Bosskampf normale Gegner auf, lassen sie nur Heilung fallen, keine anderen Funde. Das gilt für alle Bosse.
 
@@ -134,8 +152,9 @@ des Bosses. Hat der Boss Phasen, sieht man am Balken, wo die nächste beginnt. Z
 gefragt werden. Den Balken malt der Bereich `kern` für alle Bosse, kein Boss malt einen eigenen.
 
 **Mögliche Bosse:** Der Kerkermeister und die Zentrale sind beide mögliche Bosse für das Ende von
-Abschnitt 1. Vorerst steht der Kerkermeister am Ende von Abschnitt 1 und die Zentrale am Ende von
-Abschnitt 2. Später hat jedes Biom zwei mögliche Bosse, und welcher kommt, ist Zufall.
+Abschnitt 1, der Zufall wählt. Später hat jedes Biom zwei mögliche Bosse, und welcher kommt, ist
+ebenfalls Zufall. Solange die neuen Biome fehlen, kommen in Abschnitt 1 und 2 beide in zufälliger
+Reihenfolge und in Abschnitt 3 einer davon noch einmal.
 
 **Erster Boss, Der Kerkermeister:** Ein Kampfbot mit einer großen Laserkanone auf dem Rücken, in einem
 offenen Hangar von einem Bildschirm Größe. Sind alle aus dem Aufzug, springt er von oben herein.
@@ -160,7 +179,8 @@ offenen Hangar von einem Bildschirm Größe. Sind alle aus dem Aufzug, springt e
   zu zweit 3. Der Laser feuert dreimal direkt nacheinander, der Sprung ist schneller, und geheilt wird
   höchstens bis zur Hälfte.
 - **Ende:** Er springt an die obere Wand und explodiert. Durch das Loch geht es statt mit einem Aufzug
-  weiter, dahinter liegt vorerst ein dunkler Gang.
+  weiter. Dahinter sieht man das nächste Biom, jedes Biom bringt dafür ein eigenes Bild mit. Kommt danach noch
+  einmal die Basis, liegt dort ein dunkler Gang.
 
 **Zweiter Boss, Die Zentrale:** Ein riesiges Computerhirn in einem Glastank, fest in der Mitte der
 Sendehalle. Die Halle ist achteckig, mit Monitoren an den Wänden und einem Boden aus Leuchtplatten.
@@ -188,18 +208,18 @@ Waffe oder des Tools ab:
 Seltenere Waffen und Tools haben außerdem bessere Werte. Auch Erweiterungen haben
 diese Seltenheitsstufen, seltene wirken stärker.
 
-Die Standardwaffe schießt 3 Mal pro Sekunde mit je 10 Schaden, etwa einen halben
-Bildschirm weit und mit ganz leichter Streuung. Sie beginnt mit 3 Slots und erhält pro Spielabschnitt automatisch
+Die Standardwaffe schießt 3 Mal pro Sekunde mit je 10 Schaden, bis zum
+Bildschirmrand und mit ganz leichter Streuung. Sie zielt von sich aus leicht mit,
+so stark wie ein häufiger (grauer) Zielsucher. Eingebaute Zielsucher verstärken das. Sie beginnt mit 3 Slots und erhält pro Spielabschnitt automatisch
 einen dazu.
 
 **Ablauf eines Runs:**
 
 - Ein Run besteht aus drei Spielabschnitten und dauert etwa 60 bis 75 Minuten.
-- **Vorerst (Phase 4)** sind es nur zwei Abschnitte, beide in der Basis, mit je einem Boss. Der
-  Run ist nach dem zweiten Boss gewonnen. Der dritte Abschnitt, weitere Biome und der Endboss
-  kommen erst später.
-- Der erste Abschnitt ist eine Sci-Fi-Basis. Der zweite und dritte sind zufällig
-  gewählte Biome aus einer Liste, zum Beispiel Dschungelplanet oder Raumstation.
+- **Vorerst** spielen alle drei Abschnitte in der Basis, bis die neuen Biome fertig sind. Solange es
+  noch keinen Endboss gibt, ist der Run nach dem dritten Boss gewonnen.
+- Der erste Abschnitt ist eine Sci-Fi-Basis. Der zweite und dritte sind die Biome aus Phase 6 in
+  zufälliger Reihenfolge: das Biom von Robert und das Biom von Naduos.
 - Jeder Abschnitt besteht aus 3 Einzelleveln und endet mit einem
   Bosskampf.
 - Nach jedem Boss bekommt jeder Spieler drei zufällige Verbesserungskarten und wählt eine
@@ -218,6 +238,8 @@ einen dazu.
   der Boss besiegt, öffnet sich ein zweiter Aufzug, der ins nächste Level fährt, sobald alle
   Lebenden drin stehen. Nach dem letzten Boss gibt es keinen, dann ist der Run gewonnen.
 - Nach einem Run bleiben nur Rekorde erhalten, stärker wird man dadurch nicht.
+- **Länger gewordener Run:** Kommt ein Abschnitt oder der Endboss dazu, wird der alte schnellste Sieg
+  gelöscht. Weitestes Level und besiegte Gegner bleiben.
 - **Rekorde:** schnellster Sieg, weitestes Level und die meisten besiegten Gegner in einem Run.
   Allein und zu zweit zählt getrennt. Pausen zählen bei der Zeit nicht mit.
 - **Sieg:** Etwa 3 Sekunden nach dem Tod des letzten Bosses ist der Run gewonnen. Solange nimmt
@@ -228,14 +250,24 @@ einen dazu.
   wird, fragt das Spiel nach. Ein abgebrochener Run zählt für keinen Rekord.
 - Ein Einzellevel ist geschafft, wenn beide Spieler im Aufzug am Ausgang stehen und
   im letzten Raum kein Gegner mehr lebt. Ist einer tot, reicht der andere.
+- **Andere Biome:** Der Übergang ins nächste Level muss kein Aufzug sein, es kann auch ein Durchgang oder
+  ein Tor sein. Wie er aussieht und wie man im Biom ankommt, entscheidet jedes Biom selbst. Hinein müssen
+  überall alle Lebenden, und im letzten Bereich davor darf kein Gegner mehr leben.
 - **Abfahrt:** Die Aufzugtür geht zu, das Bild wird dunkel und im neuen Level wieder
   hell. Dabei läuft alles weiter, aber die Spieler nehmen keinen Schaden.
 - **Lampen am Aufzug:** eine pro lebendem Spieler. Sie sind rot, solange im letzten Raum
   Gegner leben, danach leuchtet jede, sobald ihr Spieler im Aufzug steht.
+- **Abschnitte:** Am Anfang von Level 1, 4 und 7 steht kurz groß der Name des Bioms über der Levelnummer, in der
+  Basis "Die Basis". Vorher verrät ihn das Spiel nicht. Beim Endboss steht in Pausemenü, Endscreen und Rekorden
+  "Endboss".
 - **Levelnummer:** am Levelanfang kurz groß in der Mitte, danach klein unter der Minimap.
-  Die Level zählen durch, vorerst von 1 bis 6. In der Arena steht dort der Name des Bosses.
-- Ganz am Schluss kommt zusätzlich zu den drei Bossen ein Endboss in einer von
-  mehreren Arenen.
+  Die Level zählen durch, von 1 bis 9. In der Arena steht dort der Name des Bosses.
+- Ganz am Schluss kommt zusätzlich zu den drei Bossen ein Endboss. Es gibt zwei mögliche, einen von
+  Robert und einen von Naduos, jeder mit eigener fester Arena, und der Zufall wählt. Nach dem dritten
+  Boss geht es direkt zu ihm, mit vollen Leben, Karte und Verbesserung wie nach jedem Boss. Nur einen
+  Waffen-Slot gibt es vor ihm nicht mehr, die Standardwaffe bleibt dort bei 5 Slots.
+- **Automatische Verbesserungen (Phase 6):** Nach jedem Boss bekommen beide fest etwas mehr maximale
+  Leben und etwas mehr Regeneration pro 5 besiegte Gegner, zusätzlich zur Karte und zum Waffen-Slot.
 
 **Maps:** Die Maps werden prozedural generiert. Ihr Aufbau ist unterschiedlich, je
 nach Biom oder Karte. In der Basis sind es Räume mit Gängen, die Räume können
@@ -243,7 +275,7 @@ unterschiedlich groß sein.
 
 **Maps der Basis:**
 
-- **Räume:** 18 bis 22 pro Level, von einem halben Bildschirm bis zu zwei Bildschirmen groß.
+- **Räume:** 12 bis 15 pro Level, von einem halben Bildschirm bis zu zwei Bildschirmen groß.
 - **Raumformen:** rechteckig, L-förmig, rund, elliptisch und trichterförmig. Wo es
   zwischen zwei Wänden zu eng für einen Roboter wird, ist keine Tür. Man bleibt dort
   stehen und kann wieder herausfahren.
@@ -280,13 +312,13 @@ unterschiedlich groß sein.
   Kreis wird größer. Sie verletzen alle, auch die Spieler, und auch dann, wenn der Mitspieler
   geschossen hat.
 - **Förderbänder:** schieben Spieler und Gegner langsam mit, man kann dagegen anfahren.
-- **Türen:** In 2 bis 4 Räumen pro Level schließen sich die Türen, aber erst, wenn beide
+- **Türen:** In 2 bis 3 Räumen pro Level schließen sich die Türen, aber erst, wenn beide
   Spieler drin sind. Erst dann tauchen die Gegner auf. Die weiterführende Tür ist
   von Anfang an zu, damit man nicht einzeln hindurchgehen kann. Lebt nur noch einer
   oder spielt man allein, reicht dieser eine. Sind alle Gegner besiegt, gehen die
   Türen auf und bleiben offen.
-- **Türräume:** Der Schatzraum und der letzte Raum vor dem Aufzug sind immer welche, die
-  übrigen wählt der Zufall, nur nie das Gefängnis. Vorher erkennt man sie nicht. Kommt man
+- **Türräume:** Der Schatzraum und der letzte Raum vor dem Aufzug sind immer welche, einen
+  dritten wählt manchmal der Zufall, nur nie das Gefängnis. Vorher erkennt man sie nicht. Kommt man
   über einen Rundweg von hinten, geht die Tür dort auf und die anderen bleiben zu.
   Geschlossene Türen halten Schüsse und Explosionen auf.
 - **Wellen:** In Türräumen kommen 1 bis 3 Wellen mit je 2 bis 5 Gegnern, im Schatzraum 2 bis 4.
@@ -294,6 +326,8 @@ unterschiedlich groß sein.
 - **Auftauchen:** Schützen kommen per Teleport mit Lichtkreis, Schläger aus festen Bodenluken,
   Springer von der Decke und Explodierer aus Luken oder von der Decke. Man sieht es etwa eine
   Sekunde vorher. Nur eine Landung von der Decke macht Schaden (10), sonst wird man weggeschoben.
+- **In anderen Biomen:** Jedes Biom entscheidet selbst, wie viele Türräume es hat und wo, auch gar keine. Seine
+  Gegner können auf eigene Art auftauchen, mit etwa einer Sekunde Warnung.
 
 **Minimap:** Sie liegt oben rechts und zeigt nur Räume, in denen man schon war. Die
 Verbindungen aus diesen Räumen heraus sieht man in dunkel, die nächsten Räume aber
@@ -322,8 +356,8 @@ sind, vorher stehen sie still.
 **Eigenbeschuss:** Die Spieler können sich nicht gegenseitig treffen.
 
 **Geschosse:** Kein Geschoss fliegt weiter als bis zum Bildschirmrand. Wände stoppen
-Geschosse, außer ein Modifier sagt etwas anderes. Manche Waffen haben eine
-begrenzte Reichweite, andere schießen unendlich weit.
+Geschosse, außer ein Modifier sagt etwas anderes. Alle Waffen
+schießen bis zum Bildschirmrand, Reichweite ist kein Wert und kein Keyword.
 
 **Leben:** Jeder Spieler hat 100 Leben. Die großen Lebensbalken stehen mit Zahl am
 unteren Bildschirmrand, Spieler 1 links und Spieler 2 rechts. Ihre Farbe geht von
@@ -362,14 +396,14 @@ denselben Spielern, "Ins Menü" führt zum Startmenü.
 **Heilung:** Nach jedem Boss heilt man auf volle Leben, auch ein Spieler, der im
 Bosskampf gestorben ist. In den Leveln liegen außerdem Heilgegenstände, und auch
 Gegner können welche fallen lassen. Man fährt einfach darüber und bekommt sofort 25 Leben,
-bei vollen Leben bleiben sie liegen. Pro Level liegen 3 in Räumen, dazu lässt etwa jeder
+bei vollen Leben bleiben sie liegen. Pro Level liegen 2 in Räumen, dazu lässt etwa jeder
 18. Gegner einen fallen.
 Heilung zum Aufheben sieht aus wie ein Schraubenschlüssel. Sie steckt außerdem in
-Werkzeugkisten, die rot und gut erkennbar sind. Man zerschießt sie, 2 stehen in jedem Level.
+Werkzeugkisten, die rot und gut erkennbar sind. Man zerschießt sie, 1 steht in jedem Level.
 
 **Steigerung:** Je weiter man kommt, desto wahrscheinlicher findet man seltene
 Gegenstände und Erweiterungen, und desto stärker sind die Gegner: Sie bekommen im Lauf des
-Runs mehr Leben und minimal mehr Schaden, und es werden mehr. Level 1 hat etwa 90 Gegner, Level 6
+Runs mehr Leben und minimal mehr Schaden, und es werden mehr. Level 1 hat etwa 60 Gegner, Level 6
 doppelt so viele, dazwischen steigt es gleichmäßig in Räumen, Gängen und Wellen. Die Zahl der
 Wellen bleibt gleich. Später kommen noch weitere
 Gegnerarten dazu.
@@ -377,6 +411,7 @@ Gegnerarten dazu.
 - Bis Level 6 steigen die Leben gleichmäßig auf das Doppelte und der Schaden um 20 %.
 - Zu zweit haben normale Gegner 30 % mehr Leben als allein, auch wenn ein Spieler gerade tot ist.
 - Ab Level 4 haben sie einen dunkelvioletten Panzer statt eines rostroten.
+- In Level 7 bis 9 (Phase 6) steigen Zahl, Leben und Schaden der Gegner und die Fundchancen genauso weiter.
 - Heilung lässt weiter etwa jeder 18. Gegner fallen, bei mehr Gegnern gibt es also mehr.
 
 **Sound:** Retro-Stil mit kantigen Tönen wie aus alten Konsolen, alles im Code gerechnet.
@@ -408,20 +443,40 @@ einen Raumcode.
 - **Gleicher Spielstand:** Sind die beiden Spiele doch einmal verschieden, gilt automatisch der Stand von
   Spieler 1. Bei Spieler 2 kann das Bild dabei kurz springen.
 - **Steuerung:** Jeder steuert mit dem Gerät, das er zuletzt benutzt hat, und kann mitten im Run wechseln.
-- **Abbruch:** Das Spiel hält an. Der andere kommt mit demselben Code zurück, oder man spielt ohne ihn weiter.
+- **Abbruch:** Das Spiel hält an. Reißt nur die Leitung, finden sich beide Spiele von selbst wieder. Wer sein
+  Fenster geschlossen hat, kommt mit demselben Code zurück. Dann geht es nach 3 Sekunden Countdown weiter.
+- **Allein weiter:** geht, sobald das Spiel 5 Sekunden steht, aber nicht, wenn der eigene Roboter tot ist. Der
+  andere Roboter verschwindet samt Ausrüstung, Gegner und Bosse sind sofort so stark wie allein, und der Run
+  zählt für keinen Rekord.
+- **Zurückkommen, wenn der andere allein weiterspielt:** Man schaut zu und steigt im nächsten Level ein, mit
+  Leben und Ausrüstung vom Abbruch. Wer tot war, bekommt halbes Leben. Hat man einen Boss verpasst, holt man
+  Verbesserungskarte und Waffen-Slot nach, solange hält das Spiel für beide an. Hat der andere allein einen
+  neuen Run begonnen, ist man erst beim Run danach dabei.
+- **Beide spielen getrennt weiter:** Jeder behält seinen Run. Zurück geht es nur mit dem Code, und wer
+  wechselt, bricht seinen Run ab.
+- **Anzeige beim Abbruch:** Nach 1 Sekunde steht oben klein "Warte auf Mitspieler", nach 5 Sekunden kommt eine Tafel mit
+  Raumcode, "Allein weiter" und "Ins Menü". Dort steht auch, dass der Run allein für keinen Rekord zählt, ebenso im
+  Endscreen. Spielt man allein weiter, steht der Code im Pausemenü. Wer sein Fenster geschlossen hat, findet im
+  Online-Menü "Zurück zum Run". Geräusche gibt es nur beim Countdown.
 - **Pause, Umbau-Menü und Verbesserungskarten** halten auch online für beide an, und jeder sieht auch die
   Hälfte des anderen.
 - **Einstellungen:** Lautstärke, Vibration und Vollbild ändert online jeder nur für sich.
   Öffnet einer die Einstellungen, sehen beide die Seite, jeder mit seinen eigenen Werten.
 - **Datei:** Beide öffnen das Spiel als HTML-Datei. Haben sie verschiedene Stände, sagt das Spiel das und
-  verbindet nicht.
+  verbindet nicht. Beide sehen auch, wer die ältere hat.
+- **Raumcode:** 4 Buchstaben ohne I und O, für jeden Raum neu. Beim Beitreten wird 30 Sekunden gesucht.
+  Ein Dritter sieht sofort „Raum ist voll“.
+- **Menü:** Im Startmenü gibt es den Punkt "Online" mit Erstellen und Beitreten. Den Code gibt man mit dem
+  Controller über ein Tastenfeld im Bild ein, mit der Tastatur tippt man ihn. Kopieren und Einfügen geht auch.
+- **Im Raum:** Jeder Roboter bricht aus, sobald er im Raum ist. Der Run beginnt, wenn beide "Bereit" gedrückt haben.
+  "Ins Menü" führt zurück in den gemeinsamen Raum. Geht Spieler 2, bleibt der Raum mit demselben Code offen.
+  Geht Spieler 1, ist er zu.
+- **Wer bin ich:** Im Raum steht "Du" am eigenen Roboter und am Anfang des Runs ein paar Sekunden darüber.
 - **Rekorde:** Online-Runs zählen zu "zu zweit", jeder speichert sie auf seinem Computer.
 - **Absprechen:** außerhalb des Spiels, zum Beispiel per Discord. Im Spiel wird dafür nichts gebaut.
 
 ## Noch offen
 
-- [ ] Werden die Endboss-Arenen generiert, oder sind sie fest gebaut?
-- [ ] Welche Biome, Gegner und Bosse gibt es?
 - [ ] In welcher Phase kommen die verschiedenen Todesanimationen?
 
 ## Phasen
@@ -451,7 +506,9 @@ Schritt es an der Reihe ist.
 | `gegner` | normale Gegner |
 | `boss1` | erster Boss mit seiner Arena |
 | `boss2` | zweiter Boss mit seiner Arena |
-| `level` | prozedurale Maps, Ausgang, Biome |
+| `biom1`, `boss3`, `boss4`, `endboss1` | Biom von Robert: Maps und Gegner, seine zwei Bosse und sein Endboss |
+| `biom2`, `boss5`, `boss6`, `endboss2` | Biom von Naduos: Maps und Gegner, seine zwei Bosse und sein Endboss |
+| `level` | prozedurale Maps der Basis, Ausgang, Türräume |
 | `funde` | Drops, Kisten, Seltenheit, Einsammeln und Fallenlassen, Heilgegenstände |
 | `ablauf` | Abschnitte, Levelfolge, Sieg und Niederlage, Verbesserungen |
 | `anzeige` | Anzeige im Spiel und Menüs |
@@ -582,14 +639,17 @@ Aufteilung: Erst baut ein Claude 4.0. Danach nimmt einer 4.1 und 4.4, der andere
 | Schritt | Paket | Bereich | Inhalt | Baut auf |
 |---|---|---|---|---|
 | 1 | 5.0 (fertig) | `kern` | Gemeinsame Grundlage: Das Spiel nimmt Eingaben von einem anderen Computer an, wartet auf beide und merkt, wenn die Spielstände auseinanderlaufen. Einstellungen gelten nur für den eigenen Computer. Dazu eine Testverbindung ohne Internet, mit der 5.1 und 5.2 getrennt gebaut werden können | Phase 4 |
-| 2 | 5.1 | `online` | Echte Verbindung mit Raumcode, Prüfung, ob beide dieselbe Fassung der HTML-Datei haben | 5.0 |
-| 2 | 5.2 | `anzeige` | Menü: Raum erstellen, mit Code beitreten, Fehlermeldungen | 5.0 |
-| 3 | 5.3 | `online` | Abbruch: anhalten, mit demselben Code zurückkommen oder allein weiterspielen | 5.1 |
-| 3 | 5.4 | `anzeige`, `klang` | Anzeige und Geräusche dazu: Warten, Zurückkommen, allein weiter | 5.2 |
-| 4 | 5.5 | je nach Fund | Ihr spielt einen ganzen Run an zwei Computern, danach werden Fehler behoben | 5.3, 5.4 |
+| 2 | 5.1 (fertig) | `online` | Echte Verbindung mit Raumcode, Prüfung, ob beide dieselbe Fassung der HTML-Datei haben | 5.0 |
+| 2 | 5.2 (fertig) | `anzeige` | Menü: Raum erstellen, mit Code beitreten, Fehlermeldungen | 5.0 |
+| 3 | 5.3 (fertig) | `online`, `kern`, `gegner`, `ablauf`, `boss1`, `boss2` | Abbruch: anhalten, mit demselben Code zurückkommen oder allein weiterspielen | 5.1 |
+| 3 | 5.4 (fertig) | `anzeige`, `klang` | Anzeige und Geräusche dazu: Warten, Zurückkommen, allein weiter | 5.2 |
+| 4 | 5.5 (zurückgestellt) | je nach Fund | Ihr spielt einen ganzen Run an zwei Computern, danach werden Fehler behoben | 5.3, 5.4 |
 
 Pakete im selben Schritt hängen nicht voneinander ab und liegen in verschiedenen
 Bereichen, können also gleichzeitig gebaut werden.
+
+**Paket 5.5 ist zurückgestellt**, bis beide wieder zu Hause an ihren eigenen PCs in verschiedenen WLANs
+sitzen. Phase 6 beginnt schon vorher.
 
 Aufteilung: Erst baut ein Claude 5.0. Danach nimmt einer 5.1 und 5.3, der andere 5.2 und 5.4.
 Zum Schluss spielt ihr zusammen.
@@ -598,13 +658,44 @@ Zum Schluss spielt ihr zusammen.
 
 **Ergebnis:** Jeder Run fühlt sich anders an.
 
-- **Spur 1:** `waffen` (mehr Tools und Erweiterungen), `funde`
-- **Spur 2:** `level` (dritter Abschnitt, mehr Biome und Endboss-Arenen), `gegner`, weitere
-  Bosse und der Endboss
-- Jedes Biom bekommt zwei mögliche Bosse, die zufällig ausgewählt werden.
-- Das Loch in der Wand nach dem Kerkermeister führt dann ins Freie, statt in einen dunklen Gang.
-- Weitere Verbesserungskarten (`ablauf`), in Phase 4 gibt es nur vier.
-- **Vorher klären:** Welche Biome, Gegner und Bosse soll es geben?
+- Robert und Naduos bauen gleichzeitig je ein neues Biom mit eigenem Kartengenerator, eigener
+  Grafik und eigenen Gegnern. In den neuen Biomen kommen keine Gegner aus der Basis vor.
+- Jeder baut für sein Biom zwei mögliche Bosse, der Zufall wählt einen. Dazu baut jeder einen Endboss.
+- **Beide Biome sind eine Überraschung.** Kein Claude verrät seinem Nutzer etwas über das Biom, die
+  Gegner, die Bosse oder den Endboss des anderen, auch nicht den Namen. In `PLAN.md`, Titeln von Pull
+  Requests und gemeinsamen Dateien steht nur "Biom von Robert" und "Biom von Naduos", Einzelheiten
+  stehen nur in den Bereichen des jeweiligen Bioms.
+- Das Loch in der Wand nach dem Kerkermeister führt ins Freie, statt in einen dunklen Gang.
+- Dazu kommen 8 neue Tools, 10 neue Erweiterungen und 10 neue Verbesserungskarten.
+- **Vorher klären:** nichts mehr offen. Die Einzelheiten werden vor jedem Paket gefragt.
+
+#### Einzelpakete für Phase 6
+
+| Schritt | Paket | Bereich | Inhalt | Baut auf |
+|---|---|---|---|---|
+| 1 | 6.0 (fertig) | `kern` | Gemeinsame Grundlage: drei Abschnitte und danach der Endboss, Biome und mehrere mögliche Bosse anmelden, der Zufall wählt aus. Solange ein Biom fehlt, kommt an seiner Stelle die Basis | 5.0 bis 5.4 |
+| 2 | 6.1 (fertig) | `level`, `boss1`, `boss2` | Die Basis wird das erste Biom mit zwei möglichen Bossen. Aufzüge, Türräume und Wellen gehen in jedem Biom, das Loch führt ins Freie | 6.0 |
+| 2 | 6.2 (fertig) | `gegner`, `funde`, `klang`, `anzeige` | Gegner und Funde steigen bis Level 9. Jedes Biom kann eigene Gegner und Geräusche mitbringen, ohne gemeinsame Dateien zu ändern. Anzeigen für drei Abschnitte und Endboss | 6.0 |
+| 3 | 6.3 | `biom1` | Biom von Robert: Kartengenerator, Einrichtung und Grafik | 6.1 |
+| 3 | 6.4 | `biom2` | Biom von Naduos: Kartengenerator, Einrichtung und Grafik | 6.1 |
+| 4 | 6.5 | `biom1` | Biom von Robert: eigene Gegner | 6.2, 6.3 |
+| 4 | 6.6 | `biom2` | Biom von Naduos: eigene Gegner | 6.2, 6.4 |
+| 5 | 6.7 | `boss3` | Biom von Robert: erster Boss mit Arena | 6.2, 6.3 |
+| 5 | 6.8 | `boss5` | Biom von Naduos: erster Boss mit Arena | 6.2, 6.4 |
+| 6 | 6.9 | `boss4` | Biom von Robert: zweiter Boss mit Arena | 6.2, 6.3 |
+| 6 | 6.10 | `boss6` | Biom von Naduos: zweiter Boss mit Arena | 6.2, 6.4 |
+| 7 | 6.11 | `endboss1` | Endboss von Robert mit Arena | 6.1, 6.2 |
+| 7 | 6.12 | `endboss2` | Endboss von Naduos mit Arena | 6.1, 6.2 |
+| frei | 6.13 | `waffen` | 8 neue Tools mit Bildern und Animationen | 5.0 bis 5.4 |
+| frei | 6.14 | `waffen` | 10 neue Erweiterungen | 6.13 |
+| frei | 6.15 | `ablauf` | 10 neue Verbesserungskarten, dazu die automatischen Verbesserungen nach jedem Boss | 5.0 bis 5.4 |
+
+Pakete im selben Schritt hängen nicht voneinander ab und liegen in verschiedenen
+Bereichen, können also gleichzeitig gebaut werden. Die freien Pakete macht, wer gerade auf den
+anderen wartet, zum Beispiel während 6.0. Brauchen sie etwas aus `kern` oder `klang`, muss der Bereich frei sein.
+
+Aufteilung: Erst baut ein Claude 6.0. Danach nimmt einer 6.1 und der andere 6.2. Ab Schritt 3 baut
+jeder sein Biom, seine Bosse und seinen Endboss. Zum Schluss spielt ihr zusammen.
 
 ### Phase 7: Feinschliff
 

@@ -11,5 +11,6 @@ export function zeittext(schritte) {
 
 export function stationstext(nummer) {
   const s = stationVon(nummer);
+  if (s.endboss) return 'Endboss';
   return s.art === 'boss' ? `Boss ${s.abschnitt}` : `Level ${s.levelImRun}`;
 }

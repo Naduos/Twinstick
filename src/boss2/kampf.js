@@ -28,17 +28,19 @@ const RUHE = 150;                            // Schritte ohne neuen Angriff, wen
 const ANFANG = 90;                           // Schritte vom Schließen der Tür bis zum ersten Angriff
 const TUER = 'sendehalle';
 
+// proSalve, proKreis und arme: so viele Geschosse auf einmal. spiraltakt: Schritte zwischen zwei Schüssen eines Arms.
 export const PHASEN = [
-  { schuesse: ['salve', 'kreis', 'salve', 'spirale'], schusspause: 130, muster: ['schachbrett', 'ringe'], bodenpause: 190,
-    salven: 3, kreise: 3, proKreis: 14, arme: 3 },
-  { schuesse: ['salve', 'spirale', 'kreis'], schusspause: 100, muster: ['tortenstuecke', 'schachbrett', 'streifen', 'ringe'], bodenpause: 110,
-    salven: 4, kreise: 4, proKreis: 18, arme: 3 },
+  { schuesse: ['salve', 'kreis', 'salve', 'spirale'], schusspause: 150, muster: ['schachbrett', 'ringe'], bodenpause: 190,
+    salven: 2, proSalve: 3, kreise: 2, proKreis: 10, arme: 2, spiraltakt: 14 },
+  { schuesse: ['salve', 'spirale', 'kreis'], schusspause: 130, muster: ['tortenstuecke', 'schachbrett', 'streifen', 'ringe'], bodenpause: 110,
+    salven: 3, proSalve: 4, kreise: 3, proKreis: 10, arme: 2, spiraltakt: 10 },
 ];
 const phaseVon = (b) => PHASEN[b.phase - 1];
 
 boss(ART, {
   name: 'Die Zentrale',
-  abschnitt: 2,
+  biom: 'basis',
+  nummer: 2,
   phasen: [PHASE_2],
   arena,
   aufstellen(z) {
@@ -69,9 +71,9 @@ const abstand2 = (a, b) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
 const SCHUESSE = {
   // Mehrere Salven aus dem nächsten Geschütz, abwechselnd auf beide Spieler
   salve(z, n, p) {
-    const SCHUSS = 7, PRO_SALVE = 5, TAKT = 62, salve = Math.floor(n / TAKT), i = (n % TAKT) / SCHUSS;
+    const SCHUSS = 7, TAKT = 62, salve = Math.floor(n / TAKT), i = (n % TAKT) / SCHUSS;
     if (salve >= p.salven) return true;
-    if (i >= PRO_SALVE || i !== Math.floor(i)) return false;
+    if (i >= p.proSalve || i !== Math.floor(i)) return false;
     const da = lebende(z.spieler), ziel = da[salve % da.length];
     if (!ziel) return false;
     const von = GESCHUETZE.reduce((a, b) => (abstand2(b, ziel) < abstand2(a, ziel) ? b : a)), d = Math.sqrt(abstand2(von, ziel));
@@ -88,7 +90,7 @@ const SCHUESSE = {
   // Mehrere Arme drehen sich, jedes zweite Mal andersherum
   spirale(z, n, p) {
     if (n >= 210) return true;
-    if (n % 7) return false;
+    if (n % p.spiraltakt) return false;
     const dreh = (z.zentrale.schuss.nr % 2 ? 3 : -3) * (n / 7);
     for (let a = 0; a < p.arme; a++) vomRand(z, richtungNr(dreh + (a * 128) / p.arme), 250);
     return false;
@@ -139,6 +141,14 @@ export function beginneKampf(z, b, g) {
   if (z.spieler.length > 1) g.leben = g.maxLeben = LEBEN * LEBEN_ZU_ZWEIT;
   schliesseTuer(z);
   if (globalThis.location?.hash === '#boss2') gibTestausruestung(z);
+}
+
+// Online-Abbruch: Wer allein weiterspielt, kämpft sofort gegen einen Boss für einen, der Anteil der Leben bleibt.
+export function einerWeg(z) {
+  const g = bossVonHier(z);
+  if (!g || g.maxLeben === LEBEN) return;
+  g.leben /= LEBEN_ZU_ZWEIT;
+  g.maxLeben = LEBEN;
 }
 
 export function rechneKampf(z) {

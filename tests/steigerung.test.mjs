@@ -8,6 +8,7 @@ import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
 import { leererRaum, setzeWelt } from '../src/kern/welt.js';
 import { bossStation, stationVon } from '../src/kern/run.js';
 import { neueArena } from '../src/kern/bosse.js';
+import { empfange, holeZurueck, nimmHeraus } from '../src/kern/abwesend.js';
 import { LEER } from '../src/kern/eingabe/format.js';
 
 const fast = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} statt ${b}`);
@@ -21,8 +22,8 @@ function anStation(nummer, eingaben = [LEER, null]) {
   return z;
 }
 
-test('Leben steigen gleichmäßig auf das Doppelte, Schaden auf 120 %, ab Level 4 ist der Panzer violett', () => {
-  for (const nummer of [1, 2, 3, 5, 6, 7]) {
+test('Leben steigen bis Level 6 gleichmäßig auf das Doppelte, Schaden auf 120 %, danach genauso weiter, ab Level 4 ist der Panzer violett', () => {
+  for (const nummer of [1, 2, 3, 5, 6, 7, 9, 11]) {
     const z = anStation(nummer), { levelImRun: l } = stationVon(nummer);
     for (const [art, leben, schaden] of [['schlaeger', 50, 15], ['scharfschuetze', 35, 12], ['explodierer', 35, 30]]) {
       const g = auf(z, { art, staerke: 'mittel' });
@@ -64,4 +65,21 @@ test('Ein zerstörter Explodierer behält seine Panzerfarbe, bis er in der Kette
   const z = anStation(5), g = auf(z, { art: 'explodierer', staerke: 'mittel' });
   verletze(z, g, g.leben);
   assert.equal(z.explosionen.at(-1).panzer, 'violett');
+});
+
+test('Spielt einer nach einem Online-Abbruch allein weiter, sind alle Gegner so stark wie allein', () => {
+  const z = anStation(1, [LEER, LEER]);
+  const ganz = auf(z, { art: 'schlaeger', staerke: 'zaeh' }), halb = auf(z, { art: 'scharfschuetze', staerke: 'zaeh' });
+  const voll = halb.maxLeben;
+  halb.leben /= 2;
+  z.phase = 'laeuft';
+  nimmHeraus(z, 1);
+  fast(ganz.leben, 100);
+  fast(ganz.maxLeben, 100);
+  fast(halb.maxLeben, voll / 1.3);
+  fast(halb.leben, halb.maxLeben / 2);
+  fast(auf(z, { art: 'schlaeger', staerke: 'zaeh' }).leben, 100);
+  empfange(z, 1);
+  holeZurueck(z);
+  fast(auf(z, { art: 'schlaeger', staerke: 'zaeh' }).leben, 130);
 });

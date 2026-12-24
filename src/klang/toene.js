@@ -1,17 +1,13 @@
-// Alle Geräusche. laut: 0.08 ist leise im Hintergrund, 0.4 ist eine große Explosion.
+// Alle gemeinsamen Geräusche. Was nur in einem Biom vorkommt, meldet es selbst an, siehe kern/klaenge.js. laut: 0.08 ist leise im Hintergrund, 0.4 ist eine große Explosion.
 // Was eine Schicht kann, steht in rechnen.js.
-const eck = (von, bis, d, k, g, mehr) => ({ w: 'eck', f: [von, bis], d, k, g, ...mehr });
-const rausch = (von, bis, d, k, g, mehr) => ({ w: 'rausch', f: [von, bis], d, k, g, ...mehr });
-// Kurze Töne nacheinander: [[Hertz, Dauer], ...], der letzte klingt aus
-const melodie = (toene, g = 0.4) => {
-  let t = 0;
-  return toene.map(([hz, d], i) => { const s = eck(hz, hz, d, i === toene.length - 1 ? 1.8 : 1, g, { t }); t += d; return s; });
-};
+import { eck, eigeneNamen, eigenesGeraeusch, melodie, rausch } from '../kern/klaenge.js';
 
 export const TOENE = {
   // Schüsse der Spieler
   schuss: { laut: 0.08, schichten: [eck(880, 160, 0.11, 3, 0.5), rausch(9000, 3000, 0.04, 3, 0.4)] },
   rakete: { laut: 0.24, schichten: [rausch(2500, 9000, 0.5, 1.6, 0.6, { a: 0.03 }), eck(110, 330, 0.4, 1.5, 0.35)] },
+  splitter: { laut: 0.05, schichten: [rausch(9500, 5200, 0.06, 2.4, 0.5), eck(1900, 1300, 0.05, 2.4, 0.25)] },
+  blitz: { laut: 0.13, schichten: [rausch(9000, 3500, 0.13, 1.8, 0.6), eck(1400, 260, 0.1, 1.6, 0.35), eck(1900, 420, 0.07, 2, 0.25, { t: 0.05 })] },
   granate: { laut: 0.24, schichten: [eck(300, 75, 0.17, 2, 0.6), rausch(2600, 800, 0.1, 3, 0.6), eck(220, 520, 0.24, 1.2, 0.18, { t: 0.08 })] },
 
   // Schüsse der Gegner
@@ -74,6 +70,10 @@ export const TOENE = {
   truhe: { laut: 0.2, schichten: [rausch(1500, 3200, 0.14, 1, 0.4), ...melodie([[262, 0.09], [392, 0.09], [523, 0.09], [784, 0.34]]).map((s) => ({ ...s, t: s.t + 0.12 }))] },
   heilung: { laut: 0.16, schichten: melodie([[523, 0.07], [784, 0.2]]) },
 
+  // Weiter nach einem Online-Abbruch: 3, 2, 1, los
+  countdown: { laut: 0.16, schichten: [eck(523, 523, 0.12, 1.2, 0.4)] },
+  countdownEnde: { laut: 0.18, schichten: [eck(1047, 1047, 0.32, 1.4, 0.4)] },
+
   // Umbau-Menü, dazu kommen einbau und ablegen von oben
   menueAuf: { laut: 0.13, schichten: melodie([[330, 0.05], [440, 0.14]]) },
   menueZu: { laut: 0.13, schichten: melodie([[440, 0.05], [330, 0.14]]) },
@@ -112,3 +112,7 @@ export const TOENE = {
   runGewonnen: { laut: 0.24, schichten: melodie([[392, 0.12], [523, 0.12], [659, 0.12], [784, 0.2], [659, 0.1], [1047, 0.7]]) },
   runVerloren: { laut: 0.22, schichten: melodie([[330, 0.2], [262, 0.2], [196, 0.2], [98, 0.7]]) },
 };
+
+// Gemeinsame Geräusche gehen vor, alles andere kommt aus den Bereichen.
+export const tonVon = (name) => TOENE[name] ?? eigenesGeraeusch(name);
+export const alleToene = () => [...Object.keys(TOENE), ...eigeneNamen()];

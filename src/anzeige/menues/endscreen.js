@@ -66,5 +66,6 @@ export function maleEnde(m, z, punkte, wahl) {
   z.spieler.forEach((s, i) => maleSpieler(m, z, s, wo.spieler[i]));
   maleZusammen(m, z, wo.mitte);
   malePunkte(m, punkte, wahl);
+  if (z.alleinGespielt) m.text('Allein weitergespielt, zählt nicht als Rekord', MITTE, 235, 'gelb');
   hinweis(m, 250, WAEHLEN);
 }

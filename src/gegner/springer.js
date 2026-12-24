@@ -2,9 +2,9 @@
 import { kreiseTreffen } from '../kern/kollision.js';
 import { verletze } from '../kern/schaden.js';
 import { TAKT } from '../kern/werte.js';
-import { gegnerArt } from './arten.js';
-import { fahre, jage, wechsle } from './verhalten.js';
-import { richtung } from './wegsuche.js';
+import { gegnerArt } from '../kern/gegner/arten.js';
+import { fahre, jage, wechsle } from '../kern/gegner/verhalten.js';
+import { richtung } from '../kern/gegner/wegsuche.js';
 import { maleKoerper, maleSprungbahn } from './nahbild.js';
 import { springer } from './bilder/springer.js';
 
@@ -16,6 +16,7 @@ const SCHNELLER = 3.2;     // Sprungtempo im Vergleich zum normalen Tempo
 
 gegnerArt({
   name: 'springer',
+  auftritt: ['decke'],
   neu(z, g) { wechsle(z, g, 'jagen'); },
   handle(z, g, lage) {
     if (g.zustand === 'jagen') {
