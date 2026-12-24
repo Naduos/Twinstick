@@ -5,7 +5,7 @@
 - Jeder Eintrag in `z.welt.gegnerplaetze` bekommt beim Start der Map einen Gegner. `{ x, y }` reicht, dann entscheidet der Zufall. `art` und `staerke` sind freiwillig.
 - Später im Spiel, zum Beispiel wenn sich Türen schließen: `melde(z, 'stelleGegnerAuf', { x, y, art, staerke })`.
 
-`art`: `schlaeger`, `springer`, `einzelschuetze`, `salvenschuetze`, `faecherschuetze`, `scharfschuetze`. `staerke`: `schwach`, `mittel`, `zaeh`.
+`art`: `schlaeger`, `springer`, `einzelschuetze`, `salvenschuetze`, `faecherschuetze`, `scharfschuetze`, `explodierer`. `staerke`: `schwach`, `mittel`, `zaeh`.
 
 Gegner stehen still, bis sie auf dem Bildschirm sind. Danach jagen sie den nächsten lebenden Spieler, auch um Wände herum.
 
@@ -15,6 +15,8 @@ Gegner stehen still, bis sie auf dem Bildschirm sind. Danach jagen sie den näch
 2. In `index.js` importieren.
 
 Fernkämpfer rufen stattdessen `fernkaempfer({...})` aus `fernkampf.js` auf. Vorlage: `einzelschuetze.js`
+
+Die Explosionen des Explodierers stehen in `z.explosionen` und werden in `explosionen.js` gerechnet.
 
 Aufwachen, Zielsuche, Wege und Abstand zueinander erledigt `verhalten.js`.
 
