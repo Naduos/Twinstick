@@ -60,8 +60,9 @@ Erweiterung baut man beim Aufheben sofort ein und wählt dabei die Waffe oder da
 aus, ein Gepäck gibt es nicht. Sind alle passenden Slots voll, tauscht man: Ein altes
 Tool fällt samt Erweiterungen auf den Boden, eine alte Erweiterung ist verloren.
 
-**Umbauen:** Das geht jederzeit im Umbau-Menü. Solange es offen ist, pausiert das
-Spiel für beide.
+**Umbauen:** Das Umbau-Menü hat keine eigene Taste. Es öffnet sich immer, wenn man etwas
+aufhebt, auch wenn der Mitspieler es fallen gelassen hat. Solange es offen ist, pausiert
+das Spiel für beide.
 
 **Seltenheit:** Wie viele Erweiterungen hineinpassen, hängt von der Seltenheit der
 Waffe oder des Tools ab:
@@ -342,7 +343,7 @@ der andere 2.8, 2.12, 2.5, 2.6, 2.7, 2.9, 2.10 und 2.11. Zum Schluss spielt ihr 
 
 | Schritt | Paket | Bereich | Inhalt | Baut auf |
 |---|---|---|---|---|
-| 1 | 3.0 | `kern` | Gemeinsame Grundlage: wie ein Gegenstand beschrieben wird (Art, Keywords, Seltenheit, Werte, Erweiterungen), welche Slots ein Roboter hat, Tasten für Schultern, Aufheben und Umbauen, Pause. Dazu können Geschosse und Schaden mehr: beim Aufprall explodieren, im Bogen fliegen, Schaden abfangen und was besondere Erweiterungen brauchen | 2.0, 2.12 |
+| 1 | 3.0 (fertig) | `kern` | Gemeinsame Grundlage: wie ein Gegenstand beschrieben wird (Art, Keywords, Seltenheit, Werte, Erweiterungen), welche Slots ein Roboter hat, Tasten für Schultern und Aufheben, Pause. Dazu können Geschosse und Schaden mehr: beim Aufprall explodieren, im Bogen fliegen, Schaden abfangen und was besondere Erweiterungen brauchen | 2.0, 2.12 |
 | 2 | 3.1 | `roboter` | Slots: Einbauen, Ausbauen und Tauschen. Die Tools sieht man am Roboter | 3.0 |
 | 2 | 3.2 | `waffen` | Standardwaffe mit Keywords und Slots, dazu die ersten etwa 6 Erweiterungen | 3.0, 2.1 |
 | 3 | 3.3 | `funde` | Funde am Boden: Beschriftung, Aufheben, Fallenlassen und Tauschen. Heilgegenstände, die in den Leveln liegen oder von Gegnern fallen | 3.0, 3.1, 2.2, 2.5, 2.7 |
