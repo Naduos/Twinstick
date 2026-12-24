@@ -23,7 +23,7 @@ Zusätzlich zum Format aus `src/kern/welt.js`, alles in Pixeln, Rechtecke als `{
 
 `z.level` enthält `nummer` (ab 1, zählt pro Run), `seit` (Schritt, in dem das Level begann) und `abfahrt` (Schritt, in dem die Aufzugtür zuging, sonst `null`).
 
-Die Abfahrt beginnt, wenn alle Lebenden ganz im Aufzug stehen und im Raum davor kein Gegner mehr lebt. Bis die neue Map da ist, nehmen die Spieler keinen Schaden. Die kleine Levelnummer steht oben rechts, der Platz darüber ist für die Minimap frei. Ihre Stelle ist `KLEIN` in `abfahrtbild.js`.
+Die Abfahrt beginnt, wenn alle Lebenden ganz im Aufzug stehen und im Raum davor kein Gegner mehr lebt. Bis die neue Map da ist, nehmen die Spieler keinen Schaden. Die kleine Levelnummer steht unter der Minimap. Ihre Stelle ist `KLEIN` in `abfahrtbild.js`.
 
 ## Dateien
 

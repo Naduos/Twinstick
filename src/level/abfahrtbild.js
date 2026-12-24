@@ -8,7 +8,7 @@ import { maleEinrichtung } from './bilder/index.js';
 
 const LAMPENABSTAND = 48;
 const NUMMER_GROSS = 120, NUMMER_WEG = 20;           // Schritte, die "Level 2" groß im Bild steht, und zum Ausblenden
-const KLEIN = { x: SICHT_B - 100, y: 212 };          // darüber ist Platz für die Minimap
+const KLEIN = { x: SICHT_B - 123, y: 226 };          // mittig unter der Minimap
 
 const imBild = (bild, a) => a.x < bild.links + SICHT_B + 100 && a.x + a.b > bild.links - 100 && a.y < bild.oben + SICHT_H + 100 && a.y + a.h > bild.oben - 100;
 

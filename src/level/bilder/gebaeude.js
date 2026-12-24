@@ -53,7 +53,7 @@ export const GEBAEUDE = {
   ], licht: { farbe: 'mint', radius: 30 } },
   aufzug: { b: 76, h: 76, teile: () => plattform('mint', true), licht: { farbe: 'mint', radius: 56 } },   // Ausgang, 200 x 200
   aufzugStart: { b: 76, h: 76, teile: () => plattform('gelb', false) },                                    // hier kommt man an
-  aufzugtuer: { b: 23, h: 15, teile: () => [                         // eine Hälfte der Aufzugtür, die Kante zur Mitte ist rechts
+  aufzugtuer: { b: 25, h: 15, teile: () => [                         // eine Hälfte der Aufzugtür, die Kante zur Mitte ist rechts
     { form: 'kasten', b: 23, h: 13, farbe: 'metall', ton: 2, rost: 0.2 },
     ...warnstreifen(-10, 9, 0, 4),
     { form: 'kasten', x: 10.5, b: 1.4, h: 13, farbe: 'kette', ton: 0, flach: true },
