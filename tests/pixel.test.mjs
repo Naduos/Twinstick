@@ -5,7 +5,7 @@ import { baue } from '../src/kern/pixel/figur.js';
 import { bodenstueck, lampenVon } from '../src/kern/pixel/boden.js';
 import { explosionsbild } from '../src/kern/pixel/explosion.js';
 import { eckwand } from '../src/kern/formen.js';
-import { oberkoerper } from '../src/roboter/teile.js';
+import { BILD, oberkoerper } from '../src/roboter/teile.js';
 import { schlaeger } from '../src/gegner/bilder/schlaeger.js';
 import { springer } from '../src/gegner/bilder/springer.js';
 import { EINRICHTUNG } from '../src/level/bilder/index.js';
@@ -62,11 +62,11 @@ test('Wände, die aneinanderstoßen, haben dazwischen keinen Rand', () => {
 
 test('Beide Spieler-Roboter sind klar zu unterscheiden und passen ins Bild', () => {
   for (const farbe of SPIELERREIHE) {
-    const heil = baue(34, 34, oberkoerper(farbe, false)), tot = baue(34, 34, oberkoerper(farbe, true));
+    const heil = baue(BILD, BILD, oberkoerper(farbe, false)), tot = baue(BILD, BILD, oberkoerper(farbe, true));
     pruefe(heil.farben);
     assert.ok(heil.farben.filter((f) => REIHEN[farbe].includes(f)).length > 25);
     assert.ok(!tot.farben.some((f) => REIHEN[farbe].includes(f)));
-    for (let i = 0; i < 34; i++) for (const k of [i, 33 * 34 + i, i * 34, i * 34 + 33]) assert.equal(heil.farben[k], null);
+    for (let i = 0; i < BILD; i++) for (const k of [i, (BILD - 1) * BILD + i, i * BILD, i * BILD + BILD - 1]) assert.equal(heil.farben[k], null);
   }
 });
 

@@ -9,7 +9,7 @@ import { verletze } from '../src/kern/schaden.js';
 import { leererRaum, setzeWelt } from '../src/kern/welt.js';
 import { gegenstand, neuerGegenstand } from '../src/kern/gegenstaende.js';
 import { REIHEN } from '../src/kern/pixel/farben.js';
-import { oberkoerperbild } from '../src/roboter/teile.js';
+import { BILD, oberkoerperbild } from '../src/roboter/teile.js';
 import { slotname } from '../src/roboter/slotteile.js';
 
 const boden = [];
@@ -107,7 +107,7 @@ test('Tools, Seltenheit und Erweiterungen sieht man am Roboter, nichts wird abge
   for (let n = 0; n < 64; n++) {
     const { farben } = oberkoerperbild('blau', false, s.slots, (n / 64) * 2 * Math.PI);
     assert.equal(farben.filter((f) => REIHEN.violett.includes(f)).length, 5, 'in jeder Richtung alle Lichter einzeln');
-    for (let i = 0; i < 34; i++) for (const k of [i, 33 * 34 + i, i * 34, i * 34 + 33]) assert.equal(farben[k], null);
+    for (let i = 0; i < BILD; i++) for (const k of [i, (BILD - 1) * BILD + i, i * BILD, i * BILD + BILD - 1]) assert.equal(farben[k], null);
   }
   aus('schulterR');
   assert.ok(slotname(s.slots).includes('-'));
