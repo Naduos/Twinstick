@@ -73,6 +73,25 @@ einen dazu.
 nach Biom oder Karte. In der Basis sind es Räume mit Gängen, die Räume können
 unterschiedlich groß sein.
 
+**Maps der Basis:**
+
+- **Räume:** 30 pro Level, von einem halben Bildschirm bis zu zwei Bildschirmen groß.
+- **Raumformen:** rechteckig, L-förmig, rund, elliptisch und trichterförmig.
+- **Wege:** Es gibt einen Hauptweg. Abzweigungen können zum Hauptweg zurückführen,
+  müssen aber nicht.
+- **Ausgang:** Er liegt im Raum, der vom Start am weitesten entfernt ist.
+- **Gänge:** unterschiedlich breit. In manchen muss man hintereinander fahren, in
+  andere passen 5 Roboter nebeneinander.
+- **Einrichtung:** Räume haben Funktionen, zum Beispiel Lagerraum, Computerraum,
+  Schatzraum oder Fabrikanlage. Danach richtet sich, was in ihnen steht.
+- **Türen:** In manchen Räumen schließen sich die Türen, aber erst, wenn beide
+  Spieler drin sind. Erst dann tauchen die Gegner auf. Die weiterführende Tür ist
+  von Anfang an zu, damit man nicht einzeln hindurchgehen kann.
+
+**Minimap:** Sie liegt oben rechts und zeigt nur Räume, in denen man schon war. Die
+Verbindungen aus diesen Räumen heraus sieht man in dunkel, die nächsten Räume aber
+noch nicht. Im Spiel selbst sieht man alles, was auf dem Bildschirm ist.
+
 **Erste Gegner:** Zum Testen drei Typen, in der Basis sind alle drei Roboter:
 Nahkampf, Fernkampf und einer, der nahe kommt und dann explodiert. Die Explosion
 verletzt auch andere Gegner.
@@ -113,7 +132,10 @@ vorbereitet. Man findet sich über einen Raumcode.
 
 - [ ] Was kann man nach einem Abschnitt am Roboter verbessern, und womit bezahlt
   man? (planen wir später)
-- [ ] Wie lange dauert ein Run?
+- [ ] Wie lange dauert ein Run? (30 Räume pro Level machen ihn deutlich länger)
+- [ ] Türen: Wie viele Räume pro Level haben sie? Schließen sie auch, wenn nur noch
+  ein Spieler lebt oder man allein spielt?
+- [ ] Welche Raumfunktionen kommen zuerst? Kann man die Einrichtung zerstören?
 - [ ] Bleibt nach einem Run etwas erhalten?
 - [ ] Werden auch Boss- und Endboss-Arenen generiert, oder sind sie fest gebaut?
 - [ ] Welche Keywords gibt es?
@@ -173,7 +195,7 @@ erreichen, oder beide sterben.
 - **Spur 1:** `waffen` (Standardwaffe), `gegner` (erste drei Gegner)
 - **Spur 2:** `level` (Map-Generator für die Basis, der Ausgang ist immer
   erreichbar), `roboter` (Leben, Tod)
-- **Vorher klären:** nichts mehr offen
+- **Vorher klären:** die Fragen zu Türen und Raumfunktionen (vor 2.9 und 2.10)
 
 #### Einzelpakete für Phase 2 (Vorschlag)
 
@@ -182,18 +204,22 @@ erreichen, oder beide sterben.
 | 1 | 2.0 (fertig) | `kern` | Gemeinsame Grundlage: Geschosse, Schaden (Spieler treffen sich nicht gegenseitig), wie eine Map Ausgang und Gegnerplätze angibt, Kamera folgt dem Lebenden, wenn einer tot ist | Phase 1 |
 | 2 | 2.1 | `waffen` | Standardwaffe schießt automatisch in Richtung des rechten Sticks | 2.0 |
 | 2 | 2.2 | `gegner` | Nahkämpfer, dazu die Grundlage für alle Gegner | 2.0 |
-| 2 | 2.5 | `level` | Map-Generator für die Basis: unterschiedlich große Räume mit Gängen, der Ausgang ist immer erreichbar | 2.0 |
+| 2 | 2.8 | `kern` | Schräge Wände: Bisher kann der Kern nur rechteckige Wände, runde und trichterförmige Räume brauchen mehr | 2.0 |
 | 2 | 2.7 | `roboter` | Leben, Lebensanzeige, Tod, Wiederkommen mit halben Leben, Niederlage | 2.0 |
 | 3 | 2.3 | `gegner` | Fernkämpfer | 2.0, 2.2 |
 | 3 | 2.4 | `gegner` | Explodierer, die Explosion verletzt auch andere Gegner | 2.0, 2.2 |
-| 3 | 2.6 | `level` | Ausgang: Stehen beide dort (oder der letzte Lebende), geht es auf eine neu generierte Map | 2.0, 2.5 |
+| 3 | 2.5 | `level` | Map-Generator für die Basis: 30 Räume in allen Formen, Gänge, Hauptweg und Abzweigungen, der Ausgang ist immer erreichbar | 2.0, 2.8 |
+| 4 | 2.6 | `level` | Ausgang: Stehen beide dort (oder der letzte Lebende), geht es auf eine neu generierte Map | 2.0, 2.5 |
+| 4 | 2.9 | `level` | Raumfunktionen und Einrichtung | 2.5 |
+| 4 | 2.10 | `level` | Räume, deren Türen sich schließen und in denen dann Gegner auftauchen | 2.0, 2.2, 2.5 |
+| 4 | 2.11 | `anzeige` | Minimap | 2.5 |
 
 Pakete im selben Schritt hängen nicht voneinander ab. Gleichzeitig gehen sie aber
 nur, wenn sie in verschiedenen Bereichen liegen. 2.3 und 2.4 kommen also
-nacheinander, egal welches zuerst.
+nacheinander, egal welches zuerst. Dasselbe gilt für 2.6, 2.9 und 2.10.
 
 Aufteilung: Erst baut ein Claude 2.0. Danach nimmt einer 2.1, 2.2, 2.3 und 2.4,
-der andere 2.5, 2.6 und 2.7. Zum Schluss spielt ihr zusammen.
+der andere 2.8, 2.5, 2.6, 2.7, 2.9, 2.10 und 2.11. Zum Schluss spielt ihr zusammen.
 
 ### Phase 3: Ausrüstung
 
