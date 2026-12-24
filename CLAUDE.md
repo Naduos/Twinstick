@@ -22,9 +22,9 @@ Alles andere steht in `PLAN.md`. Offene Punkte nicht selbst entscheiden, sondern
 
 ## Dateien
 
-- `PLAN.md`: gemeinsamer Plan mit Entscheidungen, Bereichen und Meilensteinen.
+- `PLAN.md`: gemeinsamer Plan mit Beschlüssen, Ideen und offenen Punkten.
   Als beschlossen nur eintragen, was beide beschlossen haben.
-- `aufgaben/<bereich>.md`: Aufgabenliste pro Bereich
+- `aufgaben/<bereich>.md`: Aufgabenliste pro Bereich (entsteht, sobald die Bereiche feststehen)
 
 Die Brüder planen zusammen an einem Platz, es gibt keine getrennten Ideendateien.
 
