@@ -1,5 +1,5 @@
 // Die Standardwaffe: ein Gegenstand im Slot "standardwaffe", schießt in Zielrichtung, solange der Stick ausgelenkt ist.
-import { FARBEN, SICHT_B, TAKT } from '../kern/werte.js';
+import { FARBEN, TAKT } from '../kern/werte.js';
 import { gegenstand, neuerGegenstand, werteVon } from '../kern/gegenstaende.js';
 import { schiesse } from '../kern/geschosse.js';
 import { station } from '../kern/run.js';
@@ -13,12 +13,11 @@ const SALVENABSTAND = 4;              // Schritte zwischen den Schüssen eines D
 gegenstand('standardwaffe', {
   name: 'Standardwaffe',
   art: 'standardwaffe',
-  keywords: ['projektil', 'schaden', 'cooldown', 'reichweite'],
+  keywords: ['projektil', 'schaden', 'cooldown'],
   werte: {
     schaden: 10,
     schussrate: 3,                    // Schüsse (oder Salven) pro Sekunde
     tempo: 900,                       // Pixel pro Sekunde
-    reichweite: SICHT_B / 2,
     streuung: 0.04,                   // seitliche Abweichung, etwa 2 Grad nach links oder rechts
     schuesse: 1,                      // so viele kurz hintereinander
     salvenschaden: 1,                 // Schaden aller Schüsse einer Salve zusammen, 1.5 = 50 % mehr
@@ -56,7 +55,7 @@ export const neuesFeuer = () => ({ bereitAb: null, zuletzt: null, rest: 0, naech
 // Fertige Werte in dem Format, das schiesse() im Kern braucht.
 export function geschossWerte(w) {
   return {
-    schaden: (w.schaden * w.salvenschaden) / w.schuesse, tempo: w.tempo, reichweite: w.reichweite,
+    schaden: (w.schaden * w.salvenschaden) / w.schuesse, tempo: w.tempo,
     durchschlag: w.durchschlag, verfolgen: w.verfolgen,
     brennen: w.brennen > 0 ? { schaden: w.brennen, dauer: Math.round(w.brenndauer / TAKT) } : null,
   };

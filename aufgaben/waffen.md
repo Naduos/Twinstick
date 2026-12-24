@@ -9,4 +9,4 @@
 - [x] Standardwaffe bekommt mit jedem neuen Abschnitt einen Slot dazu: 3 in Abschnitt 1, 4 in Abschnitt 2. Baut auf 3.2 und 4.0 auf
 - [x] Die Standardwaffe zielt von sich aus leicht mit, so stark wie ein häufiger Zielsucher. Eingebaute Zielsucher kommen dazu. Baut auf 3.2 auf
 - [x] Die Standardwaffe schießt nur, solange der rechte Stick ausgelenkt ist, dann automatisch weiter. Mit der Maus: linke Maustaste halten. Baut auf 3.2 auf
-- [ ] Reichweite ist kein Wert mehr: Alle Waffen schießen bis zum Bildschirmrand, die Erweiterung Weitschuss fällt weg. Baut auf 3.2 und 3.4 auf (in Arbeit)
+- [x] Reichweite ist kein Wert mehr: Alle Waffen schießen bis zum Bildschirmrand, die Erweiterung Weitschuss fällt weg. Baut auf 3.2 und 3.4 auf

@@ -75,7 +75,7 @@ test('Ist der Mitspieler tot, baut nur einer um, und Geben gibt es nicht', () =>
 
 test('Schulter wählen: mit der Auswahl nach rechts, ein volles Tool wird getauscht und liegt samt Erweiterungen am Boden', () => {
   const { z, s, neu, druecke, finde, auswahl } = spiel();
-  const alt = neu('granatwerfer', 'haeufig', neu('weitschuss')), links = neu('sprint');
+  const alt = neu('granatwerfer', 'haeufig', neu('brennen')), links = neu('sprint');
   Object.assign(s.slots, { schulterL: links, schulterR: alt });
   const g = finde(neu('raketenwerfer', 'legendaer'));
   assert.deepEqual(auswahl(), ['schulterL', -1]);
@@ -89,7 +89,7 @@ test('Schulter wählen: mit der Auswahl nach rechts, ein volles Tool wird getaus
 
 test('Erweiterung: freier Platz sofort, ersetzen nur mit Halten', () => {
   const { z, s, neu, schritt, druecke, finde, auswahl } = spiel(), waffe = s.slots.standardwaffe;
-  waffe.erweiterungen = [neu('schnellfeuer'), neu('weitschuss')];
+  waffe.erweiterungen = [neu('schnellfeuer'), neu('durchschlag')];
   const e = finde(neu('mehrSchaden'));
   assert.deepEqual(auswahl(), ['standardwaffe', 2]);
   druecke(A);
@@ -107,7 +107,7 @@ test('Erweiterung: freier Platz sofort, ersetzen nur mit Halten', () => {
 
 test('Ausbauen mit Halten, dann rückt die Auswahl zurecht. Weiter halten baut nicht noch eine aus', () => {
   const { z, s, neu, schritt, druecke, finde, auswahl } = spiel(), waffe = s.slots.standardwaffe;
-  waffe.erweiterungen = [neu('schnellfeuer'), neu('weitschuss')];
+  waffe.erweiterungen = [neu('schnellfeuer'), neu('durchschlag')];
   finde(neu('panzerung'));
   druecke(fahr(0, -1)); druecke(fahr(0, -1)); druecke(fahr(0, -1));
   druecke(fahr(1, 0)); druecke(fahr(1, 0)); druecke(fahr(1, 0));
@@ -241,7 +241,7 @@ test('Schulterfeld: lädt von 0 bis 1 und blitzt danach kurz', () => {
 
 test('Der Spielstand bleibt mitten im Umbau reines JSON', () => {
   const { z, s, neu, schritt, finde } = spiel();
-  s.slots.standardwaffe.erweiterungen = [1, 2, 3].map(() => neu('weitschuss'));
+  s.slots.standardwaffe.erweiterungen = [1, 2, 3].map(() => neu('durchschlag'));
   finde(neu('mehrSchaden'));
   schritt(A, fahr(1, 0), 5);
   assert.ok(z.umbau.seiten[0].haelt);

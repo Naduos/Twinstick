@@ -3,6 +3,7 @@
 - `standardwaffe.js` meldet die Waffe an. Sie steckt als Gegenstand in `s.slots.standardwaffe` und hat in Abschnitt 1 3 Plätze (`plaetze`), mit jedem neuen Abschnitt einen mehr. Was sie gerade tut, steht in `s.feuer`.
 - Alle Werte kommen aus `werteVon(...)`. Ein neuer Wert muss auch bei der Waffe stehen, sonst wirkt eine Erweiterung nicht darauf.
 - Die Waffe schießt automatisch weiter, solange `feuern` in der Eingabe an ist: rechter Stick ausgelenkt oder linke Maustaste gehalten. Sonst schießt sie nicht.
+- Alle Waffen schießen bis zum Bildschirmrand, eine Reichweite als Wert gibt es nicht.
 - Die Waffe zielt von sich aus leicht mit (`verfolgen: 2`), so stark wie ein häufiger Zielsucher. Eingebaute Zielsucher werden dazu addiert. Für Tools gilt das nicht.
 - Jede Erweiterung hat eine eigene Datei in `erweiterungen/`, dazu eine Zeile in `erweiterungen/index.js`. `platine([...])` macht das Bild.
 - `schussbild.js`: Aussehen der Schüsse, je nach eingebauten Erweiterungen.
@@ -11,7 +12,6 @@
 |---|---|---|---|---|---|
 | Mehr Schaden | Schaden | +40 % | +50 % | +60 % | +70 % |
 | Schnellfeuer | Cooldown | +40 % | +50 % | +60 % | +70 % |
-| Weitschuss | Reichweite | +40 % | +50 % | +60 % | +70 % |
 | Doppelschuss, zusammen mehr Schaden | Projektil | +50 % | +63 % | +75 % | +88 % |
 | Durchschlag, Gegner | Projektil | 1 | 2 | 3 | 4 |
 | Brennen, pro Sekunde, 3 Sekunden lang | Projektil | 5 | 6,25 | 7,5 | 8,75 |
@@ -25,9 +25,9 @@ Jedes Tool hat eine eigene Datei in `tools/`, dazu eine Zeile in `tools/index.js
 | Tool | Keywords | Wirkung | Cooldown |
 |---|---|---|---|
 | Raketenwerfer | Projektil, Schaden, Cooldown, Explosion | **60 Schaden**, Kreis 104, fliegt bis zum Bildschirmrand | 4 s |
-| Granatwerfer | Projektil, Schaden, Cooldown, Reichweite, Explosion | **45 Schaden**, Kreis 156, bis 640 weit. Halten schiebt den Zielkreis vor, Loslassen wirft | 5 s |
-| Schildgenerator | Cooldown, Reichweite, Dauer, Leben | **Schild 35** für 5 s, auch für den Mitspieler bis 320 Abstand | 12 s |
-| Sprint | Schaden, Cooldown, Reichweite | 208 weit in Fahrtrichtung, unverwundbar, **25 Schaden** beim Rammen | 4 s |
+| Granatwerfer | Projektil, Schaden, Cooldown, Explosion | **45 Schaden**, Kreis 156, bis zum Bildschirmrand. Halten schiebt den Zielkreis vor, Loslassen wirft | 5 s |
+| Schildgenerator | Cooldown, Dauer, Leben | **Schild 35** für 5 s, auch für den Mitspieler bis 320 Abstand | 12 s |
+| Sprint | Schaden, Cooldown | 208 weit in Fahrtrichtung, unverwundbar, **25 Schaden** beim Rammen | 4 s |
 | Panzerung | Leben | **+50 maximale Leben**, heilt beim Einbauen um so viel | |
 | Reparatur | Leben | nach je 5 getöteten Gegnern **20 Leben** | |
 
