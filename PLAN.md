@@ -111,6 +111,12 @@ laufen können. Welcher Claude welche Spur nimmt, ist egal.
 
 Offene Fragen stehen bei der Phase, vor der sie geklärt sein müssen.
 
+### Planung vor jeder Phase
+
+Bevor eine Phase startet, gibt es eine eigene Planung für sie. Darin werden die
+offenen Fragen der Phase geklärt und die Einzelpakete festgelegt und geplant, an
+denen man dann arbeitet. Erst danach beginnt die Umsetzung der Phase.
+
 ### Bereiche
 
 | Bereich | Inhalt |
