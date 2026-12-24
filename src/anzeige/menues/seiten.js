@@ -8,8 +8,17 @@
 // Die Seiten für online stehen in onlineseiten.js.
 import { LAUTSTAERKE_MAX, lautstaerke, schalteVollbild, setzeLautstaerke, setzeVibration, vibration } from '../../kern/einstellungen.js';
 import { beginneRun, insMenueBitte, neuerRunBitte, oeffneBeitritt, weiter } from '../../kern/lauf.js';
+import { abbruchStand } from '../../kern/netz/abbruch.js';
 import { mitVerbinder } from '../../kern/netz/raum.js';
+import { kopiereCode } from './raum.js';
 import { ONLINESEITEN, zuOnline } from './onlineseiten.js';
+
+// Online allein weitergespielt, und der andere ist noch nicht zurück. Schaut er zu, ist das auf beiden Computern false,
+// denn das Menü muss auf beiden gleich sein.
+export function fehltMitspieler() {
+  const stand = abbruchStand();
+  return stand?.zustand === 'allein' && !stand.andererDa;
+}
 
 export const REGLER = { x: 264, schritt: 9 };          // zehn Felder nebeneinander
 
@@ -51,11 +60,12 @@ export const SEITEN = {
   },
   pause: {
     punkte: () => [
-      punkt('Weiter', 240, 100, 170, weiter),
-      punkt('Einstellungen', 240, 129, 170, zu('einstellungen')),
-      punkt('Neuer Run', 240, 158, 170, zu('nachfrage', 'neuerRun')),
-      punkt('Ins Menü', 240, 187, 170, zu('nachfrage', 'menue')),
-    ],
+      ['Weiter', weiter],
+      ['Einstellungen', zu('einstellungen')],
+      ['Neuer Run', zu('nachfrage', 'neuerRun')],
+      ['Ins Menü', zu('nachfrage', 'menue')],
+      ...(fehltMitspieler() ? [['Code kopieren', kopiereCode]] : []),
+    ].map(([text, tun], i, alle) => (alle.length > 4 ? punkt(text, 240, 86 + i * 25, 170, tun) : punkt(text, 240, 100 + i * 29, 170, tun))),
     zurueck: weiter,
   },
   nachfrage: {

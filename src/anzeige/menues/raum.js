@@ -32,7 +32,10 @@ export async function kopiereCode() {
   if (code) kopiert = { ok: await kopiere(code), am: performance.now() };
 }
 // 'ja', 'nein' oder null, wenn es schon länger her ist
-export const kopierstand = () => (performance.now() - kopiert.am > HINWEIS ? null : kopiert.ok ? 'ja' : 'nein');
+const kopierstand = () => (performance.now() - kopiert.am > HINWEIS ? null : kopiert.ok ? 'ja' : 'nein');
+
+const KOPIERT = { ja: ['Kopiert', 'mint'], nein: ['Bitte mit Enter oder Maus', 'gelb'] };
+export const kopiertext = () => KOPIERT[kopierstand()];             // [Text, Farbe] oder undefined
 
 const DATEI = 'Holt euch beide dieselbe Datei.';
 const FEHLER = {

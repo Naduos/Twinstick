@@ -31,7 +31,7 @@ function waehle(z, m, p, mitStart) {
 }
 
 // Der nächste Punkt in einer Richtung. Am Rand geht es auf der anderen Seite weiter.
-function nachbar(punkte, wahl, dx, dy) {
+export function nachbar(punkte, wahl, dx, dy) {
   const mitte = (p) => ({ x: p.x + p.b / 2, y: p.y + p.h / 2 }), von = mitte(punkte[wahl]);
   let beste = wahl, wert = Infinity;
   punkte.forEach((p, i) => {
@@ -87,6 +87,7 @@ function bediene(z, m, eingaben) {
   const seite = SEITEN[m.seite], taste = (t) => z.neu.some((n) => n[t]);
   if (taste('zurueck') || (z.pause?.tiefer && taste('pause'))) { seite.zurueck?.(z, m); return; }
   const punkte = seite.punkte(z);
+  m.wahl = Math.max(0, Math.min(m.wahl, punkte.length - 1));        // ein Punkt kann wegfallen, während das Menü offen ist
   bewegeMitTasten(z, m, seite, punkte, taste);
   if (bedieneMitMaus(z, m, punkte, eingaben)) return;
   if (taste('waehlen') || taste('start')) { const p = punkte[m.wahl]; if (p && (taste('waehlen') || p.nurStart)) waehle(z, m, p, taste('start')); }

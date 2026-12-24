@@ -1,3 +1,4 @@
+import './abbruch/index.js';
 import { system } from '../kern/systeme.js';
 import { maleDu } from './eigenerRoboter.js';
 import { erkunde, neueErkundung } from './erkundung.js';

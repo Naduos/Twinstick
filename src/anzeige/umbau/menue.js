@@ -36,6 +36,11 @@ function schliesse(z) {
   if (fund) melde(z, 'legeFund', fund);
 }
 
+// Online-Abbruch: Wer allein weiterspielt, wartet sonst ewig, dass der andere auf Fertig drückt.
+export function schliesseOhne(z, platz) {
+  if (z.umbau?.seiten[platz]) schliesse(z);
+}
+
 function fuehreAus(z, seite, a) {
   a.tu();
   seite.haelt = null;

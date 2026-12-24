@@ -2,7 +2,7 @@
 import { raumstand } from '../../kern/netz/raum.js';
 import { REIHEN } from '../../kern/pixel/farben.js';
 import { DUNKEL, GELB, MITTE, WAEHLEN, ZURUECK, hinweis, malePunkte, malePunktrahmen, tafel, titel } from './bausteine.js';
-import { CODELAENGE, alsGast, fehlertext, kopierstand, meinPlatz } from './raum.js';
+import { CODELAENGE, alsGast, fehlertext, kopiertext, meinPlatz } from './raum.js';
 import { maleSchild, seitBeitritt } from './startbild.js';
 import { DRAUSSEN } from './szene/szene.js';
 
@@ -11,7 +11,7 @@ const LUECKE = 4;
 const VERLASSEN = [['B', 'Esc'], 'Verlassen'], ABBRECHEN = [['B', 'Esc'], 'Abbrechen'];
 
 // Ein Feld pro Buchstabe, das nächste freie ist gelb, wenn man gerade eingibt.
-function maleCode(m, code, oben, gross, eingabe = false) {
+export function maleCode(m, code, oben, gross, eingabe = false) {
   const b = gross * 6 + 8, h = gross * 7 + 10, links = MITTE - (CODELAENGE * b + (CODELAENGE - 1) * LUECKE) / 2;
   for (let i = 0; i < CODELAENGE; i++) {
     const x = links + i * (b + LUECKE), dran = eingabe && i === code.length;
@@ -23,16 +23,14 @@ function maleCode(m, code, oben, gross, eingabe = false) {
 
 export function maleOnline(m, z, punkte, wahl) {
   titel(m);
-  m.text('Online', MITTE, 92, 'mint', 2);
+  m.text('Online', MITTE, punkte.length > 2 ? 88 : 92, 'mint', 2);
   malePunkte(m, punkte, wahl);
-  m.text(wahl ? 'Mit einem Code' : 'Neuen Raum öffnen', MITTE, 176);
+  m.text(punkte[wahl]?.dazu ?? '', MITTE, punkte.length > 2 ? 188 : 176);
   hinweis(m, 257, WAEHLEN, ZURUECK);
 }
 
-const KOPIERT = { ja: ['Kopiert', 'mint'], nein: ['Bitte mit Enter oder Maus', 'gelb'] };
-
 export function maleWarten(m, z, punkte, wahl) {
-  const { code } = raumstand(), kopiert = KOPIERT[kopierstand()], t = (z.still - z.menue.seit) / 60, punktzahl = Math.floor(z.still / 30) % 4;
+  const { code } = raumstand(), kopiert = kopiertext(), t = (z.still - z.menue.seit) / 60, punktzahl = Math.floor(z.still / 30) % 4;
   titel(m);
   if (code) {
     m.text('Raumcode', MITTE, 80);

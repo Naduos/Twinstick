@@ -1,9 +1,12 @@
 // Rekorde, Einstellungen, Pause und die Nachfrage.
 import { LAUTSTAERKE_MAX, lautstaerke, vibration, vollbild, vollbildAbgelehnt } from '../../kern/einstellungen.js';
 import { REIHEN, UMRISS } from '../../kern/pixel/farben.js';
+import { raumstand } from '../../kern/netz/raum.js';
 import { rekorde } from '../../kern/rekorde.js';
 import { MITTE, WAEHLEN, ZURUECK, hinweis, malePunkte, malePunktrahmen, tafel } from './bausteine.js';
-import { REGLER } from './seiten.js';
+import { maleCode } from './onlinebild.js';
+import { kopiertext } from './raum.js';
+import { REGLER, fehltMitspieler } from './seiten.js';
 import { stationstext, zeittext } from './texte.js';
 
 const ZEILEN = [
@@ -55,10 +58,15 @@ export function maleEinstellungen(m, z, punkte, wahl) {
 }
 
 export function malePause(m, z, punkte, wahl) {
-  m.text('Pause', MITTE, 42, 'gelb', 4);
-  m.text(stationstext(z.run.nummer), MITTE, 70);
+  const { code } = raumstand(), mitCode = fehltMitspieler() && code, kopiert = kopiertext() ?? ['Raumcode für deinen Mitspieler'];
+  m.text('Pause', MITTE, mitCode ? 34 : 42, 'gelb', 4);
+  m.text(stationstext(z.run.nummer), MITTE, mitCode ? 60 : 70);
   malePunkte(m, punkte, wahl);
-  hinweis(m, 250, WAEHLEN, [['Start', 'Esc'], 'Weiter']);
+  if (mitCode) {
+    m.text(kopiert[0], MITTE, 206, kopiert[1]);
+    maleCode(m, code, 213, 2);
+  }
+  hinweis(m, mitCode ? 254 : 250, WAEHLEN, [['Start', 'Esc'], 'Weiter']);
 }
 
 export function maleNachfrage(m, z, punkte, wahl) {
