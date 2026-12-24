@@ -82,18 +82,22 @@ unterschiedlich groß sein.
 - **Raumformen:** rechteckig, L-förmig, rund, elliptisch und trichterförmig.
 - **Wege:** Es gibt einen Hauptweg. Abzweigungen können zum Hauptweg zurückführen,
   müssen aber nicht.
-- **Ausgang:** Er liegt im Raum, der vom Start am weitesten entfernt ist.
+- **Ausgang:** Der Aufzug ist direkt an den Raum angeschlossen, der vom Start am
+  weitesten entfernt ist.
 - **Gänge:** unterschiedlich breit. In manchen muss man hintereinander fahren, in
   andere passen 5 Roboter nebeneinander. Manche sind gerade, manche haben runde
   90-Grad-Kurven, andere eckige 90-Grad-Winkel oder Kreuzungen.
 - **Start:** Das erste Level beginnt immer in einem Gefängnis. Die Spieler starten in
   verschiedenen Zellen, die bereits geöffnet sind. Gegner kommen erst ab dem
   zweiten Raum.
+- **Aufzüge:** Alle weiteren Level beginnen in einem Aufzug. Er führt direkt in einen
+  Raum, in dem schon Gegner sind. Der Ausgang ist immer ein Aufzug.
 - **Raumtypen:** Gefängnis, Lagerraum, Computerraum, Schatzraum, Fabrikanlage,
   Kommandozentrale, Waffenlager und Aussichtsplattform. Danach richtet sich, was in
   den Räumen steht.
 - **Einrichtung:** Ein Teil ist zerstörbar und hat eigene Lebenspunkte. Manches
-  explodiert und macht Schaden um sich herum.
+  explodiert und macht Schaden um sich herum, auch an den Spielern. Das gilt auch,
+  wenn der Mitspieler es zerschossen hat.
 - **Türen:** In 2 bis 4 Räumen pro Level schließen sich die Türen, aber erst, wenn beide
   Spieler drin sind. Erst dann tauchen die Gegner auf. Die weiterführende Tür ist
   von Anfang an zu, damit man nicht einzeln hindurchgehen kann. Lebt nur noch einer
@@ -158,9 +162,6 @@ vorbereitet. Man findet sich über einen Raumcode.
 - [ ] Was kann man nach einem Abschnitt am Roboter verbessern, und womit bezahlt
   man? (planen wir später)
 - [ ] Wie lange dauert ein Run?
-- [ ] Womit beginnen die Level nach dem ersten, und ist auch dort der erste Raum ohne
-  Gegner?
-- [ ] Verletzt explodierende Einrichtung auch die Spieler?
 - [ ] Bleibt nach einem Run etwas erhalten?
 - [ ] Werden auch Boss- und Endboss-Arenen generiert, oder sind sie fest gebaut?
 - [ ] Welche Keywords gibt es?
@@ -220,8 +221,7 @@ erreichen, oder beide sterben.
 - **Spur 1:** `waffen` (Standardwaffe), `gegner` (erste drei Gegner)
 - **Spur 2:** `level` (Map-Generator für die Basis, der Ausgang ist immer
   erreichbar), `roboter` (Leben, Tod)
-- **Vorher klären:** womit spätere Level beginnen (vor 2.5) und ob
-  explodierende Einrichtung auch Spieler verletzt (vor 2.12)
+- **Vorher klären:** nichts mehr offen
 
 #### Einzelpakete für Phase 2 (Vorschlag)
 
@@ -231,11 +231,11 @@ erreichen, oder beide sterben.
 | 2 | 2.1 (fertig) | `waffen` | Standardwaffe schießt dauerhaft in Richtung des rechten Sticks | 2.0 |
 | 2 | 2.2 (fertig) | `gegner` | Nahkämpfer, dazu die Grundlage für alle Gegner | 2.0 |
 | 2 | 2.8 | `kern` | Schräge Wände: Bisher kann der Kern nur rechteckige Wände, runde und trichterförmige Räume und gekurvte Gänge brauchen mehr | 2.0 |
-| 2 | 2.12 | `kern` | Grundlage für die Einrichtung: Dinge mit Lebenspunkten, die man zerschießen kann und die explodieren können, dazu ein eigener Startplatz pro Spieler | 2.0 |
+| 2 | 2.12 | `kern` | Grundlage für die Einrichtung: Dinge mit Lebenspunkten, die man zerschießen kann und die explodieren können (auch mit Schaden an Spielern), dazu ein eigener Startplatz pro Spieler | 2.0 |
 | 2 | 2.7 | `roboter` | Leben, Lebensanzeige, Tod, Wiederkommen mit halben Leben, Niederlage | 2.0 |
 | 3 | 2.3 | `gegner` | Fernkämpfer | 2.0, 2.2 |
 | 3 | 2.4 | `gegner` | Explodierer, die Explosion verletzt auch andere Gegner | 2.0, 2.2 |
-| 3 | 2.5 | `level` | Map-Generator für die Basis: 18 bis 22 Räume in allen Formen, Gänge mit Kurven, Winkeln und Kreuzungen, Hauptweg und Abzweigungen, der Ausgang ist immer erreichbar | 2.0, 2.8 |
+| 3 | 2.5 | `level` | Map-Generator für die Basis: 18 bis 22 Räume in allen Formen, Gänge mit Kurven, Winkeln und Kreuzungen, Hauptweg und Abzweigungen, Aufzüge an Start und Ausgang, der Ausgang ist immer erreichbar | 2.0, 2.8 |
 | 4 | 2.6 | `level` | Ausgang: Stehen beide dort (oder der letzte Lebende), geht es auf eine neu generierte Map | 2.0, 2.5 |
 | 4 | 2.9 | `level` | Raumtypen mit passender Einrichtung, Gefängnis als Start | 2.5, 2.12 |
 | 4 | 2.10 | `level` | 2 bis 4 Räume pro Level, deren Türen sich schließen und in denen dann Gegner auftauchen | 2.0, 2.2, 2.5 |
