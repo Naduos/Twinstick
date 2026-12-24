@@ -12,3 +12,4 @@
 - [x] Reichweite ist kein Wert mehr: Alle Waffen schießen bis zum Bildschirmrand, die Erweiterung Weitschuss fällt weg. Baut auf 3.2 und 3.4 auf
 - [x] Sechs neue Erweiterungen (aus Phase 6 vorgezogen): Streuschuss, Splitter, Kettenblitz, Frost, Langzeit und Größe, mit Grafik. Baut auf 3.2, 3.4 und der Vorbereitung in `kern` auf
 - [x] Streuschuss: weitere Treffer am selben Gegner machen 25 % statt 50 % Schaden. Baut auf den sechs neuen Erweiterungen auf
+- [x] Streuschuss fächert doppelt so weit auf: 32, 40, 48, 56 Grad. Baut auf den sechs neuen Erweiterungen auf
