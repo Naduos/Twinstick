@@ -81,6 +81,38 @@ test('Kettenblitz einer Explosion trifft nur, wen sie nicht selbst getroffen hat
   assert.deepEqual(verloren(s), [50, 50, 20]);
 });
 
+test('Splitter und Kettenblitz geben Feuer und Frost voll weiter und lösen selbst nichts Neues aus', () => {
+  const wirkung = { brennen: { schaden: 8, dauer: 180 }, frost: { anteil: 0.35, dauer: 120 } };
+  const pruefe = (s) => assert.deepEqual(s.ziele.map((g) => [g.brennt?.schaden ?? 0, tempofaktor(s.z, g)]), s.ziele.map(() => [8, 0.65]));
+
+  const splitter = spiel([[100, 0], [220, 0]]);
+  schuss(splitter, { ...wirkung, splitter: { anzahl: 3, anteil: 0.3 } });
+  warte(splitter.z, 25);
+  pruefe(splitter);
+
+  const blitz = spiel([[100, 0], [100, 150], [100, 300]]);
+  schuss(blitz, { ...wirkung, blitz: { anzahl: 2, anteil: 0.4 } });
+  warte(blitz.z, 10);
+  pruefe(blitz);
+
+  const explosion = spiel([[100, 0], [100, 250]]);
+  schuss(explosion, { ...wirkung, schaden: 0, explosion: { radius: 100, schaden: 50 }, blitz: { anzahl: 1, anteil: 0.4 } });
+  warte(explosion.z, 10);
+  pruefe(explosion);
+
+  // Beides zusammen: ein Blitz, drei Splitter, und auch wenn die Splitter treffen, kommt nichts dazu.
+  const beides = spiel([[100, 0], [220, 0], [340, 0]]);
+  schuss(beides, { ...wirkung, splitter: { anzahl: 3, anteil: 0.3 }, blitz: { anzahl: 1, anteil: 0.4 } });
+  const blitze = new Set(), geschosse = new Set();
+  for (let i = 0; i < 90; i++) {
+    warte(beides.z, 1);
+    beides.z.blitze.forEach((b) => blitze.add(b.id));
+    beides.z.geschosse.forEach((g) => geschosse.add(g.id));
+  }
+  assert.deepEqual([blitze.size, geschosse.size], [1, 4]);
+  assert.deepEqual(beides.z.geschosse, []);
+});
+
 test('Frost macht langsamer, der stärkere zählt, höchstens 70 %, und er wirkt nur mit friert', () => {
   const s = spiel([[100, 0], [200, 0, false]]);
   schuss(s, { durchschlag: 1, frost: { anteil: 0.35, dauer: 120 } });

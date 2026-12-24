@@ -67,6 +67,7 @@ Panzerung, Reparatur und Schild wirkt. Weitschuss gibt es nicht mehr. Weitere ko
   Von selbst zielt nur der mittlere Schuss leicht mit, mit eingebautem Zielsucher lenken alle.
 - **Splitter** (Projektil): Beim Treffer fliegen 2 bis 5 Splitter mit je 30 % Schaden weiter.
 - **Kettenblitz** (Projektil): springt auf 1 bis 4 Gegner daneben über, mit 40 % Schaden.
+  Splitter und Kettenblitz geben Brennen und Frost voll weiter, lösen aber selbst keine neuen Splitter oder Blitze aus.
 - **Frost** (Projektil): Getroffene Gegner fahren 2 Sekunden lang 20 bis 35 % langsamer. Ihre Geschosse bleiben gleich
   schnell, und auf Bosse wirkt er nicht.
 - **Größe** (Fläche): macht Explosionen von Raketen und Granaten 30 bis 53 % größer. Zukünftige Waffen mit Fläche

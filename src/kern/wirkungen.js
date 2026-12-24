@@ -50,8 +50,9 @@ export const BLITZDAUER = 12;          // Schritte, die man ihn sieht
 
 // Springt von { x, y } der Reihe nach zum jeweils nächsten Ziel, nicht durch Wände. Jedes trifft er nur einmal.
 // ziele: wer getroffen werden kann, anzahl: so viele Sprünge, ohne: ids, die er auslässt, weite: so weit reicht der erste Sprung
+// brennen, frost: wirken auf jeden, den er trifft, freiwillig
 // Meldet 'blitz' mit { x, y }, wenn er mindestens einmal gesprungen ist.
-export function springeUeber(z, start, { ziele, anzahl, schaden, von = null, ohne = [], weite = BLITZWEITE }) {
+export function springeUeber(z, start, { ziele, anzahl, schaden, von = null, ohne = [], weite = BLITZWEITE, brennen = null, frost = null }) {
   const schon = [...ohne];
   let ort = start, reicht = weite;
   for (let i = 0; i < anzahl; i++) {
@@ -67,7 +68,9 @@ export function springeUeber(z, start, { ziele, anzahl, schaden, von = null, ohn
     schon.push(best.id);
     ort = { x: best.x, y: best.y };
     reicht = BLITZWEITE;
-    verletze(z, best, schaden, von);
+    const zaehlt = verletze(z, best, schaden, von) || best.team === 'gegner';   // ein geschützter Spieler fängt kein Feuer
+    if (brennen && zaehlt) zuendeAn(z, best, brennen, von);
+    if (frost && zaehlt) friereEin(z, best, frost);
   }
 }
 
