@@ -66,6 +66,22 @@ verloren.
 Kisten und von Bossen. Jeder Spieler kann Gegenstände einsammeln und wieder fallen
 lassen, man muss sich also absprechen.
 
+**Woher Funde kommen:** Pro Level etwa 10 für beide zusammen, 5 aus Truhen und 5 von
+Gegnern. Zähe Gegner lassen öfter etwas fallen als schwache. Normale Kisten sind leer.
+Zwei Drittel der Funde sind Erweiterungen, ein Drittel Tools.
+
+**Truhen:** Sie sind verriegelt, bis alle Wellen im Schatzraum besiegt sind. Dann öffnet
+man sie mit der Aufheben-Taste.
+
+**Chancen (vorläufig):** Mit jedem Level wird Seltenes wahrscheinlicher. Im ersten Level:
+
+| Quelle | häufig | selten | meisterlich | legendär |
+|---|---|---|---|---|
+| Gegner | 65 % | 27 % | 7 % | 1 % |
+| Truhen | 35 % | 42 % | 18 % | 5 % |
+
+Später sollen seltene Funde am Anfang noch seltener sein, siehe Phase 4.
+
 Lässt man eine Waffe oder ein Tool fallen, bleiben die eingebauten Erweiterungen
 darin. Fallen lassen kann man nur im Umbau-Menü, also wenn man gerade etwas aufhebt.
 
@@ -160,7 +176,7 @@ unterschiedlich groß sein.
   verschlossen und leer. Schüsse fliegen durch die Gitter hindurch.
 - **Einrichtung:** Lager und Fabrik sind voll, die Aussichtsplattform ist locker
   eingerichtet, alle anderen mittel. In breiten Gängen stehen ab und zu Kisten oder Fässer am
-  Rand. Truhen lassen sich erst mit den Funden öffnen.
+  Rand. Truhen stehen im Schatzraum.
 - **Zerstören:** Alles geht kaputt außer Reaktor, Presse, Kartentisch, Förderband, Fenster,
   Truhen und Zellengittern. Nur Schüsse der Spieler und Explosionen beschädigen Einrichtung.
   Leichtes hält 2 Schüsse aus (Fässer, Munition, Sessel, Fernrohr), Mittleres 5 (Kisten,
@@ -246,6 +262,8 @@ Bosskampf gestorben ist. In den Leveln liegen außerdem Heilgegenstände, und au
 Gegner können welche fallen lassen. Man fährt einfach darüber und bekommt sofort 25 Leben,
 bei vollen Leben bleiben sie liegen. Pro Level liegen 3 in Räumen, dazu lässt etwa jeder
 18. Gegner einen fallen.
+Heilung zum Aufheben sieht aus wie ein Schraubenschlüssel. Sie steckt außerdem in
+Werkzeugkisten, die rot und gut erkennbar sind. Man zerschießt sie, 2 stehen in jedem Level.
 
 **Steigerung:** Je weiter man kommt, desto wahrscheinlicher findet man seltene
 Gegenstände und Erweiterungen, und desto stärker sind die Gegner.
@@ -379,7 +397,7 @@ der andere 2.8, 2.12, 2.5, 2.6, 2.7, 2.9, 2.10 und 2.11. Zum Schluss spielt ihr 
 | 3 | 3.3 (fertig) | `funde` | Funde am Boden: Beschriftung, Aufheben, Fallenlassen und Tauschen. Heilgegenstände, die in den Leveln liegen oder von Gegnern fallen | 3.0, 3.1, 2.2, 2.5, 2.7 |
 | 3 | 3.4 (fertig) | `waffen` | Alle Tools: Raketenwerfer, Granatwerfer, Schildgenerator, Sprint, Panzerung und Reparatur, mit Bildern und Animationen. Dazu die Erweiterung Verstärkung. Werte stehen in `src/waffen/LIESMICH.md` | 3.0, 3.1, 3.2 |
 | 4 | 3.5 | `anzeige` | Slots und Cooldowns im Spiel, Auswahl beim Aufheben, Umbau-Menü | 3.0, 3.1, 3.3 |
-| 4 | 3.6 | `funde` | Gegner lassen Gegenstände fallen, Truhen und Kisten öffnen, beides mit Seltenheit | 3.2, 3.3, 2.9 |
+| 4 | 3.6 (fertig) | `funde` | Gegner lassen Gegenstände fallen, Truhen öffnen, beides mit Seltenheit. Werkzeugkisten mit Heilung | 3.2, 3.3, 2.9 |
 
 Funde von Bossen kommen in Phase 4, weil es vorher keine Bosse gibt.
 
@@ -402,6 +420,9 @@ mit wenig Inhalt.
 - **Vorher klären:** Sind die Boss-Arenen generiert oder fest gebaut?
   Wie funktionieren die Verbesserungen nach einem Abschnitt?
   Wie lange dauert ein Run? Bleibt danach etwas erhalten?
+- **Erinnerung für Claude:** Bei der Planung dieser Phase die Nutzer daran erinnern, die
+  Fundchancen anzupassen. Seltene Funde sollen am Anfang noch seltener sein. Die Zahlen
+  stehen oben in `src/funde/beute.js`.
 
 ### Phase 5: Online
 
