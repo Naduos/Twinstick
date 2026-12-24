@@ -28,7 +28,14 @@ Sie beschreiben, wie die Waffe oder das Tool funktioniert.
 **Erweiterungen:** Sie werden in Waffen und Tools installiert und wirken auf deren
 Keywords. Beispiel: Bei Projektil entsteht ein Doppelschuss.
 
-Waffen, Tools und Erweiterungen bekommt man im Run. Wie viele Erweiterungen
+Erweiterungen kann man wieder aus einem Slot entfernen, aber dann sind sie
+verloren.
+
+**Funde:** Waffen, Tools und Erweiterungen bekommt man im Run von Gegnern, aus
+Kisten und von Bossen. Jeder Spieler kann Gegenstände einsammeln und wieder fallen
+lassen, man muss sich also absprechen.
+
+**Seltenheit:** Wie viele Erweiterungen
 hineinpassen, hängt von der Seltenheit der Waffe oder des Tools ab:
 
 | Seltenheit | Slots für Erweiterungen |
@@ -38,7 +45,8 @@ hineinpassen, hängt von der Seltenheit der Waffe oder des Tools ab:
 | meisterlich | 4 |
 | legendär | 5 |
 
-Die Standardwaffe beginnt mit 3 Slots und erhält pro Spielabschnitt einen dazu.
+Die Standardwaffe beginnt mit 3 Slots und erhält pro Spielabschnitt automatisch
+einen dazu.
 
 **Ablauf eines Runs:**
 
@@ -48,22 +56,28 @@ Die Standardwaffe beginnt mit 3 Slots und erhält pro Spielabschnitt einen dazu.
 - Jeder Abschnitt besteht aus 3 bis 4 kürzeren Einzelleveln und endet mit einem
   Bosskampf.
 - Nach jedem Abschnitt kann man seinen Kampfroboter verbessern.
-- Ganz am Schluss kommt ein Endboss in einer von mehreren Arenen.
+- Ein Einzellevel ist geschafft, wenn man den Ausgang erreicht.
+- Ganz am Schluss kommt zusätzlich zu den drei Bossen ein Endboss in einer von
+  mehreren Arenen.
 
 **Ziel:** Bis zum Endboss überleben, stark genug werden und ihn besiegen.
+
+**Tod:** Stirbt ein Spieler, kann der andere noch den Ausgang erreichen. Im
+nächsten Level lebt der gestorbene Spieler wieder, beginnt aber mit halben Leben.
+Sind beide tot, ist der Run verloren.
+
+**Heilung:** Nach jedem Boss heilt man auf volle Leben. In den Leveln liegen
+außerdem Heilgegenstände.
 
 **Steigerung:** Je weiter man kommt, desto wahrscheinlicher findet man seltene
 Gegenstände und Erweiterungen, und desto stärker sind die Gegner.
 
 ## Noch offen
 
-- [ ] Kommt der Endboss zusätzlich nach dem Boss des dritten Abschnitts?
-- [ ] Wodurch bekommt man im Run Waffen, Tools und Erweiterungen?
-- [ ] Wie werden Funde zwischen den beiden Spielern verteilt?
-- [ ] Was kann man nach einem Abschnitt am Roboter verbessern, und womit bezahlt man?
-- [ ] Kann man Erweiterungen wieder ausbauen?
-- [ ] Wann ist ein Einzellevel geschafft?
-- [ ] Was passiert, wenn ein Spieler stirbt?
+- [ ] Was kann man nach einem Abschnitt am Roboter verbessern, und womit bezahlt
+  man? (planen wir später)
+- [ ] Ein Spieler stirbt im Bosskampf, der andere gewinnt: volle oder halbe Leben?
+- [ ] Behält eine Waffe oder ein Tool beim Fallenlassen die eingebauten Erweiterungen?
 - [ ] Wie lange dauert ein Run?
 - [ ] Bleibt nach einem Run etwas erhalten?
 - [ ] Welche Keywords gibt es?
