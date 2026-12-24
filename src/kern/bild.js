@@ -19,6 +19,7 @@ export function passeAn(canvas) {
 export function male(ctx, z, t) {
   const f = ctx.canvas.width / SICHT_B;
   const pos = (o) => ({ x: mische(o.altX, o.x, t), y: mische(o.altY, o.y, t) });
+  if (z.phase === 'start' || z.phase === 'verloren') t = 0;       // alles steht still
   const k = pos(z.kamera);
   const bild = { pos, links: k.x - SICHT_B / 2, oben: k.y - SICHT_H / 2, zeit: (z.schritt + t) / 60 };
   const ebenen = alleSysteme().flatMap((s) => s.zeichnen ?? []).sort((a, b) => a.ebene - b.ebene);

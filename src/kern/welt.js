@@ -26,7 +26,7 @@ export function leererRaum(breite = 2560, hoehe = 1440) {
   };
 }
 
-const startplatz = (z, platz) => ({ x: z.welt.start.x + (platz ? 45 : -45), y: z.welt.start.y });
+export const startplatz = (z, platz) => ({ x: z.welt.start.x + (platz ? 45 : -45), y: z.welt.start.y });
 
 // Bestellt eine neue Map. Sie gilt ab dem nächsten Schritt, damit nichts mittendrin wechselt.
 export function setzeWelt(z, welt) {

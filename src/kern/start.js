@@ -1,6 +1,7 @@
 // Verbindet Eingabe, Spielregeln und Bild. Nur hier läuft echte Zeit.
 import './raumbild.js';
 import './hinweise.js';
+import './bildschirme.js';
 import './geschossbild.js';
 import { schalteTesthilfeEin } from './testhilfe.js';
 import { SICHT_B, SICHT_H, TAKT } from './werte.js';
@@ -8,6 +9,7 @@ import { neuesSpiel, spielSchritt } from './spiel.js';
 import { male, passeAn } from './bild.js';
 import { horcheAufTastatur } from './eingabe/tastatur.js';
 import { leseEingaben } from './eingabe/plaetze.js';
+import { vibriereBeiTreffer } from './eingabe/vibration.js';
 
 export function starteSpiel() {
   if (location.hash === '#test') schalteTesthilfeEin();
@@ -16,7 +18,7 @@ export function starteSpiel() {
   const ctx = canvas.getContext('2d');
   horcheAufTastatur(canvas);
 
-  const z = neuesSpiel(crypto.getRandomValues(new Uint32Array(1))[0]);
+  const z = neuesSpiel(crypto.getRandomValues(new Uint32Array(1))[0], 'start');
   globalThis.spiel = { z };           // zum Nachschauen in der Browser-Konsole
 
   const aufBildschirm = (platz) => {
@@ -31,7 +33,8 @@ export function starteSpiel() {
     rest += Math.min(0.1, Math.max(0, (jetzt - zuletzt) / 1000));  // nach einer Pause nicht nachholen
     zuletzt = jetzt;
     while (rest >= TAKT) {
-      spielSchritt(z, leseEingaben(aufBildschirm));
+      spielSchritt(z, leseEingaben(aufBildschirm, z.phase !== 'laeuft'));
+      vibriereBeiTreffer(z);
       rest -= TAKT;
     }
     passeAn(canvas);

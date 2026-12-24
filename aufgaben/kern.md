@@ -8,3 +8,4 @@
 - [x] Paket 2.0: Geschosse, Schaden, Ausgang und Gegnerplätze der Map, Kamera folgt dem Lebenden. Baut auf Phase 1 auf
 - [x] Paket 2.8: Schräge und runde Wände, Testraum mit `#test`. Baut auf 2.0 auf
 - [x] Pixelgrafik: Grundlage für Pixelbilder, Boden, Wände und Geschosse. Baut auf 2.0 und 2.8 auf
+- [x] Vorarbeit für Paket 2.7: Startbildschirm, Niederlage und neuer Run, Pixelschrift, Vibration. Baut auf 2.0 und der Pixelgrafik auf

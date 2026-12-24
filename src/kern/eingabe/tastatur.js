@@ -18,6 +18,7 @@ export function horcheAufTastatur(canvas) {
 }
 
 export const leertaste = () => tasten.has('Space');
+export const eingabetaste = () => tasten.has('Enter') || tasten.has('NumpadEnter');
 
 // roboter: Position des Roboters auf dem Bildschirm in Pixeln (oder null)
 export function leseTastatur(roboter) {
@@ -28,5 +29,7 @@ export function leseTastatur(roboter) {
     feuern: maus.links,
     schulterL: tasten.has('KeyQ'),
     schulterR: tasten.has('KeyE'),
+    a: leertaste(),
+    start: eingabetaste(),
   };
 }
