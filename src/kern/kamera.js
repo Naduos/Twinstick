@@ -26,8 +26,8 @@ export function halteZusammen(z) {
   }
 }
 
-const klemme = (mitte, sicht, welt) =>
-  welt <= sicht ? welt / 2 : Math.max(sicht / 2, Math.min(welt - sicht / 2, mitte));
+const klemme = (mitte, sicht, ab, lang) =>
+  ab + (lang <= sicht ? lang / 2 : Math.max(sicht / 2, Math.min(lang - sicht / 2, mitte - ab)));
 
 const GLEITEN = 20;   // höchstens so viele Pixel pro Schritt, schneller als jeder Roboter
 
@@ -67,7 +67,7 @@ function schwenke(v, da) {
   }
 }
 
-// Mittelpunkt zwischen allen lebenden Spielern, aber nie über den Rand der Welt hinaus.
+// Mittelpunkt zwischen allen lebenden Spielern, aber nie über welt.bildrand oder den Rand der Welt hinaus.
 // Laufen alle in eine ähnliche Richtung, schwenkt die Kamera dorthin voraus.
 // Stirbt jemand, gleitet die Kamera zum anderen, statt zu springen.
 export function richteKamera(z, sofort = false) {
@@ -75,10 +75,10 @@ export function richteKamera(z, sofort = false) {
   if (!lebt.length && z.spieler.length && !sofort) return;     // beide tot: stehen bleiben
   if (sofort) z.kamera.voraus = { x: 0, y: 0, vx: 0, vy: 0 };
   else if (lebt.length) schwenke(z.kamera.voraus, lebt);
-  const { voraus } = z.kamera;
+  const { voraus } = z.kamera, rand = z.welt.bildrand ?? { x: 0, y: 0, b: z.welt.breite, h: z.welt.hoehe };
   const ziele = lebt.length ? lebt : [z.welt.start];
-  const x = klemme(ziele.reduce((s, p) => s + p.x, 0) / ziele.length + voraus.x, SICHT_B, z.welt.breite);
-  const y = klemme(ziele.reduce((s, p) => s + p.y, 0) / ziele.length + voraus.y, SICHT_H, z.welt.hoehe);
+  const x = klemme(ziele.reduce((s, p) => s + p.x, 0) / ziele.length + voraus.x, SICHT_B, rand.x, rand.b);
+  const y = klemme(ziele.reduce((s, p) => s + p.y, 0) / ziele.length + voraus.y, SICHT_H, rand.y, rand.h);
   const dx = x - z.kamera.x, dy = y - z.kamera.y;
   const d = Math.sqrt(dx * dx + dy * dy);
   if (sofort || d <= GLEITEN) { z.kamera.x = x; z.kamera.y = y; }

@@ -39,6 +39,7 @@ const phaseVon = (b) => PHASEN[b.phase - 1];
 boss(ART, {
   name: 'Die Zentrale',
   abschnitt: 2,
+  phasen: [PHASE_2],
   arena,
   aufstellen(z) {
     const g = neuerGegner(z, { art: ART, ...MITTE, radius: BOSSRADIUS, leben: LEBEN });

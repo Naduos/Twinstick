@@ -6,7 +6,8 @@ import { neuerGegner, verletze } from '../src/kern/schaden.js';
 import { schiesse } from '../src/kern/geschosse.js';
 import { haltAn } from '../src/kern/lauf.js';
 import { SIEG_NACH, STATIONEN, bossStation, naechsteStation, station, stationVon } from '../src/kern/run.js';
-import { PLATZHALTER, boss, bossFuer, neueArena } from '../src/kern/bosse.js';
+import { PLATZHALTER, UNVERWUNDBAR, boss, bossFuer, neueArena } from '../src/kern/bosse.js';
+import { balkenVon } from '../src/kern/bossbalken.js';
 import { gibVerbesserung, verbesserung } from '../src/kern/verbesserungen.js';
 import { leererRaum, setzeWelt } from '../src/kern/welt.js';
 import { system } from '../src/kern/systeme.js';
@@ -181,4 +182,30 @@ test('Lautstärke bleibt gespeichert, ohne Speicher oder mit kaputten Daten läu
   });
   setzeLautstaerke(4);
   assert.equal(lautstaerke(), 4);
+});
+
+test('Der Lebensbalken erscheint mit dem Kampf und zählt besiegte Teile mit', () => {
+  const z = run();
+  assert.equal(balkenVon(z), null);
+  z.run.nummer = bossStation(1) - 1;
+  setzeWelt(z, neueArena(z, 1));
+  warte(z, 1);
+  const [a, b] = z.boss.ids.map((id) => z.gegner.find((g) => g.id === id));
+  a.schonBis = b.schonBis = UNVERWUNDBAR;
+  assert.equal(balkenVon(z), null);
+  a.schonBis = b.schonBis = 0;
+  assert.deepEqual(balkenVon(z), { name: 'Zwillinge', anteil: 1, phasen: [], spaet: false });
+  verletze(z, a, 1e6, z.spieler[0].id);
+  warte(z, 1);
+  assert.equal(balkenVon(z).anteil, b.leben / (a.maxLeben + b.maxLeben));
+});
+
+test('Die Kamera bleibt in welt.bildrand', () => {
+  const z = run();
+  setzeWelt(z, { ...leererRaum(1280, 1200), start: { x: 640, y: 1100 }, bildrand: { x: 0, y: 240, b: 1280, h: 720 } });
+  warte(z, 5);
+  assert.deepEqual([z.kamera.x, z.kamera.y], [640, 600]);
+  z.welt.bildrand = null;
+  warte(z, 60);
+  assert.ok(z.kamera.y > 700);
 });

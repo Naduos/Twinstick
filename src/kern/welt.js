@@ -6,6 +6,7 @@
 //   ausgang         {x, y, radius} oder null
 //   gegnerplaetze   [{x, y}]: hier darf ein Gegner erscheinen
 //   boss            Name des Bosses, setzt neueArena(...) aus bosse.js selbst
+//   bildrand        {x, y, b, h}: weiter fährt die Kamera nicht. Ohne Angabe gilt die ganze Welt. Darf sich im Spiel ändern
 //   einrichtung     [...]: feste, zerstörbare und explosive Dinge, siehe einrichtung.js
 import { stelleEinrichtungAuf } from './einrichtung.js';
 import { lebende } from './schaden.js';
