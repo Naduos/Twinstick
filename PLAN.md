@@ -280,6 +280,12 @@ Werkzeugkisten, die rot und gut erkennbar sind. Man zerschießt sie, 2 stehen in
 **Steigerung:** Je weiter man kommt, desto wahrscheinlicher findet man seltene
 Gegenstände und Erweiterungen, und desto stärker sind die Gegner.
 
+**Sound:** Retro-Stil mit kantigen Tönen wie aus alten Konsolen, alles im Code gerechnet.
+Alle Schüsse, Explosionen und einmaligen Ereignisse haben ein Geräusch. Die Standardwaffe ist
+leise, und die beiden Spieler klingen verschieden hoch. Man hört, ob etwas links oder rechts
+passiert, neben dem Bildschirm wird es leiser. Warntöne gibt es nur vor Explosionen, nicht vor
+anderen Angriffen. Die Lautstärke stellt man später im Startmenü und im Pausemenü ein.
+
 **Kamera:** Ansicht von oben (Top-Down). Die Kamera scrollt mit, ihr Mittelpunkt
 liegt zwischen beiden Spielern. Man kann den Bildschirm nicht verlassen. Um
 weiterzukommen, müssen also beide in dieselbe Richtung gehen. Ist ein Spieler tot,
@@ -303,8 +309,8 @@ vorbereitet. Man findet sich über einen Raumcode.
 - [ ] Werden auch Boss- und Endboss-Arenen generiert, oder sind sie fest gebaut?
 - [ ] Welche Biome, Gegner und Bosse gibt es?
 - [ ] Gilt die gemeinsame Kamera auch online?
-- [ ] In welcher Phase kommen das richtige Startmenü, der richtige Endscreen und die
-  verschiedenen Todesanimationen?
+- [ ] In welcher Phase kommen das richtige Startmenü, das Pausemenü (beide mit
+  Lautstärke), der richtige Endscreen und die verschiedenen Todesanimationen?
 
 ## Phasen
 
@@ -337,6 +343,7 @@ Schritt es an der Reihe ist.
 | `ablauf` | Abschnitte, Levelfolge, Sieg und Niederlage, Verbesserungen |
 | `anzeige` | Anzeige im Spiel und Menüs |
 | `online` | Raumcode und Verbindung |
+| `klang` | Geräusche |
 
 ### Phase 1: Fundament
 
@@ -410,6 +417,7 @@ der andere 2.8, 2.12, 2.5, 2.6, 2.7, 2.9, 2.10 und 2.11. Zum Schluss spielt ihr 
 | 3 | 3.4 (fertig) | `waffen` | Alle Tools: Raketenwerfer, Granatwerfer, Schildgenerator, Sprint, Panzerung und Reparatur, mit Bildern und Animationen. Dazu die Erweiterung Verstärkung. Werte stehen in `src/waffen/LIESMICH.md` | 3.0, 3.1, 3.2 |
 | 4 | 3.5 (fertig) | `anzeige` | Slots und Cooldowns im Spiel, Auswahl beim Aufheben, Umbau-Menü | 3.0, 3.1, 3.3 |
 | 4 | 3.6 (fertig) | `funde` | Gegner lassen Gegenstände fallen, Truhen öffnen, beides mit Seltenheit. Werkzeugkisten mit Heilung | 3.2, 3.3, 2.9 |
+| 5 | 3.7 (fertig) | `klang` | Geräusche für alle Schüsse, Explosionen, einmaligen Ereignisse und das Umbau-Menü. In Phase 7 werden sie nur noch überarbeitet | 3.0 bis 3.6 |
 
 Funde von Bossen kommen in Phase 4, weil es vorher keine Bosse gibt.
 
