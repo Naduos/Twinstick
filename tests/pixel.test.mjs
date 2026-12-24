@@ -100,11 +100,10 @@ test('Schläger und Springer sehen in jeder Stärke, Haltung und Panzerfarbe and
   assert.equal(gesehen.size, 72);
 });
 
-test('Was explodieren kann, ist rot', () => {
+test('Was explodieren kann, ist rot, alles andere nicht', () => {
   for (const [art, { explosiv }] of Object.entries(DINGE)) {
-    if (!explosiv) continue;
     const { b, h, teile } = EINRICHTUNG[art], { farben } = baue(b, h, teile(), 0);
     const anteil = farben.filter((f) => REIHEN.rot.includes(f)).length / farben.filter((f) => f && f !== UMRISS).length;
-    assert.ok(anteil > 0.4, `${art}: ${Math.round(anteil * 100)} % rot`);
+    assert.ok(explosiv ? anteil > 0.4 : anteil < 0.2, `${art}: ${Math.round(anteil * 100)} % rot`);
   }
 });
