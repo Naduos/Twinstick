@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import '../src/roboter/index.js';
 import '../src/gegner/index.js';
 import { melde } from '../src/kern/systeme.js';
+import { verletze } from '../src/kern/schaden.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
 import { leererRaum, setzeWelt } from '../src/kern/welt.js';
 import { bossStation, stationVon } from '../src/kern/run.js';
@@ -57,4 +58,10 @@ test('Bosse bleiben unverändert, ihre Werte legt ihr eigener Bereich fest', () 
   const { maxLeben } = z.gegner[0];
   spielSchritt(z, [LEER, LEER]);
   assert.equal(z.gegner[0].maxLeben, maxLeben);
+});
+
+test('Ein zerstörter Explodierer behält seine Panzerfarbe, bis er in der Kettenreaktion explodiert', () => {
+  const z = anStation(5), g = auf(z, { art: 'explodierer', staerke: 'mittel' });
+  verletze(z, g, g.leben);
+  assert.equal(z.explosionen.at(-1).panzer, 'violett');
 });
