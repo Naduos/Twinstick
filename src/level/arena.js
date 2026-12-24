@@ -9,7 +9,7 @@ import { tuerwaende } from './tueren.js';
 const KABINE = 5 * FELD, TUER = 3 * FELD;
 const NAME = 'aufzug';                 // so heißen die Wände der geschlossenen Tür
 
-// Aufzüge in normalen Leveln hängen an einem Raum, in der Arena nicht.
+// Aufzüge und andere Übergänge in normalen Leveln hängen an einem Raum, in der Arena nicht.
 export const inArena = (a) => a.raum === undefined;
 
 // Schneidet ein Rechteck aus einer geraden Wand heraus. Schräge Wände bleiben ganz.

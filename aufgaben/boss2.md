@@ -4,4 +4,4 @@
 - [x] Leben und Angriffe der Zentrale nach Testkämpfen anpassen. Baut auf 4.6 auf
 - [x] Deutlich weniger Geschosse in beiden Phasen. Baut auf 4.6 auf
 - [x] Paket 5.3, Teil boss2: Online-Abbruch, allein weiter und Zurückkommen. Baut auf 5.1 auf
-- [ ] Paket 6.1, Teil boss2: Boss der Basis (in Arbeit). Baut auf 6.0 auf
+- [x] Paket 6.1, Teil boss2: Boss der Basis. Baut auf 6.0 auf

@@ -1,4 +1,6 @@
 // Der Hangar: Landemarkierung, Warnstreifen, Rolltore, Aufzugtür und das Loch in der oberen Wand.
+import { BASIS, biomVon } from '../../kern/biome.js';
+import { naechsteStation } from '../../kern/run.js';
 import { SICHT_B, SICHT_H } from '../../kern/werte.js';
 import { REIHEN, UMRISS, raster, streu } from '../../kern/pixel/farben.js';
 import { PIXEL, figur, leinwand, maleFigur, maleSchein } from '../../kern/pixel/bilder.js';
@@ -64,14 +66,31 @@ function maleHeileWand(ctx, z) {
 export function maleHangar(ctx, z) {
   const b = kampf(z);
   if (!b) return;
-  if (b.zustand === 'tot') maleLoch(ctx); else maleHeileWand(ctx, z);
+  if (b.zustand === 'tot') maleLoch(ctx, z); else maleHeileWand(ctx, z);
   legeAuf(ctx, einmal('markierung', B, H, markierung), 0, OBEN);
   for (const t of TORE) maleTor(ctx, t);
 }
 
-// Loch mit ausgefranstem, glühendem Rand, dahinter ein dunkler Gang, davor Schutt und Ruß
+// Loch mit ausgefranstem, glühendem Rand, davor Schutt und Ruß. Dahinter sieht man das nächste Biom, wenn es einen
+// ausblick(px, breite, hoehe) hat, sonst einen dunklen Gang. px(x, y, b, h, farbe) malt ein Rechteck in Bildpunkten.
+const AUSBLICK = { b: 68, h: (OBEN + WAND) / PIXEL };
+export function rechneAusblick(ausblick) {
+  const { b, h } = AUSBLICK, farben = new Array(b * h).fill(null);
+  ausblick((x, y, breit, hoch, farbe) => {
+    const x0 = Math.round(x), y0 = Math.round(y);
+    for (let j = Math.max(0, y0); j < Math.min(h, y0 + hoch); j++) for (let i = Math.max(0, x0); i < Math.min(b, x0 + breit); i++) farben[j * b + i] = farbe;
+  }, b, h);
+  return farben;
+}
+
+// Name des Bioms, das man durch das Loch sieht, oder null für den dunklen Gang
+export function dahinter(z) {
+  const biom = naechsteStation(z)?.biom;
+  return biom && biom !== BASIS && biomVon(biom).ausblick ? biom : null;
+}
+
 const LB = 160, LH = 160;
-function loch(px) {
+function loch(px, draussen) {
   const m = LB / 2, wand = (OBEN + WAND) / PIXEL;           // bis hier reicht die Wand
   for (let y = 0; y < wand + 3; y++) {
     for (let x = -40; x < 40; x++) {
@@ -80,6 +99,8 @@ function loch(px) {
       const vorn = y > wand - 18;
       if (vorn && Math.abs(x) > rand - 3) { const s = streu(x, y, 2); px(m + x, y, 1, 1, REIHEN.feuer[s > 0.7 ? 3 : s > 0.35 ? 2 : 1]); continue; }
       if (Math.abs(x) > rand - 2) { px(m + x, y, 1, 1, REIHEN.wand[4]); continue; }
+      const farbe = draussen?.[y * AUSBLICK.b + x + AUSBLICK.b / 2];
+      if (farbe) { px(m + x, y, 1, 1, farbe); continue; }
       px(m + x, y, 1, 1, raster(x + 99, y) < tief * tief * 0.9 ? REIHEN.boden[2] : raster(x + 99, y) < tief * 1.4 ? REIHEN.boden[0] : UMRISS);
     }
   }
@@ -96,8 +117,9 @@ function loch(px) {
     px(x, y, s, 1, REIHEN[rost ? 'gegner' : 'wand'][rost ? 4 : 5]);
   }
 }
-function maleLoch(ctx) {
-  legeAuf(ctx, einmal('loch', LB, LH, loch), MITTE.x - (LB / 2) * PIXEL, 0);
+function maleLoch(ctx, z) {
+  const biom = dahinter(z);
+  legeAuf(ctx, einmal(`loch/${biom}`, LB, LH, (px) => loch(px, biom && rechneAusblick(biomVon(biom).ausblick))), MITTE.x - (LB / 2) * PIXEL, 0);
   for (const s of [-1, 1]) maleSchein(ctx, MITTE.x + s * 80, OBEN + 32, 16, 'feuer', 0.6);
 }
 

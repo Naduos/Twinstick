@@ -39,7 +39,8 @@ const phaseVon = (b) => PHASEN[b.phase - 1];
 
 boss(ART, {
   name: 'Die Zentrale',
-  abschnitt: 2,
+  biom: 'basis',
+  nummer: 2,
   phasen: [PHASE_2],
   arena,
   aufstellen(z) {
