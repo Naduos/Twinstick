@@ -320,38 +320,28 @@ der andere 2.8, 2.12, 2.5, 2.6, 2.7, 2.9, 2.10 und 2.11. Zum Schluss spielt ihr 
 - **Spur 2:** `funde` (Drops, Kisten, Seltenheit, Einsammeln, Fallenlassen,
   Heilung), `anzeige` (Leben, Slots, Einbauen)
 - **Vorher klären:** nichts mehr offen. Welche 12 Erweiterungen es genau werden,
-  klären die Rückfragen vor 3.3 und 3.11.
+  klären die Rückfragen vor 3.2 und 3.4.
 
 #### Einzelpakete für Phase 3
 
 | Schritt | Paket | Bereich | Inhalt | Baut auf |
 |---|---|---|---|---|
-| 1 | 3.0 | `kern` | Gemeinsame Grundlage: wie ein Gegenstand beschrieben wird (Art, Keywords, Seltenheit, Werte, Erweiterungen), welche Slots ein Roboter hat, Tasten für Schultern, Aufheben und Umbauen, Pause | 2.0 |
-| 2 | 3.1 | `kern` | Geschosse und Schaden können mehr: beim Aufprall explodieren, im Bogen fliegen, Schaden abfangen, dazu was besondere Erweiterungen brauchen | 3.0, 2.12 |
-| 2 | 3.2 | `roboter` | Slots: Einbauen, Ausbauen und Tauschen. Die Tools sieht man am Roboter | 3.0 |
-| 2 | 3.3 | `waffen` | Standardwaffe mit Keywords und Slots, dazu die ersten etwa 6 Erweiterungen | 3.0, 2.1 |
-| 2 | 3.5 | `funde` | Heilgegenstände: Sie liegen in den Leveln, und Gegner können sie fallen lassen | 2.2, 2.5, 2.7 |
-| 2 | 3.6 | `anzeige` | Anzeige der Slots und Cooldowns im Spiel | 3.0 |
-| 3 | 3.4 | `funde` | Funde am Boden: Beschriftung, Aufheben, Fallenlassen und Tauschen | 3.0, 3.2 |
-| 3 | 3.8 | `waffen` | Raketenwerfer und Granatwerfer | 3.1, 3.2 |
-| 3 | 3.10 | `waffen` | Rücken-Tools: Panzerung und Reparatur | 3.2 |
-| 4 | 3.7 | `anzeige` | Auswahl beim Aufheben und Umbau-Menü | 3.2, 3.4 |
-| 4 | 3.9 | `waffen` | Schildgenerator und Sprint | 3.1, 3.2, 3.8 |
-| 4 | 3.12 | `funde` | Gegner lassen Gegenstände fallen, mit Seltenheit | 3.3, 3.4 |
-| 5 | 3.11 | `waffen` | Die übrigen etwa 6 Erweiterungen, auch für Explosion und Dauer | 3.1, 3.3, 3.8, 3.9 |
-| 5 | 3.13 | `funde` | Truhen und Kisten öffnen | 3.12, 2.9 |
+| 1 | 3.0 | `kern` | Gemeinsame Grundlage: wie ein Gegenstand beschrieben wird (Art, Keywords, Seltenheit, Werte, Erweiterungen), welche Slots ein Roboter hat, Tasten für Schultern, Aufheben und Umbauen, Pause. Dazu können Geschosse und Schaden mehr: beim Aufprall explodieren, im Bogen fliegen, Schaden abfangen und was besondere Erweiterungen brauchen | 2.0, 2.12 |
+| 2 | 3.1 | `roboter` | Slots: Einbauen, Ausbauen und Tauschen. Die Tools sieht man am Roboter | 3.0 |
+| 2 | 3.2 | `waffen` | Standardwaffe mit Keywords und Slots, dazu die ersten etwa 6 Erweiterungen | 3.0, 2.1 |
+| 3 | 3.3 | `funde` | Funde am Boden: Beschriftung, Aufheben, Fallenlassen und Tauschen. Heilgegenstände, die in den Leveln liegen oder von Gegnern fallen | 3.0, 3.1, 2.2, 2.5, 2.7 |
+| 3 | 3.4 | `waffen` | Alle Tools: Raketenwerfer, Granatwerfer, Schildgenerator, Sprint, Panzerung und Reparatur. Dazu die übrigen etwa 6 Erweiterungen, auch für Explosion und Dauer | 3.0, 3.1, 3.2 |
+| 4 | 3.5 | `anzeige` | Slots und Cooldowns im Spiel, Auswahl beim Aufheben, Umbau-Menü | 3.0, 3.1, 3.3 |
+| 4 | 3.6 | `funde` | Gegner lassen Gegenstände fallen, Truhen und Kisten öffnen, beides mit Seltenheit | 3.2, 3.3, 2.9 |
 
 Funde von Bossen kommen in Phase 4, weil es vorher keine Bosse gibt.
 
-Pakete im selben Schritt hängen nicht voneinander ab. Gleichzeitig gehen sie aber
-nur, wenn sie in verschiedenen Bereichen liegen.
+Pakete im selben Schritt hängen nicht voneinander ab und liegen in verschiedenen
+Bereichen, können also gleichzeitig gebaut werden.
 
 Aufteilung: Erst baut ein Claude 3.0, der andere kann solange Phase 2 fertig machen.
-Danach nimmt einer der Reihe nach 3.1, 3.3, 3.8, 3.10, 3.9 und 3.11 (`kern` und
-`waffen`), der andere 3.2, 3.4, 3.6, 3.7, 3.5, 3.12 und 3.13 (`roboter`, `funde` und
-`anzeige`). So sind beide nie im selben Bereich. Aufeinander warten sie nur
-bei zwei Stellen: 3.8 braucht 3.2, und 3.12 braucht 3.3.
-Zum Schluss spielt ihr zusammen.
+Danach nimmt einer 3.2 und 3.4 (`waffen`), der andere 3.1 und 3.3. Zum Schluss nimmt
+einer 3.5 und der andere 3.6. Danach spielt ihr zusammen.
 
 ### Phase 4: Ein ganzer Run
 
