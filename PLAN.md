@@ -134,14 +134,30 @@ sind, vorher stehen sie still.
 Geschosse, außer ein Modifier sagt etwas anderes. Manche Waffen haben eine
 begrenzte Reichweite, andere schießen unendlich weit.
 
-**Leben:** Leben sind Punkte mit einem Lebensbalken. Nach einem Treffer ist ein
-Spieler etwa eine halbe Sekunde unverwundbar.
+**Leben:** Jeder Spieler hat 100 Leben. Die großen Lebensbalken stehen mit Zahl am
+unteren Bildschirmrand, Spieler 1 links und Spieler 2 rechts. Ihre Farbe geht von
+Grün über Gelb zu Rot. Später können Upgrades oder Items die Leben erhöhen.
+
+**Treffer:** Nach einem Treffer ist ein Spieler eine halbe Sekunde unverwundbar.
+Solange blinkt der Roboter, und der Controller vibriert kurz. Der Bildschirm wackelt
+nicht. Am Anfang jedes Levels ist jeder 3 Sekunden unverwundbar. Trifft er selbst
+einen Gegner, sind es nur noch 0,5 Sekunden, und das gilt für jeden einzeln.
 
 **Ziel:** Bis zum Endboss überleben, stark genug werden und ihn besiegen.
 
 **Tod:** Stirbt ein Spieler, kann der andere noch den Ausgang erreichen. Im
 nächsten Level lebt der gestorbene Spieler wieder, beginnt aber mit halben Leben.
-Sind beide tot, ist der Run verloren.
+Sind beide tot, ist der Run verloren. Wer überlebt, behält sein restliches Leben.
+
+Beim Tod explodiert der Roboter, ohne jemanden zu verletzen, und sein Wrack bleibt bis
+zum nächsten Level liegen. Der tote Spieler schaut nur zu. Später gibt es verschiedene
+Todesanimationen, je nachdem, durch welchen Gegner oder welche Waffe man gestorben ist.
+
+**Start und Niederlage:** Auf einem einfachen Startbildschirm drückt jeder A oder die
+Leertaste, um dabei zu sein. Start oder Enter beginnt den Run. Mitten im Run kann
+niemand neu einsteigen. Ist der Run verloren, steht alles still, und A oder die
+Leertaste startet einen neuen Run mit neuer Map. Später kommen ein richtiges Startmenü
+und ein richtiger Endscreen mit der Auswahl "Neuer Run" oder "Ins Menü".
 
 **Heilung:** Nach jedem Boss heilt man auf volle Leben, auch ein Spieler, der im
 Bosskampf gestorben ist. In den Leveln liegen außerdem Heilgegenstände.
@@ -170,6 +186,8 @@ vorbereitet. Man findet sich über einen Raumcode.
 - [ ] Welche Keywords gibt es?
 - [ ] Welche Biome, Gegner und Bosse gibt es?
 - [ ] Gilt die gemeinsame Kamera auch online?
+- [ ] In welcher Phase kommen das richtige Startmenü, der richtige Endscreen und die
+  verschiedenen Todesanimationen?
 
 ## Phasen
 
@@ -235,7 +253,7 @@ erreichen, oder beide sterben.
 | 2 | 2.2 (fertig) | `gegner` | Nahkämpfer, dazu die Grundlage für alle Gegner | 2.0 |
 | 2 | 2.8 (fertig) | `kern` | Schräge und runde Wände für runde und trichterförmige Räume und gekurvte Gänge | 2.0 |
 | 2 | 2.12 | `kern` | Grundlage für die Einrichtung: Dinge mit Lebenspunkten, die man zerschießen kann und die explodieren können (auch mit Schaden an Spielern), dazu ein eigener Startplatz pro Spieler | 2.0 |
-| 2 | 2.7 | `roboter` | Leben, Lebensanzeige, Tod, Wiederkommen mit halben Leben, Niederlage | 2.0 |
+| 2 | 2.7 (fertig) | `roboter` | Leben, Lebensanzeige, Tod, Wiederkommen mit halben Leben, Niederlage | 2.0 |
 | 3 | 2.3 (fertig) | `gegner` | Fernkämpfer | 2.0, 2.2 |
 | 3 | 2.4 (fertig) | `gegner` | Explodierer, die Explosion verletzt auch andere Gegner | 2.0, 2.2 |
 | 3 | 2.5 (fertig) | `level` | Map-Generator für die Basis: 18 bis 22 Räume in allen Formen, Gänge mit Kurven, Winkeln und Kreuzungen, Hauptweg und Abzweigungen, Aufzüge an Start und Ausgang, der Ausgang ist immer erreichbar | 2.0, 2.8 |
