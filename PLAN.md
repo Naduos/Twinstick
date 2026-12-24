@@ -686,7 +686,7 @@ Zum Schluss spielt ihr zusammen.
 | 2 | 6.2 (fertig) | `gegner`, `funde`, `klang`, `anzeige` | Gegner und Funde steigen bis Level 9. Jedes Biom kann eigene Gegner und Geräusche mitbringen, ohne gemeinsame Dateien zu ändern. Anzeigen für drei Abschnitte und Endboss | 6.0 |
 | 3 | 6.3 (fertig) | `biom1` | Biom von Robert: Kartengenerator, Einrichtung und Grafik | 6.1 |
 | 3 | 6.4 (fertig) | `biom2` | Biom von Naduos: Kartengenerator, Einrichtung und Grafik | 6.1 |
-| 4 | 6.5 | `biom1` | Biom von Robert: eigene Gegner | 6.2, 6.3 |
+| 4 | 6.5 (fertig) | `biom1` | Biom von Robert: eigene Gegner | 6.2, 6.3 |
 | 4 | 6.6 (fertig) | `biom2` | Biom von Naduos: eigene Gegner | 6.2, 6.4 |
 | 5 | 6.7 | `boss3` | Biom von Robert: erster Boss mit Arena | 6.2, 6.3 |
 | 5 | 6.8 (fertig) | `boss5` | Biom von Naduos: erster Boss mit Arena | 6.2, 6.4 |
