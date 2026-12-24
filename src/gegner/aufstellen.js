@@ -16,7 +16,9 @@ export function stelleAuf(z, { x, y, art = waehle(z.zufall, alleArten()), staerk
 const hash = () => globalThis.location?.hash ?? '';
 export const testlauf = () => hash().startsWith('#gegner');
 
-const WELLEN = [['einzelschuetze', 'salvenschuetze'], ['faecherschuetze', 'scharfschuetze'], ['schlaeger', 'springer'], ['explodierer', 'schlaeger']];
+const WELLEN = [
+  ['explodierer', 'schlaeger'], ['einzelschuetze', 'salvenschuetze'], ['faecherschuetze', 'scharfschuetze'], ['schlaeger', 'springer'],
+];
 
 export function stelleTestAuf(z) {
   const { x, y } = z.welt.start;
