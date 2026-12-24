@@ -13,6 +13,7 @@ import { maleAufzuege } from '../src/level/bild.js';
 import { neueBiomMap } from '../src/level/biome.js';
 import { dahinter, rechneAusblick } from '../src/boss1/bilder/hangarbild.js';
 import { biom, biomVon } from '../src/kern/biome.js';
+import { artVon, gegnerArt } from '../src/kern/gegner/arten.js';
 import { bosseIn } from '../src/kern/bosse.js';
 import { bossStation, station } from '../src/kern/run.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
@@ -98,6 +99,21 @@ function maleEigene(z) {
   maleAuftritteUnten(ctx, z, ganz);
   maleAuftritteOben(ctx, z, ganz);
 }
+
+test('Neue Wellen bestehen aus den Gegnern des Bioms', () => {
+  let hilfe = null;
+  biom('b5', { map: (z, station, h) => { hilfe = h; return probewelt(station, h); } });
+  const z = neuesSpiel(1), raum = { x: 0, y: 0, b: 2000, h: 2000 };
+  neueBiomMap(z, { biom: 'b5', levelImRun: 4 });
+  const welle = () => hilfe.neueWelle(z.zufall, raum, 4, () => true);
+  assert.ok(welle().every((g) => artVon(g).biom === 'basis' && g.wie !== 'luke'), 'ohne eigene Gegner die der Basis');
+  gegnerArt({ name: 'probe', biom: 'b5', auftritt: ['ranke'] });
+  assert.deepEqual(welle().map((g) => [g.art, g.wie]), Array(4).fill(['probe', 'ranke']));
+  gegnerArt({ name: 'wuehler', biom: 'b6', auftritt: ['luke'] });
+  biom('b6', { map: (_, station, h) => { hilfe = h; return probewelt(station, h); } });
+  neueBiomMap(z, { biom: 'b6', levelImRun: 4 });
+  assert.equal(welle(), null, 'ohne Luken geht es nicht');
+});
 
 test('Fehlt etwas Wichtiges an der Map, sagt die Meldung was', () => {
   const ohne = (name, teil) => {

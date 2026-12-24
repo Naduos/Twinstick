@@ -41,7 +41,7 @@ Die Abfahrt beginnt, wenn alle Lebenden ganz im Aufzug stehen und im Raum davor 
 - `aufzuege` enthält genau einen Übergang mit `zweck: 'ausgang'`: `x`, `y`, `b`, `h` ist die Fläche, auf der alle Lebenden stehen müssen, `raum` der Bereich davor, in dem kein Gegner mehr leben darf, `seite` und `tuer` die Öffnung, die sich bei der Abfahrt schließt.
 - **Ankunft:** Das Biom entscheidet selbst. `start` oder `startplaetze` sagen, wo die Spieler stehen. Für ein Bild der Ankunft kommt ein Eintrag mit `zweck: 'start'` vor den Ausgang. Kamen sie durch ein Loch in der Wand, steht beim Aufruf von `map` noch `z.welt.loch` da.
 - **Türräume:** Zahl und Orte bestimmt das Biom, ohne `tuerraeume` gibt es keine. Ein Bereich ohne `tueren` geht auch, dort beginnen die Wellen, sobald alle Lebenden drin sind. Sonst ist nur die Tür mit der Nummer `eingang` offen.
-- `hilfe` enthält `mehrGegner(level)`, `vermehre`, `sucheStellen` und `messeWege` aus diesem Bereich. Mit `mehrGegner` steigt die Zahl der Gegner wie in der Basis.
+- `hilfe` enthält `mehrGegner(level)`, `vermehre`, `sucheStellen` und `messeWege` aus diesem Bereich. Mit `mehrGegner` steigt die Zahl der Gegner wie in der Basis. `neueWelle(z.zufall, raum, anzahl, frei, luken)` würfelt eine Welle aus den Gegnerarten des Bioms, `frei(p)` sagt, wo jemand stehen darf.
 
 **Bilder:** Was fehlt, sieht aus wie in der Basis.
 
@@ -49,7 +49,7 @@ Die Abfahrt beginnt, wenn alle Lebenden ganz im Aufzug stehen und im Raum davor 
 - `tuer(ctx, t, zu, wieWeit)` malt eine Tür der Türräume, `t` ist ihr Rechteck mit `seite`.
 - `ausblick(px, breite, hoehe)` malt, was man nach dem Kerkermeister durch das Loch sieht. `px(x, y, b, h, farbe)` malt ein Rechteck in Bildpunkten, etwa 68 mal 90, von oben gesehen. Unten ist die Wand der Halle.
 
-**Wellen:** `auftritte: { ranke: { schaden, unten, oben } }` meldet eine eigene Art an, wie Gegner auftauchen, dann steht in der Welle `wie: 'ranke'`. `teleport`, `luke` und `decke` gehen überall. Eine Sekunde Warnung gibt es immer. Mit `schaden` trifft es, wer darunter steht, ohne wird man weggeschoben. `unten` und `oben` malen `(ctx, a, t)` am Boden und über den Robotern, `t` geht während der Warnung von 0 bis 1 und danach noch bis 1.4. Eigene Gegner können in der Welle ihren `radius` angeben.
+**Wellen:** `auftritte: { ranke: { schaden, unten, oben } }` meldet eine eigene Art an, wie Gegner auftauchen, dann steht in der Welle `wie: 'ranke'`. `teleport`, `luke` und `decke` gehen überall. Eine Sekunde Warnung gibt es immer. Mit `schaden` trifft es, wer darunter steht, ohne wird man weggeschoben. `unten` und `oben` malen `(ctx, a, t)` am Boden und über den Robotern, `t` geht während der Warnung von 0 bis 1 und danach noch bis 1.4. Eigene Gegner nennen die Art in `auftritt` ihrer Anmeldung, dann benutzt `hilfe.neueWelle` sie von selbst.
 
 ## Boss-Arena
 
@@ -70,7 +70,7 @@ In der Basis 2 bis 3 Räume pro Level: immer der Schatzraum und der letzte Raum,
 - Der Spielstand steht in `z.tuerraeume` und `z.auftritte`, die Felder oben in `tueren.js` und `auftritte.js`.
 - Solange ein Raum wartet, ist genau eine Tür offen. Kommt jemand von einer anderen Seite, wechselt sie, aber nur, wenn niemand im Raum ist.
 - Eine geschlossene Tür besteht aus dünnen Wänden in `z.welt.waende` mit dem Feld `tuer`. Sie hält auch Explosionen auf.
-- Neue Gegnerarten in `AUFTRITT` in `tuerraeume.js` eintragen: `teleport`, `luke` oder `decke`.
+- Neue Gegnerarten der Basis auch in `AUFTRITT` in `tuerraeume.js` eintragen. In anderen Biomen reicht `auftritt` in ihrer Anmeldung.
 
 ## Dateien
 

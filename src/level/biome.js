@@ -9,7 +9,9 @@
 //   ausblick    (px, breite, hoehe): was man durch das Loch in der Wand davon sieht, das malt "boss1"
 import { BASIS, biomVon } from '../kern/biome.js';
 import { bossVon } from '../kern/bosse.js';
+import { artVon, artenIn } from '../kern/gegner/arten.js';
 import { mehrGegner, sucheStellen, vermehre } from './gegnerplaetze.js';
+import { neueWelle } from './tuerraeume.js';
 import { messeWege } from './wege.js';
 
 const DIE_BASIS = { name: 'Die Basis' };
@@ -25,10 +27,17 @@ export function biomDaten(z) {
 }
 
 // Bereiche dürfen nichts aus "level" importieren, darum bekommt map diese Funktionen mit.
-const HILFE = { mehrGegner, vermehre, sucheStellen, messeWege };
+// neueWelle(q, raum, anzahl, frei, luken) würfelt eine Welle aus den Gegnerarten des Bioms, oder null bei zu wenig Platz.
+const hilfe = (biom) => ({
+  mehrGegner, vermehre, sucheStellen, messeWege,
+  neueWelle(q, raum, anzahl, frei, luken = []) {
+    const arten = Object.fromEntries(artenIn(biom).map((art) => [art, artVon({ art }).auftritt]));
+    return neueWelle(q, raum, anzahl, luken, frei, arten);
+  },
+});
 
 export function neueBiomMap(z, station) {
-  const welt = biomVon(station.biom).map(z, station, HILFE);
+  const welt = biomVon(station.biom).map(z, station, hilfe(station.biom));
   const fehler = (text) => { throw new Error(`Map von "${station.biom}": ${text}`); };
   const raeume = welt.raeume ?? [], kennt = (id) => raeume.some((r) => r.id === id);
   const ausgaenge = (welt.aufzuege ?? []).filter((a) => a.zweck === 'ausgang');

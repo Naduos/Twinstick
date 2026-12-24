@@ -1,6 +1,7 @@
 // Wie Gegner in Türräumen auftauchen: per Teleport, aus einer Bodenluke, von der Decke oder so, wie es ein Biom anmeldet.
 // z.auftritte: { raum, x, y, art, staerke, wie, schaden, radius, ab (Schritt, in dem es beginnt), da (Gegner steht schon) }
 import { bewegeKreis } from '../kern/kollision.js';
+import { artVon } from '../kern/gegner/arten.js';
 import { lebende, verletze } from '../kern/schaden.js';
 import { melde } from '../kern/systeme.js';
 import { biomDaten } from './biome.js';
@@ -18,7 +19,7 @@ export function beginneWelle(z, raum, welle) {
   const arten = { ...biomDaten(z).auftritte, ...ARTEN };
   welle.forEach((g, i) => {
     if (!arten[g.wie]) throw new Error(`So kann kein Gegner auftauchen: "${g.wie}"`);
-    z.auftritte.push({ ...g, raum, schaden: arten[g.wie].schaden ?? 0, radius: g.radius ?? RADIUS[g.staerke], ab: z.schritt + i * VERSATZ, da: false });
+    z.auftritte.push({ ...g, raum, schaden: arten[g.wie].schaden ?? 0, radius: artVon(g)?.staerken?.[g.staerke].radius ?? RADIUS[g.staerke], ab: z.schritt + i * VERSATZ, da: false });
   });
 }
 

@@ -8,7 +8,7 @@ import { AUFTRITT } from '../src/level/tuerraeume.js';
 import { LANDESCHADEN, WARNUNG, beginneWelle } from '../src/level/auftritte.js';
 import { PAUSE, raumVon } from '../src/level/tueren.js';
 import { messeWege } from '../src/level/wege.js';
-import { alleArten } from '../src/kern/gegner/arten.js';
+import { alleArten, artVon } from '../src/kern/gegner/arten.js';
 import { STAERKEN } from '../src/gegner/staerken.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
 import { imWeg, inWand } from '../src/kern/kollision.js';
@@ -51,6 +51,7 @@ test('2 bis 4 Türräume: Schatzraum und letzter Raum immer, nie der erste', () 
 
 test('Wellen: richtige Anzahl, jede Art taucht passend auf, alle stehen frei und erreichbar', () => {
   assert.deepEqual(Object.keys(AUFTRITT).sort(), alleArten().sort());
+  for (const art of alleArten()) assert.deepEqual(AUFTRITT[art], artVon({ art }).auftritt);
   for (const w of maps) {
     const { naechster } = messeWege(w, 20, 26);
     for (const t of w.tuerraeume) {
