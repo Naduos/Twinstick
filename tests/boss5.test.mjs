@@ -163,14 +163,14 @@ test('Pilzfäden verletzen erst, wenn die Stacheln kommen, und lassen Lücken', 
   assert.ok(vomBoss(z, 25).length >= 1);
 });
 
-test('Giftwolken bleiben bis zum Ende liegen, höchstens 14, und schützen nicht vor anderem Schaden', () => {
+test('Giftwolken bleiben bis zum Ende liegen, höchstens 9, und schützen nicht vor anderem Schaden', () => {
   const z = imPilz(), b = z.verpilzter;
   bis(z, () => b.wolken.length >= 6, 9000);
   const [erste] = b.wolken;
   let meiste = 0;
   for (let i = 0; i < 9000; i++) { laufe(z, 1); meiste = Math.max(meiste, b.wolken.length); }
   assert.ok(b.wolken.includes(erste));
-  assert.ok(meiste > 10 && meiste <= GIFT.hoechstens, `${meiste}`);
+  assert.ok(meiste > 6 && meiste <= GIFT.hoechstens, `${meiste}`);
   for (const p of b.wolken) for (const q of b.wolken) if (p !== q) assert.ok(abstand(p, q) >= GIFT.abstand);
   const [s] = z.spieler;
   treffer.length = 0;
