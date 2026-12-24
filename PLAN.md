@@ -60,6 +60,14 @@ Erweiterung baut man beim Aufheben sofort ein und wählt dabei die Waffe oder da
 aus, ein Gepäck gibt es nicht. Sind alle passenden Slots voll, tauscht man: Ein altes
 Tool fällt samt Erweiterungen auf den Boden, eine alte Erweiterung ist verloren.
 
+**Schultern:** Dasselbe Tool darf in beiden Schultern stecken. Ob ein neues Tool nach links
+oder rechts kommt, wählt der Spieler, auch wenn beide leer sind. Im Umbau-Menü kann man
+Tools zwischen links und rechts umstecken, die Erweiterungen bleiben drin.
+
+**Aussehen:** Leere Slots sind flache, leere Halterungen. Jedes Tool sieht man am Roboter, ein
+kleines Licht zeigt die Farbe seiner Seltenheit. Eingebaute Erweiterungen sind kleine Punkte
+in der Farbe ihrer Seltenheit. Beim Einbauen blitzt der Slot kurz auf, mit Funken.
+
 **Umbauen:** Das Umbau-Menü hat keine eigene Taste. Es öffnet sich immer, wenn man etwas
 aufhebt, auch wenn der Mitspieler es fallen gelassen hat. Solange es offen ist, pausiert
 das Spiel für beide.
@@ -201,6 +209,7 @@ einen Gegner, sind es nur noch 0,5 Sekunden, und das gilt für jeden einzeln.
 **Tod:** Stirbt ein Spieler, kann der andere noch den Ausgang erreichen. Im
 nächsten Level lebt der gestorbene Spieler wieder, beginnt aber mit halben Leben.
 Sind beide tot, ist der Run verloren. Wer überlebt, behält sein restliches Leben.
+Seine Ausrüstung behält man auch nach dem Tod.
 
 Beim Tod explodiert der Roboter, ohne jemanden zu verletzen, und sein Wrack bleibt bis
 zum nächsten Level liegen. Der tote Spieler schaut nur zu. Später gibt es verschiedene
@@ -344,7 +353,7 @@ der andere 2.8, 2.12, 2.5, 2.6, 2.7, 2.9, 2.10 und 2.11. Zum Schluss spielt ihr 
 | Schritt | Paket | Bereich | Inhalt | Baut auf |
 |---|---|---|---|---|
 | 1 | 3.0 (fertig) | `kern` | Gemeinsame Grundlage: wie ein Gegenstand beschrieben wird (Art, Keywords, Seltenheit, Werte, Erweiterungen), welche Slots ein Roboter hat, Tasten für Schultern und Aufheben, Pause. Dazu können Geschosse und Schaden mehr: beim Aufprall explodieren, im Bogen fliegen, Schaden abfangen und was besondere Erweiterungen brauchen | 2.0, 2.12 |
-| 2 | 3.1 | `roboter` | Slots: Einbauen, Ausbauen und Tauschen. Die Tools sieht man am Roboter | 3.0 |
+| 2 | 3.1 (fertig) | `roboter` | Slots: Einbauen, Ausbauen und Tauschen. Die Tools sieht man am Roboter | 3.0 |
 | 2 | 3.2 | `waffen` | Standardwaffe mit Keywords und Slots, dazu die ersten etwa 6 Erweiterungen | 3.0, 2.1 |
 | 3 | 3.3 | `funde` | Funde am Boden: Beschriftung, Aufheben, Fallenlassen und Tauschen. Heilgegenstände, die in den Leveln liegen oder von Gegnern fallen | 3.0, 3.1, 2.2, 2.5, 2.7 |
 | 3 | 3.4 | `waffen` | Alle Tools: Raketenwerfer, Granatwerfer, Schildgenerator, Sprint, Panzerung und Reparatur. Dazu die übrigen etwa 6 Erweiterungen, auch für Explosion und Dauer | 3.0, 3.1, 3.2 |
