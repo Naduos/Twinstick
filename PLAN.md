@@ -64,15 +64,20 @@ einen dazu.
 - Jeder Abschnitt besteht aus 3 bis 4 kürzeren Einzelleveln und endet mit einem
   Bosskampf.
 - Nach jedem Abschnitt kann man seinen Kampfroboter verbessern.
-- Ein Einzellevel ist geschafft, wenn man den Ausgang erreicht.
+- Ein Einzellevel ist geschafft, wenn beide Spieler am Ausgang stehen. Ist einer
+  tot, reicht der andere.
 - Ganz am Schluss kommt zusätzlich zu den drei Bossen ein Endboss in einer von
   mehreren Arenen.
 
 **Maps:** Die Maps werden prozedural generiert. Ihr Aufbau ist unterschiedlich, je
-nach Biom oder Karte.
+nach Biom oder Karte. In der Basis sind es Räume mit Gängen, die Räume können
+unterschiedlich groß sein.
 
 **Erste Gegner:** Zum Testen drei Typen, in der Basis sind alle drei Roboter:
-Nahkampf, Fernkampf und einer, der nahe kommt und dann explodiert.
+Nahkampf, Fernkampf und einer, der nahe kommt und dann explodiert. Die Explosion
+verletzt auch andere Gegner.
+
+**Eigenbeschuss:** Die Spieler können sich nicht gegenseitig treffen.
 
 **Ziel:** Bis zum Endboss überleben, stark genug werden und ihn besiegen.
 
@@ -88,7 +93,8 @@ Gegenstände und Erweiterungen, und desto stärker sind die Gegner.
 
 **Kamera:** Ansicht von oben (Top-Down). Die Kamera scrollt mit, ihr Mittelpunkt
 liegt zwischen beiden Spielern. Man kann den Bildschirm nicht verlassen. Um
-weiterzukommen, müssen also beide in dieselbe Richtung gehen.
+weiterzukommen, müssen also beide in dieselbe Richtung gehen. Ist ein Spieler tot,
+ist die Kamera auf den lebenden zentriert.
 
 **Technik:** Das Spiel läuft in einer HTML-Datei. Der Code wird in vielen kleinen
 Dateien geschrieben und automatisch zu dieser einen Datei zusammengebaut.
@@ -102,10 +108,6 @@ vorbereitet. Man findet sich über einen Raumcode.
   man? (planen wir später)
 - [ ] Wie lange dauert ein Run?
 - [ ] Bleibt nach einem Run etwas erhalten?
-- [ ] Wie sind die Maps der Basis aufgebaut: Räume mit Gängen oder offene Flächen?
-- [ ] Müssen beide Spieler am Ausgang stehen, oder reicht einer?
-- [ ] Können sich die Spieler gegenseitig treffen?
-- [ ] Verletzt die Explosion eines Gegners auch andere Gegner?
 - [ ] Werden auch Boss- und Endboss-Arenen generiert, oder sind sie fest gebaut?
 - [ ] Welche Keywords gibt es?
 - [ ] Welche Biome, Gegner und Bosse gibt es?
@@ -164,21 +166,20 @@ erreichen, oder beide sterben.
 - **Spur 1:** `waffen` (Standardwaffe), `gegner` (erste drei Gegner)
 - **Spur 2:** `level` (Map-Generator für die Basis, der Ausgang ist immer
   erreichbar), `roboter` (Leben, Tod)
-- **Vorher klären:** Aufbau der Basis-Maps, Ausgang, gegenseitiges Treffen und
-  Explosionen, siehe "Noch offen"
+- **Vorher klären:** nichts mehr offen
 
 #### Einzelpakete für Phase 2 (Vorschlag)
 
 | Schritt | Paket | Bereich | Inhalt | Baut auf |
 |---|---|---|---|---|
-| 1 | 2.0 | `kern` | Gemeinsame Grundlage: Geschosse, Schaden, und wie eine Map Ausgang und Gegnerplätze angibt | Phase 1 |
+| 1 | 2.0 | `kern` | Gemeinsame Grundlage: Geschosse, Schaden (Spieler treffen sich nicht gegenseitig), wie eine Map Ausgang und Gegnerplätze angibt, Kamera folgt dem Lebenden, wenn einer tot ist | Phase 1 |
 | 2 | 2.1 | `waffen` | Standardwaffe schießt automatisch in Richtung des rechten Sticks | 2.0 |
 | 2 | 2.2 | `gegner` | Nahkämpfer, dazu die Grundlage für alle Gegner | 2.0 |
-| 2 | 2.5 | `level` | Map-Generator für die Basis, der Ausgang ist immer erreichbar | 2.0 |
+| 2 | 2.5 | `level` | Map-Generator für die Basis: unterschiedlich große Räume mit Gängen, der Ausgang ist immer erreichbar | 2.0 |
 | 2 | 2.7 | `roboter` | Leben, Lebensanzeige, Tod, Wiederkommen mit halben Leben, Niederlage | 2.0 |
 | 3 | 2.3 | `gegner` | Fernkämpfer | 2.0, 2.2 |
-| 3 | 2.4 | `gegner` | Explodierer | 2.0, 2.2 |
-| 3 | 2.6 | `level` | Ausgang: Wer ihn erreicht, kommt auf eine neu generierte Map | 2.0, 2.5 |
+| 3 | 2.4 | `gegner` | Explodierer, die Explosion verletzt auch andere Gegner | 2.0, 2.2 |
+| 3 | 2.6 | `level` | Ausgang: Stehen beide dort (oder der letzte Lebende), geht es auf eine neu generierte Map | 2.0, 2.5 |
 
 Pakete im selben Schritt hängen nicht voneinander ab. Gleichzeitig gehen sie aber
 nur, wenn sie in verschiedenen Bereichen liegen. 2.3 und 2.4 kommen also
