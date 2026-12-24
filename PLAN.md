@@ -87,8 +87,7 @@ darin. Fallen lassen kann man nur im Umbau-Menü, also wenn man gerade etwas auf
 
 **Funde am Boden:** Jeder Fund hat sein eigenes Bild und leuchtet etwas in der Farbe seiner
 Seltenheit, das sieht man auch von weitem. Name und Aufheben-Taste stehen erst klein am Fund,
-wenn man in Reichweite ist. Bis es das Umbau-Menü gibt (3.5), hält das Spiel bei Schulter-Tools
-an, und man wählt mit L1 oder R1 die Seite. Alles andere wird von selbst eingebaut oder getauscht.
+wenn man in Reichweite ist.
 
 **Aufheben:** Man fährt hin und drückt eine Taste. Daneben steht, was es ist. Eine
 Erweiterung baut man beim Aufheben sofort ein und wählt dabei die Waffe oder das Tool
@@ -106,7 +105,20 @@ Beim Einbauen blitzt der Slot kurz auf, mit Funken.
 
 **Umbauen:** Das Umbau-Menü hat keine eigene Taste. Es öffnet sich immer, wenn man etwas
 aufhebt, auch wenn der Mitspieler es fallen gelassen hat. Solange es offen ist, pausiert
-das Spiel für beide.
+das Spiel für beide. Beide bauen gleichzeitig um, jeder auf seiner Bildschirmhälfte, und es geht
+weiter, wenn beide fertig sind. Allein oder wenn der andere tot ist, reicht einer.
+
+- Man darf auch schließen, ohne einzubauen. Der Fund bleibt dann liegen.
+- Den Fund kann man dem Mitspieler geben.
+- Der eigene Roboter steht groß am Rand, daneben die vier Slots übereinander. Eine gelbe Linie
+  führt vom ausgewählten Slot zu seiner Stelle am Roboter.
+- Werte stehen als vorher und nachher da, Besseres grün, Schlechteres rot.
+- Geht eine Erweiterung verloren, muss man die Taste eine halbe Sekunde halten.
+- Tasten: A oder F einbauen, X oder R ablegen und ausbauen, Y oder G geben, L1/R1 oder Q/E
+  umstecken, B oder Enter fertig. Mit der Maus geht es auch.
+
+**Anzeige im Spiel:** Über jedem Lebensbalken stehen zwei flache Felder für die Schultern, zusammen so
+breit wie der Balken. Beim Laden füllen sie sich von links nach rechts, ohne Zahl, am Ende blitzt es.
 
 **Seltenheit:** Wie viele Erweiterungen hineinpassen, hängt von der Seltenheit der
 Waffe oder des Tools ab:
@@ -396,7 +408,7 @@ der andere 2.8, 2.12, 2.5, 2.6, 2.7, 2.9, 2.10 und 2.11. Zum Schluss spielt ihr 
 | 2 | 3.2 (fertig) | `waffen` | Standardwaffe mit Keywords und Slots, dazu die ersten sieben Erweiterungen: Mehr Schaden, Schnellfeuer, Weitschuss, Doppelschuss, Durchschlag, Brennen und Zielsucher. Werte stehen in `src/waffen/LIESMICH.md` | 3.0, 2.1 |
 | 3 | 3.3 (fertig) | `funde` | Funde am Boden: Beschriftung, Aufheben, Fallenlassen und Tauschen. Heilgegenstände, die in den Leveln liegen oder von Gegnern fallen | 3.0, 3.1, 2.2, 2.5, 2.7 |
 | 3 | 3.4 (fertig) | `waffen` | Alle Tools: Raketenwerfer, Granatwerfer, Schildgenerator, Sprint, Panzerung und Reparatur, mit Bildern und Animationen. Dazu die Erweiterung Verstärkung. Werte stehen in `src/waffen/LIESMICH.md` | 3.0, 3.1, 3.2 |
-| 4 | 3.5 | `anzeige` | Slots und Cooldowns im Spiel, Auswahl beim Aufheben, Umbau-Menü | 3.0, 3.1, 3.3 |
+| 4 | 3.5 (fertig) | `anzeige` | Slots und Cooldowns im Spiel, Auswahl beim Aufheben, Umbau-Menü | 3.0, 3.1, 3.3 |
 | 4 | 3.6 (fertig) | `funde` | Gegner lassen Gegenstände fallen, Truhen öffnen, beides mit Seltenheit. Werkzeugkisten mit Heilung | 3.2, 3.3, 2.9 |
 
 Funde von Bossen kommen in Phase 4, weil es vorher keine Bosse gibt.
