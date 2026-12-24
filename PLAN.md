@@ -145,7 +145,16 @@ unterschiedlich groß sein.
   Spieler drin sind. Erst dann tauchen die Gegner auf. Die weiterführende Tür ist
   von Anfang an zu, damit man nicht einzeln hindurchgehen kann. Lebt nur noch einer
   oder spielt man allein, reicht dieser eine. Sind alle Gegner besiegt, gehen die
-  Türen auf.
+  Türen auf und bleiben offen.
+- **Türräume:** Der Schatzraum und der letzte Raum vor dem Aufzug sind immer welche, die
+  übrigen wählt der Zufall, nur nie das Gefängnis. Vorher erkennt man sie nicht. Kommt man
+  über einen Rundweg von hinten, geht die Tür dort auf und die anderen bleiben zu.
+  Geschlossene Türen halten Schüsse und Explosionen auf.
+- **Wellen:** In Türräumen kommen 1 bis 3 Wellen mit je 2 bis 5 Gegnern, im Schatzraum 2 bis 4.
+  Die nächste kommt, wenn die vorige besiegt ist. Sie tauchen im ganzen Raum verteilt auf.
+- **Auftauchen:** Schützen kommen per Teleport mit Lichtkreis, Schläger aus festen Bodenluken,
+  Springer von der Decke und Explodierer aus Luken oder von der Decke. Man sieht es etwa eine
+  Sekunde vorher. Nur eine Landung von der Decke macht Schaden (10), sonst wird man weggeschoben.
 
 **Minimap:** Sie liegt oben rechts und zeigt nur Räume, in denen man schon war. Die
 Verbindungen aus diesen Räumen heraus sieht man in dunkel, die nächsten Räume aber
@@ -305,7 +314,7 @@ erreichen, oder beide sterben.
 | 3 | 2.5 (fertig) | `level` | Map-Generator für die Basis: 18 bis 22 Räume in allen Formen, Gänge mit Kurven, Winkeln und Kreuzungen, Hauptweg und Abzweigungen, Aufzüge an Start und Ausgang, der Ausgang ist immer erreichbar | 2.0, 2.8 |
 | 4 | 2.6 (fertig) | `level` | Ausgang: Stehen beide dort (oder der letzte Lebende), geht es auf eine neu generierte Map | 2.0, 2.5 |
 | 4 | 2.9 (fertig) | `level` | Raumtypen mit passender Einrichtung, Gefängnis als Start | 2.5, 2.12 |
-| 4 | 2.10 | `level` | 2 bis 4 Räume pro Level, deren Türen sich schließen und in denen dann Gegner auftauchen | 2.0, 2.2, 2.5 |
+| 4 | 2.10 (fertig) | `level` | 2 bis 4 Räume pro Level, deren Türen sich schließen und in denen dann Gegner auftauchen | 2.0, 2.2, 2.5 |
 | 4 | 2.11 (fertig) | `anzeige` | Minimap | 2.5 |
 
 Pakete im selben Schritt hängen nicht voneinander ab. Gleichzeitig gehen sie aber
