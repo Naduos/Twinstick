@@ -66,27 +66,23 @@ verloren.
 Kisten und von Bossen. Jeder Spieler kann Gegenstände einsammeln und wieder fallen
 lassen, man muss sich also absprechen.
 
-**Woher Funde kommen:** Pro Level etwa 10 für beide zusammen, 5 aus Truhen und 5 von
+**Woher Funde kommen:** Pro Level etwa 20 für beide zusammen, 5 aus Truhen und 15 von
 Gegnern. Zähe Gegner lassen öfter etwas fallen als schwache. Normale Kisten sind leer.
-Zwei Drittel der Funde sind Erweiterungen, ein Drittel Tools.
+Vier Fünftel der Funde sind Erweiterungen, ein Fünftel Tools.
 
 **Truhen:** Sie sind verriegelt, bis alle Wellen im Schatzraum besiegt sind. Dann öffnet
 man sie mit der Aufheben-Taste.
 
-**Chancen (vorläufig):** Mit jedem Level wird Seltenes wahrscheinlicher. Im ersten Level:
+**Chancen:** Seltenes ist am Anfang deutlich seltener und wird mit jedem Level gleichmäßig
+wahrscheinlicher. Legendäres gibt es erst ab dem zweiten Abschnitt, also ab Level 4. Nach Level 6
+bleiben die Chancen gleich.
 
-| Quelle | häufig | selten | meisterlich | legendär |
-|---|---|---|---|---|
-| Gegner | 65 % | 27 % | 7 % | 1 % |
-| Truhen | 35 % | 42 % | 18 % | 5 % |
-
-Ab Paket 4.3 sind seltene Funde am Anfang deutlich seltener, dafür steigen die Chancen im
-Lauf des Runs stärker. Im ersten Level gilt dann:
-
-| Quelle | häufig | selten | meisterlich | legendär |
-|---|---|---|---|---|
-| Gegner | 88 % | 11 % | 1 % | 0 % |
-| Truhen | 70 % | 26 % | 4 % | 0 % |
+| Quelle | Level | häufig | selten | meisterlich | legendär |
+|---|---|---|---|---|---|
+| Gegner | 1 | 88 % | 11 % | 1 % | 0 % |
+| Gegner | 6 | 45 % | 35 % | 15 % | 5 % |
+| Truhen | 1 | 70 % | 26 % | 4 % | 0 % |
+| Truhen | 6 | 20 % | 40 % | 28 % | 12 % |
 
 **Bosse:** Ein besiegter Boss lässt zwei Funde fallen, beide mindestens selten.
 
@@ -457,7 +453,7 @@ zum Sieg.
 | 1 | 4.0 | `kern` | Gemeinsame Grundlage: Abschnitte und Levelfolge, Sieg, wie ein Boss und seine feste Arena angemeldet werden, wie Verbesserungen wirken, Rekorde speichern, Lautstärke, Pause per Taste | Phase 3 |
 | 2 | 4.1 | `level` | Drei Level, dann die Boss-Arena, danach der nächste Abschnitt. Die Zahl der Gegner steigt im Lauf des Runs | 4.0 |
 | 2 | 4.2 | `anzeige`, `klang` | Richtiges Startmenü, Pausemenü und Endscreen für Sieg und Niederlage, Rekorde anzeigen, Lautstärke einstellen | 4.0 |
-| 2 | 4.3 | `gegner`, `funde` | Gegner bekommen im Lauf des Runs mehr Leben und minimal mehr Schaden. Neue Fundchancen, Funde von Bossen | 4.0 |
+| 2 | 4.3 | `gegner`, `funde` | Gegner bekommen im Lauf des Runs mehr Leben und minimal mehr Schaden. Funde von Bossen. Die neuen Fundchancen sind schon fertig (vorgezogen) | 4.0 |
 | 3 | 4.4 | `ablauf` | Nach dem Boss volle Leben für beide und die Wahl aus drei Verbesserungskarten, dazu die Karten selbst | 4.0, 4.1 |
 | 3 | 4.5 | `boss1` | Erster Boss mit Arena, Grafik und Geräuschen | 4.0, 4.1 |
 | 3 | 4.6 | `boss2` | Zweiter Boss mit Arena, Grafik und Geräuschen | 4.0, 4.1 |
