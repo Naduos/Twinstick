@@ -5,6 +5,7 @@ import '../src/level/index.js';
 import '../src/anzeige/index.js';
 import { neueBasis } from '../src/level/basis.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
+import { setzeWelt } from '../src/kern/welt.js';
 import { neuerZufall } from '../src/kern/zufall.js';
 import { LEER } from '../src/kern/eingabe/format.js';
 import { gangZustand } from '../src/anzeige/erkundung.js';
@@ -15,6 +16,7 @@ const mitte = (r) => ({ x: r.x + r.b / 2, y: r.y + r.h / 2 });
 
 function spiel(spieler = 1) {
   const z = neuesSpiel(3), eingaben = [LEER, spieler > 1 ? LEER : null];
+  setzeWelt(z, neueBasis(neuerZufall(3)));           // beginnt im Aufzug, also noch in keinem Raum
   spielSchritt(z, eingaben);
   const stelle = (platz, p) => { const s = z.spieler[platz]; s.x = s.altX = p.x; s.y = s.altY = p.y; spielSchritt(z, eingaben); };
   return { z, stelle };
@@ -85,8 +87,7 @@ test('Unbesuchte Räume und der Ausgang bleiben verborgen, bis man dort war', ()
   }
 });
 
-test('Eine neue Map beginnt wieder leer', async () => {
-  const { setzeWelt } = await import('../src/kern/welt.js');
+test('Eine neue Map beginnt wieder leer', () => {
   const { z, stelle } = spiel();
   stelle(0, mitte(z.welt.raeume.find((r) => r.form === 'rechteck')));
   setzeWelt(z, neueBasis(z.zufall));
