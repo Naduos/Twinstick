@@ -123,17 +123,24 @@ unterschiedlich groß sein.
   Raum, in dem schon Gegner sind. Der Ausgang ist immer ein Aufzug.
 - **Raumtypen:** Gefängnis, Lagerraum, Computerraum, Schatzraum, Fabrikanlage,
   Kommandozentrale, Waffenlager und Aussichtsplattform. Danach richtet sich, was in
-  den Räumen steht.
-- **Einrichtung:** Ein Teil ist zerstörbar. Dabei zählen Schüsse, nicht der Schaden:
-  leichte Dinge halten 2 Schüsse aus, mittlere 5 und schwere 10. Manche Waffen, zum
-  Beispiel Raketenwerfer, zählen als mehrere Schüsse. Nur Schüsse der Spieler und
-  Explosionen beschädigen Einrichtung. Hohe Dinge halten Schüsse auf, über niedrige
-  fliegen sie hinweg. Dasselbe gilt für den Schlag des Schlägers. Man sieht Treffer am
-  Aufblitzen und Schäden an Rissen. Trümmer bleiben bis zum nächsten Level liegen, man kann darüberfahren.
-- **Explosive Einrichtung:** Sie blinkt kurz und explodiert dann, auch wenn der
-  Mitspieler sie zerschossen hat. Der Schaden ist im ganzen Kreis gleich und trifft auch
-  die Spieler, ein Explosivfass macht 30. Nur Wände schützen davor. Jede Explosion
-  zerstört alles Zerstörbare im Kreis, Fässer zünden sich so nacheinander.
+  den Räumen steht. Schatzraum, Kommandozentrale und Aussichtsplattform gibt es je
+  einmal pro Level, die anderen mehrfach. Der Schatzraum liegt immer abseits vom
+  Hauptweg.
+- **Gefängnis:** immer rechteckig mit Zellen an den Wänden. Größe, Zahl der Zellen und
+  die Zellen der Spieler wechseln. Nur diese beiden stehen offen, die anderen sind
+  verschlossen und leer. Schüsse fliegen durch die Gitter hindurch.
+- **Einrichtung:** Lager und Fabrik sind voll, die Aussichtsplattform ist locker
+  eingerichtet, alle anderen mittel. In breiten Gängen stehen ab und zu Kisten oder Fässer am
+  Rand. Truhen lassen sich erst mit den Funden öffnen.
+- **Zerstören:** Alles geht kaputt außer Reaktor, Presse, Kartentisch, Förderband, Fenster,
+  Truhen und Zellengittern. Nur Schüsse der Spieler und Explosionen beschädigen Einrichtung.
+  Leichtes hält 2 Schüsse aus (Fässer, Munition, Sessel, Fernrohr), Mittleres 5 (Kisten,
+  Pritsche, Konsole, Waffenständer), Schweres 10 (Regal, Serverschrank, Tank, große
+  Kiste). Über Pritsche und Sessel fliegen Schüsse hinweg.
+- **Explosionen:** Munition macht 20 Schaden, rote Fässer 30 und Tanks 45, auch der
+  Kreis wird größer. Sie verletzen alle, auch die Spieler, und auch dann, wenn der Mitspieler
+  geschossen hat.
+- **Förderbänder:** schieben Spieler und Gegner langsam mit, man kann dagegen anfahren.
 - **Türen:** In 2 bis 4 Räumen pro Level schließen sich die Türen, aber erst, wenn beide
   Spieler drin sind. Erst dann tauchen die Gegner auf. Die weiterführende Tür ist
   von Anfang an zu, damit man nicht einzeln hindurchgehen kann. Lebt nur noch einer
@@ -297,7 +304,7 @@ erreichen, oder beide sterben.
 | 3 | 2.4 (fertig) | `gegner` | Explodierer, die Explosion verletzt auch andere Gegner | 2.0, 2.2 |
 | 3 | 2.5 (fertig) | `level` | Map-Generator für die Basis: 18 bis 22 Räume in allen Formen, Gänge mit Kurven, Winkeln und Kreuzungen, Hauptweg und Abzweigungen, Aufzüge an Start und Ausgang, der Ausgang ist immer erreichbar | 2.0, 2.8 |
 | 4 | 2.6 (fertig) | `level` | Ausgang: Stehen beide dort (oder der letzte Lebende), geht es auf eine neu generierte Map | 2.0, 2.5 |
-| 4 | 2.9 | `level` | Raumtypen mit passender Einrichtung, Gefängnis als Start | 2.5, 2.12 |
+| 4 | 2.9 (fertig) | `level` | Raumtypen mit passender Einrichtung, Gefängnis als Start | 2.5, 2.12 |
 | 4 | 2.10 | `level` | 2 bis 4 Räume pro Level, deren Türen sich schließen und in denen dann Gegner auftauchen | 2.0, 2.2, 2.5 |
 | 4 | 2.11 (fertig) | `anzeige` | Minimap | 2.5 |
 
