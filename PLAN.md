@@ -68,7 +68,8 @@ lassen, man muss sich also absprechen.
 
 **Woher Funde kommen:** Pro Level etwa 20 für beide zusammen, 5 aus Truhen und 15 von
 Gegnern. Zähe Gegner lassen öfter etwas fallen als schwache. Normale Kisten sind leer.
-Vier Fünftel der Funde sind Erweiterungen, ein Fünftel Tools.
+Vier Fünftel der Funde sind Erweiterungen, ein Fünftel Tools. Hat ein Level mehr Gegner, sinkt die
+Chance pro Gegner, es werden aber etwas mehr Funde: in Level 6 etwa 25 statt 20.
 
 **Truhen:** Sie sind verriegelt, bis alle Wellen im Schatzraum besiegt sind. Dann öffnet
 man sie mit der Aufheben-Taste.
@@ -84,7 +85,9 @@ bleiben die Chancen gleich.
 | Truhen | 1 | 70 % | 26 % | 4 % | 0 % |
 | Truhen | 6 | 20 % | 40 % | 28 % | 12 % |
 
-**Bosse:** Ein besiegter Boss lässt zwei Funde fallen, beide mindestens selten. Tauchen in einem
+**Bosse:** Ein besiegter Boss lässt zwei Erweiterungen fallen, nie Tools. Beim ersten Boss ist jede zu
+70 % selten und zu 30 % meisterlich, nichts ist legendär. Der letzte Boss des Runs lässt vorerst
+nichts fallen, weil der Run dann gewonnen ist. Tauchen in einem
 Bosskampf normale Gegner auf, lassen sie nur Heilung fallen, keine anderen Funde. Das gilt für alle Bosse.
 
 Lässt man eine Waffe oder ein Tool fallen, bleiben die eingebauten Erweiterungen
@@ -128,7 +131,8 @@ breit wie der Balken. Beim Laden füllen sie sich von links nach rechts, ohne Za
 **Leben der Bosse:** Bei allen Bossen steht oben in der Mitte ein großer Lebensbalken mit dem Namen
 des Bosses. Hat der Boss Phasen, sieht man am Balken, wo die nächste beginnt. Zu zweit hat jeder Boss
 60 % mehr Leben als allein. Beides gilt für alle Bosse und muss vor einem Bosspaket nicht mehr
-gefragt werden.
+gefragt werden. Der Balken wird einmal gemeinsam für alle Bosse gebaut, vorab zu 4.5 im Bereich `kern`.
+Kein Boss malt einen eigenen.
 
 **Seltenheit:** Wie viele Erweiterungen hineinpassen, hängt von der Seltenheit der
 Waffe oder des Tools ab:
@@ -319,6 +323,11 @@ doppelt so viele, dazwischen steigt es gleichmäßig in Räumen, Gängen und Wel
 Wellen bleibt gleich. Später kommen noch weitere
 Gegnerarten dazu.
 
+- Bis Level 6 steigen die Leben gleichmäßig auf das Doppelte und der Schaden um 20 %.
+- Zu zweit haben normale Gegner 30 % mehr Leben als allein, auch wenn ein Spieler gerade tot ist.
+- Ab Level 4 haben sie einen dunkelvioletten Panzer statt eines rostroten.
+- Heilung lässt weiter etwa jeder 18. Gegner fallen, bei mehr Gegnern gibt es also mehr.
+
 **Sound:** Retro-Stil mit kantigen Tönen wie aus alten Konsolen, alles im Code gerechnet.
 Alle Schüsse, Explosionen und einmaligen Ereignisse haben ein Geräusch. Die Standardwaffe ist
 leise, und die beiden Spieler klingen verschieden hoch. Man hört, ob etwas links oder rechts
@@ -479,7 +488,7 @@ zum Sieg.
 | 1 | 4.0 (fertig) | `kern` | Gemeinsame Grundlage: Abschnitte und Levelfolge, Sieg, wie ein Boss und seine feste Arena angemeldet werden, wie Verbesserungen wirken, Rekorde speichern, Lautstärke, Pause per Taste | Phase 3 |
 | 2 | 4.1 (fertig) | `level` | Drei Level, dann die Boss-Arena, danach der nächste Abschnitt. Die Zahl der Gegner steigt im Lauf des Runs | 4.0 |
 | 2 | 4.2 | `anzeige`, `klang` | Richtiges Startmenü, Pausemenü und Endscreen für Sieg und Niederlage, Rekorde anzeigen, Lautstärke einstellen | 4.0 |
-| 2 | 4.3 | `gegner`, `funde` | Gegner bekommen im Lauf des Runs mehr Leben und minimal mehr Schaden. Funde von Bossen. Die neuen Fundchancen sind schon fertig (vorgezogen) | 4.0 |
+| 2 | 4.3 (fertig) | `gegner`, `funde` | Gegner bekommen im Lauf des Runs mehr Leben und minimal mehr Schaden. Funde von Bossen. Die neuen Fundchancen sind schon fertig (vorgezogen) | 4.0 |
 | 3 | 4.4 (fertig) | `ablauf`, `klang` | Nach dem Boss volle Leben für beide und die Wahl aus drei Verbesserungskarten, dazu die Karten selbst | 4.0, 4.1 |
 | 3 | 4.5 | `boss1` | Erster Boss mit Arena, Grafik und Geräuschen | 4.0, 4.1 |
 | 3 | 4.6 | `boss2` | Zweiter Boss mit Arena, Grafik und Geräuschen. Lebensbalken und Leben zu zweit wie bei allen Bossen, siehe "Leben der Bosse" und "Bosse" | 4.0, 4.1 |

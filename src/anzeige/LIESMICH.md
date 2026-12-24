@@ -1,4 +1,4 @@
-# anzeige: Minimap, Schulterfelder, Umbau-Menü
+# anzeige: Startmenü, Pausemenü, Endscreen, Minimap, Schulterfelder, Umbau-Menü
 
 Andere Bereiche importieren hier nichts.
 
@@ -14,5 +14,12 @@ Andere Bereiche importieren hier nichts.
 - `umbau/masse.js`: wo was steht. Malen und Maus benutzen dieselben Zahlen.
 - `umbau/werte.js`: Werte vorher und nachher. Bekommt ein Gegenstand einen neuen Wert, dort eine Zeile ergänzen.
 - `umbau/text.js`: Texte im Wertefeld. `umbau/kleinschrift.js`: die kleine Schrift für Keywords.
+
+## Startmenü, Pausemenü und Endscreen (`menues/`)
+
+- `seiten.js`: alle Seiten mit ihren Punkten, was sie tun und wo sie stehen. Ein neuer Menüpunkt kommt hier dazu.
+- `logik.js`: Bedienung für beide Spieler, die Felder von `z.menue` stehen oben. `bild.js` wählt das Bild zur Seite.
+- `startbild.js`, `tafeln.js`, `endscreen.js` malen die Seiten, `bausteine.js` hat Rahmen, Menüpunkte und Tastenzeile.
+- `szene/`: die beiden Zellen im Startmenü und der Ausbruch. Der Ablauf steht oben in `szene.js`. Dabei kommen die Ereignisse `gitterStoss` und `gitterBruch` mit `{ spieler }`, `klang` macht daraus Geräusche.
 
 Ausprobieren: `dist/index.html#funde`.

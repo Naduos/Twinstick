@@ -9,6 +9,7 @@ import '../src/funde/index.js';
 import '../src/ablauf/index.js';
 import { system } from '../src/kern/systeme.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
+import { oeffneBeitritt } from '../src/kern/lauf.js';
 import { neuerGegenstand } from '../src/kern/gegenstaende.js';
 import { alleArten } from '../src/gegner/arten.js';
 import { melde } from '../src/kern/systeme.js';
@@ -19,6 +20,7 @@ import { explodiere } from '../src/kern/einrichtung.js';
 import { neuerBeobachter, piept } from '../src/klang/beobachten.js';
 import { mische, ortung } from '../src/klang/mischen.js';
 import { RATE, lautheit, rechneKlang } from '../src/klang/rechnen.js';
+import { setzeLautstaerke, setzeVibration, vibration } from '../src/kern/einstellungen.js';
 import { TOENE } from '../src/klang/toene.js';
 
 const gehoert = [];
@@ -137,6 +139,7 @@ test('Ein neues Level ist still, und der Spielstand bleibt unberührt', () => {
 
 test('Start und Niederlage', () => {
   const z = neuesSpiel(5, 'start');
+  oeffneBeitritt(z); z.menue = { seite: 'beitritt', wahl: 0 };
   b.bild(z);
   gehoert.length = 0;
   spielSchritt(z, [eingabe(), null]);
@@ -145,6 +148,25 @@ test('Start und Niederlage', () => {
   z.phase = 'verloren';
   b.bild(z);
   assert.deepEqual(gehoert.map((g) => g.name), ['dabei', 'runBeginnt', 'runVerloren']);
+});
+
+test('Menüs, Lautstärke und der Ausbruch aus den Zellen', () => {
+  const z = neuesSpiel(5, 'start'), wahl = (seite, nr) => { z.menue = { seite, wahl: nr }; b.bild(z); };
+  setzeLautstaerke(8);
+  b.bild(z); wahl('haupt', 0);
+  gehoert.length = 0;
+  wahl('haupt', 1); wahl('einstellungen', 0); wahl('einstellungen', 0);
+  setzeLautstaerke(7); b.bild(z);
+  setzeVibration(!vibration()); b.bild(z);
+  setzeVibration(true); setzeLautstaerke(10); b.bild(z);
+  assert.deepEqual(gehoert.map((g) => g.name), ['menueWahl', 'menueFertig', 'testton', 'menueFertig', 'testton', 'menueFertig']);
+  gehoert.length = 0;
+  oeffneBeitritt(z);
+  spielSchritt(z, [eingabe(), null]);
+  const [spieler] = z.spieler;
+  melde(z, 'gitterStoss', { spieler }); melde(z, 'gitterBruch', { spieler });
+  z.phase = 'gewonnen'; b.bild(z);
+  assert.deepEqual(gehoert.map((g) => g.name), ['dabei', 'gitterStoss', 'gitterBruch', 'runGewonnen']);
 });
 
 test('Das Piepen wird schneller', () => {

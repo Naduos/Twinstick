@@ -8,4 +8,4 @@ Alle Geräusche werden im Code gerechnet, es gibt keine Tondateien. Der Bereich 
 - Eine neue Gegnerart mit Schüssen braucht in `toene.js` ein Geräusch, das genauso heißt wie ihre `art`, sonst klingt sie wie der Einzelschütze. Dasselbe gilt für Geschosse mit eigenem Klang, die stehen in `schuesse(z)`.
 - Warntöne gibt es nur vor Explosionen, nicht vor anderen Angriffen.
 - `mischen.js` macht leiser, was neben dem Bildschirm passiert, und legt links und rechts fest.
-- `GESAMT` in `abspielen.js` ist die Gesamtlautstärke. Einstellen kann man sie später im Startmenü und Pausemenü.
+- `GESAMT` in `abspielen.js` ist die Gesamtlautstärke. Der Regler im Startmenü und Pausemenü macht alles leiser, der Wert kommt aus `lautstaerke()` im Kern.

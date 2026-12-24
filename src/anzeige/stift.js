@@ -35,9 +35,10 @@ function stift(c) {
   const text = (t, x, y, reihe = 'metall', gross = 1) => kern((k) => maleText(k, t, x * PIXEL, y * PIXEL, reihe, gross));
   return {
     kern,
+    direkt: (fn) => fn(c),                                             // malt selbst auf die kleine Fläche
     kasten,
     text,                                                              // Mitte bei x
-    textAb: (t, x, y, reihe) => text(t, x + textbreite(t) / 2, y, reihe),      // beginnt bei x
+    textAb: (t, x, y, reihe, gross = 1) => text(t, x + textbreite(t, gross) / 2, y, reihe, gross),      // beginnt bei x
     textBis: (t, x, y, reihe) => text(t, x - textbreite(t) / 2, y, reihe),     // endet bei x
     bild: (f, x, y, gross = 1) => {
       if (gross === 1) kern((k) => maleFigur(k, f, x * PIXEL, y * PIXEL));

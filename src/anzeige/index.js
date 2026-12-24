@@ -1,5 +1,6 @@
 import { system } from '../kern/systeme.js';
 import { erkunde, neueErkundung } from './erkundung.js';
+import './menues/index.js';
 import { maleMinimap } from './minimap.js';
 import { maleSchulterfelder } from './schulterfelder.js';
 import { maleMenue } from './umbau/bild.js';
