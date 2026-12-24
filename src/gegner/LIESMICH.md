@@ -11,7 +11,7 @@ Gegner stehen still, bis sie auf dem Bildschirm sind. Danach jagen sie den näch
 
 ## Neue Gegnerart
 
-1. Eigene Datei anlegen und dort `gegnerArt({ name, neu, handle, male })` aufrufen. Vorlage: `schlaeger.js`
+1. Eigene Datei anlegen und dort `gegnerArt({ name, neu, handle, malePixel })` aufrufen. Vorlage: `schlaeger.js`
 2. In `index.js` importieren.
 
 Fernkämpfer rufen stattdessen `fernkaempfer({...})` aus `fernkampf.js` auf. Vorlage: `einzelschuetze.js`

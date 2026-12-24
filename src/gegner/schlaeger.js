@@ -3,7 +3,8 @@ import { verletze } from '../kern/schaden.js';
 import { gegnerArt } from './arten.js';
 import { jage, wechsle } from './verhalten.js';
 import { abstand, linieFrei, richtung } from './wegsuche.js';
-import { maleGehaeuse } from './bild.js';
+import { maleKoerper, maleSchlagflaeche } from './nahbild.js';
+import { schlaeger } from './bilder/schlaeger.js';
 
 const AUSHOLEN = 30;       // Schritte, 60 = eine Sekunde
 const SCHLAG = 8;
@@ -35,19 +36,11 @@ gegnerArt({
       else wechsle(z, g, 'jagen');
     }
   },
-  male(ctx, z, g) {
-    const r = g.radius;
-    if (g.zustand === 'ausholen' || g.zustand === 'schlagen') {   // Warnung: hier trifft der Schlag
-      ctx.fillStyle = g.zustand === 'schlagen' ? '#ff6b5ccc' : '#ff4d5e38';
-      ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r + ARMLAENGE + 12, -1.21, 1.21); ctx.fill();
-    }
-    const arm = g.zustand === 'ausholen' ? -0.7 : g.zustand === 'schlagen' ? 0.5 : 0;
-    maleGehaeuse(ctx, g);
-    for (const seite of [-1, 1]) {                                // zwei Hämmer
-      ctx.fillStyle = '#8a4b4b';
-      ctx.fillRect(r * (0.1 + arm * 0.6), seite * r * 0.95 - r * 0.12, r * 0.9, r * 0.24);
-      ctx.fillStyle = '#c9b3ad';
-      ctx.fillRect(r * (0.85 + arm * 0.6), seite * r * 0.95 - r * 0.28, r * 0.42, r * 0.56);
-    }
+  warne(ctx, z, g, x, y) {                                        // hier trifft der Schlag
+    if (g.zustand === 'ausholen' || g.zustand === 'schlagen') maleSchlagflaeche(ctx, g, x, y, g.radius + ARMLAENGE + 12, 1.21, g.zustand === 'schlagen');
+  },
+  malePixel(ctx, z, g, x, y) {
+    const arm = g.zustand === 'ausholen' ? -1 : g.zustand === 'schlagen' ? 1 : 0;
+    maleKoerper(ctx, g, x, y, arm, (r) => schlaeger(r, g.staerke, g.wach, arm));
   },
 });

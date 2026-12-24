@@ -5,7 +5,8 @@ import { TAKT } from '../kern/werte.js';
 import { gegnerArt } from './arten.js';
 import { fahre, jage, wechsle } from './verhalten.js';
 import { richtung } from './wegsuche.js';
-import { maleGehaeuse } from './bild.js';
+import { maleKoerper, maleSprungbahn } from './nahbild.js';
+import { springer } from './bilder/springer.js';
 
 const DUCKEN = 20;         // Schritte, 60 = eine Sekunde
 const PAUSE = 45;
@@ -32,20 +33,11 @@ gegnerArt({
       else wechsle(z, g, 'jagen');
     }
   },
-  male(ctx, z, g) {
-    const r = g.radius;
-    if (g.zustand === 'ducken') {                                 // Warnung: dorthin springt er
-      ctx.fillStyle = '#ff4d5e30';
-      ctx.fillRect(0, -r * 0.8, SPRUNG, r * 1.6);
-    }
-    const streck = g.zustand === 'springen' ? 1.35 : g.zustand === 'ducken' ? 0.75 : 1;
-    ctx.strokeStyle = '#8a4b4b'; ctx.lineWidth = r * 0.2; ctx.lineCap = 'round';
-    for (const [a, b] of [[-1, -1], [-1, 1], [1, -1], [1, 1]]) {  // vier Beine
-      ctx.beginPath(); ctx.moveTo(a * r * 0.4, b * r * 0.4);
-      ctx.lineTo(a * r * 0.9 * streck, b * r * 1.0); ctx.lineTo(a * r * 1.3 * streck, b * r * 0.95); ctx.stroke();
-    }
-    maleGehaeuse(ctx, g, 0.75);
-    ctx.fillStyle = '#c9b3ad';
-    ctx.beginPath(); ctx.moveTo(r * 1.15, 0); ctx.lineTo(r * 0.5, -r * 0.35); ctx.lineTo(r * 0.5, r * 0.35); ctx.fill();
+  warne(ctx, z, g, x, y) {                                        // dorthin springt er
+    if (g.zustand === 'ducken') maleSprungbahn(ctx, z, g, x, y, SPRUNG);
+  },
+  malePixel(ctx, z, g, x, y) {
+    const streck = g.zustand === 'springen' ? 1.3 : g.zustand === 'ducken' ? 0.7 : 1;
+    maleKoerper(ctx, g, x, y, streck, (r) => springer(r, g.staerke, g.wach, streck));
   },
 });

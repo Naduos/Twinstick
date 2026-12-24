@@ -6,6 +6,8 @@ import { bodenstueck, lampenVon } from '../src/kern/pixel/boden.js';
 import { explosionsbild } from '../src/kern/pixel/explosion.js';
 import { eckwand } from '../src/kern/formen.js';
 import { oberkoerper } from '../src/roboter/teile.js';
+import { schlaeger } from '../src/gegner/bilder/schlaeger.js';
+import { springer } from '../src/gegner/bilder/springer.js';
 import { EINRICHTUNG } from '../src/level/bilder/index.js';
 import { testraum } from '../src/kern/testhilfe.js';
 
@@ -80,4 +82,19 @@ test('Alle Bilder der Einrichtung benutzen nur erlaubte Farben und werden nicht 
       if (x === 0 || y === 0 || x === b - 1 || y === h - 1) assert.ok(f === null || f === UMRISS, art);
     });
   }
+});
+
+test('Schläger und Springer sehen in jeder Stärke und Haltung anders aus', () => {
+  const gesehen = new Set();
+  for (const [mache, haltungen] of [[schlaeger, [-1, 0, 1]], [springer, [0.7, 1, 1.3]]]) {
+    for (const staerke of ['schwach', 'mittel', 'zaeh']) {
+      for (const h of haltungen) for (const wach of [true, false]) {
+        const { farben } = baue(48, 48, mache(9, staerke, wach, h));
+        pruefe(farben);
+        assert.equal(farben.includes(REIHEN.rot[4]), wach);
+        gesehen.add(farben.join());
+      }
+    }
+  }
+  assert.equal(gesehen.size, 36);
 });
