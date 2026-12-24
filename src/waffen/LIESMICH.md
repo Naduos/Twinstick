@@ -16,7 +16,18 @@
 | Durchschlag, Gegner | Projektil | 1 | 2 | 3 | 4 |
 | Brennen, pro Sekunde, 3 Sekunden lang | Projektil | 5 | 6,25 | 7,5 | 8,75 |
 | Zielsucher, `verfolgen` | Projektil | 2 | 2,5 | 3 | 3,5 |
+| Streuschuss, Schüsse als Fächer (Breite in Grad) | Projektil | 3 (16) | 5 (20) | 7 (24) | 9 (28) |
+| Splitter, beim Treffer, je 30 % Schaden | Projektil | 2 | 3 | 4 | 5 |
+| Kettenblitz, Sprünge, je 40 % Schaden | Projektil | 1 | 2 | 3 | 4 |
+| Frost, 2 Sekunden lang langsamer | Projektil | 20 % | 25 % | 30 % | 35 % |
+| Größe: Kreis von Explosionen | Fläche | +30 % | +38 % | +45 % | +53 % |
+| Langzeit: Dauer des Schilds | Dauer | +40 % | +50 % | +60 % | +70 % |
 | Verstärkung: Panzerung, Reparatur, Schild | Leben | +40 % | +50 % | +60 % | +70 % |
+
+- **Streuschuss** (`faecher.js`): Trifft ein Fächer denselben Gegner mehrmals, macht der erste Treffer vollen Schaden, jeder weitere halben, auch bei Explosionen. Mit Doppelschuss kommt der ganze Fächer zweimal, jeder zählt für sich. Von selbst zielt nur der mittlere Schuss leicht mit, mit eingebautem Zielsucher lenken alle.
+- **Splitter und Kettenblitz** (`treffer.js`): Bei Raketen und Granaten fliegen die Splitter rundum, und der Blitz springt auf Gegner, die die Explosion nicht getroffen hat.
+- **Frost** bremst nur das Fahren, nicht die Geschosse der Gegner, und wirkt nicht auf Bosse. Mehrere zählen zusammen, höchstens 70 %.
+- **Größe** wirkt auf alles mit dem Keyword `flaeche`. Eine neue Waffe mit Fläche braucht das Keyword, und ihr Wert muss in `groesse.js` unter `mehr` stehen.
 
 ## Tools
 
@@ -24,8 +35,8 @@ Jedes Tool hat eine eigene Datei in `tools/`, dazu eine Zeile in `tools/index.js
 
 | Tool | Keywords | Wirkung | Cooldown |
 |---|---|---|---|
-| Raketenwerfer | Projektil, Schaden, Cooldown, Explosion | **60 Schaden**, Kreis 104, fliegt bis zum Bildschirmrand | 4 s |
-| Granatwerfer | Projektil, Schaden, Cooldown, Explosion | **45 Schaden**, Kreis 156, bis zum Bildschirmrand. Halten schiebt den Zielkreis vor, Loslassen wirft | 5 s |
+| Raketenwerfer | Projektil, Schaden, Cooldown, Explosion, Fläche | **60 Schaden**, Kreis 104, fliegt bis zum Bildschirmrand | 4 s |
+| Granatwerfer | Projektil, Schaden, Cooldown, Explosion, Fläche | **45 Schaden**, Kreis 156, bis zum Bildschirmrand. Halten schiebt den Zielkreis vor, Loslassen wirft | 5 s |
 | Schildgenerator | Cooldown, Dauer, Leben | **Schild 35** für 5 s, auch für den Mitspieler bis 320 Abstand | 12 s |
 | Sprint | Schaden, Cooldown | 208 weit in Fahrtrichtung, unverwundbar, **25 Schaden** beim Rammen | 4 s |
 | Panzerung | Leben | **+50 maximale Leben**, heilt beim Einbauen um so viel | |

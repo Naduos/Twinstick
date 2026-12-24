@@ -8,3 +8,4 @@
 - [x] Schläger: hohe Einrichtung hält den Schlag auf. Baut auf 2.12 auf
 - [x] Paket 4.3: Gegner bekommen im Lauf des Runs mehr Leben und etwas mehr Schaden, zu zweit 30 % mehr Leben, ab Level 4 violett. Baut auf 4.0 auf
 - [x] Explodierer haben ein pulsierendes rotes Licht. Baut auf 2.4 und 4.3 auf
+- [x] Frost macht Gegner langsamer. Baut auf 2.2 und der Vorbereitung in `kern` auf

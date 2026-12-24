@@ -2,13 +2,14 @@
 import { neuerGegner } from '../kern/schaden.js';
 import { PIXEL, figur, maleFigur } from '../kern/pixel/bilder.js';
 import { LEBENSREIHE } from '../kern/pixel/farben.js';
+import { tempofaktor } from '../kern/wirkungen.js';
 
 const LEBEN = 100, PAUSE = 90, TEMPO = 2;
 
 // platz: [x, y, faehrt], vom Start aus gemessen
 export function stelleAuf(z, plaetze, nr) {
   const [dx, dy, faehrt] = plaetze[nr], { x, y } = z.welt.start;
-  neuerGegner(z, { art: 'waffenpuppe', nr, faehrt: faehrt ? TEMPO : 0, x: x + dx, y: y + dy, radius: 26, leben: LEBEN });
+  neuerGegner(z, { art: 'waffenpuppe', nr, faehrt: faehrt ? TEMPO : 0, x: x + dx, y: y + dy, radius: 26, leben: LEBEN, friert: true });
 }
 
 export function merkePuppe(z, { ziel }) {
@@ -20,7 +21,7 @@ export function rechnePuppen(z, plaetze) {
   z.puppenZurueck = z.puppenZurueck.filter((p) => z.schritt < p.ab);
   for (const g of z.gegner) {
     if (!g.faehrt) continue;
-    g.x += g.faehrt;
+    g.x += g.faehrt * tempofaktor(z, g);
     if (Math.abs(g.x - z.welt.start.x) > 300) g.faehrt = g.x > z.welt.start.x ? -TEMPO : TEMPO;
   }
 }

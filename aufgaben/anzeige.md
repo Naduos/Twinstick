@@ -5,3 +5,4 @@
 - [x] Paket 4.2: Startmenü, Pausemenü und Endscreen, mit Rekorden, Einstellungen und Ausbruch der Roboter. Baut auf 4.0 auf
 - [x] Gegner im selben Raum als kleine rote Punkte auf der Minimap. Baut auf 2.11 auf
 - [x] Paket 5.2: Online-Menü: Raum erstellen, mit Code beitreten, Fehlertafeln, "Du" über dem eigenen Roboter. Baut auf 5.0 auf
+- [x] Umbau-Menü zeigt die Werte der neuen Erweiterungen (Schüsse im Fächer, Frost, Splitter, Kettenblitz). Baut auf 3.5 und den Erweiterungen in `waffen` auf

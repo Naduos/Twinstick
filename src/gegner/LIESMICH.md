@@ -17,6 +17,10 @@ Gegner stehen still, bis sie auf dem Bildschirm sind. Danach jagen sie den näch
 - Zu zweit haben alle 30 % mehr Leben, auch wenn ein Spieler tot ist.
 - `g.panzer` ist die Farbreihe des Panzers: im ersten Abschnitt `gegner` (Rostrot), ab Level 4 `violett`. Neue Bilder nehmen sie über `panzerfarbe(...)` aus `bilder/panzer.js` und schreiben sie in den Namen des Bildes.
 
+## Frost
+
+Alle Gegner haben `friert: true`. Wer mit `fahre(...)` aus `verhalten.js` fährt, wird durch Frost von selbst langsamer.
+
 ## Neue Gegnerart
 
 1. Eigene Datei anlegen und dort `gegnerArt({ name, neu, handle, malePixel })` aufrufen. Vorlage: `schlaeger.js`

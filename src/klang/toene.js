@@ -12,6 +12,8 @@ export const TOENE = {
   // Schüsse der Spieler
   schuss: { laut: 0.08, schichten: [eck(880, 160, 0.11, 3, 0.5), rausch(9000, 3000, 0.04, 3, 0.4)] },
   rakete: { laut: 0.24, schichten: [rausch(2500, 9000, 0.5, 1.6, 0.6, { a: 0.03 }), eck(110, 330, 0.4, 1.5, 0.35)] },
+  splitter: { laut: 0.05, schichten: [rausch(9500, 5200, 0.06, 2.4, 0.5), eck(1900, 1300, 0.05, 2.4, 0.25)] },
+  blitz: { laut: 0.13, schichten: [rausch(9000, 3500, 0.13, 1.8, 0.6), eck(1400, 260, 0.1, 1.6, 0.35), eck(1900, 420, 0.07, 2, 0.25, { t: 0.05 })] },
   granate: { laut: 0.24, schichten: [eck(300, 75, 0.17, 2, 0.6), rausch(2600, 800, 0.1, 3, 0.6), eck(220, 520, 0.24, 1.2, 0.18, { t: 0.08 })] },
 
   // Schüsse der Gegner

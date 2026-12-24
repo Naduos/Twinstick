@@ -2,6 +2,7 @@
 import { SICHT_B, SICHT_H, TAKT } from '../kern/werte.js';
 import { bewegeKreis } from '../kern/kollision.js';
 import { lebende } from '../kern/schaden.js';
+import { tempofaktor } from '../kern/wirkungen.js';
 import { abstand, wegFrei, merkeZiele, richtung, wegZumSpieler } from './wegsuche.js';
 import { artVon } from './arten.js';
 
@@ -10,7 +11,11 @@ export const aufBildschirm = (z, g, rand = 0) =>
   Math.abs(g.x - z.kamera.x) < SICHT_B / 2 - rand && Math.abs(g.y - z.kamera.y) < SICHT_H / 2 - rand;
 
 // Bewegt einen Gegner, er gleitet dabei an Wänden entlang. Gibt true zurück, wenn er eine berührt.
-export const fahre = (z, g, r, tempo) => bewegeKreis(z, g, r.x * tempo * TAKT, r.y * tempo * TAKT);
+// Mit Frost ist er langsamer. Das gilt nur fürs Fahren, nicht für seine Schüsse.
+export function fahre(z, g, r, tempo) {
+  const weg = tempo * tempofaktor(z, g) * TAKT;
+  return bewegeKreis(z, g, r.x * weg, r.y * weg);
+}
 
 // Fährt zum Ziel: geradeaus, wenn der Weg frei ist, sonst um die Wände herum.
 export function jage(z, g, lage) {
