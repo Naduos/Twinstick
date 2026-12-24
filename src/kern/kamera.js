@@ -1,4 +1,4 @@
-import { RAND, SICHT_B, SICHT_H } from './werte.js';
+import { RAND, SICHT_B, SICHT_H, TAKT } from './werte.js';
 import { inWand } from './kollision.js';
 import { lebende } from './schaden.js';
 
@@ -31,14 +31,54 @@ const klemme = (mitte, sicht, welt) =>
 
 const GLEITEN = 20;   // höchstens so viele Pixel pro Schritt, schneller als jeder Roboter
 
+const VORAUS = 0.175;     // so weit schwenkt die Kamera voraus, als Anteil der Bildschirmgröße
+const AEHNLICH = 0.7;     // knapp unter dem Kosinus von 45 Grad, damit genau 45 Grad noch zählt
+const LAEUFT_AB = 1;      // Pixel pro Schritt, langsamer gilt als Stehen
+const SCHWUNG = 4.8;      // höher = schneller, so dauert ein Schwenk etwa 1 Sekunde
+
+// Gemeinsame Laufrichtung, oder null, wenn jemand steht oder die Richtungen zu verschieden sind.
+// Es zählt der echte Weg: Wer gegen eine Wand drückt, steht.
+function laufrichtung(da) {
+  const wege = da.map((s) => {
+    const x = s.x - s.altX, y = s.y - s.altY, l = Math.sqrt(x * x + y * y);
+    return l < LAEUFT_AB ? null : { x: x / l, y: y / l };
+  });
+  if (!wege.length || wege.includes(null)) return null;
+  const [a, b = a] = wege;
+  if (a.x * b.x + a.y * b.y < AEHNLICH) return null;
+  const x = a.x + b.x, y = a.y + b.y, l = Math.sqrt(x * x + y * y);
+  return { x: x / l, y: y / l };
+}
+
+// So weit darf die Kamera von der Mitte weg, ohne dass jemand aus dem Bild gerät.
+function spielraum(da, achse, sicht) {
+  const werte = da.map((s) => s[achse]);
+  return Math.max(0, sicht / 2 - RAND - (Math.max(...werte) - Math.min(...werte)) / 2);
+}
+
+// Weich anfahren und abbremsen. v = { x, y, vx, vy }: Abstand zur Mitte und sein Tempo.
+function schwenke(v, da) {
+  const r = laufrichtung(da) ?? { x: 0, y: 0 };
+  for (const [achse, tempo, sicht] of [['x', 'vx', SICHT_B], ['y', 'vy', SICHT_H]]) {
+    const ziel = r[achse] * VORAUS * sicht, max = spielraum(da, achse, sicht);
+    v[tempo] += (SCHWUNG * SCHWUNG * (ziel - v[achse]) - 2 * SCHWUNG * v[tempo]) * TAKT;
+    v[achse] += v[tempo] * TAKT;
+    if (Math.abs(v[achse]) > max) { v[achse] = Math.sign(v[achse]) * max; v[tempo] = 0; }
+  }
+}
+
 // Mittelpunkt zwischen allen lebenden Spielern, aber nie über den Rand der Welt hinaus.
+// Laufen alle in eine ähnliche Richtung, schwenkt die Kamera dorthin voraus.
 // Stirbt jemand, gleitet die Kamera zum anderen, statt zu springen.
 export function richteKamera(z, sofort = false) {
   const lebt = lebende(z.spieler);
   if (!lebt.length && z.spieler.length && !sofort) return;     // beide tot: stehen bleiben
+  if (sofort) z.kamera.voraus = { x: 0, y: 0, vx: 0, vy: 0 };
+  else if (lebt.length) schwenke(z.kamera.voraus, lebt);
+  const { voraus } = z.kamera;
   const ziele = lebt.length ? lebt : [z.welt.start];
-  const x = klemme(ziele.reduce((s, p) => s + p.x, 0) / ziele.length, SICHT_B, z.welt.breite);
-  const y = klemme(ziele.reduce((s, p) => s + p.y, 0) / ziele.length, SICHT_H, z.welt.hoehe);
+  const x = klemme(ziele.reduce((s, p) => s + p.x, 0) / ziele.length + voraus.x, SICHT_B, z.welt.breite);
+  const y = klemme(ziele.reduce((s, p) => s + p.y, 0) / ziele.length + voraus.y, SICHT_H, z.welt.hoehe);
   const dx = x - z.kamera.x, dy = y - z.kamera.y;
   const d = Math.sqrt(dx * dx + dy * dy);
   if (sofort || d <= GLEITEN) { z.kamera.x = x; z.kamera.y = y; }
