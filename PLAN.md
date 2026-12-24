@@ -53,7 +53,12 @@ Kisten und von Bossen. Jeder Spieler kann Gegenstände einsammeln und wieder fal
 lassen, man muss sich also absprechen.
 
 Lässt man eine Waffe oder ein Tool fallen, bleiben die eingebauten Erweiterungen
-darin.
+darin. Fallen lassen kann man nur im Umbau-Menü, also wenn man gerade etwas aufhebt.
+
+**Funde am Boden:** Jeder Fund hat sein eigenes Bild und leuchtet etwas in der Farbe seiner
+Seltenheit, das sieht man auch von weitem. Name und Aufheben-Taste stehen erst klein am Fund,
+wenn man in Reichweite ist. Bis es das Umbau-Menü gibt (3.5), hält das Spiel bei Schulter-Tools
+an, und man wählt mit L1 oder R1 die Seite. Alles andere wird von selbst eingebaut oder getauscht.
 
 **Aufheben:** Man fährt hin und drückt eine Taste. Daneben steht, was es ist. Eine
 Erweiterung baut man beim Aufheben sofort ein und wählt dabei die Waffe oder das Tool
@@ -224,7 +229,9 @@ und ein richtiger Endscreen mit der Auswahl "Neuer Run" oder "Ins Menü".
 
 **Heilung:** Nach jedem Boss heilt man auf volle Leben, auch ein Spieler, der im
 Bosskampf gestorben ist. In den Leveln liegen außerdem Heilgegenstände, und auch
-Gegner können welche fallen lassen.
+Gegner können welche fallen lassen. Man fährt einfach darüber und bekommt sofort 25 Leben,
+bei vollen Leben bleiben sie liegen. Pro Level liegen 3 in Räumen, dazu lässt etwa jeder
+18. Gegner einen fallen.
 
 **Steigerung:** Je weiter man kommt, desto wahrscheinlicher findet man seltene
 Gegenstände und Erweiterungen, und desto stärker sind die Gegner.
@@ -356,7 +363,7 @@ der andere 2.8, 2.12, 2.5, 2.6, 2.7, 2.9, 2.10 und 2.11. Zum Schluss spielt ihr 
 | 1 | 3.0 (fertig) | `kern` | Gemeinsame Grundlage: wie ein Gegenstand beschrieben wird (Art, Keywords, Seltenheit, Werte, Erweiterungen), welche Slots ein Roboter hat, Tasten für Schultern und Aufheben, Pause. Dazu können Geschosse und Schaden mehr: beim Aufprall explodieren, im Bogen fliegen, Schaden abfangen und was besondere Erweiterungen brauchen | 2.0, 2.12 |
 | 2 | 3.1 (fertig) | `roboter` | Slots: Einbauen, Ausbauen und Tauschen. Die Tools sieht man am Roboter | 3.0 |
 | 2 | 3.2 (fertig) | `waffen` | Standardwaffe mit Keywords und Slots, dazu die ersten sieben Erweiterungen: Mehr Schaden, Schnellfeuer, Weitschuss, Doppelschuss, Durchschlag, Brennen und Zielsucher. Werte stehen in `src/waffen/LIESMICH.md` | 3.0, 2.1 |
-| 3 | 3.3 | `funde` | Funde am Boden: Beschriftung, Aufheben, Fallenlassen und Tauschen. Heilgegenstände, die in den Leveln liegen oder von Gegnern fallen | 3.0, 3.1, 2.2, 2.5, 2.7 |
+| 3 | 3.3 (fertig) | `funde` | Funde am Boden: Beschriftung, Aufheben, Fallenlassen und Tauschen. Heilgegenstände, die in den Leveln liegen oder von Gegnern fallen | 3.0, 3.1, 2.2, 2.5, 2.7 |
 | 3 | 3.4 | `waffen` | Alle Tools: Raketenwerfer, Granatwerfer, Schildgenerator, Sprint, Panzerung und Reparatur. Dazu die übrigen etwa 5 Erweiterungen, auch für Explosion und Dauer | 3.0, 3.1, 3.2 |
 | 4 | 3.5 | `anzeige` | Slots und Cooldowns im Spiel, Auswahl beim Aufheben, Umbau-Menü | 3.0, 3.1, 3.3 |
 | 4 | 3.6 | `funde` | Gegner lassen Gegenstände fallen, Truhen und Kisten öffnen, beides mit Seltenheit | 3.2, 3.3, 2.9 |
