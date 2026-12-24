@@ -11,6 +11,7 @@
 import { LAUTSTAERKE_MAX, lautstaerke, schalteVollbild, setzeLautstaerke, setzeVibration, vibration } from '../../kern/einstellungen.js';
 import { insMenueBitte, neuerRunBitte, oeffneBeitritt, weiter } from '../../kern/lauf.js';
 import { abbruchStand } from '../../kern/netz/abbruch.js';
+import { onlineStand } from '../../kern/netz/sitzung.js';
 import { mitVerbinder } from '../../kern/netz/raum.js';
 import { ENTWICKLERSEITEN, starteRun } from '../entwickler/seiten.js';
 import { kopiereCode } from './raum.js';
@@ -22,6 +23,8 @@ export function fehltMitspieler() {
   const stand = abbruchStand();
   return stand?.zustand === 'allein' && !stand.andererDa;
 }
+
+const online = (z) => !!(z.online || onlineStand() || abbruchStand());
 
 export const REGLER = { x: 264, schritt: 9 };          // zehn Felder nebeneinander
 
@@ -70,8 +73,8 @@ export const SEITEN = {
       ['Neuer Run', zu('nachfrage', 'neuerRun')],
       ['Ins Menü', zu('nachfrage', 'menue')],
       ...(fehltMitspieler() ? [['Code kopieren', kopiereCode]] : []),
-      ...(z.online ? [] : [['Entwickler', zu('entwickler')]]),
-    ].map(([text, tun], i, alle) => (alle.length > 4 ? punkt(text, 240, (z.online ? 86 : 92) + i * 25, 170, tun) : punkt(text, 240, 100 + i * 29, 170, tun))),
+      ...(online(z) ? [] : [['Entwickler', zu('entwickler')]]),
+    ].map(([text, tun], i, alle) => (alle.length > 4 ? punkt(text, 240, (online(z) ? 86 : 92) + i * 25, 170, tun) : punkt(text, 240, 100 + i * 29, 170, tun))),
     zurueck: weiter,
   },
   nachfrage: {

@@ -146,7 +146,7 @@ test('Run abbrechen fragt nach, Nein ist ausgewählt', () => {
   assert.notEqual(z.welt, welt);
   assert.equal(z.spieler.length, 2);
   m.schritt(LEER, undefined, 40);
-  druecke(ESC); druecke(HOCH); druecke(A); druecke(RECHTS); druecke(A);
+  druecke(ESC); druecke(HOCH); druecke(HOCH); druecke(A); druecke(RECHTS); druecke(A);
   assert.equal(z.phase, 'start');
   assert.equal(seite(), 'haupt');
 });

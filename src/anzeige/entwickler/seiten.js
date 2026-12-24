@@ -166,7 +166,7 @@ function erweiterungspunkte(z) {
       seitlich: stelleSeltenheit,
     })),
     ...STUFEN.map((s, i) => ({
-      ...feld({ art: 'stufe', text: SELTENHEITEN[s].name, x: 101 + i * 70, y: 157, b: 67, an: s === jetzt, reihe: SELTENHEITEN[s].farbe }, (_, m) => { m.stufe = s; }),
+      ...feld({ art: 'stufe', text: SELTENHEITEN[s].name, x: 95 + i * 73, y: 157, b: 71, an: s === jetzt, reihe: SELTENHEITEN[s].farbe }, (_, m) => { m.stufe = s; }),
       seitlich: stelleSeltenheit,
     })),
     feld({ art: 'mitte', text: 'Platz leeren', x: 180, y: 182, b: 120 }, leere),
