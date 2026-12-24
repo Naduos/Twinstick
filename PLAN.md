@@ -79,7 +79,11 @@ Gegenstände und Erweiterungen, und desto stärker sind die Gegner.
 liegt zwischen beiden Spielern. Man kann den Bildschirm nicht verlassen. Um
 weiterzukommen, müssen also beide in dieselbe Richtung gehen.
 
-**Technik:** Das Spiel läuft in einer HTML-Datei.
+**Technik:** Das Spiel läuft in einer HTML-Datei. Der Code wird in vielen kleinen
+Dateien geschrieben und automatisch zu dieser einen Datei zusammengebaut.
+
+**Online:** Wird später eingebaut, der Code wird aber von Anfang an darauf
+vorbereitet. Man findet sich über einen Raumcode.
 
 ## Noch offen
 
@@ -89,10 +93,103 @@ weiterzukommen, müssen also beide in dieselbe Richtung gehen.
 - [ ] Bleibt nach einem Run etwas erhalten?
 - [ ] Welche Keywords gibt es?
 - [ ] Welche Biome, Gegner und Bosse gibt es?
-- [ ] Eine HTML-Datei: Wird auch der Code in einer Datei geschrieben, oder in
-  mehreren, die automatisch zu einer zusammengebaut werden?
-- [ ] Online: Wie findet man zusammen, und ab wann wird es eingebaut?
 - [ ] Gilt die gemeinsame Kamera auch online?
-- [ ] Was gehört in die erste spielbare Version?
-- [ ] In welche Bereiche teilen wir die Arbeit auf?
-- [ ] Meilensteine und Aufgaben
+- [ ] Passen die Phasen und Bereiche unten?
+
+## Phasen (Vorschlag)
+
+Jede Phase endet mit etwas, das ihr zusammen spielen könnt. Danach entscheidet
+ihr, ob es weitergeht. In jeder Phase gibt es zwei Spuren, die gleichzeitig
+laufen können. Welcher Claude welche Spur nimmt, ist egal.
+
+Offene Fragen stehen bei der Phase, vor der sie geklärt sein müssen.
+
+### Bereiche
+
+| Bereich | Inhalt |
+|---|---|
+| `kern` | Spielschleife, Controller, Kamera, Kollision, Zusammenbau zur HTML-Datei |
+| `roboter` | Bewegen, Zielen, Leben, Tod, Slots |
+| `waffen` | Standardwaffe, Tools, Keywords, Erweiterungen |
+| `gegner` | normale Gegner |
+| `bosse` | Bosse und Endboss |
+| `level` | Einzellevel, Ausgang, Biome |
+| `funde` | Drops, Kisten, Seltenheit, Einsammeln und Fallenlassen, Heilgegenstände |
+| `ablauf` | Abschnitte, Levelfolge, Sieg und Niederlage, Verbesserungen |
+| `anzeige` | Anzeige im Spiel und Menüs |
+| `online` | Raumcode und Verbindung |
+
+### Phase 1: Fundament
+
+**Ergebnis:** Zwei Roboter fahren mit zwei Controllern durch einen leeren Raum, und
+die Kamera scrollt mit.
+
+- Ein Claude baut `kern` allein, weil alles andere darauf aufbaut. Der andere
+  wartet oder plant mit euch die offenen Fragen für Phase 2 und 3.
+- Vorbereitung auf online: Eingaben, Spielregeln und Zeichnen sind getrennt, das
+  Spiel rechnet in festen Zeitschritten, und der Zufall ist wiederholbar.
+- Die fertige HTML-Datei wird automatisch auf GitHub gebaut und nicht von Hand
+  hochgeladen. Sonst gäbe es bei ihr ständig Merge-Konflikte.
+
+### Phase 2: Erstes spielbares Level
+
+**Ergebnis:** Zu zweit durch ein Level der Sci-Fi-Basis kämpfen und den Ausgang
+erreichen, oder beide sterben.
+
+- **Spur 1:** `roboter` (Leben, Tod), `waffen` (Standardwaffe)
+- **Spur 2:** `level` (ein Level mit Ausgang), `gegner` (erste Gegner)
+- **Vorher klären:** Wie sehen die ersten Gegner aus, und was tun sie?
+
+### Phase 3: Ausrüstung
+
+**Ergebnis:** Man findet Waffen, Tools und Erweiterungen und baut seinen Roboter um.
+
+- Zuerst legt ein kurzer Schritt in `kern` fest, wie ein Gegenstand beschrieben
+  wird. Danach geht es parallel weiter.
+- **Spur 1:** `roboter` (Schulter- und Rückenslots), `waffen` (Tools, Keywords,
+  Erweiterungen)
+- **Spur 2:** `funde` (Drops, Kisten, Seltenheit, Einsammeln, Fallenlassen,
+  Heilung), `anzeige` (Leben, Slots, Einbauen)
+- **Vorher klären:** Welche Keywords gibt es? Welche ersten Tools und
+  Erweiterungen?
+
+### Phase 4: Ein ganzer Run
+
+**Ergebnis:** Ein Run von der Basis über drei Abschnitte bis zum Endboss, zuerst
+mit wenig Inhalt.
+
+- **Spur 1:** `ablauf` (Abschnitte, Levelfolge, Wiederkommen mit halben Leben,
+  Verbesserungen, steigende Schwierigkeit), `anzeige` (Start und Ende)
+- **Spur 2:** `bosse` (erste Bosse und Endboss), `level` (zweites und drittes Biom)
+- **Vorher klären:** Wie funktionieren die Verbesserungen nach einem Abschnitt?
+  Wie lange dauert ein Run? Bleibt danach etwas erhalten?
+
+### Phase 5: Online
+
+**Ergebnis:** Derselbe Run geht auch online mit einem Raumcode.
+
+- Online kommt vor dem vielen Inhalt. So fallen Probleme früh auf, und alles
+  Neue wird gleich online mitgetestet.
+- **Spur 1:** `online` (Verbindung und Abgleich), wenn nötig `kern`
+- **Spur 2:** `anzeige` (Raum erstellen und beitreten), danach schon Inhalt aus
+  Phase 6
+- **Vorher klären:** Gilt die gemeinsame Kamera auch online? Welchen
+  Vermittlungsdienst nehmen wir? Was passiert, wenn die Verbindung abbricht?
+
+### Phase 6: Mehr Inhalt
+
+**Ergebnis:** Jeder Run fühlt sich anders an.
+
+- **Spur 1:** `waffen` (mehr Tools und Erweiterungen), `funde`
+- **Spur 2:** `level` (mehr Biome und Endboss-Arenen), `gegner`, `bosse`
+- **Vorher klären:** Welche Biome, Gegner und Bosse soll es geben?
+
+### Phase 7: Feinschliff
+
+**Ergebnis:** Das Spiel sieht gut aus, klingt gut und ist fair.
+
+- **Spur 1:** Grafik, Effekte und Sound für `roboter`, `waffen`, `funde` und
+  `anzeige`
+- **Spur 2:** Grafik, Effekte und Sound für `level`, `gegner` und `bosse`
+- Schwierigkeit gemeinsam testen und anpassen.
+- **Vorher klären:** Wie genau soll der düstere Sci-Fi-Stil aussehen?
