@@ -605,7 +605,11 @@ Zum Schluss spielt ihr zusammen.
 - Jedes Biom bekommt zwei mögliche Bosse, die zufällig ausgewählt werden.
 - Das Loch in der Wand nach dem Kerkermeister führt dann ins Freie, statt in einen dunklen Gang.
 - Weitere Verbesserungskarten (`ablauf`), in Phase 4 gibt es nur vier.
-- **Vorher klären:** Welche Biome, Gegner und Bosse soll es geben?
+- Automatische Verbesserungen nach jedem Bosskampf, zusätzlich zu dem Slot in der Standardwaffe. Zum
+  Beispiel Regeneration pro 5 getötete Gegner oder zusätzliche Lebenspunkte. Die Einzelheiten
+  kommen in die Planungsrunde.
+- **Vorher klären:** Welche Biome, Gegner und Bosse soll es geben? Wie verhalten sich die automatischen
+  Verbesserungen zu den Verbesserungskarten nach dem Boss?
 
 ### Phase 7: Feinschliff
 
