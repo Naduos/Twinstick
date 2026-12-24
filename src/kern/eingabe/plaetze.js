@@ -36,6 +36,9 @@ export function leseEingaben(roboterAufBildschirm, offen = true) {
   return eingaben;
 }
 
+// 'tastatur' oder 'controller': damit steht im Bild die richtige Taste
+export const geraetVonPlatz = (platz) => (plaetze[platz] === 'tastatur' ? 'tastatur' : 'controller');
+
 export const controllerVonPlatz = (platz) => alleController().find((p) => p.index === plaetze[platz]) ?? null;
 
 // 'frei', 'dabei' oder 'getrennt' für jeden Platz

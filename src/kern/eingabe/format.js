@@ -2,9 +2,10 @@
 //   bewegen, zielen   {x, y}, zusammen höchstens Länge 1, stufenlos in 360 Grad
 //   feuern            rechter Stick ausgeschlagen oder linke Maustaste
 //   schulterL/R       L1 und R1 (Tastatur: Q und E)
-//   a, start          A und Start (Tastatur: Leertaste und Enter)
+//   aufheben          Funde aufheben: A (Tastatur: F)
+//   a, start          A und Start (Tastatur: Leertaste und Enter), für Menüs
 export const LEER = Object.freeze({
-  bewegen: { x: 0, y: 0 }, zielen: { x: 0, y: 0 }, feuern: false, schulterL: false, schulterR: false, a: false, start: false,
+  bewegen: { x: 0, y: 0 }, zielen: { x: 0, y: 0 }, feuern: false, schulterL: false, schulterR: false, aufheben: false, a: false, start: false,
 });
 
 const TOTZONE = 0.18;

@@ -29,6 +29,7 @@ export function leseTastatur(roboter) {
     feuern: maus.links,
     schulterL: tasten.has('KeyQ'),
     schulterR: tasten.has('KeyE'),
+    aufheben: tasten.has('KeyF'),
     a: leertaste(),
     start: eingabetaste(),
   };
