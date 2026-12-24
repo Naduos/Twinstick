@@ -1,5 +1,5 @@
 // Alle Zahlen zum Anpassen. Zeiten in Schritten, 60 sind eine Sekunde. Längen in Weltpixeln, der Bildschirm ist 1280 x 720.
-export const LEBEN = 18500, LEBEN_ZU_ZWEIT = 1.6;
+export const LEBEN = 13320, LEBEN_ZU_ZWEIT = 1.6;
 export const PHASE_2 = 0.5;                   // ab diesem Anteil der Leben sprengt der Pilz den Roboter auf
 
 export const ANFANG = { liegt: 40, erwacht: 150 };
@@ -20,7 +20,7 @@ export const MINEN = { dauer: 156, tempo: 330, takt: 26, zuendet: 100, radius: 9
 export const ARM = { laufen: 130, tempo: 170, nah: 200, hiebe: 2, zielen: 52, fest: 20, schlag: 14, pause: 18, radius: 270, schaden: 35 };
 export const FAEDEN = { wellen: 3, takt: 62, waechst: 48, wartet: 12, heiss: 14, halb: 24, schaden: 25, ende: 85 };
 // Die Wolken bleiben bis zum Kampfende liegen. schaden pro Sekunde, abstand: so weit liegen ihre Mitten mindestens auseinander
-export const GIFT = { hoechstens: 14, allein: 2, zuZweit: 3, laden: 36, flug: 50, radius: 72, schaden: 5, abstand: 158, ende: 60 };
+export const GIFT = { hoechstens: 8, allein: 2, zuZweit: 3, laden: 36, flug: 50, radius: 72, schaden: 5, abstand: 158, ende: 60 };
 
 export const HELFER = {
   allein: 3, zuZweit: 5, takt: 330, warnung: 60, vomSpieler: 230, heilungsfund: 1 / 6,

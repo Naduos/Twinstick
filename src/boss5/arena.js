@@ -1,5 +1,5 @@
 // Der Friedhof der Roboter: eine Lichtung von genau einem Bildschirm, ringsum Dickicht. Vier Wracks dienen als Deckung,
-// zwei Sporenpilze und ein Schnapper stören beim Ausweichen. Wie die beiden sich verhalten, rechnet "biom2",
+// zwei Sporenpilze und fünf Schnapper stören beim Ausweichen. Wie die Pflanzen sich verhalten, rechnet "biom2",
 // denn die Arena gehört mit biom: 'biom2' zu seinem Biom.
 import { SICHT_B, SICHT_H } from '../kern/werte.js';
 import { eckwand, ellipse } from '../kern/formen.js';
@@ -27,6 +27,8 @@ const wrack = (nr, x, y) => ({ art: `${WRACK}${nr}`, x, y, radius: WRACKRADIUS, 
 const EINRICHTUNG = [
   wrack(1, 335, 235), wrack(2, 935, 215), wrack(3, 330, 520), wrack(4, 865, 545),
   { art: 'schnapper', x: 600, y: 375, radius: 29, hoch: false },
+  // einer in jeder Ecke, unten etwas höher, damit die Anzeige der Spieler sie nicht verdeckt
+  ...[[122, 122], [1158, 122], [108, 555], [1172, 555]].map(([x, y]) => ({ art: 'schnapper', x, y, radius: 29, hoch: false })),
   { art: 'sporenpilz', x: 175, y: 375, radius: 35, hoch: true, takt: 0 },
   { art: 'sporenpilz', x: 1075, y: 420, radius: 35, hoch: true, takt: 240 },
 ];
