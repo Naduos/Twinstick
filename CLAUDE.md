@@ -17,12 +17,14 @@ Alles andere steht in `PLAN.md`. Offene Punkte nicht selbst entscheiden, sondern
 
 ## Dateien
 
-- `PLAN.md`: gemeinsam beschlossener Plan. Nur eintragen, was beide beschlossen haben.
-- `ideen/naduos.md`: Ideen von Naduos
-- `ideen/bruder.md`: Ideen des Bruders
+- `PLAN.md`: gemeinsamer Plan mit Entscheidungen, Bereichen und Meilensteinen.
+  Als beschlossen nur eintragen, was beide beschlossen haben.
+- `aufgaben/bereich-a.md`: Aufgaben für Bereich A (Spieler)
+- `aufgaben/bereich-b.md`: Aufgaben für Bereich B (Gegner)
 
-Zu Beginn klären, mit wem du sprichst, wenn es nicht klar ist. Nur in dessen
-Ideendatei schreiben. Die andere lesen, aber nicht ändern.
+Die Brüder planen zusammen an einem Platz, es gibt keine getrennten Ideendateien.
+Ab der Umsetzung zu Beginn klären, für welchen Bereich du arbeitest, wenn es
+nicht klar ist.
 
 ## Zusammenarbeit
 
@@ -32,6 +34,6 @@ Ideendatei schreiben. Die andere lesen, aber nicht ändern.
    Niemals force-pushen und nichts vom anderen überschreiben.
 4. Widersprechen sich zwei Ideen, beide nennen und die Nutzer entscheiden lassen.
 5. Ab der Umsetzung: eigener Branch pro Aufgabe, nur Dateien aus dem eigenen
-   Bereich ändern (Aufteilung in `PLAN.md`).
+   Bereich ändern (Aufteilung und Regeln in `PLAN.md`).
 
 Das Repo ist öffentlich: keine Passwörter, Schlüssel oder privaten Daten hochladen.
