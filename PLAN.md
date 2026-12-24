@@ -410,4 +410,6 @@ mit wenig Inhalt.
   `anzeige`
 - **Spur 2:** Grafik, Effekte und Sound für `level`, `gegner` und `bosse`
 - Schwierigkeit gemeinsam testen und anpassen.
+- Claude analysiert alle Erweiterungen, die es dann gibt, und macht Vorschläge für die
+  Balance, damit keine zu stark oder zu schwach ist.
 - Die Grafik ist dann schon da und wird hier überarbeitet und verschönert.
