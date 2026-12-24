@@ -11,3 +11,4 @@ import './kettenblitz.js';
 import './frost.js';
 import './langzeit.js';
 import './groesse.js';
+import './strahl.js';

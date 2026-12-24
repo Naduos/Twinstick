@@ -6,11 +6,13 @@
 import { TAKT } from '../../kern/werte.js';
 import { SLOTS, werteVon } from '../../kern/gegenstaende.js';
 import { PIXEL } from '../../kern/pixel/bilder.js';
+import { nacheinander } from '../strahl.js';
 import { trefferWerte } from '../treffer.js';
 
 export const SCHULTERN = Object.keys(SLOTS).filter((slot) => SLOTS[slot].art === 'schulter');
 const SALVENABSTAND = 8;              // Schritte zwischen den Schüssen eines Doppelschusses
 const VORN = 24, SEITLICH = 8 * PIXEL;
+const TREFFPUNKT = 420;               // so weit vor dem Roboter kreuzt ein gerader Schuss die Ziellinie
 
 const tools = new Map();
 export const schultertool = (sorte, t) => tools.set(sorte, t);
@@ -33,10 +35,17 @@ export function schultermuendung(s, slot) {
   return { x: s.x + s.ziel.x * VORN + s.ziel.y * seite, y: s.y + s.ziel.y * VORN - s.ziel.x * seite };
 }
 
+// Ort und Richtung für alles, was geradeaus fliegt.
+export function geradeaus(s, slot) {
+  const ab = schultermuendung(s, slot);
+  const dx = s.x + s.ziel.x * TREFFPUNKT - ab.x, dy = s.y + s.ziel.y * TREFFPUNKT - ab.y, l = Math.sqrt(dx * dx + dy * dy);
+  return { ...ab, richtung: { x: dx / l, y: dy / l } };
+}
+
 // Alle Schüsse einer Salve, der erste sofort. weite: nur beim Granatwerfer
 export function feuere(z, s, g, w, slot, weite = null) {
   verbrauche(z, g, w);
-  for (let i = 0; i < w.schuesse; i++) s.nachschub.push({ ab: z.schritt + i * SALVENABSTAND, sorte: g.sorte, w, slot, weite });
+  for (let i = 0; i < nacheinander(w); i++) s.nachschub.push({ ab: z.schritt + i * SALVENABSTAND, sorte: g.sorte, w, slot, weite });
 }
 
 // Fertige Werte in dem Format, das schiesse() im Kern braucht. Der ganze Schaden steckt in der Explosion.
