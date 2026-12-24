@@ -99,6 +99,8 @@ unterschiedlich groß sein.
   von Anfang an zu, damit man nicht einzeln hindurchgehen kann. Lebt nur noch einer
   oder spielt man allein, reicht dieser eine. Sind alle Gegner besiegt, gehen die
   Türen auf.
+- **Enge Stellen:** Wo ein Roboter nicht durchpasst, zum Beispiel an der Spitze eines
+  Trichters, ist keine Tür. Man bleibt dort stehen und kann wieder herausfahren.
 
 **Minimap:** Sie liegt oben rechts und zeigt nur Räume, in denen man schon war. Die
 Verbindungen aus diesen Räumen heraus sieht man in dunkel, die nächsten Räume aber
