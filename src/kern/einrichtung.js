@@ -11,6 +11,7 @@
 import { haeltSchuss, inWand, naechsterPunkt } from './kollision.js';
 import { neueId, verletze } from './schaden.js';
 import { melde } from './systeme.js';
+import { zuendeAn } from './wirkungen.js';
 import { EXPLOSIONSDAUER } from './werte.js';
 
 export const HAELT = { leicht: 2, mittel: 5, schwer: 10 };        // Schüsse, egal wie viel Schaden sie machen
@@ -62,11 +63,16 @@ export function wandDazwischen(z, a, b) {
 }
 
 // Schaden einer Explosion { x, y, radius, schaden, von, nurGegner }: überall im Kreis gleich, an Spielern und Gegnern.
+// brennen: { schaden, dauer } zündet alle Getroffenen an, freiwillig.
 // nurGegner: true verschont die Spieler, so ist es bei ihren eigenen Waffen.
 // Zerstörbare Einrichtung geht immer ganz kaputt. Nur Wände schützen.
 export function explosionsschaden(z, e) {
   const trifft = (p, dazu) => (p.x - e.x) ** 2 + (p.y - e.y) ** 2 <= (e.radius + dazu) ** 2 && !wandDazwischen(z, e, p);
-  for (const o of e.nurGegner ? [...z.gegner] : [...z.spieler, ...z.gegner]) if (!o.tot && trifft(o, o.radius)) verletze(z, o, e.schaden, e.von);
+  for (const o of e.nurGegner ? [...z.gegner] : [...z.spieler, ...z.gegner]) {
+    if (o.tot || !trifft(o, o.radius)) continue;
+    const zaehlt = verletze(z, o, e.schaden, e.von) || o.team === 'gegner';
+    if (e.brennen && zaehlt) zuendeAn(z, o, e.brennen, e.von);
+  }
   for (const d of z.einrichtung) if (d.rest !== null && trifft(naechsterPunkt(d, e.x, e.y), 0)) zerstoere(z, d, e.von);
 }
 
