@@ -689,7 +689,7 @@ Zum Schluss spielt ihr zusammen.
 | 4 | 6.5 | `biom1` | Biom von Robert: eigene Gegner | 6.2, 6.3 |
 | 4 | 6.6 (fertig) | `biom2` | Biom von Naduos: eigene Gegner | 6.2, 6.4 |
 | 5 | 6.7 | `boss3` | Biom von Robert: erster Boss mit Arena | 6.2, 6.3 |
-| 5 | 6.8 | `boss5` | Biom von Naduos: erster Boss mit Arena | 6.2, 6.4 |
+| 5 | 6.8 (fertig) | `boss5` | Biom von Naduos: erster Boss mit Arena | 6.2, 6.4 |
 | 6 | 6.9 | `boss4` | Biom von Robert: zweiter Boss mit Arena | 6.2, 6.3 |
 | 6 | 6.10 | `boss6` | Biom von Naduos: zweiter Boss mit Arena | 6.2, 6.4 |
 | 7 | 6.11 | `endboss1` | Endboss von Robert mit Arena | 6.1, 6.2 |
