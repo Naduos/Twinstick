@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { REIHEN, UMRISS } from '../src/kern/pixel/farben.js';
+import { REIHEN, SPIELERREIHE, UMRISS } from '../src/kern/pixel/farben.js';
 import { baue } from '../src/kern/pixel/figur.js';
 import { bodenstueck, lampenVon } from '../src/kern/pixel/boden.js';
 import { explosionsbild } from '../src/kern/pixel/explosion.js';
 import { eckwand } from '../src/kern/formen.js';
+import { oberkoerper } from '../src/roboter/teile.js';
 import { testraum } from '../src/kern/testhilfe.js';
 
 const erlaubt = new Set([...Object.values(REIHEN).flat(), UMRISS]);
@@ -54,4 +55,14 @@ test('Wände, die aneinanderstoßen, haben dazwischen keinen Rand', () => {
   const viele = map([{ x: 0, y: 0, b: 200, h: 400 }, { x: 200, y: 0, b: 200, h: 200 },
     eckwand([{ x: 200, y: 200 }, { x: 400, y: 200 }, { x: 400, y: 400 }]), eckwand([{ x: 200, y: 200 }, { x: 400, y: 400 }, { x: 200, y: 400 }])]);
   assert.deepEqual(bodenstueck(viele, [], 0, 0, 200), bodenstueck(eine, [], 0, 0, 200));
+});
+
+test('Beide Spieler-Roboter sind klar zu unterscheiden und passen ins Bild', () => {
+  for (const farbe of SPIELERREIHE) {
+    const heil = baue(34, 34, oberkoerper(farbe, false)), tot = baue(34, 34, oberkoerper(farbe, true));
+    pruefe(heil.farben);
+    assert.ok(heil.farben.filter((f) => REIHEN[farbe].includes(f)).length > 25);
+    assert.ok(!tot.farben.some((f) => REIHEN[farbe].includes(f)));
+    for (let i = 0; i < 34; i++) for (const k of [i, 33 * 34 + i, i * 34, i * 34 + 33]) assert.equal(heil.farben[k], null);
+  }
 });
