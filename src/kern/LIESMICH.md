@@ -181,6 +181,8 @@ Wände sind Rechtecke `{x, y, b, h}` oder schräg. Für schräge und runde Wänd
 - `eckwand([{x, y}, ...])` baut eine Wand mit beliebigen Ecken, ohne Einbuchtung. Sie kommt genauso in `welt.waende` und hat zusätzlich `ecken`.
 - `ellipse(mx, my, rx, ry, proViertel)` gibt Punkte auf einem Kreis oder einer Ellipse. Für runde Räume zwei Ringe nehmen und je zwei Nachbarpunkte zu einer `eckwand` verbinden, Beispiel in `testhilfe.js`.
 
+Räume und Gänge einer Map sind Gebiete, `src/kern/gebiete.js` sagt, wer in welchem ist: `imGebiet(gebiet, punkt)` und `gebieteBei(welt, punkt)`. Ein Gebiet kann mit `stuecke` jede Form haben.
+
 Roboter gleiten an allen Wänden entlang. Wird es zwischen zwei Wänden zu eng, bleiben sie stehen.
 
 ## Grafik

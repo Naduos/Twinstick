@@ -23,7 +23,7 @@ Zusätzlich zum Format aus `src/kern/welt.js`, alles in Pixeln, Rechtecke als `{
 | `foerderbaender` | Stücke `{x, y, viertel}`: Mitte und Laufrichtung (0 rechts, 1 unten, 2 links, 3 oben) |
 | `startplaetze` | nur im ersten Level: je eine offene Zelle pro Spieler |
 
-`x, y, b, h` eines Raums ist das Rechteck um ihn herum. Bei runden Räumen, L und Trichtern ist ein Teil davon Wand, also freie Stellen mit `inWand` prüfen, oder mit `imWeg`, wenn auch Einrichtung zählt.
+`x, y, b, h` eines Raums ist das Rechteck um ihn herum. Ob ein Punkt in einem Raum oder Gang liegt, sagt `imGebiet` aus `src/kern/gebiete.js`. Bei runden Räumen, L und Trichtern ist ein Teil davon Wand, also freie Stellen mit `inWand` prüfen, oder mit `imWeg`, wenn auch Einrichtung zählt.
 
 ## Ausgang
 
@@ -38,6 +38,8 @@ Die Abfahrt beginnt, wenn alle Lebenden ganz im Aufzug stehen und im Raum davor 
 **Die Map:** `map(z, station, hilfe)` gibt eine Welt zurück, mit den Feldern aus der Tabelle oben. `station.levelImRun` ist 4 bis 9.
 
 - `raeume` sind die Bereiche der Map, auch auf offenen Karten ohne richtige Räume. Minimap, Heilung, Werkzeugkisten, Truhen und Türräume richten sich danach. Jeder braucht `id`, `x`, `y`, `b`, `h`, und mit `tueren` liegt dort auch Heilung.
+- **Bereiche in jeder Form:** Ist ein Bereich kein Rechteck, zum Beispiel eine krumme Schlucht, steht statt `x`, `y`, `b`, `h` eine Liste `stuecke: [{ x, y, b, h }, ...]`, aus der er zusammengesetzt ist. Bereiche dürfen direkt aneinandergrenzen, sollten sich aber nicht überlappen.
+- **Jeder Gegner und jede Welle muss in einem Bereich oder Gang stehen.** Danach richten sich die roten Punkte auf der Minimap: Man sieht alle Gegner in dem Bereich oder Gang, in dem gerade ein Spieler ist. Stimmt es nicht, steht eine Meldung in der Konsole, und `tests/gebiete.test.mjs` schlägt fehl. Der Test prüft jedes Biom von selbst.
 - `aufzuege` enthält genau einen Übergang mit `zweck: 'ausgang'`: `x`, `y`, `b`, `h` ist die Fläche, auf der alle Lebenden stehen müssen, `raum` der Bereich davor, in dem kein Gegner mehr leben darf, `seite` und `tuer` die Öffnung, die sich bei der Abfahrt schließt.
 - **Ankunft:** Das Biom entscheidet selbst. `start` oder `startplaetze` sagen, wo die Spieler stehen. Für ein Bild der Ankunft kommt ein Eintrag mit `zweck: 'start'` vor den Ausgang. Kamen sie durch ein Loch in der Wand, steht beim Aufruf von `map` noch `z.welt.loch` da.
 - **Türräume:** Zahl und Orte bestimmt das Biom, ohne `tuerraeume` gibt es keine. Ein Bereich ohne `tueren` geht auch, dort beginnen die Wellen, sobald alle Lebenden drin sind. Sonst ist nur die Tür mit der Nummer `eingang` offen.

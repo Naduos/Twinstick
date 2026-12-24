@@ -4,6 +4,7 @@
 //   zustand  'wartet', 'kampf' oder 'frei'
 //   auf      solange er wartet: Nummer der einen offenen Tür in raum.tueren
 //   seit     Schritt, in dem diese Tür zuletzt auf- oder zuging, nur fürs Bild
+import { imGebiet } from '../kern/gebiete.js';
 import { lebende } from '../kern/schaden.js';
 import { FELD } from './raster.js';
 import { beginneWelle } from './auftritte.js';
@@ -15,7 +16,6 @@ const DICK = 32, STUECK = 100;
 
 export const raumVon = (z, id) => z.welt.raeume.find((r) => r.id === id);
 const plan = (z, t) => z.welt.tuerraeume.find((p) => p.raum === t.raum);
-const innerhalb = (r, o, rand = 0) => o.x >= r.x + rand && o.x <= r.x + r.b - rand && o.y >= r.y + rand && o.y <= r.y + r.h - rand;
 
 // Eine geschlossene Tür sind zwei hauchdünne Wände an ihren beiden Seiten. So hält sie alles auf wie eine
 // Wand, aber der Boden wird nicht als Wand gemalt. Kurze Stücke, damit der Kern keine Wandlampen daran hängt.
@@ -60,7 +60,7 @@ function davor({ x, y, b, h, seite }) {
 function warte(z, t) {
   const r = raumVon(z, t.raum), da = lebende(z.spieler);
   if (!da.length) return;
-  if (da.every((s) => innerhalb(r, s, s.radius))) {
+  if (da.every((s) => imGebiet(r, s, s.radius))) {
     t.tueren.forEach((_, i) => stelleTuer(z, t, i, true));
     t.zustand = 'kampf';
     t.weiterAb = z.schritt + PAUSE;
@@ -68,8 +68,8 @@ function warte(z, t) {
   }
   // Kommt jemand von einer anderen Seite, geht diese Tür auf und die bisherige zu. Es ist immer nur eine offen,
   // und solange jemand im Raum oder in der Tür ist, wechselt sie nicht. Sonst käme man einzeln hindurch.
-  if (da.some((s) => [r, r.tueren[t.auf]].some((o) => o && innerhalb(o, s, -s.radius)))) return;
-  const jemandVor = (i) => da.some((s) => innerhalb(davor(r.tueren[i]), s));
+  if (da.some((s) => [r, r.tueren[t.auf]].some((o) => o && imGebiet(o, s, -s.radius)))) return;
+  const jemandVor = (i) => da.some((s) => imGebiet(davor(r.tueren[i]), s));
   if (!r.tueren.length || jemandVor(t.auf)) return;       // offene Bereiche in anderen Biomen haben vielleicht gar keine Tür
   const neu = r.tueren.findIndex((tuer, i) => i !== t.auf && !tuer.aufzug && jemandVor(i));
   if (neu < 0) return;
@@ -80,7 +80,7 @@ function warte(z, t) {
 
 function kaempfe(z, t) {
   const r = raumVon(z, t.raum), { wellen } = plan(z, t);
-  const nochWer = z.auftritte.some((a) => a.raum === t.raum && !a.da) || lebende(z.gegner).some((g) => innerhalb(r, g));
+  const nochWer = z.auftritte.some((a) => a.raum === t.raum && !a.da) || lebende(z.gegner).some((g) => imGebiet(r, g));
   if (nochWer && t.welle > 0) {                      // die erste Welle wartet nicht auf Gegner, die mit hineingekommen sind
     t.weiterAb = z.schritt + PAUSE;
     return;

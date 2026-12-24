@@ -1,4 +1,5 @@
 // Rechnet die Map in kleine Kartenfelder um. Ein Kartenfeld ist MASS Pixel in der Welt groß.
+import { stueckeVon } from '../kern/gebiete.js';
 import { inWand } from '../kern/kollision.js';
 import { REIHEN } from '../kern/pixel/farben.js';
 import { gangZustand } from './erkundung.js';
@@ -27,7 +28,10 @@ export function neueKarte(welt) {
       }
     }
   };
-  for (const raum of welt.raeume) trageEin(raum, { art: 'raum', raum });
+  for (const raum of welt.raeume) {
+    const was = { art: 'raum', raum };
+    for (const s of stueckeVon(raum)) trageEin(s, was);
+  }
   for (const gang of welt.gaenge) {
     const was = { art: 'gang', gang };
     for (const s of gang.stuecke) trageEin(s, was);
@@ -63,9 +67,9 @@ export function kartenfarben(karte, minimap) {
   };
   return felder.map((f, n) => {
     if (!f) return null;
-    const raum = f.find((w) => w.art === 'raum');
-    if (raum) {
-      if (!minimap.raeume.includes(raum.raum.id)) return null;
+    const raeume = f.filter((w) => w.art === 'raum');
+    if (raeume.length) {                             // an einer gemeinsamen Grenze genügt einer von beiden
+      if (!raeume.some((w) => minimap.raeume.includes(w.raum.id))) return null;
       return [n - 1, n + 1, n - b, n + b].every((m) => felder[m]) ? FARBE.raum : FARBE.rand;
     }
     const aufzug = f.find((w) => w.art === 'aufzug')?.aufzug;
