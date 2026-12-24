@@ -8,7 +8,7 @@ import { neueId, verletze } from './schaden.js';
 import { aendereSchuss } from './verbesserungen.js';
 import { BLITZWEITE, friereEin, springeUeber, zuendeAn } from './wirkungen.js';
 
-const SUCHWEITE = 450;                // so weit sieht ein verfolgendes Geschoss
+const SUCHWEITE = SICHT_B;            // so weit sieht ein verfolgendes Geschoss
 const NOCH_EIN_TREFFER = 0.5;         // so viel Schaden macht jedes weitere Geschoss einer gruppe am selben Ziel
 const SPLITTERTEMPO = 800;
 const SPLITTERWINKEL = 0.5;           // seitlicher Abstand zwischen zwei Splittern
@@ -28,7 +28,7 @@ const GOLDEN = { c: -0.7373688780783197, s: 0.6754902942615238 };
 // bogen        true: fliegt über jede Einrichtung, aber nicht über Gegner und Wände. Braucht reichweite
 // durchschlag  durch so viele Gegner fliegt es hindurch, jeden trifft es nur einmal
 // abprallen    so oft prallt es von Wänden ab
-// verfolgen    wie stark es zum nächsten Gegner lenkt: 2 ist leicht, 8 ist stark
+// verfolgen    wie stark es zum Gegner in Flugrichtung lenkt: 2 ist leicht, 8 ist stark
 // brennen      { schaden, dauer }: zündet Getroffene an, bei einer Explosion alle im Kreis, siehe wirkungen.js
 // frost        { anteil, dauer }: macht Getroffene langsamer, bei einer Explosion alle im Kreis
 // splitter     { anzahl, anteil }: beim Treffer fliegen so viele Splitter weiter, jeder mit diesem Anteil vom Schaden.
@@ -144,15 +144,18 @@ function pruefe(z, g, vorher) {
   if (ziel) trifftZiel(z, g, ziel);
 }
 
-// Lenkt zum nächsten Ziel, das vor dem Geschoss liegt und nicht hinter einer Wand steht.
+// Lenkt zu dem Ziel, das am genauesten in Flugrichtung liegt und nicht hinter einer Wand steht.
+// Nicht zum nächsten: Sonst zieht ein naher Gegner am Rand die Schüsse von dem weg, auf den man zielt.
 function lenke(z, g) {
   let best = null;
   for (const o of zieleVon(z, g)) {
     if (o.tot || g.schon.includes(o.id)) continue;
     const dx = o.x - g.x, dy = o.y - g.y, d = Math.sqrt(dx * dx + dy * dy);
-    if (d < 1 || d > SUCHWEITE || dx * g.richtung.x + dy * g.richtung.y <= 0 || (best && d >= best.d)) continue;
+    if (d < 1 || d > SUCHWEITE) continue;
+    const genau = (dx * g.richtung.x + dy * g.richtung.y) / d;       // 1 = genau voraus, 0 = seitlich
+    if (genau <= 0 || (best && genau <= best.genau)) continue;
     if (!g.durchWaende && wandDazwischen(z, g, o)) continue;
-    best = { d, x: dx / d, y: dy / d };
+    best = { genau, x: dx / d, y: dy / d };
   }
   if (!best) return;
   const f = Math.min(1, g.verfolgen * TAKT), x = g.richtung.x + (best.x - g.richtung.x) * f, y = g.richtung.y + (best.y - g.richtung.y) * f;

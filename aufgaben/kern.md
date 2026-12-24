@@ -26,3 +26,4 @@
 - [x] Vorarbeit für Paket 5.2: Buchstaben tippen, einfügen und kopieren, `z.online` für die Menüs. Baut auf 5.0 auf
 - [x] Vorbereitung für neue Erweiterungen: Fächer mit halbem Schaden für weitere Treffer, Splitter, Kettenblitz, Frost, Keyword Fläche. Baut auf 3.0 auf
 - [x] Paket 5.3, Teil kern: Anhalten nach einem Online-Abbruch, Countdown, allein weiter, Zuschauen und im nächsten Level einsteigen. Baut auf 5.1 auf
+- [x] Zielhilfe zieht Schüsse nicht mehr zu einem näheren Gegner am Rand, und das Keyword Reichweite fällt weg

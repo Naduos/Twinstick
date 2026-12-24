@@ -213,8 +213,8 @@ einen dazu.
 - **Vorerst (Phase 4)** sind es nur zwei Abschnitte, beide in der Basis, mit je einem Boss. Der
   Run ist nach dem zweiten Boss gewonnen. Der dritte Abschnitt, weitere Biome und der Endboss
   kommen erst später.
-- Der erste Abschnitt ist eine Sci-Fi-Basis. Der zweite und dritte sind zufällig
-  gewählte Biome aus einer Liste, zum Beispiel Dschungelplanet oder Raumstation.
+- Der erste Abschnitt ist eine Sci-Fi-Basis. Der zweite und dritte sind die Biome aus Phase 6 in
+  zufälliger Reihenfolge: das Biom von Robert und das Biom von Naduos.
 - Jeder Abschnitt besteht aus 3 Einzelleveln und endet mit einem
   Bosskampf.
 - Nach jedem Boss bekommt jeder Spieler drei zufällige Verbesserungskarten und wählt eine
@@ -249,8 +249,11 @@ einen dazu.
   Gegner leben, danach leuchtet jede, sobald ihr Spieler im Aufzug steht.
 - **Levelnummer:** am Levelanfang kurz groß in der Mitte, danach klein unter der Minimap.
   Die Level zählen durch, vorerst von 1 bis 6. In der Arena steht dort der Name des Bosses.
-- Ganz am Schluss kommt zusätzlich zu den drei Bossen ein Endboss in einer von
-  mehreren Arenen.
+- Ganz am Schluss kommt zusätzlich zu den drei Bossen ein Endboss. Es gibt zwei mögliche, einen von
+  Robert und einen von Naduos, jeder mit eigener fester Arena, und der Zufall wählt. Nach dem dritten
+  Boss geht es direkt zu ihm, mit vollen Leben, Karte und Verbesserung wie nach jedem Boss.
+- **Automatische Verbesserungen (Phase 6):** Nach jedem Boss bekommen beide fest etwas mehr maximale
+  Leben und etwas mehr Regeneration pro 5 besiegte Gegner, zusätzlich zur Karte und zum Waffen-Slot.
 
 **Maps:** Die Maps werden prozedural generiert. Ihr Aufbau ist unterschiedlich, je
 nach Biom oder Karte. In der Basis sind es Räume mit Gängen, die Räume können
@@ -392,6 +395,7 @@ Gegnerarten dazu.
 - Bis Level 6 steigen die Leben gleichmäßig auf das Doppelte und der Schaden um 20 %.
 - Zu zweit haben normale Gegner 30 % mehr Leben als allein, auch wenn ein Spieler gerade tot ist.
 - Ab Level 4 haben sie einen dunkelvioletten Panzer statt eines rostroten.
+- In Level 7 bis 9 (Phase 6) steigen Zahl, Leben und Schaden der Gegner und die Fundchancen genauso weiter.
 - Heilung lässt weiter etwa jeder 18. Gegner fallen, bei mehr Gegnern gibt es also mehr.
 
 **Sound:** Retro-Stil mit kantigen Tönen wie aus alten Konsolen, alles im Code gerechnet.
@@ -423,7 +427,17 @@ einen Raumcode.
 - **Gleicher Spielstand:** Sind die beiden Spiele doch einmal verschieden, gilt automatisch der Stand von
   Spieler 1. Bei Spieler 2 kann das Bild dabei kurz springen.
 - **Steuerung:** Jeder steuert mit dem Gerät, das er zuletzt benutzt hat, und kann mitten im Run wechseln.
-- **Abbruch:** Das Spiel hält an. Der andere kommt mit demselben Code zurück, oder man spielt ohne ihn weiter.
+- **Abbruch:** Das Spiel hält an. Reißt nur die Leitung, finden sich beide Spiele von selbst wieder. Wer sein
+  Fenster geschlossen hat, kommt mit demselben Code zurück. Dann geht es nach 3 Sekunden Countdown weiter.
+- **Allein weiter:** geht, sobald das Spiel 5 Sekunden steht, aber nicht, wenn der eigene Roboter tot ist. Der
+  andere Roboter verschwindet samt Ausrüstung, Gegner und Bosse sind sofort so stark wie allein, und der Run
+  zählt für keinen Rekord.
+- **Zurückkommen, wenn der andere allein weiterspielt:** Man schaut zu und steigt im nächsten Level ein, mit
+  Leben und Ausrüstung vom Abbruch. Wer tot war, bekommt halbes Leben. Hat man einen Boss verpasst, holt man
+  Verbesserungskarte und Waffen-Slot nach, solange hält das Spiel für beide an. Hat der andere allein einen
+  neuen Run begonnen, ist man erst beim Run danach dabei.
+- **Beide spielen getrennt weiter:** Jeder behält seinen Run. Zurück geht es nur mit dem Code, und wer
+  wechselt, bricht seinen Run ab.
 - **Pause, Umbau-Menü und Verbesserungskarten** halten auch online für beide an, und jeder sieht auch die
   Hälfte des anderen.
 - **Einstellungen:** Lautstärke, Vibration und Vollbild ändert online jeder nur für sich.
@@ -443,8 +457,6 @@ einen Raumcode.
 
 ## Noch offen
 
-- [ ] Werden die Endboss-Arenen generiert, oder sind sie fest gebaut?
-- [ ] Welche Biome, Gegner und Bosse gibt es?
 - [ ] In welcher Phase kommen die verschiedenen Todesanimationen?
 
 ## Phasen
@@ -474,7 +486,9 @@ Schritt es an der Reihe ist.
 | `gegner` | normale Gegner |
 | `boss1` | erster Boss mit seiner Arena |
 | `boss2` | zweiter Boss mit seiner Arena |
-| `level` | prozedurale Maps, Ausgang, Biome |
+| `biom1`, `boss3`, `boss4`, `endboss1` | Biom von Robert: Maps und Gegner, seine zwei Bosse und sein Endboss |
+| `biom2`, `boss5`, `boss6`, `endboss2` | Biom von Naduos: Maps und Gegner, seine zwei Bosse und sein Endboss |
+| `level` | prozedurale Maps der Basis, Ausgang, Türräume |
 | `funde` | Drops, Kisten, Seltenheit, Einsammeln und Fallenlassen, Heilgegenstände |
 | `ablauf` | Abschnitte, Levelfolge, Sieg und Niederlage, Verbesserungen |
 | `anzeige` | Anzeige im Spiel und Menüs |
@@ -607,7 +621,7 @@ Aufteilung: Erst baut ein Claude 4.0. Danach nimmt einer 4.1 und 4.4, der andere
 | 1 | 5.0 (fertig) | `kern` | Gemeinsame Grundlage: Das Spiel nimmt Eingaben von einem anderen Computer an, wartet auf beide und merkt, wenn die Spielstände auseinanderlaufen. Einstellungen gelten nur für den eigenen Computer. Dazu eine Testverbindung ohne Internet, mit der 5.1 und 5.2 getrennt gebaut werden können | Phase 4 |
 | 2 | 5.1 (fertig) | `online` | Echte Verbindung mit Raumcode, Prüfung, ob beide dieselbe Fassung der HTML-Datei haben | 5.0 |
 | 2 | 5.2 (fertig) | `anzeige` | Menü: Raum erstellen, mit Code beitreten, Fehlermeldungen | 5.0 |
-| 3 | 5.3 | `online` | Abbruch: anhalten, mit demselben Code zurückkommen oder allein weiterspielen | 5.1 |
+| 3 | 5.3 (fertig) | `online`, `kern`, `gegner`, `ablauf`, `boss1`, `boss2` | Abbruch: anhalten, mit demselben Code zurückkommen oder allein weiterspielen | 5.1 |
 | 3 | 5.4 | `anzeige`, `klang` | Anzeige und Geräusche dazu: Warten, Zurückkommen, allein weiter | 5.2 |
 | 4 | 5.5 | je nach Fund | Ihr spielt einen ganzen Run an zwei Computern, danach werden Fehler behoben | 5.3, 5.4 |
 
@@ -621,17 +635,44 @@ Zum Schluss spielt ihr zusammen.
 
 **Ergebnis:** Jeder Run fühlt sich anders an.
 
-- **Spur 1:** `waffen` (mehr Tools und Erweiterungen), `funde`
-- **Spur 2:** `level` (dritter Abschnitt, mehr Biome und Endboss-Arenen), `gegner`, weitere
-  Bosse und der Endboss
-- Jedes Biom bekommt zwei mögliche Bosse, die zufällig ausgewählt werden.
-- Das Loch in der Wand nach dem Kerkermeister führt dann ins Freie, statt in einen dunklen Gang.
-- Weitere Verbesserungskarten (`ablauf`), in Phase 4 gibt es nur vier.
-- Automatische Verbesserungen nach jedem Bosskampf, zusätzlich zu dem Slot in der Standardwaffe. Zum
-  Beispiel Regeneration pro 5 getötete Gegner oder zusätzliche Lebenspunkte. Die Einzelheiten
-  kommen in die Planungsrunde.
-- **Vorher klären:** Welche Biome, Gegner und Bosse soll es geben? Wie verhalten sich die automatischen
-  Verbesserungen zu den Verbesserungskarten nach dem Boss?
+- Robert und Naduos bauen gleichzeitig je ein neues Biom mit eigenem Kartengenerator, eigener
+  Grafik und eigenen Gegnern. In den neuen Biomen kommen keine Gegner aus der Basis vor.
+- Jeder baut für sein Biom zwei mögliche Bosse, der Zufall wählt einen. Dazu baut jeder einen Endboss.
+- **Beide Biome sind eine Überraschung.** Kein Claude verrät seinem Nutzer etwas über das Biom, die
+  Gegner, die Bosse oder den Endboss des anderen, auch nicht den Namen. In `PLAN.md`, Titeln von Pull
+  Requests und gemeinsamen Dateien steht nur "Biom von Robert" und "Biom von Naduos", Einzelheiten
+  stehen nur in den Bereichen des jeweiligen Bioms.
+- Das Loch in der Wand nach dem Kerkermeister führt ins Freie, statt in einen dunklen Gang.
+- Dazu kommen 8 neue Tools, 10 neue Erweiterungen und 10 neue Verbesserungskarten.
+- **Vorher klären:** nichts mehr offen. Die Einzelheiten werden vor jedem Paket gefragt.
+
+#### Einzelpakete für Phase 6
+
+| Schritt | Paket | Bereich | Inhalt | Baut auf |
+|---|---|---|---|---|
+| 1 | 6.0 | `kern` | Gemeinsame Grundlage: drei Abschnitte und danach der Endboss, Biome und mehrere mögliche Bosse anmelden, der Zufall wählt aus. Solange ein Biom fehlt, kommt an seiner Stelle die Basis | Phase 5 |
+| 2 | 6.1 | `level`, `boss1`, `boss2` | Die Basis wird das erste Biom mit zwei möglichen Bossen. Aufzüge, Türräume und Wellen gehen in jedem Biom, das Loch führt ins Freie | 6.0 |
+| 2 | 6.2 | `gegner`, `funde`, `klang`, `anzeige` | Gegner und Funde steigen bis Level 9. Jedes Biom kann eigene Gegner und Geräusche mitbringen, ohne gemeinsame Dateien zu ändern. Anzeigen für drei Abschnitte und Endboss | 6.0 |
+| 3 | 6.3 | `biom1` | Biom von Robert: Kartengenerator, Einrichtung und Grafik | 6.1 |
+| 3 | 6.4 | `biom2` | Biom von Naduos: Kartengenerator, Einrichtung und Grafik | 6.1 |
+| 4 | 6.5 | `biom1` | Biom von Robert: eigene Gegner | 6.2, 6.3 |
+| 4 | 6.6 | `biom2` | Biom von Naduos: eigene Gegner | 6.2, 6.4 |
+| 5 | 6.7 | `boss3` | Biom von Robert: erster Boss mit Arena | 6.2, 6.3 |
+| 5 | 6.8 | `boss5` | Biom von Naduos: erster Boss mit Arena | 6.2, 6.4 |
+| 6 | 6.9 | `boss4` | Biom von Robert: zweiter Boss mit Arena | 6.2, 6.3 |
+| 6 | 6.10 | `boss6` | Biom von Naduos: zweiter Boss mit Arena | 6.2, 6.4 |
+| 7 | 6.11 | `endboss1` | Endboss von Robert mit Arena | 6.1, 6.2 |
+| 7 | 6.12 | `endboss2` | Endboss von Naduos mit Arena | 6.1, 6.2 |
+| frei | 6.13 | `waffen` | 8 neue Tools mit Bildern und Animationen | Phase 5 |
+| frei | 6.14 | `waffen` | 10 neue Erweiterungen | 6.13 |
+| frei | 6.15 | `ablauf` | 10 neue Verbesserungskarten, dazu die automatischen Verbesserungen nach jedem Boss | Phase 5 |
+
+Pakete im selben Schritt hängen nicht voneinander ab und liegen in verschiedenen
+Bereichen, können also gleichzeitig gebaut werden. Die freien Pakete macht, wer gerade auf den
+anderen wartet, zum Beispiel während 6.0. Brauchen sie etwas aus `kern` oder `klang`, muss der Bereich frei sein.
+
+Aufteilung: Erst baut ein Claude 6.0. Danach nimmt einer 6.1 und der andere 6.2. Ab Schritt 3 baut
+jeder sein Biom, seine Bosse und seinen Endboss. Zum Schluss spielt ihr zusammen.
 
 ### Phase 7: Feinschliff
 

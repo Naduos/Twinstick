@@ -21,8 +21,14 @@ export const werteJetzt = (z, werte) => ({
   panzer: PANZER[Math.min(station(z).abschnitt, PANZER.length) - 1],
 });
 
+function malLeben(z, faktor) {
+  for (const g of z.gegner) if (artVon(g)) { g.leben *= faktor; g.maxLeben *= faktor; }
+}
+
 // Die Gegner von Level 1 stehen schon da, bevor der zweite Spieler dazukommt.
 export function zweiterDabei(z) {
-  if (z.spieler.length !== 2) return;
-  for (const g of z.gegner) if (artVon(g)) { g.leben *= LEBEN_ZU_ZWEIT; g.maxLeben *= LEBEN_ZU_ZWEIT; }
+  if (z.spieler.length === 2) malLeben(z, LEBEN_ZU_ZWEIT);
 }
+
+// Nach einem Online-Abbruch spielt einer allein weiter. Wer angeschlagen ist, behält denselben Anteil am Leben.
+export const zweiterWeg = (z) => malLeben(z, 1 / LEBEN_ZU_ZWEIT);
