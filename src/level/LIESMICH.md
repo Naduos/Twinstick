@@ -72,6 +72,8 @@ Passt etwas nicht, zum Beispiel kein Platz für den Aufzug, verwirft `neueBasis`
 
 `bilder/index.js` enthält fertige Pixelbilder. `maleEinrichtung(ctx, 'fass', x, y, viertel)` malt eines mit der Mitte bei `(x, y)`, `viertel` dreht um je 90 Grad. `groesseVon('fass')` gibt die Größe in der Welt, zum Beispiel für die Kollision. Bisher benutzt das Spiel nur die Aufzüge mit Tür und Lampen.
 
+Was explodieren kann, ist rot, `tests/pixel.test.mjs` prüft das.
+
 - Lager, Waffenlager, Schatzraum: `kiste`, `kisteGross`, `fass`, `explosivfass`, `regal`, `waffenstaender`, `munition`, `truhe`, `truheOffen`, `heilung`
 - Computerraum, Kommandozentrale: `konsole`, `serverschrank`, `kartentisch`, `sessel`
 - Fabrikanlage: `generator`, `tank`, `foerderband`, `presse`

@@ -7,4 +7,4 @@
 - [x] Explodierer zerstören Einrichtung, Gegner fahren um Einrichtung herum. Baut auf 2.12 auf
 - [x] Schläger: hohe Einrichtung hält den Schlag auf. Baut auf 2.12 auf
 - [x] Paket 4.3: Gegner bekommen im Lauf des Runs mehr Leben und etwas mehr Schaden, zu zweit 30 % mehr Leben, ab Level 4 violett. Baut auf 4.0 auf
-- [ ] Explodierer haben ein pulsierendes rotes Licht. Baut auf 2.4 und 4.3 auf (in Arbeit)
+- [x] Explodierer haben ein pulsierendes rotes Licht. Baut auf 2.4 und 4.3 auf
