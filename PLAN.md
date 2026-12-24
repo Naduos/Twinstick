@@ -10,6 +10,8 @@
 - Grafik: 2D von oben
 - Grafikstil: düstere Pixelgrafik mit groben Pixeln und wenigen Farben, nicht
   comicartig. Alles wird in 2D gezeichnet, es gibt keine 3D-Modelle.
+- Grafik wird immer gleich mitgemacht, sobald etwas umgesetzt wird. Phase 7
+  überarbeitet und verschönert sie nur noch.
 - Die Roboter bewegen sich direkt und flink
 - Bewegen und Schießen gehen stufenlos in 360 Grad
 - Phasen und Bereiche wie unten
@@ -305,4 +307,4 @@ mit wenig Inhalt.
   `anzeige`
 - **Spur 2:** Grafik, Effekte und Sound für `level`, `gegner` und `bosse`
 - Schwierigkeit gemeinsam testen und anpassen.
-- Der Grafikstil steht fest, siehe "Beschlossen".
+- Die Grafik ist dann schon da und wird hier überarbeitet und verschönert.
