@@ -12,7 +12,7 @@ gegenstand('reparatur', {
   besser: { heilung: 'mehr' },
   // 1 und 2: der Greifarm schweißt
   animation(z, s) {
-    const a = s.geheilt ? z.schritt - s.geheilt.ab : DAUER;
+    const a = s.repariert ? z.schritt - s.repariert.ab : DAUER;
     return a < DAUER ? 1 + (Math.floor(a / 5) % 2) : 0;
   },
   teile(nr = 0) {
@@ -39,7 +39,7 @@ export function zaehleTote(z, { ziel, von }) {
     if (g.gezaehlt < w.gegner) continue;
     g.gezaehlt = 0;
     s.leben = Math.min(s.maxLeben, s.leben + menge);
-    s.geheilt = { ab: z.schritt, menge };
+    s.repariert = { ab: z.schritt, menge };
   }
 }
 
@@ -50,11 +50,11 @@ const plus = () => figur('heilplus', 9, 9, () => [
 
 export function maleHeilung(ctx, z, bild) {
   for (const s of z.spieler) {
-    const a = s.geheilt ? z.schritt - s.geheilt.ab : DAUER;
+    const a = s.repariert ? z.schritt - s.repariert.ab : DAUER;
     if (s.tot || a >= DAUER) continue;
     const { x, y } = bild.pos(s);
     maleSchein(ctx, x, y, 26, 'gruen', 0.6 * (1 - a / DAUER));
     maleFigur(ctx, plus(), x - 9 * PIXEL, y - 50 - a * 0.5);
-    maleText(ctx, `${s.geheilt.menge}`, x + 3 * PIXEL, y - 50 - a * 0.5, 'gruen');
+    maleText(ctx, `${s.repariert.menge}`, x + 3 * PIXEL, y - 50 - a * 0.5, 'gruen');
   }
 }

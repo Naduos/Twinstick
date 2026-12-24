@@ -27,7 +27,7 @@ function bediene(z, s) {
   else waffe.erweiterungen = [];
 }
 
-const bildVon = (sorte) => figur(`gegenstand/${sorte}`, 18, 18, beschreibung({ sorte }).teile);
+const bildVon = (sorte) => figur(`gegenstand/${sorte}`, 28, 18, beschreibung({ sorte }).teile);
 
 function maleAuswahl(ctx, z, bild) {
   for (const s of z.spieler) {
