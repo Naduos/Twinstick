@@ -80,7 +80,15 @@ man sie mit der Aufheben-Taste.
 | Gegner | 65 % | 27 % | 7 % | 1 % |
 | Truhen | 35 % | 42 % | 18 % | 5 % |
 
-Später sollen seltene Funde am Anfang noch seltener sein, siehe Phase 4.
+Ab Paket 4.3 sind seltene Funde am Anfang deutlich seltener, dafür steigen die Chancen im
+Lauf des Runs stärker. Im ersten Level gilt dann:
+
+| Quelle | häufig | selten | meisterlich | legendär |
+|---|---|---|---|---|
+| Gegner | 88 % | 11 % | 1 % | 0 % |
+| Truhen | 70 % | 26 % | 4 % | 0 % |
+
+**Bosse:** Ein besiegter Boss lässt zwei Funde fallen, beide mindestens selten.
 
 Lässt man eine Waffe oder ein Tool fallen, bleiben die eingebauten Erweiterungen
 darin. Fallen lassen kann man nur im Umbau-Menü, also wenn man gerade etwas aufhebt.
@@ -139,12 +147,19 @@ einen dazu.
 
 **Ablauf eines Runs:**
 
-- Ein Run besteht aus drei Spielabschnitten.
+- Ein Run besteht aus drei Spielabschnitten und dauert etwa 60 bis 75 Minuten.
+- **Vorerst (Phase 4)** sind es nur zwei Abschnitte, beide in der Basis, mit je einem Boss. Der
+  Run ist nach dem zweiten Boss gewonnen. Der dritte Abschnitt, weitere Biome und der Endboss
+  kommen erst später.
 - Der erste Abschnitt ist eine Sci-Fi-Basis. Der zweite und dritte sind zufällig
   gewählte Biome aus einer Liste, zum Beispiel Dschungelplanet oder Raumstation.
-- Jeder Abschnitt besteht aus 3 bis 4 kürzeren Einzelleveln und endet mit einem
+- Jeder Abschnitt besteht aus 3 Einzelleveln und endet mit einem
   Bosskampf.
-- Nach jedem Abschnitt kann man seinen Kampfroboter verbessern.
+- Nach jedem Boss bekommt jeder Spieler drei zufällige Verbesserungskarten und wählt eine
+  davon. Das kostet nichts. Die Karten bringen nur besondere Effekte, die die Spielweise
+  verändern, keine einfachen Werte.
+- Boss-Arenen sind fest gebaut, jeder Boss hat seine eigene.
+- Nach einem Run bleiben nur Rekorde erhalten, stärker wird man dadurch nicht.
 - Ein Einzellevel ist geschafft, wenn beide Spieler im Aufzug am Ausgang stehen und
   im letzten Raum kein Gegner mehr lebt. Ist einer tot, reicht der andere.
 - **Abfahrt:** Die Aufzugtür geht zu, das Bild wird dunkel und im neuen Level wieder
@@ -278,7 +293,9 @@ Heilung zum Aufheben sieht aus wie ein Schraubenschlüssel. Sie steckt außerdem
 Werkzeugkisten, die rot und gut erkennbar sind. Man zerschießt sie, 2 stehen in jedem Level.
 
 **Steigerung:** Je weiter man kommt, desto wahrscheinlicher findet man seltene
-Gegenstände und Erweiterungen, und desto stärker sind die Gegner.
+Gegenstände und Erweiterungen, und desto stärker sind die Gegner: Sie bekommen im Lauf des
+Runs mehr Leben und minimal mehr Schaden, und es werden mehr. Später kommen noch weitere
+Gegnerarten dazu.
 
 **Sound:** Retro-Stil mit kantigen Tönen wie aus alten Konsolen, alles im Code gerechnet.
 Alle Schüsse, Explosionen und einmaligen Ereignisse haben ein Geräusch. Die Standardwaffe ist
@@ -302,15 +319,10 @@ vorbereitet. Man findet sich über einen Raumcode.
 
 ## Noch offen
 
-- [ ] Was kann man nach einem Abschnitt am Roboter verbessern, und womit bezahlt
-  man? (planen wir später)
-- [ ] Wie lange dauert ein Run?
-- [ ] Bleibt nach einem Run etwas erhalten?
-- [ ] Werden auch Boss- und Endboss-Arenen generiert, oder sind sie fest gebaut?
+- [ ] Werden die Endboss-Arenen generiert, oder sind sie fest gebaut?
 - [ ] Welche Biome, Gegner und Bosse gibt es?
 - [ ] Gilt die gemeinsame Kamera auch online?
-- [ ] In welcher Phase kommen das richtige Startmenü, das Pausemenü (beide mit
-  Lautstärke), der richtige Endscreen und die verschiedenen Todesanimationen?
+- [ ] In welcher Phase kommen die verschiedenen Todesanimationen?
 
 ## Phasen
 
@@ -337,7 +349,8 @@ Schritt es an der Reihe ist.
 | `roboter` | Bewegen, Zielen, Leben, Tod, Slots |
 | `waffen` | Standardwaffe, Tools, Keywords, Erweiterungen |
 | `gegner` | normale Gegner |
-| `bosse` | Bosse und Endboss |
+| `boss1` | erster Boss mit seiner Arena |
+| `boss2` | zweiter Boss mit seiner Arena |
 | `level` | prozedurale Maps, Ausgang, Biome |
 | `funde` | Drops, Kisten, Seltenheit, Einsammeln und Fallenlassen, Heilgegenstände |
 | `ablauf` | Abschnitte, Levelfolge, Sieg und Niederlage, Verbesserungen |
@@ -430,19 +443,30 @@ einer 3.5 und der andere 3.6. Danach spielt ihr zusammen.
 
 ### Phase 4: Ein ganzer Run
 
-**Ergebnis:** Ein Run von der Basis über drei Abschnitte bis zum Endboss, zuerst
-mit wenig Inhalt.
+**Ergebnis:** Ein Run durch zwei Abschnitte der Basis mit je einem Boss, vom Startmenü bis
+zum Sieg.
 
-- **Spur 1:** `ablauf` (Abschnitte, Levelfolge, Wiederkommen mit halben Leben,
-  Verbesserungen, steigende Schwierigkeit), `anzeige` (Start und Ende)
-- **Spur 2:** `bosse` (erste Bosse und Endboss), `level` (Generator für
-  zwei weitere Biome)
-- **Vorher klären:** Sind die Boss-Arenen generiert oder fest gebaut?
-  Wie funktionieren die Verbesserungen nach einem Abschnitt?
-  Wie lange dauert ein Run? Bleibt danach etwas erhalten?
-- **Erinnerung für Claude:** Bei der Planung dieser Phase die Nutzer daran erinnern, die
-  Fundchancen anzupassen. Seltene Funde sollen am Anfang noch seltener sein. Die Zahlen
-  stehen oben in `src/funde/beute.js`.
+- Die Bosse sind zwei eigene Bereiche, damit beide gleichzeitig gebaut werden können. Robert
+  und Naduos bauen je einen.
+- **Vorher klären:** nichts mehr offen. Die Einzelheiten werden vor jedem Paket gefragt.
+
+#### Einzelpakete für Phase 4
+
+| Schritt | Paket | Bereich | Inhalt | Baut auf |
+|---|---|---|---|---|
+| 1 | 4.0 | `kern` | Gemeinsame Grundlage: Abschnitte und Levelfolge, Sieg, wie ein Boss und seine feste Arena angemeldet werden, wie Verbesserungen wirken, Rekorde speichern, Lautstärke, Pause per Taste | Phase 3 |
+| 2 | 4.1 | `level` | Drei Level, dann die Boss-Arena, danach der nächste Abschnitt. Die Zahl der Gegner steigt im Lauf des Runs | 4.0 |
+| 2 | 4.2 | `anzeige`, `klang` | Richtiges Startmenü, Pausemenü und Endscreen für Sieg und Niederlage, Rekorde anzeigen, Lautstärke einstellen | 4.0 |
+| 2 | 4.3 | `gegner`, `funde` | Gegner bekommen im Lauf des Runs mehr Leben und minimal mehr Schaden. Neue Fundchancen, Funde von Bossen | 4.0 |
+| 3 | 4.4 | `ablauf` | Nach dem Boss volle Leben für beide und die Wahl aus drei Verbesserungskarten, dazu die Karten selbst | 4.0, 4.1 |
+| 3 | 4.5 | `boss1` | Erster Boss mit Arena, Grafik und Geräuschen | 4.0, 4.1 |
+| 3 | 4.6 | `boss2` | Zweiter Boss mit Arena, Grafik und Geräuschen | 4.0, 4.1 |
+
+Pakete im selben Schritt hängen nicht voneinander ab und liegen in verschiedenen
+Bereichen, können also gleichzeitig gebaut werden.
+
+Aufteilung: Erst baut ein Claude 4.0. Danach nimmt einer 4.1 und 4.4, der andere 4.2 und
+4.3. Zum Schluss baut jeder einen Boss, und danach spielt ihr zusammen.
 
 ### Phase 5: Online
 
@@ -461,7 +485,8 @@ mit wenig Inhalt.
 **Ergebnis:** Jeder Run fühlt sich anders an.
 
 - **Spur 1:** `waffen` (mehr Tools und Erweiterungen), `funde`
-- **Spur 2:** `level` (mehr Biome und Endboss-Arenen), `gegner`, `bosse`
+- **Spur 2:** `level` (dritter Abschnitt, mehr Biome und Endboss-Arenen), `gegner`, weitere
+  Bosse und der Endboss
 - **Vorher klären:** Welche Biome, Gegner und Bosse soll es geben?
 
 ### Phase 7: Feinschliff
@@ -470,7 +495,7 @@ mit wenig Inhalt.
 
 - **Spur 1:** Grafik, Effekte und Sound für `roboter`, `waffen`, `funde` und
   `anzeige`
-- **Spur 2:** Grafik, Effekte und Sound für `level`, `gegner` und `bosse`
+- **Spur 2:** Grafik, Effekte und Sound für `level`, `gegner` und die Bosse
 - Schwierigkeit gemeinsam testen und anpassen.
 - Claude analysiert alle Erweiterungen, die es dann gibt, und macht Vorschläge für die
   Balance, damit keine zu stark oder zu schwach ist.
