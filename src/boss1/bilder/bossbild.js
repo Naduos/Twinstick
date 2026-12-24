@@ -118,7 +118,7 @@ const LADEN = 30;
 const ladung = (z, b) => {
   if (b.zustand === 'decke') return Math.min(3, Math.floor((z.schritt - b.seit) / (DECKE.laden / 3)));
   const l = b.laser[0];
-  return !l ? 0 : z.schritt >= l.feuerAb || l.zweite ? 3 : Math.min(2, Math.floor((z.schritt - l.ab) / LADEN));
+  return !l ? 0 : z.schritt >= l.feuerAb || l.nr > 1 ? 3 : Math.min(2, Math.floor((z.schritt - l.ab) / LADEN));
 };
 
 // Sein Gewicht: Er geht vor dem Sprung tief in die Knie und federt nach der Landung ein und wieder hoch.
@@ -135,7 +135,7 @@ function rueckstoss(z, b) {
   if (b.zustand === 'decke') return z.schritt - b.seit >= DECKE.laden && z.schritt - b.seit < DECKE.aufprall ? 5 : 0;
   if (l) return Math.min(7, 4 + (z.schritt - l.feuerAb)) - (z.schritt % 4 < 2 ? 1 : 0);
   const geladen = b.laser[0];
-  return geladen && !geladen.zweite ? -2 * Math.min(1, (z.schritt - geladen.ab) / LASER.laden) : 0;
+  return geladen && geladen.nr === 1 ? -2 * Math.min(1, (z.schritt - geladen.ab) / LASER.laden) : 0;
 }
 
 function maleTeil(ctx, f, x, y, gross, hoch) {

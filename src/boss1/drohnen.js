@@ -1,12 +1,16 @@
 // Die Wachdrohnen kreisen um den Boss. Jede schießt eine Weile und heilt ihn dann kurz.
+// Ihr Laser geht wie der des Bosses, nur schmal: Die Bahn folgt, steht dann fest, und der Strahl geht bis zur Wand.
+// Solange bleibt die Drohne auf der Stelle. Wer sie abschießt, verhindert den Schuss.
 //   nr        Platz im Kreis
 //   heilt     true, solange ihr Strahl den Boss heilt
+//   laser     { feuerAb, bis, ziel, r, schon } wie beim Boss, sonst null
 //   geht      true: überzählig in der zweiten Phase, sie fliegt durch ein Tor davon
-import { schiesse } from '../kern/geschosse.js';
 import { lebende, neuerGegner } from '../kern/schaden.js';
 import { TAKT } from '../kern/werte.js';
-import { DROHNEN, PHASE_2 } from './zahlen.js';
+import { waehle } from '../kern/zufall.js';
+import { DROHNEN, DROHNENLASER, PHASE_2 } from './zahlen.js';
 import { TORE, imHangar } from './hangar.js';
+import { folge, verbrenne } from './laser.js';
 import { DROHNE, FORT, abstand, drohnen, richtung, richtungNr, setzeHin } from './zustand.js';
 
 const FLIEGT = 460, KREISEN = 0.16;           // Pixel pro Sekunde, und Schritte auf dem Kreis (128 sind eine Runde)
@@ -20,7 +24,7 @@ function neueDrohne(z, wo) {
   const belegt = drohnen(z).map((g) => g.nr);
   let nr = 0;
   while (belegt.includes(nr)) nr++;
-  return neuerGegner(z, { art: DROHNE, ...wo, radius: DROHNEN.radius, leben: DROHNEN.leben, heilungschance: DROHNEN.heilungsfund, nr, heilt: false, geht: false });
+  return neuerGegner(z, { art: DROHNE, ...wo, radius: DROHNEN.radius, leben: DROHNEN.leben, heilungschance: DROHNEN.heilungsfund, nr, heilt: false, laser: null, geht: false });
 }
 
 const platzVon = (z, b, g) => {
@@ -36,7 +40,7 @@ export function drohneWeg(z, b, g) { if (!g.geht) b.neueDrohnen.push(z.schritt +
 // In der zweiten Phase sind es weniger. Die mit den höchsten Nummern fliegen davon.
 export function schickeWeg(z, b) {
   const da = drohnen(z).sort((a, c) => a.nr - c.nr), n = hoechstens(z, b);
-  da.slice(n).forEach((g) => { g.geht = true; });
+  da.slice(n).forEach((g) => { g.geht = true; g.laser = null; });
   da.slice(0, n).forEach((g, i) => { g.nr = i; });
   b.neueDrohnen = b.neueDrohnen.slice(0, Math.max(0, n - da.length));
 }
@@ -45,6 +49,17 @@ function fliege(g, nach) {
   const d = abstand(g, nach), weg = Math.min(d, FLIEGT * TAKT), r = richtung(g, nach);
   g.x += r.x * weg; g.y += r.y * weg;
   return d - weg;
+}
+
+function ladeLaser(z, g) {
+  const ziel = waehle(z.zufall, lebende(z.spieler)), feuerAb = z.schritt + DROHNENLASER.laden;
+  g.laser = { feuerAb, bis: feuerAb + DROHNENLASER.feuer, ziel: ziel.id, r: richtung(g, ziel), schon: [] };
+}
+function rechneStrahl(z, g) {
+  const l = g.laser;
+  folge(z, l, g, DROHNENLASER.fest);
+  if (z.schritt >= l.feuerAb) verbrenne(z, l, g, DROHNENLASER, g.id);
+  if (z.schritt >= l.bis) g.laser = null;
 }
 
 export const heilgrenze = (b, g) => (b.wut ? g.maxLeben * PHASE_2 : g.maxLeben);
@@ -56,7 +71,7 @@ export function rechneDrohnen(z, b, boss) {
   for (const s of faellig) {
     if (drohnen(z).filter((g) => !g.geht).length < hoechstens(z, b)) setzeHin(neueDrohne(z, TORE[s % 2]), TORE[s % 2]);
   }
-  const da = lebende(z.spieler), runde = DROHNEN.schiessen + DROHNEN.heilen, n = hoechstens(z, b);
+  const runde = DROHNEN.schiessen + DROHNEN.heilen, n = hoechstens(z, b);
   let heilen = 0;
   for (const g of drohnen(z)) {
     g.heilt = false;
@@ -65,16 +80,18 @@ export function rechneDrohnen(z, b, boss) {
       if (fliege(g, tor) < 1) z.gegner = z.gegner.filter((o) => o !== g);
       continue;
     }
+    const kaempft = b.zustand === 'steht' || b.zustand === 'decke';
+    if (!kaempft) g.laser = null;
+    if (g.laser) { rechneStrahl(z, g); continue; }
     const daran = fliege(g, platzVon(z, b, g)) < 40;
-    if (b.zustand !== 'steht' && b.zustand !== 'decke') continue;
+    if (!kaempft) continue;
     const t = (z.schritt + Math.floor((g.nr * runde) / n)) % runde;
     if (t >= DROHNEN.schiessen && daran && heilen < DROHNEN.zugleich && b.zustand === 'steht' && boss.leben < heilgrenze(b, boss)) {
       g.heilt = true; heilen++;
       boss.leben = Math.min(heilgrenze(b, boss), boss.leben + Math.max(DROHNEN.heiltWenig, DROHNEN.heilt * b.schaden) * TAKT);
       continue;
     }
-    if (t % DROHNEN.takt !== 60 || !da.length) continue;
-    const ziel = da.reduce((a, s) => (abstand(s, g) < abstand(a, g) ? s : a));
-    schiesse(z, { x: g.x, y: g.y, richtung: richtung(g, ziel), team: 'gegner', schaden: DROHNEN.schaden, tempo: DROHNEN.tempo, radius: 7, von: g.id });
+    const laden = drohnen(z).filter((o) => o.laser).length;
+    if (t % DROHNEN.takt === 60 && daran && laden < DROHNENLASER.zugleich && lebende(z.spieler).length) ladeLaser(z, g);
   }
 }

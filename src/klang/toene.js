@@ -38,7 +38,8 @@ export const TOENE = {
   kerkerLaser: { laut: 0.55, schichten: [eck(120, 34, 0.62, 0.9, 0.9), eck(61, 40, 0.75, 0.9, 0.7), rausch(6500, 700, 0.62, 1, 0.8), eck(900, 240, 0.3, 1.8, 0.2)] },
   kerkerDecke: { laut: 0.5, schichten: [eck(105, 46, 1.4, 0.7, 0.8), eck(53, 38, 1.5, 0.7, 0.7), rausch(4500, 900, 1.35, 0.7, 0.7), rausch(500, 180, 1.8, 0.9, 0.6, { t: 0.2, a: 0.4 })] },
   truemmerFall: { laut: 0.5, schichten: [eck(100, 26, 0.45, 1.9, 0.9), rausch(2300, 190, 0.6, 2.1, 1), rausch(1700, 500, 0.35, 1.9, 0.4, { t: 0.2 })] },
-  wachdrohne: { laut: 0.12, schichten: [eck(760, 210, 0.12, 2.2, 0.5), rausch(6000, 2400, 0.06, 2.4, 0.3)] },
+  drohnenladen: { laut: 0.1, schichten: [eck(190, 760, 1.25, 0.4, 0.3, { a: 0.4 }), rausch(900, 5200, 1.25, 0.4, 0.1, { a: 0.8 })] },
+  drohnenlaser: { laut: 0.24, schichten: [eck(520, 130, 0.36, 1.2, 0.7), eck(262, 88, 0.4, 1.3, 0.4), rausch(7000, 1500, 0.34, 1.3, 0.5)] },
   drohnenheilung: { laut: 0.12, schichten: [eck(294, 440, 0.5, 1, 0.3, { a: 0.1 }), eck(441, 660, 0.5, 1.2, 0.2, { a: 0.15 })] },
 
   // Nahkampf
