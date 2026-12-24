@@ -5,6 +5,7 @@ import '../src/gegner/index.js';
 import '../src/level/index.js';
 import '../src/funde/index.js';
 import '../src/waffen/index.js';
+import '../src/anzeige/index.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
 import { LEER } from '../src/kern/eingabe/format.js';
 import { neuerGegner, verletze } from '../src/kern/schaden.js';
@@ -42,7 +43,7 @@ test('Truhen bleiben verriegelt, bis der Kampf im Raum vorbei ist', () => {
   assert.equal(kannOeffnen(z, s), d);
 });
 
-test('Truhe öffnen: genau ein Fund liegt erreichbar davor und wird nicht sofort eingebaut', () => {
+test('Truhe öffnen: genau ein Fund liegt erreichbar davor und wird nicht sofort aufgehoben', () => {
   for (const saat of [3, 5, 8, 13]) {
     const { z, d, s } = vorTruhe('frei', saat), anzahl = z.einrichtung.length;
     spielSchritt(z, [NIMM, NIMM]);                 // beide im selben Schritt
@@ -68,7 +69,7 @@ test('Ein aufhebbarer Fund geht vor, die Truhe bleibt dann zu', () => {
   spielSchritt(z, [LEER, LEER]);
   spielSchritt(z, [NIMM, LEER]);
   assert.equal(z.funde.length, 0);
-  assert.equal(s.slots.ruecken.sorte, 'panzerung');
+  assert.equal(z.umbau.fund.gegenstand.sorte, 'panzerung', 'das Umbau-Menü ist offen');
   assert.equal(z.einrichtung.find((e) => e.id === andere.id).art, 'truhe');
 });
 

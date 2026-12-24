@@ -1,10 +1,8 @@
 import { PIXEL, figur, maleFigur, maleSchein } from '../kern/pixel/bilder.js';
-import { SPIELERREIHE } from '../kern/pixel/farben.js';
 import { maleText, textbreite } from '../kern/pixel/schrift.js';
 import { maleTaste } from '../kern/pixel/tasten.js';
 import { SELTENHEITEN, beschreibung } from '../kern/gegenstaende.js';
-import { SICHT_B, SICHT_H } from '../kern/werte.js';
-import { inReichweite, ziel } from './aufheben.js';
+import { inReichweite } from './aufheben.js';
 
 const HEILZEIT = 50;                   // Schritte, die man "+25" sieht
 
@@ -49,9 +47,7 @@ export function maleBeschriftung(ctx, z) {
     const wer = z.spieler.filter((s) => inReichweite(z, s) === f);
     if (!wer.length) continue;
     maleText(ctx, beschreibung(f.gegenstand).name, f.x, f.y - 66, farbeVon(f.gegenstand));
-    const kann = wer.filter((s) => ziel(s, f.gegenstand));
-    if (!kann.length) maleText(ctx, 'Passt nirgends', f.x, f.y - 40, 'rot');
-    kann.forEach((s, i) => maleTaste(ctx, 'aufheben', s.platz, f.x + (i - (kann.length - 1) / 2) * 44, f.y - 40));
+    wer.forEach((s, i) => maleTaste(ctx, 'aufheben', s.platz, f.x + (i - (wer.length - 1) / 2) * 44, f.y - 40));
   }
 }
 
@@ -64,32 +60,5 @@ export function maleGeheilt(ctx, z, bild) {
     const text = `${s.geheilt.menge}`, hoch = y - 48 - alter * 0.5;
     maleFigur(ctx, figur('geheilt', 9, 9, KREUZ), x - (textbreite(text) * PIXEL) / 2 - 6, hoch);
     maleText(ctx, text, x + 12, hoch, 'mint');
-  }
-}
-
-// Links oder rechts? Darunter steht, was dort gerade steckt.
-export function maleSchulterwahl(ctx, z) {
-  if (!z.fundwahl || !z.pause) return;
-  const { platz, fund } = z.fundwahl, s = z.spieler.find((p) => p.platz === platz), f = z.funde.find((a) => a.id === fund);
-  const x = SICHT_B / 2, y = SICHT_H / 2, farbe = farbeVon(f.gegenstand), { name } = beschreibung(f.gegenstand);
-  const stecktIn = (slot) => (s.slots[slot] ? beschreibung(s.slots[slot]).name : 'Leer');
-  const breite = Math.max(...['schulterL', 'schulterR'].map((slot) => textbreite(stecktIn(slot)) * PIXEL), 160) + 40;
-  const b = Math.max(2 * breite + 40, textbreite(name, 2) * PIXEL + 80), h = 330;
-  ctx.fillStyle = 'rgba(5, 7, 11, 0.55)';
-  ctx.fillRect(0, 0, SICHT_B, SICHT_H);
-  ctx.fillStyle = '#0c1217';
-  ctx.fillRect(x - b / 2, y - h / 2, b, h);
-  ctx.strokeStyle = '#36474d';
-  ctx.lineWidth = PIXEL;
-  ctx.strokeRect(x - b / 2, y - h / 2, b, h);
-  maleText(ctx, `Spieler ${platz + 1}`, x, y - 135, SPIELERREIHE[platz]);
-  maleSchein(ctx, x, y - 85, 24, farbe, 0.7);
-  maleFigur(ctx, bildVon(f.gegenstand), x, y - 85);
-  maleText(ctx, name, x, y - 30, farbe, 2);
-  for (const [slot, seite, wo] of [['schulterL', -1, 'Links'], ['schulterR', 1, 'Rechts']]) {
-    const mx = x + (seite * breite) / 2, drin = s.slots[slot];
-    maleTaste(ctx, slot, platz, mx, y + 35);
-    maleText(ctx, wo, mx, y + 75);
-    maleText(ctx, stecktIn(slot), mx, y + 110, drin ? farbeVon(drin) : 'rauch');
   }
 }

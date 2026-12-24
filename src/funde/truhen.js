@@ -4,7 +4,7 @@ import { naechsterPunkt } from '../kern/kollision.js';
 import { figur, maleFigur, maleSchein } from '../kern/pixel/bilder.js';
 import { maleText } from '../kern/pixel/schrift.js';
 import { maleTaste } from '../kern/pixel/tasten.js';
-import { inReichweite, ziel } from './aufheben.js';
+import { inReichweite } from './aufheben.js';
 import { neueBeute } from './beute.js';
 import { abstand, legeHin } from './boden.js';
 
@@ -31,14 +31,14 @@ export function truheVor(z, s) {
 }
 
 // Was am Boden liegt, geht vor. Sonst würde man beim Aufheben aus Versehen Truhen öffnen.
-const nimmtFund = (z, s) => { const f = inReichweite(z, s); return Boolean(f && ziel(s, f.gegenstand)); };
+const nimmtFund = (z, s) => inReichweite(z, s) !== null;
 
 export const kannOeffnen = (z, s) => {
   const d = truheVor(z, s);
   return d && !verriegelt(z, d) && !nimmtFund(z, s) ? d : null;
 };
 
-// Vor dem Aufheben fragen, wer öffnet, und erst danach öffnen. Sonst wäre der neue Fund sofort eingebaut.
+// Vor dem Aufheben fragen, wer öffnet, und erst danach öffnen. Sonst wäre der neue Fund sofort aufgehoben.
 export const wollenOeffnen = (z) => z.spieler.filter((s) => z.neu[s.platz].aufheben)
   .map((s) => ({ s, d: kannOeffnen(z, s) })).filter((w) => w.d);
 

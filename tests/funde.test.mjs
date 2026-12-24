@@ -5,13 +5,13 @@ import '../src/level/index.js';
 import '../src/funde/index.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
 import { LEER } from '../src/kern/eingabe/format.js';
-import { melde } from '../src/kern/systeme.js';
+import { melde, system } from '../src/kern/systeme.js';
 import { neuerGegner, verletze } from '../src/kern/schaden.js';
 import { leererRaum, setzeWelt } from '../src/kern/welt.js';
 import { imWeg } from '../src/kern/kollision.js';
 import { gegenstand, neuerGegenstand } from '../src/kern/gegenstaende.js';
 import { HEILT, PRO_LEVEL, VOM_GEGNER, legeHeilung } from '../src/funde/heilung.js';
-import { REICHWEITE, inReichweite, ziel } from '../src/funde/aufheben.js';
+import { REICHWEITE, inReichweite } from '../src/funde/aufheben.js';
 
 gegenstand('kanone', { name: 'Kanone', art: 'standardwaffe', keywords: ['projektil'] });
 gegenstand('werfer', { name: 'Werfer', art: 'schulter', keywords: ['projektil'] });
@@ -19,8 +19,14 @@ gegenstand('platte', { name: 'Platte', art: 'ruecken', keywords: ['dauer'] });
 gegenstand('doppel', { name: 'Doppel', art: 'erweiterung', keywords: ['projektil'] });
 gegenstand('knall', { name: 'Knall', art: 'erweiterung', keywords: ['explosion'] });
 
-const NIMM = { ...LEER, aufheben: true }, L1 = { ...LEER, schulterL: true }, R1 = { ...LEER, schulterR: true };
+const NIMM = { ...LEER, aufheben: true };
+
+// Statt des Umbau-Menüs aus "anzeige"
+let gemeldet = [];
+system({ name: 'umbautest', bei: { umbauen(z, daten) { gemeldet.push(daten); } } });
+
 function spiel() {
+  gemeldet = [];
   const z = neuesSpiel(3);
   setzeWelt(z, leererRaum());
   spielSchritt(z, [LEER, LEER]);
@@ -33,51 +39,31 @@ function spiel() {
   return { z, s, t, neu, lege, druecke };
 }
 
-test('Schulter-Tool: Spiel hält an, L1 oder R1 wählt die Seite', () => {
-  const { z, s, neu, lege, druecke } = spiel(), g = lege(neu('werfer', 'selten'));
-  druecke(NIMM);
-  assert.equal(z.pause.platz, 0);
-  const { schritt } = z;
-  druecke(NIMM); druecke(LEER, L1);
-  assert.ok(z.pause && z.schritt === schritt, 'nur der Spieler selbst wählt, und nur mit L1 oder R1');
-  druecke(R1);
-  assert.equal(z.pause, null);
-  assert.equal(s.slots.schulterR, g);
-  assert.equal(s.slots.schulterL, null);
+test('Aufheben: der Fund verschwindet vom Boden und geht mit seiner Stelle an das Umbau-Menü', () => {
+  const { z, s, t, neu, lege, druecke } = spiel(), g = lege(neu('knall'), s.x + 30, s.y);
+  const { x, y } = z.funde[0];
+  druecke(LEER, NIMM);
+  assert.equal(z.funde.length, 1, 'Spieler 2 steht zu weit weg');
+  t.x = s.x + 60; t.y = s.y;
+  druecke(NIMM, NIMM);                 // beide im selben Schritt: nur einer bekommt ihn
   assert.equal(z.funde.length, 0);
-  assert.equal(z.fundwahl, null);
+  assert.deepEqual(gemeldet, [{ spieler: s, gegenstand: g, x, y }]);
 });
 
-test('Tauschen: das alte Tool liegt samt Erweiterungen am Boden, der Mitspieler kann es nehmen', () => {
-  const { z, s, t, neu, lege, druecke } = spiel(), alt = neu('platte'), frisch = neu('platte', 'legendaer');
+test('Ausgebaute Tools liegen samt Erweiterungen beim Spieler am Boden', () => {
+  const { z, s, neu } = spiel(), alt = neu('platte');
   alt.erweiterungen.push(neu('doppel'));
   s.slots.ruecken = alt;
-  lege(frisch);
-  druecke(NIMM);
-  assert.equal(s.slots.ruecken, frisch);
-  assert.deepEqual(z.funde.map((f) => f.gegenstand), [alt]);
-  t.x = z.funde[0].x; t.y = z.funde[0].y;
-  druecke(LEER, NIMM);
-  assert.equal(t.slots.ruecken, alt);
-  assert.equal(alt.erweiterungen.length, 1);
-});
-
-test('Erweiterung: erst freie Plätze, dann wird die erste getauscht, sonst bleibt sie liegen', () => {
-  const { z, s, neu, lege, druecke } = spiel(), waffe = s.slots.standardwaffe;
-  const e = [1, 2, 3].map(() => { const g = lege(neu('doppel')); druecke(NIMM); return g; });
-  assert.deepEqual(waffe.erweiterungen, [e[2], e[1]]);
-  assert.equal(z.funde.length, 0, 'die getauschte Erweiterung ist verloren');
-  const g = lege(neu('knall'));
-  assert.equal(ziel(s, g), null);
-  druecke(NIMM);
-  assert.equal(z.funde[0].gegenstand, g);
+  melde(z, 'ausbauen', { spieler: s, slot: 'ruecken' });
+  assert.deepEqual(z.funde.map((f) => [f.gegenstand, f.x, f.y]), [[alt, s.x, s.y]]);
 });
 
 test('Nur in Reichweite, der nächste zuerst, tote Spieler heben nichts auf', () => {
   const { z, s, neu, lege, druecke } = spiel();
   lege(neu('platte'), s.x + REICHWEITE + 5, s.y);
   druecke(NIMM);
-  assert.equal(s.slots.ruecken, null);
+  assert.equal(z.funde.length, 1);
+  assert.equal(gemeldet.length, 0);
   lege(neu('platte', 'selten'), s.x + 30, s.y);
   assert.equal(inReichweite(z, s).gegenstand.seltenheit, 'selten');
   s.tot = true;
@@ -127,6 +113,6 @@ test('Jedes Level: drei Heilungen in verschiedenen Räumen, frei zugänglich, ni
 
 test('Der Spielstand bleibt reines JSON', () => {
   const { z, neu, lege, druecke } = spiel();
-  lege(neu('werfer')); druecke(NIMM);
+  lege(neu('werfer'));
   assert.deepEqual(JSON.parse(JSON.stringify(z)), z);
 });

@@ -1,11 +1,23 @@
 import { system } from '../kern/systeme.js';
 import { erkunde, neueErkundung } from './erkundung.js';
 import { maleMinimap } from './minimap.js';
+import { maleSchulterfelder } from './schulterfelder.js';
+import { maleMenue } from './umbau/bild.js';
+import { oeffne, rechneMenue } from './umbau/menue.js';
 
 system({
   name: 'anzeige',
   reihenfolge: 200,                                  // erst fahren alle, dann wird nachgesehen, wo sie sind
-  bei: { neueWelt(z) { z.minimap = neueErkundung(); } },
+  start(z) { z.umbau = null; },
+  bei: {
+    neueWelt(z) { z.minimap = neueErkundung(); },
+    umbauen: oeffne,
+  },
   schritt: erkunde,
-  zeichnen: [{ ebene: 90, fest: true, male: maleMinimap }],
+  pause: rechneMenue,
+  zeichnen: [
+    { ebene: 90, fest: true, male: maleMinimap },
+    { ebene: 90, fest: true, male: maleSchulterfelder },
+    { ebene: 95, fest: true, male: maleMenue },
+  ],
 });

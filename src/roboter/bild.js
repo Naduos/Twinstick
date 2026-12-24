@@ -1,5 +1,6 @@
-import { PIXEL, figurAus, gedreht, maleFigur, maleSchein } from '../kern/pixel/bilder.js';
+import { PIXEL, figurAus, gedreht, maleFigur, maleGross, maleSchein } from '../kern/pixel/bilder.js';
 import { SPIELERREIHE } from '../kern/pixel/farben.js';
+import { roboterbild } from '../kern/pixel/roboterbild.js';
 import { maleExplosion } from '../kern/pixel/explosion.js';
 import { geschuetzt } from './leben.js';
 import { animationen, slotname } from './slotteile.js';
@@ -24,6 +25,13 @@ function maleEinen(ctx, z, s, bild) {
 
 export const maleRoboter = (ctx, z, bild) => z.spieler.forEach((s) => { if (!s.tot) maleEinen(ctx, z, s, bild); });
 export const maleWracks = (ctx, z, bild) => z.spieler.forEach((s) => { if (s.tot) maleEinen(ctx, z, s, bild); });
+
+// Groß für Menüs, nach oben zeigend und in Ruhe
+roboterbild((ctx, z, s, x, y, gross) => {
+  const farbe = SPIELERREIHE[s.platz], n = -16;
+  maleGross(ctx, gedreht(`fahrwerk/${farbe}/heil/0`, 30, { x: 0, y: -1 }, () => fahrwerk(farbe, 0, false)), x, y, gross);
+  maleGross(ctx, figurAus(`oberkoerper/${farbe}/heil/${slotname(s.slots)}/${n}`, () => oberkoerperbild(farbe, false, s.slots, n * DREHUNG)), x, y, gross);
+});
 
 // Nur Optik, die Explosion verletzt niemanden. Nach einer Niederlage läuft sie mit z.still zu Ende.
 export function maleTodesexplosionen(ctx, z, bild) {
