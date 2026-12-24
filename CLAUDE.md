@@ -16,6 +16,10 @@ Bei jedem Paket immer angeben, auf welchen anderen Paketen es aufbaut und in
 welcher Reihenfolge die Pakete erstellt werden müssen. Ein Paket erst beginnen,
 wenn alle Pakete, auf denen es aufbaut, auf `main` gemergt sind.
 
+**Vor jedem Paket nachfragen und auf die Freigabe warten.** Bevor Claude ein Paket
+startet, stellt er immer Rückfragen zur Umsetzung. Er beginnt erst, wenn der Nutzer
+das Paket ausdrücklich freigibt. Das gilt für beide Claudes.
+
 ## Steht fest
 
 - Twin-Stick-Shooter für 2 Spieler im Koop, an einem Bildschirm und online
