@@ -348,7 +348,8 @@ nur, wenn sie in verschiedenen Bereichen liegen.
 Aufteilung: Erst baut ein Claude 3.0, der andere kann solange Phase 2 fertig machen.
 Danach nimmt einer der Reihe nach 3.1, 3.3, 3.8, 3.10, 3.9 und 3.11 (`kern` und
 `waffen`), der andere 3.2, 3.4, 3.6, 3.7, 3.5, 3.12 und 3.13 (`roboter`, `funde` und
-`anzeige`). So sind beide nie im selben Bereich. Nur 3.12 muss auf 3.3 warten.
+`anzeige`). So sind beide nie im selben Bereich. Aufeinander warten sie nur
+bei zwei Stellen: 3.8 braucht 3.2, und 3.12 braucht 3.3.
 Zum Schluss spielt ihr zusammen.
 
 ### Phase 4: Ein ganzer Run
