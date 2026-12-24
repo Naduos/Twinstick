@@ -10,7 +10,9 @@
 //              Seltene Erweiterungen wirken von selbst stärker
 //   dazu       nur Erweiterungen: feste Zahl, die dazukommt, { geschosse: 1 }.
 //              Oder eine Zahl pro Seltenheit, von häufig bis legendär: { abprallen: [1, 1, 2, 3] }
-//   teile      Funktion mit dem Bild, wie in pixel/figur.js
+//   teile      Funktion mit dem Bild, wie in pixel/figur.js. teile() ist das Bild in Ruhe, auch am Boden.
+//              teile(nr) ist Bild nr der Animation
+//   animation  freiwillig: (z, s, g) => nr sagt, welches Bild der Spieler s gerade zeigt, 0 = in Ruhe
 //
 // Im Spielstand steht nur { id, sorte, seltenheit, erweiterungen: [...] }, das ist reines JSON.
 import { neueId } from './schaden.js';
