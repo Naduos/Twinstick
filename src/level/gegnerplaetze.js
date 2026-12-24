@@ -1,5 +1,5 @@
 // Verteilt Plätze für Gegner: 2 bis 5 pro Raum, je nach Größe, aber keine in Türräumen. In etwa der Hälfte der Gänge
-// stehen auch welche: 1 in schmalen, 1 bis 2 in breiten.
+// stehen auch welche: 1 in schmalen, 1 bis 2 in breiten. Das gilt für Level 1, bis Level 6 werden es doppelt so viele.
 import { waehle, zufall, zufallGanz } from '../kern/zufall.js';
 import { imWeg } from '../kern/kollision.js';
 import { FELD } from './raster.js';
@@ -8,6 +8,7 @@ import { bandUnter } from './foerderband.js';
 const PLATZ = 40;               // so viel Luft bis zur Wand
 const PLATZ_GANG = 34;          // der größte Gegner hat Radius 31, der schmalste Gang ist 80 breit
 export const UNTEREINANDER = 110;
+const DOPPELT_IN = 6;            // in diesem Level des Runs sind es doppelt so viele Gegner wie in Level 1
 const ZUM_AUFZUG = 420;         // direkt vor dem Startaufzug steht niemand
 
 export const weitGenug = (a, b, d) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2 >= d * d;
@@ -31,6 +32,15 @@ function gaengeAmGefaengnis(welt) {
 // So viele Gegner passen zur Größe eines Raums: 2 bis 5
 export const gegnerzahl = (r) => 2 + Math.min(3, Math.floor((r.flaeche - 460000) / 350000));
 
+// So viel mal mehr Gegner als in Level 1. Steigt mit jedem Level gleichmäßig.
+export const mehrGegner = (level) => 1 + (level - 1) / (DOPPELT_IN - 1);
+
+// Aus 2 mal 1,2 wird meistens 2 und manchmal 3, im Durchschnitt stimmt es also genau.
+export function vermehre(q, anzahl, mehr) {
+  const genau = anzahl * mehr, ganz = Math.floor(genau + 1e-9), rest = genau - ganz;
+  return rest > 1e-9 && zufall(q) < rest ? ganz + 1 : ganz;
+}
+
 // Sucht zufällige Stellen in einem Raum. Es können weniger als anzahl sein, wenn der Platz nicht reicht.
 export function sucheStellen(q, r, anzahl, passt) {
   const hier = [];
@@ -42,16 +52,16 @@ export function sucheStellen(q, r, anzahl, passt) {
 }
 
 // In Türräumen steht noch niemand, dort tauchen die Gegner erst auf (tuerraeume.js).
-export function verteileGegner(q, welt) {
+export function verteileGegner(q, welt, mehr = 1) {
   const plaetze = [], ruhig = gaengeAmGefaengnis(welt);
   for (const r of welt.raeume) {
     if (r.typ === 'gefaengnis' || welt.tuerraeume.some((t) => t.raum === r.id)) continue;
-    const hier = sucheStellen(q, r, gegnerzahl(r), (p) => !belegt(welt, p.x, p.y) && weitGenug(p, welt.start, ZUM_AUFZUG));
+    const hier = sucheStellen(q, r, vermehre(q, gegnerzahl(r), mehr), (p) => !belegt(welt, p.x, p.y) && weitGenug(p, welt.start, ZUM_AUFZUG));
     plaetze.push(...hier.map((p) => ({ ...p, raum: r.id })));
   }
   for (const g of welt.gaenge) {
     if (ruhig.has(g.id) || zufall(q) < 0.5) continue;
-    const anzahl = g.breite < 160 ? 1 : zufallGanz(q, 1, 2);
+    const anzahl = vermehre(q, g.breite < 160 ? 1 : zufallGanz(q, 1, 2), mehr);
     const lang = g.stuecke.filter((s) => Math.max(s.b, s.h) > 2 * FELD);   // nicht direkt in der Tür
     const hier = [];
     for (let versuch = 0; versuch < 60 && hier.length < anzahl; versuch++) {

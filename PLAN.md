@@ -154,7 +154,9 @@ einen dazu.
 - Nach jedem Boss bekommt jeder Spieler drei zufällige Verbesserungskarten und wählt eine
   davon. Das kostet nichts. Die Karten bringen nur besondere Effekte, die die Spielweise
   verändern, keine einfachen Werte.
-- Boss-Arenen sind fest gebaut, jeder Boss hat seine eigene.
+- Boss-Arenen sind fest gebaut, jeder Boss hat seine eigene. Man kommt in einem Aufzug an. Ist
+  der Boss besiegt, öffnet sich ein zweiter Aufzug, der ins nächste Level fährt, sobald alle
+  Lebenden drin stehen. Nach dem letzten Boss gibt es keinen, dann ist der Run gewonnen.
 - Nach einem Run bleiben nur Rekorde erhalten, stärker wird man dadurch nicht.
 - **Rekorde:** schnellster Sieg, weitestes Level und die meisten besiegten Gegner in einem Run.
   Allein und zu zweit zählt getrennt. Pausen zählen bei der Zeit nicht mit.
@@ -169,6 +171,7 @@ einen dazu.
 - **Lampen am Aufzug:** eine pro lebendem Spieler. Sie sind rot, solange im letzten Raum
   Gegner leben, danach leuchtet jede, sobald ihr Spieler im Aufzug steht.
 - **Levelnummer:** am Levelanfang kurz groß in der Mitte, danach klein unter der Minimap.
+  Die Level zählen durch, vorerst von 1 bis 6. In der Arena steht dort der Name des Bosses.
 - Ganz am Schluss kommt zusätzlich zu den drei Bossen ein Endboss in einer von
   mehreren Arenen.
 
@@ -296,7 +299,9 @@ Werkzeugkisten, die rot und gut erkennbar sind. Man zerschießt sie, 2 stehen in
 
 **Steigerung:** Je weiter man kommt, desto wahrscheinlicher findet man seltene
 Gegenstände und Erweiterungen, und desto stärker sind die Gegner: Sie bekommen im Lauf des
-Runs mehr Leben und minimal mehr Schaden, und es werden mehr. Später kommen noch weitere
+Runs mehr Leben und minimal mehr Schaden, und es werden mehr. Level 1 hat etwa 90 Gegner, Level 6
+doppelt so viele, dazwischen steigt es gleichmäßig in Räumen, Gängen und Wellen. Die Zahl der
+Wellen bleibt gleich. Später kommen noch weitere
 Gegnerarten dazu.
 
 **Sound:** Retro-Stil mit kantigen Tönen wie aus alten Konsolen, alles im Code gerechnet.
@@ -457,7 +462,7 @@ zum Sieg.
 | Schritt | Paket | Bereich | Inhalt | Baut auf |
 |---|---|---|---|---|
 | 1 | 4.0 (fertig) | `kern` | Gemeinsame Grundlage: Abschnitte und Levelfolge, Sieg, wie ein Boss und seine feste Arena angemeldet werden, wie Verbesserungen wirken, Rekorde speichern, Lautstärke, Pause per Taste | Phase 3 |
-| 2 | 4.1 | `level` | Drei Level, dann die Boss-Arena, danach der nächste Abschnitt. Die Zahl der Gegner steigt im Lauf des Runs | 4.0 |
+| 2 | 4.1 (fertig) | `level` | Drei Level, dann die Boss-Arena, danach der nächste Abschnitt. Die Zahl der Gegner steigt im Lauf des Runs | 4.0 |
 | 2 | 4.2 | `anzeige`, `klang` | Richtiges Startmenü, Pausemenü und Endscreen für Sieg und Niederlage, Rekorde anzeigen, Lautstärke einstellen | 4.0 |
 | 2 | 4.3 | `gegner`, `funde` | Gegner bekommen im Lauf des Runs mehr Leben und minimal mehr Schaden. Funde von Bossen. Die neuen Fundchancen sind schon fertig (vorgezogen) | 4.0 |
 | 3 | 4.4 | `ablauf` | Nach dem Boss volle Leben für beide und die Wahl aus drei Verbesserungskarten, dazu die Karten selbst | 4.0, 4.1 |
