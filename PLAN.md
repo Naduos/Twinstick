@@ -112,6 +112,11 @@ unterschiedlich groß sein.
 **Minimap:** Sie liegt oben rechts und zeigt nur Räume, in denen man schon war. Die
 Verbindungen aus diesen Räumen heraus sieht man in dunkel, die nächsten Räume aber
 noch nicht. Im Spiel selbst sieht man alles, was auf dem Bildschirm ist.
+Sie ist halb durchsichtig, etwa ein Sechstel des Bildschirms breit und zeigt einen
+Ausschnitt von etwa zwei Räumen in jede Richtung um die Spieler. Räume haben ihre
+echte Form und erscheinen, sobald ein Spieler darin war. Gänge sieht man dunkel bis
+zum nächsten Raum und hell, wenn man hindurchgefahren ist. Markiert sind beide
+Spieler und der Ausgang, sobald man in seinem Raum war.
 
 **Erste Gegner:** Zum Testen drei Typen, in der Basis sind alle drei Roboter:
 Nahkampf, Fernkampf und einer, der nahe kommt und dann explodiert. Die Explosion
@@ -260,7 +265,7 @@ erreichen, oder beide sterben.
 | 4 | 2.6 | `level` | Ausgang: Stehen beide dort (oder der letzte Lebende), geht es auf eine neu generierte Map | 2.0, 2.5 |
 | 4 | 2.9 | `level` | Raumtypen mit passender Einrichtung, Gefängnis als Start | 2.5, 2.12 |
 | 4 | 2.10 | `level` | 2 bis 4 Räume pro Level, deren Türen sich schließen und in denen dann Gegner auftauchen | 2.0, 2.2, 2.5 |
-| 4 | 2.11 | `anzeige` | Minimap | 2.5 |
+| 4 | 2.11 (fertig) | `anzeige` | Minimap | 2.5 |
 
 Pakete im selben Schritt hängen nicht voneinander ab. Gleichzeitig gehen sie aber
 nur, wenn sie in verschiedenen Bereichen liegen. 2.3 und 2.4 kommen also
