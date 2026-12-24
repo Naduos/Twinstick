@@ -396,14 +396,27 @@ Sind beide weit auseinander, schwenkt sie nur so weit, dass beide im Bild bleibe
 **Technik:** Das Spiel läuft in einer HTML-Datei. Der Code wird in vielen kleinen
 Dateien geschrieben und automatisch zu dieser einen Datei zusammengebaut.
 
-**Online:** Wird später eingebaut, der Code wird aber von Anfang an darauf
-vorbereitet. Man findet sich über einen Raumcode.
+**Online:** Kommt in Phase 5, der Code ist von Anfang an darauf vorbereitet. Man findet sich über
+einen Raumcode.
+
+- **Kamera:** Die gemeinsame Kamera gilt auch online, beide sehen dasselbe Bild.
+- **Verbindung:** direkt zwischen den beiden Computern, gefunden über freie Vermittler ohne Konto. In
+  manchen Netzen kann das scheitern. Ein eigener Vermittler lässt sich später ergänzen.
+- **Verzögerung:** klein und gleichmäßig für beide, dafür springt nichts. Hakt das Internet, hält das
+  Spiel kurz an.
+- **Abbruch:** Das Spiel hält an. Der andere kommt mit demselben Code zurück, oder man spielt ohne ihn weiter.
+- **Pause, Umbau-Menü und Verbesserungskarten** halten auch online für beide an, und jeder sieht auch die
+  Hälfte des anderen.
+- **Einstellungen:** Lautstärke, Vibration und Vollbild ändert online jeder nur für sich.
+- **Datei:** Beide öffnen das Spiel als HTML-Datei. Haben sie verschiedene Stände, sagt das Spiel das und
+  verbindet nicht.
+- **Rekorde:** Online-Runs zählen zu "zu zweit", jeder speichert sie auf seinem Computer.
+- **Absprechen:** außerhalb des Spiels, zum Beispiel per Discord. Im Spiel wird dafür nichts gebaut.
 
 ## Noch offen
 
 - [ ] Werden die Endboss-Arenen generiert, oder sind sie fest gebaut?
 - [ ] Welche Biome, Gegner und Bosse gibt es?
-- [ ] Gilt die gemeinsame Kamera auch online?
 - [ ] In welcher Phase kommen die verschiedenen Todesanimationen?
 
 ## Phasen
@@ -556,11 +569,25 @@ Aufteilung: Erst baut ein Claude 4.0. Danach nimmt einer 4.1 und 4.4, der andere
 
 - Online kommt vor dem vielen Inhalt. So fallen Probleme früh auf, und alles
   Neue wird gleich online mitgetestet.
-- **Spur 1:** `online` (Verbindung und Abgleich), wenn nötig `kern`
-- **Spur 2:** `anzeige` (Raum erstellen und beitreten), danach schon Inhalt aus
-  Phase 6
-- **Vorher klären:** Gilt die gemeinsame Kamera auch online? Welchen
-  Vermittlungsdienst nehmen wir? Was passiert, wenn die Verbindung abbricht?
+- Die Beschlüsse dazu stehen oben unter "Online".
+- **Vorher klären:** nichts mehr offen. Die Einzelheiten werden vor jedem Paket gefragt.
+
+#### Einzelpakete für Phase 5
+
+| Schritt | Paket | Bereich | Inhalt | Baut auf |
+|---|---|---|---|---|
+| 1 | 5.0 | `kern` | Gemeinsame Grundlage: Das Spiel nimmt Eingaben von einem anderen Computer an, wartet auf beide und merkt, wenn die Spielstände auseinanderlaufen. Einstellungen gelten nur für den eigenen Computer. Dazu eine Testverbindung ohne Internet, mit der 5.1 und 5.2 getrennt gebaut werden können | Phase 4 |
+| 2 | 5.1 | `online` | Echte Verbindung mit Raumcode, Prüfung, ob beide dieselbe Fassung der HTML-Datei haben | 5.0 |
+| 2 | 5.2 | `anzeige` | Menü: Raum erstellen, mit Code beitreten, Fehlermeldungen | 5.0 |
+| 3 | 5.3 | `online` | Abbruch: anhalten, mit demselben Code zurückkommen oder allein weiterspielen | 5.1 |
+| 3 | 5.4 | `anzeige`, `klang` | Anzeige und Geräusche dazu: Warten, Zurückkommen, allein weiter | 5.2 |
+| 4 | 5.5 | je nach Fund | Ihr spielt einen ganzen Run an zwei Computern, danach werden Fehler behoben | 5.3, 5.4 |
+
+Pakete im selben Schritt hängen nicht voneinander ab und liegen in verschiedenen
+Bereichen, können also gleichzeitig gebaut werden.
+
+Aufteilung: Erst baut ein Claude 5.0. Danach nimmt einer 5.1 und 5.3, der andere 5.2 und 5.4.
+Zum Schluss spielt ihr zusammen.
 
 ### Phase 6: Mehr Inhalt
 
