@@ -7,6 +7,7 @@ Erster Boss, ein schwerer Bot mit Laserkanone auf dem Rücken, umflogen von Wach
 - `LEBEN` 6000 ist das Ergebnis simulierter Kämpfe mit der mittleren Ausrüstung aus `testausruestung.js`: allein etwa 2 Minuten, zu zweit etwa 1,5. Ganz ohne Ausrüstung dauert es allein etwa 6 Minuten.
 - **Heilung:** Die Drohnen heilen einen Anteil des Schadens, den er gerade abbekommt. Damit ist sie mit jeder Ausrüstung gleich wichtig. Wer die Drohnen nur nebenbei trifft, kämpft 10 bis 15 % länger. Schießt niemand eine Drohne ab, geht deutlich mehr verloren. `heilt` mal `zugleich` muss unter 1 bleiben, sonst ist er nicht mehr zu besiegen.
 - **Drohnenlaser:** Die Drohnen feuern keine Geschosse, nur schmale Laser. Sie rechnen mit `folge` und `verbrenne` aus `laser.js` wie der Boss, die Zahlen stehen in `DROHNENLASER`. Trümmer zerbrechen nur am Laser des Bosses.
+- **Ausweichen:** Die Laserbahn steht 0,3 Sekunden fest (`fest`), der Umriss erscheint 0,5 Sekunden vor der Landung (`luft`). Stehen bleiben und erst dann reagieren reicht beim Laser kaum, quer zur Bahn fahren schon.
 - **Drehen:** Im Stehen dreht sich nur die Kanone, der Körper nie. Er richtet sich in der Luft neu aus.
 - In der Luft liegen er und seine Drohnen weit weg bei `FORT`, damit nichts sie trifft und nichts auf sie zielt.
 - Der letzte Treffer lässt ihm ein Leben: Erst springt er an die obere Wand, dann stirbt er mit dem großen Knall. Das Loch ist der Ausgang (`arena.loch`, siehe `src/level/LIESMICH.md`). Dahinter sieht man das nächste Biom (`ausblick`), kommt wieder die Basis, einen dunklen Gang.

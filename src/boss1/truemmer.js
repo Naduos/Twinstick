@@ -8,11 +8,11 @@ import { DECKE as ZAHLEN } from './zahlen.js';
 import { DECKE, LINKS, RECHTS, UNTEN } from './hangar.js';
 import { TRUEMMER, abstand } from './zustand.js';
 
-const RAND = 150, AUSEINANDER = 260;          // so bleibt um jeden Brocken herum immer ein Weg frei
+const RAND = 115, AUSEINANDER = 175;          // so bleibt um jeden Brocken herum immer ein Weg frei
 
 export function lasseFallen(z, b) {
   const stellen = [];
-  for (let versuch = 0; versuch < 200 && stellen.length < ZAHLEN.brocken; versuch++) {
+  for (let versuch = 0; versuch < 400 && stellen.length < ZAHLEN.brocken; versuch++) {
     const p = {
       x: LINKS + RAND + zufall(z.zufall) * (RECHTS - LINKS - 2 * RAND), y: DECKE + RAND + zufall(z.zufall) * (UNTEN - DECKE - 2 * RAND),
     };

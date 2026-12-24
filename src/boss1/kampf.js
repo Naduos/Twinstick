@@ -9,7 +9,7 @@ import { ART, DROHNE, FORT, bossVonHier, drehe, drohnen, liegende, richtung, set
 import { ladeLaser, rechneLaser } from './laser.js';
 import { UNSICHTBAR_AB, absprung, halteFern, hebeAb, lande, rechneStoesse, springe, sprungdauer } from './sprung.js';
 import { lasseFallen, rechneBrocken, zerbrich } from './truemmer.js';
-import { drohneWeg, rechneDrohnen, rufeAlle, schickeWeg, setzeUmDenBoss } from './drohnen.js';
+import { beeileNachschub, drohneWeg, rechneDrohnen, rufeAlle, schickeWeg, setzeUmDenBoss } from './drohnen.js';
 import { gibTestausruestung } from './testausruestung.js';
 
 const TUER = 'hangartuer';
@@ -71,7 +71,7 @@ const ZUSTAENDE = {
   steht(z, b, g, seit) {
     if (!b.wut && g.leben <= g.maxLeben * PHASE_2) {
       b.wut = true;
-      schickeWeg(z, b);
+      beeileNachschub(z, b);
       beginneDecke(z, b);
       return;
     }
@@ -85,7 +85,7 @@ const ZUSTAENDE = {
     springe(z, b);
   },
   springt(z, b, g, seit) {
-    if (seit === absprung(b)) hebeAb(z, g, sprungdauer(b) - absprung(b));
+    if (seit === absprung(b)) hebeAb(z, b, g);
     if (seit === absprung(b) + UNSICHTBAR_AB) b.koerper = richtung(b.ort, b.nach, b.koerper);
     if (seit < sprungdauer(b)) return;
     lande(z, b, g);

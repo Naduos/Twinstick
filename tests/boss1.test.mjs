@@ -115,8 +115,10 @@ test('Er springt auf den weiter Entfernten. Im Umriss gibt es Schaden, knapp dan
   stelle(q, 1100, 420);
   stelle(p, 560, 700);
   bis(z, () => b.zustand === 'springt');
-  assert.ok(abstand(b.nach, q) < 60);
+  assert.equal(b.nach, null);
   bis(z, () => boss(z).x < 0);
+  const ab = z.schritt;
+  assert.ok(abstand(b.nach, q) < 60);
   const g = boss(z), leben = g.leben;
   verletze(z, g, 0, p.id);
   assert.equal(g.leben, leben);
@@ -124,6 +126,7 @@ test('Er springt auf den weiter Entfernten. Im Umriss gibt es Schaden, knapp dan
   stelle(p, x, y);
   treffer.length = 0;
   bis(z, () => b.zustand === 'steht');
+  assert.equal(z.schritt - ab, 30);                      // eine halbe Sekunde zum Ausweichen
   laufe(z, 20);
   assert.deepEqual(treffer.filter((t) => t.weg === SPRUNG.schaden).map((t) => t.id), [q.id]);
   assert.ok(p.x < x - 60, `${p.x}`);
@@ -196,14 +199,23 @@ test('Die Drohnen heilen spürbar, aber nie so viel, wie er abbekommt', () => {
   assert.ok(gehoert.includes('drohnenheilung'));
 });
 
-test('Ab der Hälfte: Schuss an die Decke, drei Trümmer, weniger Drohnen, dreifacher Laser', () => {
+test('Ab der Hälfte: Schuss an die Decke, sieben Trümmer, gleich viele Drohnen, dreifacher Laser', () => {
   const z = imKampf(), b = z.kerkermeister;
   bringeAuf(z, 0.49);
   laufe(z, 2);
   assert.equal(b.zustand, 'decke');
   bis(z, () => b.zustand === 'springt');
-  assert.equal(liegende(z).length, 3);
-  bis(z, () => drohnen(z).length === 3);
+  assert.equal(liegende(z).length, 7);
+  for (const s of z.spieler) assert.ok(!inWand(z, s.x, s.y, 5));
+  assert.equal(drohnen(z).length, 7);
+  zaeheDrohnen(z);
+  bis(z, () => b.zustand === 'steht');
+  verletze(z, drohnen(z)[0], 1e7, z.spieler[0].id);
+  assert.equal(drohnen(z).length, 6);
+  laufe(z, DROHNEN.wiederNach / 2 - 5);
+  assert.equal(drohnen(z).length, 6);
+  bis(z, () => drohnen(z).length === 7, 100);
+  bis(z, () => !b.laser.length);
   bis(z, () => b.laser.length);
   const strahlen = new Set();
   bis(z, () => { for (const l of b.laser) strahlen.add(l.feuerAb); return !b.laser.length; });
