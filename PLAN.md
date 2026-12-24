@@ -34,7 +34,7 @@ Standardwaffe. Schultern und Rücken sind am Anfang leer.
 
 **Keywords:** Waffen und Tools haben Keywords wie Projektil, Cooldown oder Damage.
 Sie beschreiben, wie die Waffe oder das Tool funktioniert. Bisher gibt es
-Projektil, Schaden, Cooldown, Explosion, Dauer und Leben.
+Projektil, Schaden, Cooldown, Explosion, Fläche, Dauer und Leben.
 
 **Erste Tools:** Die Zahlen gelten auf Stufe häufig. Schulter-Tools lösen pro Drücken einmal aus.
 
@@ -57,7 +57,21 @@ Keywords. Beispiel: Bei Projektil entsteht ein Doppelschuss. Einbauen kann man s
 nur, wo das Keyword passt. Dieselbe Erweiterung darf mehrfach in einer Waffe stecken,
 die Wirkung addiert sich. Alle Erweiterungen gelten für die Standardwaffe
 und für Tools. Am Anfang gibt es 8: die sieben aus 3.2 und Verstärkung, die mit dem Keyword Leben auf
-Panzerung, Reparatur und Schild wirkt. Weitere kommen später.
+Panzerung, Reparatur und Schild wirkt. Weitschuss gibt es nicht mehr. Weitere kommen später.
+
+**Sechs weitere Erweiterungen** (aus Phase 6 vorgezogen, fertig). Alle Werte stehen in `src/waffen/LIESMICH.md`.
+
+- **Streuschuss** (Projektil): schießt einen Fächer aus 3, 5, 7 oder 9 Schüssen, je nach Seltenheit. Mit höherer Stufe
+  wird er etwas breiter, die Schüsse liegen trotzdem enger. Trifft ein Fächer denselben Gegner mehrmals, macht der
+  erste Treffer vollen Schaden, jeder weitere halben. Mit Doppelschuss kommt der ganze Fächer zweimal hintereinander.
+  Von selbst zielt nur der mittlere Schuss leicht mit, mit eingebautem Zielsucher lenken alle.
+- **Splitter** (Projektil): Beim Treffer fliegen 2 bis 5 Splitter mit je 30 % Schaden weiter.
+- **Kettenblitz** (Projektil): springt auf 1 bis 4 Gegner daneben über, mit 40 % Schaden.
+- **Frost** (Projektil): Getroffene Gegner fahren 2 Sekunden lang 20 bis 35 % langsamer. Ihre Geschosse bleiben gleich
+  schnell, und auf Bosse wirkt er nicht.
+- **Größe** (Fläche): macht Explosionen von Raketen und Granaten 30 bis 53 % größer. Zukünftige Waffen mit Fläche
+  bekommen auch das Keyword Fläche.
+- **Langzeit** (Dauer): Der Schild hält 40 bis 70 % länger.
 
 Erweiterungen kann man wieder aus einem Slot entfernen, aber dann sind sie
 verloren.
