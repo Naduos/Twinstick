@@ -13,7 +13,7 @@ export const TESTCODE = 'TEST';
 
 // Eine Hälfte. schicke(nachricht) geht an die andere, zurück kommt die Funktion für deren Nachrichten.
 export function neuerTestverbinder(schicke) {
-  let offen = null, sucht = null, leitung = null;
+  let offen = null, sucht = null, leitung = null, melde = null;      // melde: von wem die Leitung ist
 
   function neueLeitung() {
     const davor = [];
@@ -23,30 +23,54 @@ export function neuerTestverbinder(schicke) {
       get beiText() { return beiText; },
       set beiText(fn) { beiText = fn; while (davor.length) fn(davor.shift()); },
       beiEnde: null,
-      schliesse() { if (leitung === this) leitung = null; schicke({ art: 'ende' }); },
+      schliesse() {
+        if (leitung !== this) return;
+        leitung = null;
+        schicke({ art: 'ende', gegangen: true });
+        wiederOffen();
+      },
       kommt(text) { if (beiText) beiText(text); else davor.push(text); },
     };
     return leitung;
   }
 
+  // Wer den Raum erstellt hat, wartet danach wieder mit demselben Code.
+  function wiederOffen() {
+    if (!melde?.erstellt) return;
+    offen = melde.an;
+    offen.code(TESTCODE);
+  }
+
   const empfange = {
     beitritt({ code }) {
       if (!offen || code !== TESTCODE) { schicke({ art: 'keinRaum' }); return; }
-      const melde = offen;
+      melde = { an: offen, erstellt: true };
       offen = null;
       schicke({ art: 'angenommen' });
-      melde.verbunden(neueLeitung());
+      melde.an.verbunden(neueLeitung());
     },
-    angenommen() { const melde = sucht; sucht = null; melde?.verbunden(neueLeitung()); },
-    keinRaum() { const melde = sucht; sucht = null; melde?.fehler('keinRaum'); },
+    angenommen() {
+      if (!sucht) { schicke({ art: 'ende', gegangen: true }); return; }
+      melde = { an: sucht, erstellt: false };
+      sucht = null;
+      melde.an.verbunden(neueLeitung());
+    },
+    keinRaum() { const wer = sucht; sucht = null; wer?.fehler('keinRaum'); },
     text({ text }) { leitung?.kommt(text); },
-    ende() { const alt = leitung; leitung = null; alt?.beiEnde?.(); },
+    ende({ gegangen }) {
+      const alt = leitung;
+      leitung = null;
+      if (!alt) return;
+      alt.beiEnde?.(gegangen);
+      if (melde && !melde.erstellt) melde.an.fehler(gegangen ? 'raumZu' : 'abgebrochen');
+      wiederOffen();
+    },
   };
   return {
     verbinder: {
       erstelle(melde) { offen = melde; melde.code(TESTCODE); schicke({ art: 'offen' }); },
       trittBei(code, melde) { sucht = melde; schicke({ art: 'beitritt', code }); },
-      brichAb() { offen = sucht = null; },
+      brichAb() { offen = sucht = melde = null; leitung?.schliesse(); },
     },
     empfange: (nachricht) => empfange[nachricht.art]?.(nachricht),
   };
@@ -77,7 +101,7 @@ export function starteTesthaelfte(z, nr, vonSelbst) {
 const beschreibe = (s) => {
   if (!s) return 'lädt';
   if (s.zustand) return { aus: 'nicht verbunden', sucht: 'sucht', wartet: `Raum offen, Code ${s.code}`, verbunden: 'verbunden', fehler: `Fehler: ${s.grund}` }[s.zustand];
-  if (s.getrennt) return 'Leitung getrennt';
+  if (s.getrennt) return s.gegangen ? 'der andere ist gegangen' : 'Leitung getrennt';
   if (!s.bereit) return 'holt den Spielstand';
   if (s.wartet > 0.25) return 'wartet auf den anderen';
   return `läuft, Verzögerung ${Math.round((s.verzoegerung * 1000) / 60)} ms, angeglichen: ${s.angeglichen}`;
@@ -139,7 +163,7 @@ export function starteTestseite(art) {
       for (const n of haelften[nr].davor.splice(0)) leite(nr, n);
     }
   });
-  el('trennen').addEventListener('click', () => { for (const nr of [0, 1]) gib(nr, { nachricht: { art: 'ende' } }); });
+  el('trennen').addEventListener('click', () => { for (const nr of [0, 1]) gib(nr, { nachricht: { art: 'ende', gegangen: false } }); });
   el('stoerung').addEventListener('click', () => gib(1, { nachricht: { art: 'stoerung' } }));
   el('haelften').append(...haelften.map((h) => h.rahmen));
 }

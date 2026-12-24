@@ -3,8 +3,9 @@
 // Eine Leitung ist die fertige Verbindung. "online" baut die echte, testverbindung.js eine ohne Internet:
 //   sende(text)     schickt einen Text. Alles muss vollständig und in derselben Reihenfolge ankommen
 //   beiText         setzt der Kern: beiText(text) aufrufen, wenn etwas ankommt. Was vorher kommt, aufheben
-//   beiEnde         setzt der Kern: beiEnde() aufrufen, wenn die Verbindung weg ist
-//   schliesse()     beendet die Verbindung. Danach kommt kein beiEnde
+//   beiEnde         setzt der Kern: beiEnde(gegangen) aufrufen, wenn die Verbindung weg ist. gegangen ist true, wenn der
+//                   andere sie selbst beendet hat, und false, wenn sie abgerissen ist
+//   schliesse()     beendet die Verbindung, danach kommt kein beiEnde. Ist sie schon weg, passiert nichts
 import { neuesSpiel } from '../spiel.js';
 import { erlaubeEinstellungen } from '../einstellungen.js';
 import { setzeAufPlatz, setzeFremdesGeraet } from '../eingabe/plaetze.js';
@@ -29,9 +30,9 @@ export function beginneOnline({ leitung, platz, geber = platz === 0, behalten = 
     uebernimm(spiel, alsText(neu));
   }
   const lauf = neuerGleichlauf({ z: spiel, platz, leitung, geber });
-  const diese = { leitung, platz, lauf, getrennt: false };
+  const diese = { leitung, platz, lauf, getrennt: false, gegangen: false };
   sitzung = diese;
-  leitung.beiEnde = () => { diese.getrennt = true; };
+  leitung.beiEnde = (gegangen) => { diese.getrennt = true; diese.gegangen = !!gegangen; };
   setzeAufPlatz(platz);
   erlaubeEinstellungen(() => lauf.selbstGedrueckt(EINSTELLTASTEN));
 }
@@ -45,17 +46,21 @@ export function beendeOnline() {
   sitzung = null;
 }
 
+// Mitten im Run endet ein Online-Spiel nicht von selbst, im Startmenü schon, siehe raum.js
+export const imStartmenue = () => spiel.phase === 'start';
+
 // null, wenn nicht online gespielt wird, sonst zum Anzeigen:
 //   platz         welcher Spieler an diesem Computer sitzt
 //   bereit        false, bis der gemeinsame Spielstand da ist
 //   wartet        so viele Sekunden steht das Spiel schon, weil vom anderen nichts kommt, sonst 0
 //   getrennt      true, wenn die Verbindung weg ist
+//   gegangen      true, wenn der andere dabei selbst gegangen ist, sonst ist die Leitung abgerissen
 //   verzoegerung  in Schritten, 60 sind eine Sekunde
 //   angeglichen   so oft wurde der Spielstand schon angeglichen
 export function onlineStand() {
   if (!sitzung) return null;
   const { bereit, wartet, verzoegerung, angeglichen } = sitzung.lauf.stand();
-  return { platz: sitzung.platz, bereit, wartet, getrennt: sitzung.getrennt, verzoegerung, angeglichen };
+  return { platz: sitzung.platz, bereit, wartet, getrennt: sitzung.getrennt, gegangen: sitzung.gegangen, verzoegerung, angeglichen };
 }
 
 // Nur für start.js: rechnet online weiter, siehe bild() in gleichlauf.js
