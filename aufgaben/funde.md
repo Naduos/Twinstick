@@ -9,4 +9,4 @@
 - [x] Normale Gegner im Bosskampf lassen nur Heilung fallen. Baut auf 4.3 auf
 - [x] Ein Gegner darf eine eigene Chance auf Heilung haben. Baut auf 4.3 auf
 - [x] Kürzere Level: weiter etwa 20 Funde, aber zwei Drittel der Heilung. Baut auf 4.3 auf
-- [ ] (in Arbeit) Loot landet nie in der Wand oder unerreichbar in einer Ecke, sondern immer dort, wo ein Roboter hinkommt. Baut auf 3.3 und 3.6 auf
+- [x] Loot landet nie in der Wand oder unerreichbar in einer Ecke, sondern immer dort, wo ein Roboter hinkommt. Baut auf 3.3 und 3.6 auf

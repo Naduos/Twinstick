@@ -3,6 +3,7 @@
 Andere Bereiche importieren hier nichts, sondern lösen ein Ereignis aus:
 
 - `melde(z, 'legeFund', { gegenstand, x, y })` legt etwas auf den Boden. `gegenstand` kommt von `neuerGegenstand(...)` aus `src/kern/gegenstaende.js`. Liegt dort schon etwas, rutscht es daneben.
+- Loot und Heilung liegen immer dort, wo ein Roboter vom nächsten Spieler aus hinkommt (`platz.js`), nie in der Wand oder hinter Einrichtung. Geht eine Tür zu oder fällt etwas darauf, rutschen sie an die nächste freie Stelle.
 - Baut `roboter` ein Tool aus (`toolAusgebaut`), landet es von selbst neben dem Spieler.
 
 ## Spielstand
