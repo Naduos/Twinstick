@@ -1,6 +1,6 @@
 // Der Übergang ins nächste Level: ein hohler Riesenbaum. Dazu die Ranken, die Lichtungen beim Kampf verschließen.
 import { PIXEL, figur, maleFigur, maleSchein } from '../kern/pixel/bilder.js';
-import { imKreis } from './bilder.js';
+import { imKreis } from './formteile.js';
 
 const RING = 54, GROSS = 190;                        // Bildpunkte: Mitte der Rinde und Größe des Bilds
 

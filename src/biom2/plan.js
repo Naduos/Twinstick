@@ -1,6 +1,6 @@
 // Grundriss einer Map: Lichtungen und geschwungene Wege dazwischen. Alles in Pixeln, ohne sin und cos,
 // damit online auf jedem Rechner dasselbe herauskommt.
-//   lichtungen  { id, mx, my, rx, ry, x, y, b, h, riesig, tore: [{ seite, x, y, halb, weg | baum }], inseln }
+//   lichtungen  { id, mx, my, rx, ry, x, y, b, h, riesig, dorf, tore: [{ seite, x, y, halb, weg | baum }], inseln }
 //               x, y, b, h ist das Rechteck außen herum, darin liegt der ganze offene Platz
 //   wege        { id, halb, punkte: [{x, y}], enden: [Lichtung, Lichtung], laenge }   halb: halbe Breite
 //   baeume      { zweck, raum, seite, x, y, tor }   (x, y) ist die Mitte des hohlen Stamms
@@ -23,11 +23,11 @@ const zumRechteck = (r, p) => {
 };
 const beruehren = (a, b, luft) => a.x < b.x + b.b + luft && b.x < a.x + a.b + luft && a.y < b.y + b.h + luft && b.y < a.y + a.h + luft;
 
-function neueLichtung(q, id, riesig) {
-  const rx = riesig ? zwischen(q, 1080, 1250) : zwischen(q, 430, 720);
-  const ry = riesig ? zwischen(q, 820, 960) : zwischen(q, Math.max(340, rx * 0.6), Math.min(600, rx * 0.95));
+function neueLichtung(q, id, riesig, dorf) {
+  const rx = riesig ? zwischen(q, 1080, 1250) : dorf ? zwischen(q, 720, 800) : zwischen(q, 430, 720);
+  const ry = riesig ? zwischen(q, 820, 960) : dorf ? zwischen(q, 600, 660) : zwischen(q, Math.max(340, rx * 0.6), Math.min(600, rx * 0.95));
   const [a, b] = zufall(q) < 0.35 ? [ry, rx] : [rx, ry];
-  return { id, riesig, rx: Math.round(a), ry: Math.round(b), b: 2 * aufs(a + RAND), h: 2 * aufs(b + RAND), tore: [], inseln: [] };
+  return { id, riesig, dorf, rx: Math.round(a), ry: Math.round(b), b: 2 * aufs(a + RAND), h: 2 * aufs(b + RAND), tore: [], inseln: [] };
 }
 
 function setzeMitte(l, x, y) {
@@ -161,8 +161,10 @@ export function neuerPlan(q) {
   const plan = { lichtungen: [], wege: [], baeume: [] };
   const anzahl = zufallGanz(q, 10, 11), haupt = zufallGanz(q, 6, 7), riesige = new Set([zufallGanz(q, 2, haupt - 2)]);
   if (zufall(q) < 0.5) riesige.add(zufallGanz(q, 2, anzahl - 1));
+  const doerfer = new Set();
+  for (let n = zufallGanz(q, 1, 2), v = 0; doerfer.size < n && v < 40; v++) { const i = zufallGanz(q, 1, anzahl - 1); if (!riesige.has(i)) doerfer.add(i); }
   for (let i = 0; i < anzahl; i++) {
-    const l = neueLichtung(q, i, riesige.has(i));
+    const l = neueLichtung(q, i, riesige.has(i), doerfer.has(i));
     if (i === 0) {
       setzeMitte(l, 0, 0);
       plan.lichtungen.push(l);
@@ -175,7 +177,7 @@ export function neuerPlan(q) {
   }
   for (let n = zufallGanz(q, 1, 2), v = 0; n > 0 && v < 40; v++) if (rundweg(q, plan)) n--;
   const weit = entfernungen(plan), letzte = plan.lichtungen[weit.indexOf(Math.max(...weit))];
-  if (letzte.riesig || !setzeBaum(q, plan, letzte, 'ausgang')) return null;
+  if (letzte.riesig || letzte.dorf || !setzeBaum(q, plan, letzte, 'ausgang')) return null;
   for (const l of plan.lichtungen) if (l.riesig) setzeInseln(q, l);
   return plan;
 }

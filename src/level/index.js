@@ -26,7 +26,11 @@ system({
     if (globalThis.location?.hash === '#gegner') return;    // der Gegnertest braucht den leeren Raum
     setzeWelt(z, neueBasis(z.zufall, { gefaengnis: true }));
   },
-  bei: { neueWelt: beginneNaechstes },
+  bei: {
+    neueWelt: beginneNaechstes,
+    // Entwicklermenü: z.run steht schon auf der Station davor. Ganz am Anfang beginnt es wie jeder Run im Gefängnis.
+    springe(z) { setzeWelt(z, z.run.nummer ? naechsteMap(z) : neueBasis(z.zufall, { gefaengnis: true })); },
+  },
   schritt(z) { schiebeAufBaendern(z); pruefeTueren(z); rechneAuftritte(z); pruefeAbfahrt(z); },
   zeichnen: [
     { ebene: 5, male: maleAufzuege },
