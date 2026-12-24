@@ -5,4 +5,4 @@
 - [x] Paket 3.6: Gegner lassen Gegenstände fallen, Truhen öffnen, Werkzeugkisten mit Heilung. Baut auf 3.2, 3.3 und 2.9 auf
 - [x] Aufheben öffnet das Umbau-Menü, die Übergangslösung fällt weg. Baut auf 3.5 auf
 - [x] Neues Dropsystem: etwa 20 Funde pro Level, am Anfang seltener gute, gleichmäßige Steigerung bis Level 6, Legendäres erst ab Level 4. Vorgezogen aus 4.3, baut auf 3.6 auf
-- [ ] Paket 4.3 (in Arbeit): Der erste Boss lässt zwei Erweiterungen fallen, mehr Gegner bringen etwas mehr Funde. Baut auf 4.0 auf
+- [x] Paket 4.3: Der erste Boss lässt zwei Erweiterungen fallen, mehr Gegner bringen etwas mehr Funde. Baut auf 4.0 auf

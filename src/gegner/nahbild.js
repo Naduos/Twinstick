@@ -6,7 +6,7 @@ import { PIXEL, gedreht, maleFigur, maleSchein } from '../kern/pixel/bilder.js';
 export function maleKoerper(ctx, g, x, y, zustand, teile) {
   const r = g.radius / PIXEL;
   if (g.wach) maleSchein(ctx, x, y, Math.round(r * 1.8), 'rot', 0.2);
-  maleFigur(ctx, gedreht(`${g.art}/${g.staerke}/${g.wach}/${zustand}`, 2 * Math.ceil(r * 1.9 + 1), g.blick, () => teile(r)), x, y, 3);
+  maleFigur(ctx, gedreht(`${g.art}/${g.panzer}/${g.staerke}/${g.wach}/${zustand}`, 2 * Math.ceil(r * 1.9 + 1), g.blick, () => teile(r)), x, y, 3);
 }
 
 // Rote Warnfläche: Kreisausschnitt nach vorn, radius in Weltmaßen, halb = halber Winkel

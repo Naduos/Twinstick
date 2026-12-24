@@ -16,6 +16,7 @@ function spiel(waende = [], start = M) {
   const welt = leererRaum();
   welt.start = start;
   welt.waende.push(...waende);
+  z.run.nummer = 0;                    // bleibt so Level 1
   setzeWelt(z, welt);
   spielSchritt(z, [LEER, null]);
   return z;
@@ -138,6 +139,7 @@ test('80 Gegner in einer großen Map bleiben schnell genug', () => {
 test('Hohe Einrichtung hält den Schlag auf, über niedrige schlägt er hinweg', () => {
   for (const [hoch, leben] of [[true, 100], [false, 85]]) {
     const z = spiel();
+    z.run.nummer = 0;
     setzeWelt(z, { ...z.welt, startplaetze: [M, M], einrichtung: [{ art: 'x', x: 1280, y: 681, b: 100, h: 16, hoch }] });
     warte(z, 1);
     const g = auf(z, { art: 'schlaeger', staerke: 'mittel', x: 1280, y: 645 });

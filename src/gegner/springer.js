@@ -38,6 +38,6 @@ gegnerArt({
   },
   malePixel(ctx, z, g, x, y) {
     const streck = g.zustand === 'springen' ? 1.3 : g.zustand === 'ducken' ? 0.7 : 1;
-    maleKoerper(ctx, g, x, y, streck, (r) => springer(r, g.staerke, g.wach, streck));
+    maleKoerper(ctx, g, x, y, streck, (r) => springer(r, g, streck));
   },
 });
