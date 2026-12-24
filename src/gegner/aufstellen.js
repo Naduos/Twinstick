@@ -7,7 +7,7 @@ import { werteJetzt } from './steigerung.js';
 // Ohne art oder staerke entscheidet der Zufall.
 export function stelleAuf(z, { x, y, art = waehle(z.zufall, alleArten()), staerke = waehle(z.zufall, Object.keys(STAERKEN)) }) {
   const werte = werteJetzt(z, (artVon({ art }).staerken ?? STAERKEN)[staerke]);
-  const g = neuerGegner(z, { ...werte, art, staerke, x, y, wach: false, frei: false, blick: { x: 0, y: 1 }, zustand: '', bis: 0 });
+  const g = neuerGegner(z, { ...werte, art, staerke, x, y, wach: false, frei: false, blick: { x: 0, y: 1 }, zustand: '', bis: 0, friert: true });
   artVon(g).neu(z, g);
   return g;
 }

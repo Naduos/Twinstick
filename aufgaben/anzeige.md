@@ -4,3 +4,4 @@
 - [x] Paket 3.5: Schulterfelder mit Cooldown über den Lebensbalken und Umbau-Menü. Baut auf 3.0, 3.1 und 3.3 auf
 - [x] Paket 4.2: Startmenü, Pausemenü und Endscreen, mit Rekorden, Einstellungen und Ausbruch der Roboter. Baut auf 4.0 auf
 - [x] Gegner im selben Raum als kleine rote Punkte auf der Minimap. Baut auf 2.11 auf
+- [x] Umbau-Menü zeigt die Werte der neuen Erweiterungen (Schüsse im Fächer, Frost, Splitter, Kettenblitz). Baut auf 3.5 und den Erweiterungen in `waffen` auf
