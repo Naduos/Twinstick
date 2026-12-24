@@ -12,6 +12,10 @@ Vor jeder neuen Phase kommt eine Planung mit den Nutzern. Dabei wird die Phase i
 Einzelpakete aufgeteilt, und die Pakete werden geplant. Vorher keinen Code für
 diese Phase schreiben.
 
+Bei jedem Paket immer angeben, auf welchen anderen Paketen es aufbaut und in
+welcher Reihenfolge die Pakete erstellt werden müssen. Ein Paket erst beginnen,
+wenn alle Pakete, auf denen es aufbaut, auf `main` gemergt sind.
+
 ## Steht fest
 
 - Twin-Stick-Shooter für 2 Spieler im Koop, an einem Bildschirm und online
