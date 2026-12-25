@@ -4,6 +4,7 @@ import { platine } from './platine.js';
 // Bei wenig Leben, siehe ../tools/leben.js: Schild und Reparatur sind stärker, die Panzerung fängt Schaden ab (notschutz).
 gegenstand('notfall', {
   name: 'Notfall', art: 'erweiterung', keywords: ['leben'],
+  einzeln: ['panzerung'],             // zwei wären dort zu stark, in Schild und Reparatur dürfen es mehrere sein
   dazu: { notfall: [0.8, 1, 1.2, 1.4], notschutz: [0.25, 0.31, 0.38, 0.44] },
   teile: platine([
     { form: 'vieleck', punkte: [[0, -5.6], [5.8, 4.6], [-5.8, 4.6]], farbe: 'rot', ton: 3 },
