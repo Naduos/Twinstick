@@ -76,7 +76,8 @@ Panzerung, Reparatur und Schild wirkt. Weitschuss gibt es nicht mehr. Weitere ko
 - **Brennen** (Schaden): 5, 10, 15 oder 20 Schaden pro Sekunde je nach Seltenheit, 3 Sekunden lang. Feuer stapelt:
   Jeder Treffer legt einen eigenen Stapel auf, der einzeln abläuft. Erweiterungen, die den Schaden erhöhen, erhöhen
   auch das Feuer. Trifft ein Fächer vom Streuschuss denselben Gegner mehrmals, legt der erste Treffer volles Feuer
-  auf, jeder weitere 25 %. Die Brandspur bleibt ein einziger Stapel, egal wie lange ein Gegner darin steht.
+  auf, jeder weitere 25 %. Ein Doppelschuss teilt das Feuer genauso auf seine Schüsse auf wie den Schaden.
+  Die Brandspur bleibt ein einziger Stapel, egal wie lange ein Gegner darin steht.
 - **Frost** (Schaden): Getroffene Gegner fahren 2 Sekunden lang 20 bis 35 % langsamer. Ihre Geschosse bleiben gleich
   schnell, und auf Bosse wirkt er nicht.
 - Kettenblitz, Brennen und Frost wirken immer, wenn der Gegenstand, in dem sie stecken, Schaden macht, auch ohne
