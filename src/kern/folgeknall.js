@@ -1,0 +1,70 @@
+// Was eine Explosion noch auslösen kann: ein zweiter Knall am selben Ort, Nachbeben und Sog zur Mitte.
+// Kleine Bomben fliegen als Geschosse weiter, siehe geschosse.js.
+import { explodiere } from './einrichtung.js';
+import { bewegeKreis } from './kollision.js';
+
+const NOCH_EIN_TREFFER = 0.25;        // so viel Schaden macht jedes weitere Geschoss einer gruppe am selben Ziel
+export const BEBENPAUSE = 30;         // Schritte bis zum ersten Nachbeben und zwischen zweien
+export const ZUGDAUER = 12;           // so viele Schritte lang wird ein Gegner gezogen
+const ZAEH = 0.5;                     // zähe Gegner werden nur halb so weit gezogen
+
+// Hat schon ein anderes Geschoss derselben Gruppe dieses Ziel getroffen? Merkt sich den Treffer.
+// teil: direkte Treffer, Explosionen, jedes Nachbeben und jede kleine Bombe zählen für sich.
+export function malGruppe(z, gruppe, teil, ziel) {
+  if (gruppe === null) return 1;
+  let eintrag = z.treffgruppen.find((e) => e.gruppe === gruppe && e.teil === teil);
+  if (!eintrag) z.treffgruppen.push(eintrag = { gruppe, teil, getroffen: [] });
+  if (eintrag.getroffen.includes(ziel.id)) return NOCH_EIN_TREFFER;
+  eintrag.getroffen.push(ziel.id);
+  return 1;
+}
+
+// Macht der Kern selbst: Gruppen vergessen, von denen nichts mehr unterwegs ist.
+export function raeumeGruppenAuf(z) {
+  if (!z.treffgruppen.length) return;
+  const da = new Set([...z.geschosse, ...z.folgeknalle].map((o) => o.gruppe));
+  z.treffgruppen = z.treffgruppen.filter((e) => da.has(e.gruppe));
+}
+
+// e: { x, y, radius, schaden, von, nurGegner, brennen, frost, gruppe, teil } und freiwillig dazu, gedraenge, zieht, beben,
+// beschrieben in geschosse.js bei explosion. Gibt die ids aller Getroffenen zurück.
+export function sprenge(z, { dazu = null, zieht = 0, beben = [], gruppe = null, teil = '', ...e }, bild = {}) {
+  const gemerkt = new Map();          // beide Explosionen zusammen sind ein Treffer der Gruppe
+  const mal = (o) => {
+    if (!gemerkt.has(o.id)) gemerkt.set(o.id, malGruppe(z, gruppe, `${teil}k`, o));
+    return gemerkt.get(o.id);
+  };
+  const getroffen = explodiere(z, { ...e, mal, bild: { ...bild, sog: zieht > 0 } });
+  if (dazu) {                         // Feuer und Frost gibt die erste schon weiter, sonst wären es zwei Stapel
+    const ids = getroffen.map((o) => o.id);
+    getroffen.push(...explodiere(z, { ...e, ...dazu, brennen: null, frost: null, mal, bild }).filter((o) => !ids.includes(o.id)));
+  }
+  if (zieht > 0) for (const o of getroffen) ziehe(o, e, zieht);
+  beben.forEach((anteil, i) => z.folgeknalle.push({
+    ...e, schaden: e.schaden * anteil, dazu: dazu && { ...dazu, schaden: dazu.schaden * anteil }, zieht,
+    gruppe, teil: `${teil}b${i}`, seit: z.schritt, ab: z.schritt + (i + 1) * BEBENPAUSE,
+  }));
+  return getroffen.map((o) => o.id);
+}
+
+// anteil: 0.4 = 40 % des Wegs zur Mitte. Bosse haben kein friert und bleiben stehen.
+function ziehe(o, mitte, anteil) {
+  if (o.tot || !o.friert) return;
+  const f = (Math.min(1, anteil) * (o.staerke === 'zaeh' ? ZAEH : 1)) / ZUGDAUER;
+  o.zug = { x: (mitte.x - o.x) * f, y: (mitte.y - o.y) * f, rest: ZUGDAUER };
+}
+
+export function rechneFolgeknalle(z) {
+  const faellig = z.folgeknalle.filter((k) => z.schritt >= k.ab);
+  if (faellig.length) z.folgeknalle = z.folgeknalle.filter((k) => z.schritt < k.ab);
+  for (const { ab, seit, ...k } of faellig) sprenge(z, k, { beben: true });
+}
+
+// Der Gegner macht dabei weiter, was er gerade tut. Wände und Einrichtung halten ihn auf.
+export function rechneZug(z) {
+  for (const o of z.gegner) {
+    if (!o.zug) continue;
+    if (!o.tot) bewegeKreis(z, o, o.zug.x, o.zug.y);
+    if (--o.zug.rest <= 0 || o.tot) o.zug = null;
+  }
+}

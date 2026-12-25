@@ -44,6 +44,14 @@ geschossbild('splitter', {
   ],
 });
 
+geschossbild('bombe', {
+  groesse: 12,
+  teile: (farbe) => [
+    { form: 'kreis', r: 2.8, farbe: 'metall', ton: 2, rund: true },
+    { form: 'kreis', r: 1.3, farbe, ton: 5, flach: true },
+  ],
+});
+
 // Schüsse der Spieler haben ihre Farbe, alle anderen sind rot.
 const reiheVon = (g) => SPIELERREIHE[FARBEN.indexOf(g.farbe)] ?? 'rot';
 

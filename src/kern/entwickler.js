@@ -190,6 +190,6 @@ system({
   },
   schritt(z) {
     if (!z.entwickler?.hilfen.ohneCooldown) return;
-    for (const s of z.spieler) for (const g of Object.values(s.slots)) if (g?.bereitAb > z.schritt) g.bereitAb = z.schritt;
+    for (const s of z.spieler) for (const g of Object.values(s.slots)) if (g?.vollAb > z.schritt || g?.bereitAb > z.schritt) g.bereitAb = g.vollAb = z.schritt;
   },
 });

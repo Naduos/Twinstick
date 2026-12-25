@@ -8,11 +8,13 @@
 //   besser     welche Werte mit der Seltenheit besser werden: { schaden: 'mehr', pause: 'weniger' }
 //   mehr       nur Erweiterungen: Anteil, der dazukommt, { schaden: 0.2 } = 20 % mehr, { pause: -0.1 } = 10 % weniger.
 //              Seltene Erweiterungen wirken von selbst stärker
+//              Ist ein Wert eine Liste, sammelt sie: Jede Erweiterung hängt ihre Zahl aus dazu an, statt sie zu addieren
 //   dazu       nur Erweiterungen: feste Zahl, die dazukommt, { geschosse: 1 }.
 //              Oder eine Zahl pro Seltenheit, von häufig bis legendär: { abprallen: [1, 1, 2, 3] }
 //   mal        nur Erweiterungen: Faktor ganz am Ende, { schussrate: 0.3 } = 70 % weniger als mit allen anderen
 //              zusammen. Bei jeder Seltenheit gleich, andere Erweiterungen heben ihn nicht auf
 //   einzeln    nur Erweiterungen: true = steckt höchstens einmal in jedem Gegenstand, siehe stecktSchon()
+//   nurZuZweit nur Erweiterungen: true = kommt allein gespielt nicht als Fund vor, siehe findbareSorten()
 //   gibt       nur Erweiterungen: Keywords, die der Gegenstand dazubekommt, solange sie darin steckt
 //   zusammen   nur Erweiterungen: (stufen) => Anteile wie bei mehr, für alle gleichen in einem Gegenstand zusammen.
 //              stufen ist ihre Seltenheit von 0 (häufig) bis 3 (legendär). Der Faktor der Seltenheit zählt hier nicht
@@ -66,6 +68,9 @@ export function beschreibung(g) {
 // Namen aller Sorten, auf Wunsch nur einer Art
 export const alleSorten = (art = null) => [...sorten.keys()].filter((s) => !art || sorten.get(s).art === art);
 
+// Was gerade gefunden werden kann: allein gespielt nichts, was nur zu zweit etwas bringt
+export const findbareSorten = (z, art) => alleSorten(art).filter((s) => z.spieler.length > 1 || !sorten.get(s).nurZuZweit);
+
 export function neuerGegenstand(z, sorte, seltenheit = 'haeufig') {
   if (!SELTENHEITEN[seltenheit]) throw new Error(`Seltenheit "${seltenheit}" gibt es nicht`);
   const g = { id: neueId(z), sorte, seltenheit, erweiterungen: [] };
@@ -104,6 +109,10 @@ function gemeinsame(g) {
 export function werteVon(g) {
   const { werte, besser } = beschreibung(g), { faktor } = SELTENHEITEN[g.seltenheit], fertig = {}, zusammen = gemeinsame(g);
   for (const [name, wert] of Object.entries(werte)) {
+    if (Array.isArray(wert)) {
+      fertig[name] = [...wert, ...g.erweiterungen.filter((e) => beschreibung(e).dazu[name]).map((e) => beschreibung(e).dazu[name][STUFEN.indexOf(e.seltenheit)])];
+      continue;
+    }
     let anteil = zusammen.reduce((summe, a) => summe + (a[name] ?? 0), 1), dazu = 0, mal = 1;
     for (const e of g.erweiterungen) {
       const b = beschreibung(e), d = b.dazu[name] ?? 0;

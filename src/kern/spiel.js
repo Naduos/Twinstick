@@ -4,6 +4,7 @@ import { alleSysteme, melde } from './systeme.js';
 import { neuerZufall, zufall } from './zufall.js';
 import { leererRaum, platzFuerNeuen, setzeWelt, startplatz, wechsleWelt } from './welt.js';
 import { rechneEinrichtung } from './einrichtung.js';
+import { rechneFolgeknalle, rechneZug } from './folgeknall.js';
 import { bewegeGeschosse } from './geschosse.js';
 import { rechneStrahlen } from './strahl.js';
 import { lebende, neueId } from './schaden.js';
@@ -157,6 +158,8 @@ export function spielSchritt(z, eingaben) {
   richteKamera(z);
   bewegeGeschosse(z);
   rechneEinrichtung(z);
+  rechneFolgeknalle(z);
+  rechneZug(z);
   rechneBrennen(z);
   rechneFrost(z);
   rechneBlitze(z);
