@@ -95,7 +95,7 @@ test('Eine Kettenreaktion lässt sich in jeder Stärke und in jedem Schritt male
     for (let n = 0; n < 60; n++) {
       warte(z, 1);
       const ctx = leinwandErsatz();
-      maleExplosionen(ctx, z);
+      maleExplosionen(ctx, z, { links: 0, oben: 0 });
       if (z.explosionen.some((e) => !e.knall)) { gewartet++; assert.ok(ctx.gemalt >= 3); }
     }
     assert.ok(gewartet > 0, staerke);
