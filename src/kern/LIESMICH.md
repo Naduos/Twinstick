@@ -51,10 +51,11 @@
 | `explosion: { radius, schaden }` | explodiert beim Aufprall und am Ende der Reichweite. Bei Spielern verletzt das nur Gegner |
 | `explosion` mit `dazu`, `gedraenge`, `zieht`, `beben`, `bomben` | zweiter Knall, mehr Schaden pro Getroffenem, Sog zur Mitte, Nachbeben, kleine Bomben. Genaueres oben in `geschosse.js`, gerechnet in `folgeknall.js` |
 | `bogen: true` | fliegt über jede Einrichtung, aber nicht über Gegner und Wände. Braucht `reichweite` |
-| `durchschlag: 2` | fliegt durch 2 Gegner hindurch |
+| `durchschlag: 2` | fliegt durch 2 Gegner hindurch. Mit `explosion` knallt es bei jedem, am selben Gegner zählt nur die erste voll, jede weitere 25 % |
 | `abprallen: 3` | prallt 3 Mal von Wänden ab, nicht von Einrichtung |
-| `verfolgen: 5` | lenkt zu dem Gegner, der am genauesten in Flugrichtung liegt, 2 ist leicht, 8 ist stark |
+| `verfolgen: 5` | lenkt zu dem Gegner, der am genauesten in Flugrichtung liegt, 2 ist leicht, 8 ist stark. Nach einer ganzen Drehung ohne Treffer fliegt es geradeaus weiter |
 | `brennen: { schaden, dauer }` | zündet Getroffene an, mit `explosion` alle im Kreis. Schaden pro Sekunde, Dauer in Schritten. Jeder Treffer ist ein eigener Stapel, der einzeln abläuft |
+| `brennen: { anteil, dauer }` | dasselbe, aber das Feuer macht zusammen diesen Anteil vom Schaden des Treffers: `anteil: 0.6` sind 60 %, verteilt auf die Dauer |
 | `frost: { anteil, dauer }` | macht Getroffene langsamer, mit `explosion` alle im Kreis. `anteil: 0.2` ist 20 % langsamer |
 | `splitter: { anzahl, anteil }` | beim Treffer fliegen Splitter weiter, jeder mit diesem Anteil vom Schaden. Mit `explosion` fliegen sie rundum |
 | `blitz: { anzahl, anteil }` | springt vom Getroffenen auf so viele andere über, höchstens 240 weit |
@@ -65,8 +66,8 @@
 - `s.schutz = 0.25` gibt einem Spieler 25 % weniger Schaden.
 - Ein Sog zieht nur Gegner mit `friert: true`. Bosse haben das nicht und bleiben stehen.
 - `gibSchild(z, ziel, { leben, dauer })` aus `schaden.js` gibt einen Schild rundum. Gemalt wird er vom Kern. Ereignisse: `schildGetroffen` (`ziel, menge, von`) und `schildWeg` (`ziel`).
-- `zuendeAn(z, ziel, { schaden, dauer }, von)` aus `wirkungen.js` zündet etwas ohne Geschoss an. Jeder Aufruf legt einen Stapel auf. Bei Feuer, in dem man steht, `quelle: 'name'` mitgeben: Davon gibt es nur einen Stapel, der sich verlängert.
-- Splitter und Blitz geben `brennen` und `frost` des Schusses voll weiter. Sie lösen selbst nie Splitter oder Blitze aus, damit keine Endlosketten entstehen.
+- `zuendeAn(z, ziel, { schaden, dauer }, von)` aus `wirkungen.js` zündet etwas ohne Geschoss an. Mit `{ anteil, dauer }` als letzten Wert den Schaden des Treffers mitgeben: `zuendeAn(z, ziel, feuer, von, 1, schaden)`. Jeder Aufruf legt einen Stapel auf. Bei Feuer, in dem man steht, `quelle: 'name'` mitgeben: Davon gibt es nur einen Stapel, der sich verlängert.
+- Splitter und Blitz geben `brennen` und `frost` des Schusses weiter, Feuer mit `anteil` gemessen an ihrem eigenen Schaden. Sie lösen selbst nie Splitter oder Blitze aus, damit keine Endlosketten entstehen.
 - Frost wirkt nur auf Gegner mit `friert: true` in `neuerGegner(...)`. Ihr Bereich rechnet beim Fahren selbst `tempo * tempofaktor(z, g)` aus `wirkungen.js`. Bosse haben `friert` nicht. Mit `eis: false` bremst `friereEin(...)` nur und zeigt keinen Raureif.
 - `explodiere(z, { x, y, radius, schaden, von, nurGegner })` aus `einrichtung.js` macht eine Explosion mit Bild. Bei Waffen der Spieler immer `nurGegner: true`.
 

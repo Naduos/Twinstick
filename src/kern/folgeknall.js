@@ -35,9 +35,10 @@ export function sprenge(z, { dazu = null, zieht = 0, beben = [], gruppe = null, 
     return gemerkt.get(o.id);
   };
   const getroffen = explodiere(z, { ...e, mal, bild: { ...bild, sog: zieht > 0 } });
-  if (dazu) {                         // Feuer und Frost gibt die erste schon weiter, sonst wären es zwei Stapel
+  if (dazu) {                         // Festes Feuer und Frost gibt die erste schon weiter, Feuer als Anteil gehört zu jedem Schaden
+    const brennen = e.brennen?.anteil ? e.brennen : null;
     const ids = getroffen.map((o) => o.id);
-    getroffen.push(...explodiere(z, { ...e, ...dazu, brennen: null, frost: null, mal, bild }).filter((o) => !ids.includes(o.id)));
+    getroffen.push(...explodiere(z, { ...e, ...dazu, brennen, frost: null, mal, bild }).filter((o) => !ids.includes(o.id)));
   }
   if (zieht > 0) for (const o of getroffen) ziehe(o, e, zieht);
   beben.forEach((anteil, i) => z.folgeknalle.push({
