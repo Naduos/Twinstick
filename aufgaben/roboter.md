@@ -10,3 +10,4 @@
 - [x] Großes Bild des Roboters für das Umbau-Menü. Baut auf 3.1 auf
 - [x] Paket 4.2: Wrack als großes Bild für den Endscreen. Baut auf 4.0 auf
 - [x] Erweiterungen, die nur einmal passen, lassen sich kein zweites Mal einbauen, nur ersetzen. Baut auf „Grundlage für den Sniper“ in `kern` auf
+- [ ] Einzigartige Gegenstände: Roboter wird zum Turm, bleibt im Zeitstopp beweglich. Baut auf „Grundlage für die Seltenheit Einzigartig“ in `kern` auf (in Arbeit)
