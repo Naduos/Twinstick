@@ -16,4 +16,4 @@
 - [x] Erweiterungen, die nur einmal passen, lassen sich kein zweites Mal einbauen, nur ersetzen. Baut auf „Grundlage für den Sniper“ in `kern` auf
 - [x] Punkte für die Ladungen über den Schulterfeldern, neue Werte im Umbau-Menü. Baut auf „Grundlage für neun neue Erweiterungen“ in `kern` auf
 - [x] Balance: Umbau-Menü zeigt Brennen in Prozent vom Treffer. Baut auf „Balance“ im Bereich `kern` auf
-- [ ] (in Arbeit) Reichweite des Flammenwerfers im Umbau-Menü. Baut auf 3.5 auf
+- [x] Reichweite des Flammenwerfers im Umbau-Menü. Baut auf 3.5 auf

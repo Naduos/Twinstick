@@ -25,7 +25,7 @@
 | Frost, 2 Sekunden lang langsamer | Schaden | 20 % | 25 % | 30 % | 35 % |
 | Strahl, Schaden und Fläche | Projektil | -30 % | -22 % | -13 % | -5 % |
 | Größe: Kreis von Explosionen, Breite des Strahls | Fläche | +30 % | +38 % | +45 % | +53 % |
-| Langzeit: Dauer des Schilds | Dauer | +40 % | +50 % | +60 % | +70 % |
+| Langzeit: Dauer von Schild und Flamme | Dauer | +40 % | +50 % | +60 % | +70 % |
 | Verstärkung: Panzerung, Reparatur, Schild | Leben | +40 % | +50 % | +60 % | +70 % |
 | Ladung, zusätzliche Ladungen für Schulter-Tools | Cooldown | 1 | 2 | 3 | 4 |
 | Ladung, angesparte Schüsse der Standardwaffe | Cooldown | 2 | 4 | 6 | 8 |
@@ -59,7 +59,7 @@
 - **Implosion**: Zähe Gegner werden halb so weit gezogen, Bosse gar nicht, Angriffe laufen weiter. Mehrere addieren sich, höchstens bis zur Mitte.
 - Nachbeben und kleine Bomben ziehen auch, kleine Bomben beben auch nach. Beide geben Feuer und Frost weiter, lösen aber keine Splitter, Blitze oder neuen Bomben aus.
 - Bei Streuschuss und Strahl gilt auch für Explosionen, Beben und Bomben: Am selben Gegner zählt die erste voll, jede weitere 25 %.
-- **Nachladen**: verlängert beide Schilde ohne Grenze, Gegner beider Spieler zählen. Voller wird der Schild nicht. Kleine Gegner mit `anteil` zählen entsprechend weniger, Selbstsprengung zählt nicht.
+- **Nachladen**: verlängert beide Schilde ohne Grenze, den Flammenwerfer höchstens auf das Doppelte, Gegner beider Spieler zählen. Voller wird der Schild nicht. Kleine Gegner mit `anteil` zählen entsprechend weniger, Selbstsprengung zählt nicht.
 - **Notfall** (`tools/leben.js`): unter 35 % Leben, jeder Empfänger für sich. In der Panzerung höchstens 75 % weniger Schaden.
 - **Teilen**: Der Träger behält alles. Bei Panzerung und Reparatur egal wie weit weg, der Schild des Mitspielers wird stärker und reicht weiter nur bis 320. Allein gespielt kommt Teilen nicht als Fund vor.
 
@@ -68,7 +68,7 @@
 - Cooldown: `ladungen: 0` in `werte`. Den Rest macht `schulter.js`.
 - Fläche: `...FLAECHE` aus `treffer.js`, bei Geschossen macht der Kern den Rest. Sonst `gedraenge` selbst rechnen, siehe `tools/schockwelle.js`.
 - Explosion: `...EXPLOSION` aus `treffer.js` und die Explosion mit `explosionVon(...)` bauen. In `...PROJEKTIL` ist beides schon dabei.
-- Dauer: `nachladen: 0` und in `verlaengereSchilde(...)` mit verlängern, siehe `tools/schildgenerator.js`.
+- Dauer: `nachladen: 0` und in `verlaengereSchilde(...)` mit verlängern, siehe `tools/schildgenerator.js` und `tools/flammenwerfer.js`.
 - Leben: `...LEBEN` aus `tools/leben.js` und jede Wirkung mit `anteilFuer(...)` malnehmen.
 
 `tests/erweiterungen.test.mjs` prüft, dass die Werte für Cooldown, Fläche und Explosion da sind.
@@ -104,10 +104,14 @@ Jedes Tool hat eine eigene Datei in `tools/`, dazu eine Zeile in `tools/index.js
 | Schildgenerator | Cooldown, Dauer, Leben | **Schild 35** für 5 s, auch für den Mitspieler bis 320 Abstand | 12 s |
 | Sprint | Schaden, Cooldown | 208 weit in Fahrtrichtung, unverwundbar, **25 Schaden** beim Rammen. Jeder Gerammte startet einen eigenen Kettenblitz | 4 s |
 | Schockwelle | Schaden, Cooldown, Fläche | Ring bis 160 Abstand, läuft in 0,4 s nach außen und trifft jeden einmal, **40 Schaden**. Bleibt am Startort. Wände und Einrichtung wie bei einer Explosion, ein Kettenblitz pro Welle | 6 s |
+| Störimpuls | Cooldown, Fläche | Ring bis **240 Abstand**, läuft in 0,4 s nach außen und löscht gegnerische Geschosse. Kein Schaden. Bleibt am Startort, Wände halten ihn auf | 10 s |
+| Flammenwerfer | Schaden, Cooldown, Fläche, Dauer | 2 s Feuer nach vorn, 200 weit und 50 Grad breit, folgt dem Zielen. **40 Schaden** an jedem, der die ganze Zeit darin steht, dazu Brennen mit 60 % schon eingebaut. Wände halten es auf, zerstörbare Einrichtung geht kaputt | 6 s |
 | Panzerung | Leben | **+50 maximale Leben**, heilt beim Einbauen um so viel | |
 | Reparatur | Leben | nach je 5 getöteten Gegnern **20 Leben**, höchstens bis 66 % des maximalen Lebens, auch beim Mitspieler über Teilen | |
 
 - Schulter-Tools lösen pro Drücken einmal aus und melden sich mit `schultertool(...)` aus `tools/schulter.js` an. Schaden von Rakete und Granate steckt ganz in der Explosion.
+- **Störimpuls** löscht alles, was mit `team: 'gegner'` in `z.geschosse` steht. Was Gegner im Bogen werfen, steht in eigenen Listen und bleibt. Gedränge verkürzt hier die Ladezeit: 3 bis 5 % pro gelöschtem Schuss, zusammen höchstens die Hälfte.
+- **Flammenwerfer** trifft alle 10 Schritte, jeder Treffer ist ein kleiner Stapel Feuer. Langzeit macht ihn länger und damit auch stärker. Nachladen verlängert ihn, höchstens auf das Doppelte. Der Kettenblitz springt pro Gegner nur einmal je Einsatz, mit 40 % von 40 Schaden. Gedränge zählt bei jedem Treffer, wie viele gerade im Feuer stehen.
 - Der Cooldown heißt `schussrate`, also Benutzungen pro Sekunde, damit Schnellfeuer darauf wirkt.
 
 ### Für die Anzeige: was im Gegenstand steht

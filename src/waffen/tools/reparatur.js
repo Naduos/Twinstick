@@ -4,6 +4,7 @@ import { PIXEL, figur, maleFigur, maleSchein } from '../../kern/pixel/bilder.js'
 import { maleText } from '../../kern/pixel/schrift.js';
 import { LEBEN, anteilFuer } from './leben.js';
 import { verlaengereSchilde } from './schildgenerator.js';
+import { verlaengereFlammen } from './flammenwerfer.js';
 
 const HOECHSTENS = 0.66;              // weiter als bis 66 % des maximalen Lebens heilt sie niemanden
 const DAUER = 50;                     // Schritte, die man die Heilung sieht
@@ -45,6 +46,7 @@ function heile(z, p, heilung) {
 export function zaehleTote(z, { ziel, von }) {
   if (ziel.team !== 'gegner' || von === ziel.id) return;
   verlaengereSchilde(z, ziel.anteil ?? 1);
+  verlaengereFlammen(z, ziel.anteil ?? 1);
   for (const s of z.spieler) {
     const g = s.slots.ruecken;
     if (s.tot || g?.sorte !== 'reparatur') continue;

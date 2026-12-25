@@ -1,7 +1,7 @@
 import { gegenstand } from '../../kern/gegenstaende.js';
 import { platine } from './platine.js';
 
-// Wirkt auf alles, was eine Weile anhält, bisher auf den Schildgenerator.
+// Wirkt auf alles, was eine Weile anhält, bisher auf Schildgenerator und Flammenwerfer.
 gegenstand('langzeit', {
   name: 'Langzeit', art: 'erweiterung', keywords: ['dauer'],
   mehr: { dauer: 0.4 },

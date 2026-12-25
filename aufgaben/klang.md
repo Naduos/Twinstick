@@ -12,4 +12,4 @@
 - [x] Geräusch für den Strahl. Baut auf 3.7 und der Grundlage für den Strahl auf
 - [x] Geräusch für die Schockwelle. Baut auf 3.7 auf
 - [x] Kleine Bomben der Streubombe klingen wie Splitter. Baut auf „Grundlage für neun neue Erweiterungen“ in `kern` auf
-- [ ] (in Arbeit) Geräusche für Störimpuls und Flammenwerfer. Baut auf 3.7 auf
+- [x] Geräusche für Störimpuls und Flammenwerfer. Baut auf 3.7 auf
