@@ -42,7 +42,7 @@ test('Schießt nicht mit losgelassenem Stick, und schnelles Antippen macht sie n
 test('Trifft in allen Richtungen, zu weit draußen nicht, 10 Schaden pro Treffer', () => {
   for (let grad = 0; grad < 360; grad += 15) {
     const w = (grad * Math.PI) / 180;
-    for (const [abstand, trifft] of [[250, true], [1140, false]]) {
+    for (const [abstand, trifft] of [[250, true], [1364, false]]) {      // 1364: auch mit vorausgeschwenkter Kamera zu weit
       const z = neuesSpiel(grad);
       spielSchritt(z, [LEER, null]);
       const s = z.spieler[0];

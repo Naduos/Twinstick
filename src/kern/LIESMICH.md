@@ -25,7 +25,7 @@
 - `verletze(z, ziel, menge, von)` aus `schaden.js` zieht Leben ab, auch bei Nahkampf und Explosionen. Spieler sind danach 0,5 Sekunden geschützt.
 - `von` ist immer eine `id`, nie das Objekt selbst, sonst ist der Spielstand kein sauberes JSON.
 - Ein toter Spieler bleibt mit `tot: true` in `z.spieler`. Die Kamera folgt dann dem Lebenden.
-- Laufen alle Lebenden in eine ähnliche Richtung, schwenkt `z.kamera` dorthin voraus. Die Werte dafür stehen in `kamera.js`.
+- Zielen alle Lebenden in eine ähnliche Richtung, schwenkt `z.kamera` dorthin voraus. Die Werte dafür stehen in `kamera.js`.
 
 | Ereignis | Daten | Wann |
 |---|---|---|

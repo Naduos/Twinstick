@@ -155,7 +155,7 @@ export function spielSchritt(z, eingaben) {
   if (z.phase === 'offen') nimmAuf(z, eingaben);
   for (const s of alleSysteme()) s.schritt?.(z, eingaben);
   halteZusammen(z);
-  richteKamera(z);
+  richteKamera(z, eingaben);
   bewegeGeschosse(z);
   rechneEinrichtung(z);
   rechneFolgeknalle(z);
