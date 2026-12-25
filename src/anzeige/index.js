@@ -2,6 +2,7 @@ import './abbruch/index.js';
 import { system } from '../kern/systeme.js';
 import { maleDu } from './eigenerRoboter.js';
 import { erkunde, neueErkundung } from './erkundung.js';
+import { maleGrosseKarte } from './grossekarte.js';
 import './menues/index.js';
 import { maleMinimap } from './minimap.js';
 import { maleSchulterfelder } from './schulterfelder.js';
@@ -20,6 +21,7 @@ system({
   pause: rechneMenue,
   zeichnen: [
     { ebene: 80, male: maleDu },
+    { ebene: 85, fest: true, male: maleGrosseKarte },     // unter Lebensbalken und Levelname
     { ebene: 90, fest: true, male: maleMinimap },
     { ebene: 90, fest: true, male: maleSchulterfelder },
     { ebene: 95, fest: true, male: maleMenue },

@@ -17,3 +17,5 @@
 - [x] Punkte für die Ladungen über den Schulterfeldern, neue Werte im Umbau-Menü. Baut auf „Grundlage für neun neue Erweiterungen“ in `kern` auf
 - [x] Balance: Umbau-Menü zeigt Brennen in Prozent vom Treffer. Baut auf „Balance“ im Bereich `kern` auf
 - [x] Reichweite des Flammenwerfers im Umbau-Menü. Baut auf 3.5 auf
+- [x] Große Karte über den ganzen Bildschirm, mit Funden, Reparaturen und Legende. Baut auf 2.11, 3.3 und der Taste für die große Karte in `kern` auf
+- [x] Rote Punkte auch für nahe Gegner nebenan, wenn zwei Räume offen ineinander übergehen, etwa Schluchten. Baut auf „Minimap für Gebiete in jeder Form“ auf

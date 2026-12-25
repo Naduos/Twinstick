@@ -46,6 +46,8 @@ test('Rote Punkte richten sich nach der echten Form, nicht nach dem Rechteck dar
   const welt = neueBiomMap(neuesSpiel(1), stationVon('winkel'));
   assert.deepEqual([welt.raeume[0].x, welt.raeume[0].y, welt.raeume[0].b, welt.raeume[0].h], [40, 40, 1200, 1360]);
   const z = spiel(welt, { x: 900, y: 200 }), a = gegner(z, 200, 1200), b = gegner(z, 800, 1200);
+  assert.deepEqual(ids(z), [a.id, b.id]);          // die Räume gehen offen ineinander über, und b ist im Bild
+  z.kamera.x = 9000;                                // weit weg zählt nur noch der eigene Raum
   assert.deepEqual(ids(z), [a.id]);
   z.spieler[0].x = 1800;
   assert.deepEqual(ids(z), [b.id]);
