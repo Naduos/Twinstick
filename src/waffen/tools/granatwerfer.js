@@ -11,7 +11,7 @@ import { SCHULTERN, bis, feuere, geradeaus, knallWerte, schultermuendung, schult
 
 const ANFANG = 120;                   // so weit vorn erscheint der Zielkreis
 const TEMPO = 10;                     // so weit wandert er pro Schritt
-const RAND = 40;                      // so weit bleibt er vom Bildschirmrand weg, dahinter gibt es keine Geschosse
+const RAND = 40;                      // so weit bleibt er vom Bildschirmrand weg, damit man immer sieht, wohin man wirft
 const RADIUS = 8;
 
 gegenstand('granatwerfer', {
