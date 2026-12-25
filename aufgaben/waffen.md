@@ -26,4 +26,4 @@
 - [x] Doppelschuss teilt auch das Feuer von Brennen auf seine Schüsse auf, genau wie den Schaden. Baut auf „Brennen macht 5, 10, 15 oder 20 Schaden“ auf
 - [x] Balance: Brennen, Explosiv, Streuschuss und Splitter neu eingestellt. Baut auf „Balance“ im Bereich `kern` auf
 - [x] Schulter-Tools Störimpuls (Ring löscht gegnerische Schüsse) und Flammenwerfer (kurzer, breiter Feuerstoß), mit Grafik. Baut auf Paket 3.4, der Schockwelle und den neun neuen Erweiterungen auf
-- [ ] (in Arbeit) Balance: Flammenwerfer macht über längere Zeit ähnlich viel Schaden wie Raketen- und Granatwerfer. Baut auf „Schulter-Tools Störimpuls und Flammenwerfer“ auf
+- [x] Balance: Flammenwerfer macht über längere Zeit ähnlich viel Schaden wie Raketen- und Granatwerfer. Baut auf „Schulter-Tools Störimpuls und Flammenwerfer“ auf
