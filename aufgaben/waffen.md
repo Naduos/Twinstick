@@ -23,4 +23,4 @@
 - [x] Der Sniper zielt zusätzlich mit, häufig so stark wie ein häufiger Zielsucher, jede Stufe minimal mehr. Baut auf der Erweiterung Sniper auf
 - [x] Neun neue Erweiterungen: Ladung, Gedränge, Explosiv, Nachbeben, Streubombe, Implosion, Nachladen, Notfall und Teilen, mit Grafik. Baut auf „Grundlage für neun neue Erweiterungen“ in `kern` auf
 - [x] Reparatur heilt höchstens bis 66 % des maximalen Lebens, auch den Mitspieler über Teilen. Baut auf Paket 3.4 und den neun neuen Erweiterungen auf
-- [ ] Doppelschuss teilt auch das Feuer von Brennen auf seine Schüsse auf, genau wie den Schaden (in Arbeit). Baut auf „Brennen macht 5, 10, 15 oder 20 Schaden“ auf
+- [x] Doppelschuss teilt auch das Feuer von Brennen auf seine Schüsse auf, genau wie den Schaden. Baut auf „Brennen macht 5, 10, 15 oder 20 Schaden“ auf

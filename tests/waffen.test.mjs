@@ -212,6 +212,16 @@ test('Brennen: 5 Schaden pro Sekunde mehr pro Seltenheit, Mehr Schaden erhöht i
   nah(feuer(['brennen', 'selten'], ['strahl', 'legendaer'], ['strahl', 'legendaer']), 12.5);
 });
 
+test('Doppelschuss teilt das Feuer wie den Schaden auf seine Schüsse auf', () => {
+  const feuer = (...e) => feuerschaden(werteVon(mit(...e).waffe));
+  nah(feuer(['brennen', 'selten'], ['doppelschuss', 'haeufig']), 7.5);
+  nah(feuer(['brennen', 'selten'], ['doppelschuss', 'haeufig'], ['doppelschuss', 'haeufig']), 20 / 3);
+  const { z, s } = mit(['brennen', 'selten'], ['doppelschuss', 'haeufig']);
+  const g = neuerGegner(z, { art: 'x', x: s.x + 100, y: s.y, radius: 28, leben: 1000 });
+  for (let i = 0; i < 18; i++) spielSchritt(z, [i ? LEER : ziele(0), null]);
+  assert.deepEqual(g.brennt.stapel.map((t) => t.schaden), [7.5, 7.5]);
+});
+
 test('Brennen: Mehrere Treffer stapeln sich', () => {
   const { z, s } = mit(['brennen', 'selten']);
   const g = neuerGegner(z, { art: 'x', x: s.x + 100, y: s.y, radius: 28, leben: 1000 });

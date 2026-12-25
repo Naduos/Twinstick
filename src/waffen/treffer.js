@@ -47,8 +47,8 @@ export const PROJEKTIL = {
   ...FLAECHE, ...EXPLOSION,
 };
 
-// Fertiger Feuerschaden pro Sekunde und Stapel
-export const feuerschaden = (w) => w.brennen * w.feuerkraft;
+// Fertiger Feuerschaden pro Sekunde und Stapel. Ein Doppelschuss teilt ihn genauso auf seine Schüsse auf wie den Schaden.
+export const feuerschaden = (w) => (w.brennen * w.feuerkraft * (w.salvenschaden ?? 1)) / (w.schuesse ?? 1);
 
 export const trefferWerte = (w) => ({
   brennen: w.brennen > 0 ? { schaden: feuerschaden(w), dauer: Math.round(w.brenndauer / TAKT) } : null,
