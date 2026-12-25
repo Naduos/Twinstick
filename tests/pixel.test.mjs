@@ -6,6 +6,8 @@ import { bodenstueck, lampenVon } from '../src/kern/pixel/boden.js';
 import { EXPLOSIONSDAUER, deckkraftVon, explosionsbild } from '../src/kern/pixel/explosion.js';
 import { eckwand } from '../src/kern/formen.js';
 import { BILD, oberkoerper } from '../src/roboter/teile.js';
+import { randVon } from '../src/roboter/spielerrand.js';
+import { alsZahl } from '../src/kern/pixel/bilder.js';
 import { schlaeger } from '../src/gegner/bilder/schlaeger.js';
 import { springer } from '../src/gegner/bilder/springer.js';
 import { EINRICHTUNG } from '../src/level/bilder/index.js';
@@ -126,4 +128,15 @@ test('Viele Explosionen im Bild werden durchsichtiger, aber nie unter 50 %', () 
   const explodierer = { x: 600, y: 300, radius: 130, ab: 100 };
   assert.equal(mit(2, {}, [{ ...explodierer, knall: true }]), 2 / 3);
   assert.equal(mit(2, {}, [{ ...explodierer, knall: false }]), 1);   // wartet noch
+});
+
+test('Der Umriss in Spielerfarbe geht nur außen herum und ist einen Bildpunkt breit', () => {
+  const lage = (b, h) => {
+    const bild = baue(b + 4, h + 4, [{ form: 'kasten', b, h, farbe: 'metall', ton: 3 }]);
+    return { b: bild.b, h: bild.h, punkte: Uint32Array.from(bild.farben, (f) => (f ? alsZahl(f) : 0)) };
+  };
+  const rand = randVon([lage(12, 12), lage(4, 4)], 7, 20), an = [];
+  rand.forEach((f, i) => { if (f) { assert.equal(f, 7); an.push([i % 20, Math.floor(i / 20)]); } });
+  assert.equal(an.length, 48);                       // vier Seiten mit je 12, der Umriss des kleinen Kastens innen bleibt dunkel
+  assert.ok(an.every(([x, y]) => x === 3 || x === 16 || y === 3 || y === 16));
 });

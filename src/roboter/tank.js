@@ -50,7 +50,7 @@ function kopf(farbe, p, heiss) {
 const anteil = (s) => Math.round((s.tank.weit / GANZ) * STUFEN) / STUFEN;
 
 // Beim Umbau zischt an beiden Ketten Dampf heraus, und dazwischen sprühen Funken.
-function maleDampf(ctx, s, x, y) {
+export function maleDampf(ctx, s, x, y) {
   const p = s.tank.weit / GANZ, weg = s.tank.raus ? 1 - p : p, { fahrt } = s;
   if (p <= 0 || p >= 1) return;
   for (let i = 0; i < DAMPF; i++) {
@@ -65,17 +65,21 @@ function maleDampf(ctx, s, x, y) {
   ctx.globalAlpha = 1;
 }
 
-export function maleTankwanne(ctx, s, x, y, farbe, lauf) {
+export function wannenbild(s, farbe, lauf) {
   const p = anteil(s);
-  maleDampf(ctx, s, x, y);
-  maleFigur(ctx, gedreht(`tankwanne/${farbe}/${p}/${lauf}`, 46, s.fahrt, () => wanne(farbe, p, lauf)), x, y, 3);
+  return gedreht(`tankwanne/${farbe}/${p}/${lauf}`, 46, s.fahrt, () => wanne(farbe, p, lauf));
+}
+
+export function kopfbild(s, farbe) {
+  const p = anteil(s), heiss = Math.min(4, Math.floor((s.tank.an / ANLAUF) * 4.9));
+  return gedreht(`tankkopf/${farbe}/${p}/${heiss}`, 46, s.ziel, () => kopf(farbe, p, heiss));
 }
 
 // takt: läuft auch im Zeitstopp weiter
 export function maleTankkopf(ctx, takt, s, x, y, farbe) {
-  const p = anteil(s), a = s.tank.an / ANLAUF, heiss = Math.min(4, Math.floor(a * 4.9)), { ziel } = s;
+  const a = s.tank.an / ANLAUF, { ziel } = s;
   const zittern = a > 0 && a < 1 ? ((takt >> 1) % 2 ? 0.6 : -0.6) * a * PIXEL : 0;
-  maleFigur(ctx, gedreht(`tankkopf/${farbe}/${p}/${heiss}`, 46, ziel, () => kopf(farbe, p, heiss)), x + ziel.y * zittern, y - ziel.x * zittern, 0);
+  maleFigur(ctx, kopfbild(s, farbe), x + ziel.y * zittern, y - ziel.x * zittern, 0);
   if (a > 0) maleSchein(ctx, x + ziel.x * MUENDUNG, y + ziel.y * MUENDUNG, 12, 'feuer', 0.6 * a);
   if (a === 0 || a === 1) return;
   for (let i = 0; i < PUNKTE; i++) {           // wie weit sie angelaufen ist: ein Bogen aus Punkten vor dem Rohr
