@@ -69,12 +69,14 @@ Panzerung, Reparatur und Schild wirkt. Weitschuss gibt es nicht mehr. Weitere ko
 - **Streuschuss** (Projektil): schießt einen Fächer aus 3, 5, 7 oder 9 Schüssen, je nach Seltenheit. Mit höherer Stufe
   wird er etwas breiter, die Schüsse liegen trotzdem enger. Trifft ein Fächer denselben Gegner mehrmals, macht der
   erste Treffer vollen Schaden, jeder weitere 25 %. Mit Doppelschuss kommt der ganze Fächer zweimal hintereinander.
+  Dafür ist jeder Schuss 10, 15, 20 oder 25 % schwächer.
   Von selbst zielt nur der mittlere Schuss leicht mit, mit eingebautem Zielsucher oder Sniper lenken alle.
-- **Splitter** (Projektil): Beim Treffer fliegen 2 bis 5 Splitter mit je 30 % Schaden weiter.
+- **Splitter** (Projektil): Beim Treffer fliegen 2 bis 5 Splitter mit je 40 % Schaden weiter.
 - **Kettenblitz** (Schaden): springt auf 1 bis 4 Gegner daneben über, mit 40 % Schaden.
-  Splitter und Kettenblitz geben Brennen und Frost voll weiter, lösen aber selbst keine neuen Splitter oder Blitze aus.
-- **Brennen** (Schaden): 5, 10, 15 oder 20 Schaden pro Sekunde je nach Seltenheit, 3 Sekunden lang. Feuer stapelt:
-  Jeder Treffer legt einen eigenen Stapel auf, der einzeln abläuft. Erweiterungen, die den Schaden erhöhen, erhöhen
+  Splitter und Kettenblitz geben Brennen und Frost weiter, das Feuer gemessen an ihrem eigenen Schaden. Sie lösen aber selbst keine neuen Splitter oder Blitze aus.
+- **Brennen** (Schaden): Das Feuer macht über 3 Sekunden zusammen 60, 75, 90 oder 105 % vom Schaden des Treffers, je nach
+  Seltenheit. Feuer stapelt:
+  Jeder Treffer legt einen eigenen Stapel auf, der einzeln abläuft. Was den Schaden ändert, ändert
   auch das Feuer. Trifft ein Fächer vom Streuschuss denselben Gegner mehrmals, legt der erste Treffer volles Feuer
   auf, jeder weitere 25 %. Ein Doppelschuss teilt das Feuer genauso auf seine Schüsse auf wie den Schaden.
   Die Brandspur bleibt ein einziger Stapel, egal wie lange ein Gegner darin steht.
@@ -104,8 +106,9 @@ stehen in `src/waffen/LIESMICH.md`.
   Feuerpausen 2 bis 8 Schüsse an und feuert sie dreimal so schnell ab. Kleine Punkte am Slot zeigen, was bereit ist.
 - **Gedränge** (Fläche): 15 bis 26 % mehr Schaden pro weiterem Gegner, der gleichzeitig getroffen wird, ohne Grenze.
   Bei der Schockwelle zählen beim Auslösen alle im Kreis.
-- **Explosiv** (Projektil): Jeder Aufprall löst zusätzlich eine Explosion mit 25 bis 44 % Schaden aus und zerstört
+- **Explosiv** (Projektil): Jeder Aufprall löst zusätzlich eine Explosion mit 18 bis 33 % Schaden aus und zerstört
   Einrichtung im Kreis. Gibt die Keywords Explosion und Fläche dazu. Raketen und Granaten explodieren zweimal zugleich.
+  Mit Durchschlag knallt es bei jedem Getroffenen, am selben Gegner zählt nur die erste Explosion voll, jede weitere 25 %.
 - **Nachbeben** (Explosion): Eine halbe Sekunde später folgt am selben Ort eine Explosion mit 40 bis 70 % Schaden.
   Mehrere beben nacheinander.
 - **Streubombe** (Explosion): 3 bis 6 kleine Bomben fliegen gleichmäßig rundum, jede macht 25 % Schaden im halben Kreis.
