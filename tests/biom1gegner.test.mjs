@@ -205,6 +205,19 @@ test('Der Löwe lasert aus der Ferne, der Strahl folgt langsamer, als man fährt
   assert.equal(s0(y).leben, 100);
 });
 
+test('Wer dem Laser des Löwen erst nach dem ersten Treffer quer ausweicht, wird nicht noch einmal getroffen', () => {
+  const z = spiel(2), g = auf(z, 'loewe', 0, -330);
+  g.laserAb = 0;
+  let treffer = 0;
+  bis(z, () => g.zustand === 'lasert');
+  while (g.zustand === 'lasert') {
+    const vorher = s0(z).leben;
+    laufe(z, 1, treffer ? { ...LEER, bewegen: { x: 1, y: 0 } } : LEER);
+    if (s0(z).leben < vorher) treffer++;
+  }
+  assert.equal(treffer, 1);
+});
+
 test('Der Skorpion taucht hinter dem Spieler auf und steckt fest, wenn er verfehlt', () => {
   const z = spiel(2), g = auf(z, 'skorpion', 350, 0), s = s0(z);
   bis(z, () => g.zustand === 'holtAus');
