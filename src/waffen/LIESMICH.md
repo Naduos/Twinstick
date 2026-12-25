@@ -18,6 +18,7 @@
 | Zielsucher, `verfolgen` | Projektil | 2 | 2,5 | 3 | 3,5 |
 | Streuschuss, Schüsse als Fächer (Breite in Grad) | Projektil | 3 (32) | 5 (40) | 7 (48) | 9 (56) |
 | Sniper, Schaden (immer 70 % weniger Schüsse) | Projektil | 4-fach | 5-fach | 6-fach | 7-fach |
+| Sniper, `verfolgen` | Projektil | 2 | 2,1 | 2,2 | 2,3 |
 | Splitter, beim Treffer, je 30 % Schaden | Projektil | 2 | 3 | 4 | 5 |
 | Kettenblitz, Sprünge, je 40 % Schaden | Schaden | 1 | 2 | 3 | 4 |
 | Frost, 2 Sekunden lang langsamer | Schaden | 20 % | 25 % | 30 % | 35 % |
@@ -26,9 +27,9 @@
 | Langzeit: Dauer des Schilds | Dauer | +40 % | +50 % | +60 % | +70 % |
 | Verstärkung: Panzerung, Reparatur, Schild | Leben | +40 % | +50 % | +60 % | +70 % |
 
-- **Streuschuss** (`faecher.js`): Trifft ein Fächer denselben Gegner mehrmals, macht der erste Treffer vollen Schaden, jeder weitere 25 %, auch bei Explosionen. Mit Doppelschuss kommt der ganze Fächer zweimal, jeder zählt für sich. Von selbst zielt nur der mittlere Schuss leicht mit, mit eingebautem Zielsucher lenken alle.
+- **Streuschuss** (`faecher.js`): Trifft ein Fächer denselben Gegner mehrmals, macht der erste Treffer vollen Schaden, jeder weitere 25 %, auch bei Explosionen. Mit Doppelschuss kommt der ganze Fächer zweimal, jeder zählt für sich. Von selbst zielt nur der mittlere Schuss leicht mit, mit eingebautem Zielsucher oder Sniper lenken alle.
 - **Brennen** stapelt: Jeder Treffer legt einen eigenen Stapel auf, der einzeln abläuft, auch Splitter und Blitz. Trifft ein Fächer denselben Gegner mehrmals, ist der erste Stapel voll, jeder weitere 25 %. Mehrere in einer Waffe zählen zusammen. Was den Schaden erhöht, erhöht auch das Feuer: Mehr Schaden, Sniper und mehrere Strahlen. Ein einzelner Strahl macht es nicht schwächer. Eine neue Erweiterung mit mehr `schaden` braucht denselben Anteil bei `feuerkraft`.
-- **Sniper**: höchstens einer pro Waffe oder Tool (`einzeln`). Die Bremse gilt zuletzt (`mal`): Schnellfeuer wirkt nur auf die schon gebremste Schussrate. Bei Tools verlängert sie die Ladezeit, Rakete 4 auf 13,3 s. Pro Sekunde macht er allein 20, 50, 80 oder 110 % mehr Schaden.
+- **Sniper**: höchstens einer pro Waffe oder Tool (`einzeln`). Die Bremse gilt zuletzt (`mal`): Schnellfeuer wirkt nur auf die schon gebremste Schussrate. Bei Tools verlängert sie die Ladezeit, Rakete 4 auf 13,3 s. Pro Sekunde macht er allein 20, 50, 80 oder 110 % mehr Schaden. Er zielt wie ein Zielsucher mit und wird mit Zielsuchern zusammengezählt.
 - **Splitter und Kettenblitz** (`treffer.js`): Bei Raketen und Granaten fliegen die Splitter rundum, und der Blitz springt auf Gegner, die die Explosion nicht getroffen hat.
 - **Strahl** (`faecher.js`, `strahlbild.js`): Aus jedem Schuss wird ein Strahl, der sofort alle Gegner bis zur Wand trifft. Einrichtung stoppt ihn, Durchschlag lässt ihn durch 1 bis 4 Dinge gehen.
   - Raketen- und Granatwerfer: Jeder getroffene Gegner löst eine Explosion aus, dazu eine am Ende. Die erste trifft einen Gegner voll, jede weitere mit 25 %. Der Granatwerfer schießt sofort beim Drücken, ohne Zielkreis.

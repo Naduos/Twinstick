@@ -4,9 +4,11 @@ import { platine } from './platine.js';
 const SCHADEN = [3, 4, 5, 6];         // so viel kommt dazu, häufig also 4-facher Schaden, legendär 7-facher
 
 // Viel mehr Schaden, dafür 70 % weniger Schüsse. Die Bremse gilt zuletzt, Schnellfeuer hebt sie also nicht auf.
+// Er zielt auch mit: häufig wie ein häufiger Zielsucher, danach nur minimal stärker.
 gegenstand('sniper', {
   name: 'Sniper', art: 'erweiterung', keywords: ['projektil'],
   einzeln: true,
+  dazu: { verfolgen: [2, 2.1, 2.2, 2.3] },
   mal: { schussrate: 0.3 },
   zusammen: ([stufe]) => ({ schaden: SCHADEN[stufe], feuerkraft: SCHADEN[stufe] }),
   // Eine lange Patrone, schräg

@@ -140,6 +140,13 @@ test('Sniper: 4- bis 7-facher Schaden, auch beim Feuer, immer 70 % weniger Schü
   assert.equal(schuesse(mit(['sniper', 'haeufig']).z, 600).length, 9);
 });
 
+test('Sniper zielt mit: häufig wie ein häufiger Zielsucher, jede Stufe minimal mehr', () => {
+  const zielt = (...e) => werteVon(mit(...e).waffe).verfolgen;
+  nah(zielt(['sniper', 'haeufig']), zielt(['zielsucher', 'haeufig']));
+  ['haeufig', 'selten', 'meisterlich', 'legendaer'].forEach((stufe, i) => nah(zielt(['sniper', stufe]), 4 + i * 0.1));
+  nah(zielt(['sniper', 'haeufig'], ['zielsucher', 'haeufig']), 6);
+});
+
 test('Schnellfeuer schießt genau 40 % öfter', () => {
   assert.equal(schuesse(mit(['schnellfeuer', 'haeufig']).z, 600).length, 42);
 });
