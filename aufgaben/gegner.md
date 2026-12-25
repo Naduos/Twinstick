@@ -15,4 +15,4 @@
 - [x] Absturz behoben: Zerstört eine Explosion einen Explodierer, bleibt das Spiel nicht mehr stehen. Baut auf 2.4 auf
 - [x] Explosionen der Explodierer werden auch durchsichtiger, wenn viele zugleich im Bild sind. Baut auf der gleichen Aufgabe in `kern` auf
 - [x] Leistung: Schlafende Gegner weit außerhalb des Bildes werden nicht mehr gemalt. Baut auf 2.3 auf
-- [ ] (in Arbeit) Die Explosionen der Explodierer malt der Kern zusammen mit allen anderen. Baut auf „Liegen Explosionen übereinander“ in `kern` auf
+- [x] Die Explosionen der Explodierer malt der Kern zusammen mit allen anderen. Baut auf „Liegen Explosionen übereinander“ in `kern` auf

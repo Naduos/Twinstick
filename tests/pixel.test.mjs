@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { REIHEN, SPIELERREIHE, UMRISS } from '../src/kern/pixel/farben.js';
 import { baue } from '../src/kern/pixel/figur.js';
 import { bodenstueck, lampenVon } from '../src/kern/pixel/boden.js';
-import { EXPLOSIONSDAUER, deckkraftVon, explosionsbild } from '../src/kern/pixel/explosion.js';
+import { EXPLOSIONSDAUER, bedeckt, deckkraftVon, explosionsbild } from '../src/kern/pixel/explosion.js';
 import { eckwand } from '../src/kern/formen.js';
 import { BILD, oberkoerper } from '../src/roboter/teile.js';
 import { randVon } from '../src/roboter/spielerrand.js';
@@ -110,24 +110,29 @@ test('Was explodieren kann, ist rot, alles andere nicht', () => {
   }
 });
 
-test('Viele Explosionen im Bild werden durchsichtiger, aber nie unter 50 %', () => {
-  const bild = { links: 0, oben: 0 }, mit = (anzahl, anders = {}, explosionen) => {
-    const knalle = Array.from({ length: anzahl }, () => ({ x: 600, y: 300, radius: 104, ab: 100, ...anders }));
-    return deckkraftVon({ schritt: 100, knalle, explosionen }, bild);
-  };
+test('Explosionen werden durchsichtiger, je mehr vom Bildschirm sie bedecken, aber nie unter 50 %', () => {
+  const bild = { links: 1000, oben: 500 };
+  // nebeneinander, wenn abstand reicht, sonst übereinander
+  const stand = (anzahl, { abstand = 210, explosionen, ...anders } = {}) => ({
+    schritt: 100, explosionen,
+    knalle: Array.from({ length: anzahl }, (_, i) => ({ x: 1120 + i * abstand, y: 850, radius: 104, ab: 100, ...anders })),
+  });
+  const mit = (...a) => deckkraftVon(stand(...a), bild), flaeche = (...a) => bedeckt(stand(...a), bild);
+  const nah = (ist, soll, um) => assert.ok(Math.abs(ist - soll) < um, `${ist} statt ${soll}`);
+  nah(flaeche(1), (Math.PI * 104 ** 2) / (1280 * 720), 0.005);
+  nah(flaeche(4), 4 * flaeche(1), 0.01);
+  assert.equal(flaeche(20, { abstand: 0 }), flaeche(1));             // ein Stapel zählt wie eine
   assert.equal(mit(0), 1);
-  assert.equal(mit(2), 1);
-  assert.equal(mit(3), 2 / 3);
-  assert.equal(mit(4), 0.5);
-  assert.equal(mit(20), 0.5);
-  assert.equal(mit(4, { ab: 100 - EXPLOSIONSDAUER / 2 }), 0.5);      // bis zur Hälfte zählt sie ganz
-  assert.equal(mit(4, { ab: 100 - EXPLOSIONSDAUER * 0.75 }), 1);
-  assert.equal(mit(20, { x: 5000 }), 1);                             // außerhalb vom Bild
-  assert.equal(mit(20, { ab: 100 - EXPLOSIONSDAUER }), 1);           // schon vorbei
-  assert.equal(mit(8, { radius: 52 }), 1);                           // kleine zählen weniger
-  const explodierer = { x: 600, y: 300, radius: 130, ab: 100 };
-  assert.equal(mit(2, {}, [{ ...explodierer, knall: true }]), 2 / 3);
-  assert.equal(mit(2, {}, [{ ...explodierer, knall: false }]), 1);   // wartet noch
+  assert.equal(mit(20, { abstand: 0 }), 1);
+  assert.ok(mit(3) < 0.8 && mit(3) > 0.5);
+  assert.equal(mit(5), 0.5);
+  assert.equal(mit(5, { x: 5000 }), 1);                              // außerhalb vom Bild
+  assert.equal(mit(5, { ab: 100 - EXPLOSIONSDAUER / 2 }), 0.5);      // bis zur Hälfte zählt sie ganz
+  nah(flaeche(4, { ab: 100 - EXPLOSIONSDAUER * 0.75 }), flaeche(4) / 2, 1e-9);
+  assert.equal(mit(5, { ab: 100 - EXPLOSIONSDAUER }), 1);            // schon vorbei
+  const explodierer = { x: 1900, y: 1100, radius: 130, ab: 100 };
+  assert.ok(flaeche(2, { explosionen: [{ ...explodierer, knall: true }] }) > flaeche(2));
+  assert.equal(flaeche(2, { explosionen: [{ ...explodierer, knall: false }] }), flaeche(2));   // wartet noch
 });
 
 test('Der Umriss in Spielerfarbe geht nur außen herum und ist einen Bildpunkt breit', () => {

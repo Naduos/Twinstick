@@ -6,7 +6,7 @@ import './salvenschuetze.js';
 import './faecherschuetze.js';
 import './scharfschuetze.js';
 import { maleWarnkreise, zuende } from './explodierer.js';
-import { maleExplosionen, plane, rechneExplosionen } from './explosionen.js';
+import { maleWartende, plane, rechneExplosionen } from './explosionen.js';
 import { maleGegner } from './bild.js';
 import { bewegeGegner } from '../kern/gegner/verhalten.js';
 import { zweiterDabei, zweiterWeg } from './steigerung.js';
@@ -36,6 +36,6 @@ system({
   zeichnen: [
     { ebene: 20, male: maleWarnkreise },
     { ebene: 30, male: maleGegner },
-    { ebene: 42, male: maleExplosionen },              // über den Robotern, unter den Geschossen
+    { ebene: 42, male: maleWartende },                 // über den Robotern, unter den Geschossen
   ],
 });

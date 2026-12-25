@@ -1,7 +1,7 @@
 // Explosionen der Explodierer: Schaden im ganzen Kreis gleich, an Spielern und Gegnern. Einrichtung geht kaputt. Wände schützen.
 // z.explosionen: { x, y, radius, schaden, von, ab, blick, staerke, panzer }   ab = Schritt, in dem es knallt
 import { explosionsschaden } from '../kern/einrichtung.js';
-import { EXPLOSIONSDAUER, deckkraftVon, maleExplosion } from '../kern/pixel/explosion.js';
+import { EXPLOSIONSDAUER } from '../kern/pixel/explosion.js';
 import { maleExplodierer } from './explodiererbild.js';
 
 const KETTE = 10;          // Schritte, bis ein Explodierer explodiert, den eine andere Explosion zerstört hat
@@ -24,10 +24,9 @@ export function rechneExplosionen(z) {
   z.explosionen = z.explosionen.filter((e) => z.schritt < e.ab + EXPLOSIONSDAUER);
 }
 
-export function maleExplosionen(ctx, z, bild) {
-  const deckkraft = deckkraftVon(z, bild);
+// Wer gleich explodiert, leuchtet hell. Die Explosionen selbst malt der Kern, siehe kern/pixel/explosion.js.
+export function maleWartende(ctx, z) {
   for (const e of z.explosionen) {
-    if (e.knall) maleExplosion(ctx, e.x, e.y, e.radius, z.schritt - e.ab, deckkraft);
-    else maleExplodierer(ctx, z, { ...e, radius: e.groesse, wach: true }, e.x, e.y, 'hell');
+    if (!e.knall) maleExplodierer(ctx, z, { ...e, radius: e.groesse, wach: true }, e.x, e.y, 'hell');
   }
 }

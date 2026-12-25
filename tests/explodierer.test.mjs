@@ -8,7 +8,8 @@ import { leererRaum, setzeWelt } from '../src/kern/welt.js';
 import { verletze } from '../src/kern/schaden.js';
 import { LEER } from '../src/kern/eingabe/format.js';
 import { EXPLODIERER } from '../src/gegner/staerken.js';
-import { maleExplosionen } from '../src/gegner/explosionen.js';
+import { maleWartende } from '../src/gegner/explosionen.js';
+import { maleExplosionen } from '../src/kern/pixel/explosion.js';
 
 function spiel(waende = [], start = { x: 1280, y: 720 }) {
   const z = neuesSpiel(1), welt = leererRaum();
@@ -77,7 +78,7 @@ test('Kettenreaktion: der nächste explodiert kurz danach', () => {
 function leinwandErsatz() {
   const ctx = {
     gemalt: 0, globalAlpha: 1, canvas: { width: 1280, height: 720 },
-    getTransform: () => ({ a: 1, d: 1, e: 0, f: 0 }), setTransform() {}, save() {}, restore() {}, fillRect() {}, putImageData() {},
+    getTransform: () => ({ a: 1, d: 1, e: 0, f: 0 }), setTransform() {}, save() {}, restore() {}, fillRect() {}, clearRect() {}, putImageData() {},
     createImageData: (b, h) => ({ data: new Uint8ClampedArray(b * h * 4) }),
     drawImage(bild, x, y, b, h) { assert.ok([x, y, b, h].every(Number.isFinite), `${[x, y, b, h]}`); ctx.gemalt++; },
   };
@@ -96,6 +97,7 @@ test('Eine Kettenreaktion lässt sich in jeder Stärke und in jedem Schritt male
     for (let n = 0; n < 60; n++) {
       warte(z, 1);
       const ctx = leinwandErsatz();
+      maleWartende(ctx, z);
       maleExplosionen(ctx, z, { links: 0, oben: 0 });
       if (z.explosionen.some((e) => !e.knall)) { gewartet++; assert.ok(ctx.gemalt >= 3); }
     }
