@@ -13,3 +13,4 @@
 - [x] Paket 6.2, Teil funde: Fundchancen steigen bis Level 9 weiter, der zweite und dritte Boss lassen Besseres fallen. Baut auf 6.0 auf
 - [x] Heilgegenstände zeigen immer eine ganze Zahl an, auch wenn man voll geheilt wird. Baut auf 3.3 auf
 - [x] Heilung und Truhen richten sich nach der echten Form eines Gebiets. Vorarbeit für 6.3 und 6.4, baut auf 3.3 und 6.1 auf
+- [ ] (in Arbeit) Die Erweiterung Teilen kommt allein gespielt nicht als Fund vor. Baut auf „Grundlage für neun neue Erweiterungen“ in `kern` auf
