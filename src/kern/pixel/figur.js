@@ -12,25 +12,27 @@ import { REIHEN, UMRISS, raster, streu, stufe } from './farben.js';
 
 const LICHT = { x: -0.6, y: -0.8 };                  // Licht kommt immer von links oben
 
+const laenge = (a, b) => Math.sqrt(a * a + b * b);       // Math.hypot ist viel langsamer
+const zurLinie = (x, y, ax, ay, bx, by) => {
+  const a = bx - ax, b = by - ay, k = Math.max(0, Math.min(1, ((x - ax) * a + (y - ay) * b) / (a * a + b * b)));
+  return laenge(x - ax - k * a, y - ay - k * b);
+};
+
 const FORMEN = {                                     // Abstand zum Rand, innen negativ
   kasten(t, x, y) {
     let u = x - (t.x ?? 0), v = y - (t.y ?? 0);
     if (t.dreh) { const c = Math.cos(t.dreh), s = Math.sin(t.dreh); [u, v] = [u * c + v * s, v * c - u * s]; }
     const e = t.ecke ?? 0, a = Math.abs(u) - t.b / 2 + e, b = Math.abs(v) - t.h / 2 + e;
-    return Math.hypot(Math.max(a, 0), Math.max(b, 0)) + Math.min(Math.max(a, b), 0) - e;
+    return laenge(Math.max(a, 0), Math.max(b, 0)) + Math.min(Math.max(a, b), 0) - e;
   },
-  kreis: (t, x, y) => Math.hypot(x - (t.x ?? 0), y - (t.y ?? 0)) - t.r,
-  ring: (t, x, y) => Math.abs(Math.hypot(x - (t.x ?? 0), y - (t.y ?? 0)) - t.r) - t.dick / 2,
-  linie(t, x, y) {
-    const a = t.x2 - t.x, b = t.y2 - t.y;
-    const k = Math.max(0, Math.min(1, ((x - t.x) * a + (y - t.y) * b) / (a * a + b * b)));
-    return Math.hypot(x - t.x - k * a, y - t.y - k * b) - t.dick / 2;
-  },
+  kreis: (t, x, y) => laenge(x - (t.x ?? 0), y - (t.y ?? 0)) - t.r,
+  ring: (t, x, y) => Math.abs(laenge(x - (t.x ?? 0), y - (t.y ?? 0)) - t.r) - t.dick / 2,
+  linie: (t, x, y) => zurLinie(x, y, t.x, t.y, t.x2, t.y2) - t.dick / 2,
   vieleck({ punkte }, x, y) {
     let d = Infinity, innen = false;
     for (let i = 0, j = punkte.length - 1; i < punkte.length; j = i++) {
       const [ax, ay] = punkte[i], [bx, by] = punkte[j];
-      d = Math.min(d, FORMEN.linie({ x: ax, y: ay, x2: bx, y2: by, dick: 0 }, x, y));
+      d = Math.min(d, zurLinie(x, y, ax, ay, bx, by));
       if (ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) innen = !innen;
     }
     return innen ? -d : d;
@@ -42,7 +44,7 @@ function farbeVon(t, x, y, d, cos, sin, px, py) {
   if (t.flach) return reihe[t.ton];
   const f = FORMEN[t.form];
   let gx = f(t, x + 0.1, y) - f(t, x - 0.1, y), gy = f(t, x, y + 0.1) - f(t, x, y - 0.1);
-  const l = Math.hypot(gx, gy) || 1; gx /= l; gy /= l;
+  const l = laenge(gx, gy) || 1; gx /= l; gy /= l;
   const hell = (gx * cos - gy * sin) * LICHT.x + (gx * sin + gy * cos) * LICHT.y;
   let ton = t.ton;
   if (t.rund) {

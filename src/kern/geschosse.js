@@ -172,31 +172,44 @@ function trifftZiel(z, g, ziel) {
   if (g.blitz) blitze(z, g, { x: ziel.x, y: ziel.y }, g.schaden, [ziel.id], BLITZWEITE);
 }
 
-function pruefe(z, g, vorher) {
+// Wen es in diesem Schritt überhaupt erreichen kann. LUFT, weil ein Treffer jemanden verschieben kann.
+const LUFT = 100;
+function inReichweite(z, g, weg) {
+  const da = [];
+  for (const o of zieleVon(z, g)) {
+    const r = weg + g.radius + o.radius + LUFT;
+    if (Math.abs(o.x - g.x) < r && Math.abs(o.y - g.y) < r) da.push(o);
+  }
+  return da;
+}
+
+function pruefe(z, g, vorher, ziele) {
   if (!nochDa(z, g)) { g.weg = true; return; }
   if (!g.durchWaende) {
     if (inWand(z, g.x, g.y, g.radius)) { trifftWand(z, g, vorher); return; }
     if (!g.bogen && schussAnEinrichtung(z, g)) { stoppe(z, g, vorher); return; }
   }
   if (g.ueberAlle) return;
-  const ziel = zieleVon(z, g).find((o) => !o.tot && !g.schon.includes(o.id) && kreiseTreffen(g, o));
-  if (ziel) trifftZiel(z, g, ziel);
+  for (const o of ziele) {             // zuerst der Abstand: Das läuft für jedes Stück jedes Geschosses
+    if (!kreiseTreffen(g, o) || o.tot || g.schon.includes(o.id)) continue;
+    trifftZiel(z, g, o);
+    return;
+  }
 }
 
 // Lenkt zu dem Ziel, das am genauesten in Flugrichtung liegt und nicht hinter einer Wand steht.
 // Nicht zum nächsten: Sonst zieht ein naher Gegner am Rand die Schüsse von dem weg, auf den man zielt.
 function sucheZiel(z, g) {
-  let best = null;
+  const da = [];
   for (const o of zieleVon(z, g)) {
     if (o.tot || g.schon.includes(o.id)) continue;
     const dx = o.x - g.x, dy = o.y - g.y, d = Math.sqrt(dx * dx + dy * dy);
     if (d < 1 || d > SUCHWEITE) continue;
     const genau = (dx * g.richtung.x + dy * g.richtung.y) / d;       // 1 = genau voraus, 0 = seitlich
-    if (genau <= 0 || (best && genau <= best.genau)) continue;
-    if (!g.durchWaende && wandDazwischen(z, g, o)) continue;
-    best = { genau, ziel: o };
+    if (genau > 0) da.push({ genau, ziel: o });
   }
-  return best?.ziel ?? null;
+  da.sort((a, b) => b.genau - a.genau);              // der Blick auf die Wände kostet am meisten, darum vom besten an
+  return da.find(({ ziel }) => g.durchWaende || !wandDazwischen(z, g, ziel))?.ziel ?? null;
 }
 
 // Alle Treffer eines Strahls auf einmal. Erst steht der ganze Weg fest, dann kommt der Schaden:
@@ -224,12 +237,14 @@ export function bewegeGeschosse(z) {
       dreheZu(g, ziel, Math.min(1, g.verfolgen * TAKT));
       g.gedreht += Math.sqrt((g.richtung.x - x) ** 2 + (g.richtung.y - y) ** 2);
     }
-    pruefe(z, g, { x: g.x, y: g.y });
+    let ziele = inReichweite(z, g, weg), alle = zieleVon(z, g).length;
+    pruefe(z, g, { x: g.x, y: g.y }, ziele);
     for (let i = 0; i < teile && !g.weg; i++) {
       const vorher = { x: g.x, y: g.y };
       g.x += (g.richtung.x * weg) / teile;
       g.y += (g.richtung.y * weg) / teile;
-      pruefe(z, g, vorher);
+      if (zieleVon(z, g).length !== alle) { ziele = inReichweite(z, g, weg); alle = zieleVon(z, g).length; }       // ein Treffer kann neue Gegner rufen
+      pruefe(z, g, vorher, ziele);
     }
     if (g.rest !== null && !g.weg) {
       g.rest -= weg;

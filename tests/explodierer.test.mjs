@@ -77,7 +77,8 @@ test('Kettenreaktion: der nächste explodiert kurz danach', () => {
 function leinwandErsatz() {
   const ctx = {
     gemalt: 0, globalAlpha: 1, canvas: { width: 1280, height: 720 },
-    getTransform: () => ({ a: 1, d: 1, e: 0, f: 0 }), setTransform() {}, save() {}, restore() {}, fillRect() {},
+    getTransform: () => ({ a: 1, d: 1, e: 0, f: 0 }), setTransform() {}, save() {}, restore() {}, fillRect() {}, putImageData() {},
+    createImageData: (b, h) => ({ data: new Uint8ClampedArray(b * h * 4) }),
     drawImage(bild, x, y, b, h) { assert.ok([x, y, b, h].every(Number.isFinite), `${[x, y, b, h]}`); ctx.gemalt++; },
   };
   return ctx;

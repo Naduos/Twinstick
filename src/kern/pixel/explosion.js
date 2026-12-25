@@ -21,7 +21,9 @@ export function explosionsbild(r, t) {
     const px = n % g, py = Math.floor(n / g), x = px + 0.5 - g / 2, y = py + 0.5 - g / 2, zitter = raster(px, py);
     let heiss = -1;
     for (const b of ballen) {
-      const d = 1 - Math.hypot(x - b.x, y - b.y) / b.r;
+      const u = x - b.x, v = y - b.y, q = u * u + v * v;
+      if (q >= b.r * b.r) continue;
+      const d = 1 - Math.sqrt(q) / b.r;
       if (d > 0) heiss = Math.max(heiss, d ** 0.6 * 1.25 + 0.55 - (t + b.spaet) * 1.55);
     }
     if (heiss > -1) {

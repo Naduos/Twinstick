@@ -6,9 +6,9 @@
 //             Ohne mehr ist es eine Eisfläche am Boden, nebeneinander wachsen sie zusammen.
 //             Mit maske { n, drin(a, b) } liegt das Eis als Kruste auf dieser Figur, siehe umriss.js, nr macht jede anders
 //             weg: so weit ist sie gerade gefahren, dann bröckelt mehr ab
-import { PIXEL, leinwand, maleFigur, maleSchein } from './bilder.js';
+import { PIXEL, alsZahl, leinwand, maleFigur, maleSchein } from './bilder.js';
 import { raster, streu } from './farben.js';
-import { alsZahl, bewegeTeile, maleSchicht, neueSchicht, neuesTeil, zahlen, zwischen, zz } from './schicht.js';
+import { bewegeTeile, maleSchicht, neueSchicht, neuesTeil, zahlen, zwischen, zz } from './schicht.js';
 
 const EIS = zahlen('blau'), WEISS = alsZahl('#f4fdff');
 const FUNKELN = 16;                                  // Schritte, die ein Glitzern dauert

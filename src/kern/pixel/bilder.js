@@ -18,16 +18,34 @@ export function leinwand(b, h) {
   return c;
 }
 
+// Farbe wie '#1c2727' als eine Zahl, so wie sie in einem ImageData steht. Es gibt nur wenige, darum merkt sie sich jede.
+const zahlen = new Map();
+export function alsZahl(f) {
+  let z = zahlen.get(f);
+  if (z === undefined) {
+    const w = parseInt(f.slice(1), 16);
+    zahlen.set(f, (z = (0xff000000 | ((w & 255) << 16) | (w & 0xff00) | (w >> 16)) >>> 0));
+  }
+  return z;
+}
+
+// Leinwand aus einer Liste von Farben, null bleibt durchsichtig. Alles auf einmal, einzelne Punkte zu malen wäre viel langsamer.
+export function ausFarben(b, h, farben, farbe = alsZahl) {
+  const c = leinwand(b, h), ctx = c.getContext('2d');
+  if (!Number.isInteger(b) || !Number.isInteger(h)) {          // krumme Maße, zum Beispiel die Gitter im Hangar, gehen nur Punkt für Punkt
+    farben.forEach((f, i) => { if (f) { ctx.fillStyle = farbe === alsZahl ? f : '#000'; ctx.fillRect(i % b, Math.floor(i / b), 1, 1); } });
+    return c;
+  }
+  const daten = ctx.createImageData(b, h), punkte = new Uint32Array(daten.data.buffer);
+  for (let i = 0; i < farben.length; i++) if (farben[i]) punkte[i] = farbe(farben[i]);
+  ctx.putImageData(daten, 0, 0);
+  return c;
+}
+
+const schwarz = () => 0xff000000;
 function alsBild({ b, h, farben }) {
-  const c = leinwand(b, h), s = leinwand(b, h), cx = c.getContext('2d'), sx = s.getContext('2d');
-  sx.fillStyle = '#000';
-  farben.forEach((f, i) => {
-    if (!f) return;
-    cx.fillStyle = f;
-    cx.fillRect(i % b, Math.floor(i / b), 1, 1);
-    sx.fillRect(i % b, Math.floor(i / b), 1, 1);
-  });
-  return { b, h, bild: c, schatten: s };
+  let schatten = null;
+  return { b, h, bild: ausFarben(b, h, farben), get schatten() { return (schatten ??= ausFarben(b, h, farben, schwarz)); } };      // viele Bilder brauchen nie einen
 }
 
 // Festes Bild. teile ist eine Funktion, damit nur gerechnet wird, was man auch sieht.
@@ -47,7 +65,7 @@ function setze(ctx, was, x, y, b, h) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(was, Math.round(m.a * x + m.e - (b * g) / 2), Math.round(m.d * y + m.f - (h * g) / 2), Math.round(b * g), Math.round(h * g));
-  ctx.setTransform(m);
+  ctx.setTransform(m.a, m.b, m.c, m.d, m.e, m.f);    // sechs Zahlen gehen zehnmal so schnell wie die Matrix selbst
 }
 
 // Malt mit der Mitte bei (x, y). hoehe: so weit fällt der Schatten, in Bildpunkten. 0 = kein Schatten.

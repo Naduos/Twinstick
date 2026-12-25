@@ -51,4 +51,4 @@
 - [x] Select oder Tab öffnet und schließt die große Karte: Taste und Stand, online für jeden einzeln. Baut auf 4.0 und 5.0 auf
 - [x] Grundlage für die Seltenheit Einzigartig: eigene Stufe mit türkisem Schimmer, die Zeit anhalten und Flächen, die eine Weile Schaden machen. Baut auf „Grundlage für neun neue Erweiterungen“ auf
 - [x] Das Spiel hängt nicht mehr, wenn Implosion ein Kabelpaar beim Ziehen trifft. Baut auf „Grundlage für neun neue Erweiterungen“ auf
-- [ ] (in Arbeit) Leistung: Wegsuche, Wände, Geschosse, Gebiete und das Malen rechnen dasselbe Ergebnis schneller. Dazu meldet der Online-Vergleich keine falschen Unterschiede mehr, wenn Türen auf- und zugehen. Baut auf 2.0 und 5.0 auf
+- [x] Leistung: Wegsuche, Wände, Geschosse, Gebiete und das Malen rechnen dasselbe Ergebnis schneller. Dazu meldet der Online-Vergleich keine falschen Unterschiede mehr, wenn Türen auf- und zugehen. Baut auf 2.0 und 5.0 auf

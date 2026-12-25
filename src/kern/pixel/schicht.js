@@ -1,13 +1,12 @@
 // Eine Schicht für Effekte aus einzelnen Bildpunkten, zum Beispiel Feuer. Sie ist etwas größer als der Bildschirm, wandert
 // mit der Kamera mit und merkt sich, was darin fliegt. Alles hier ist nur fürs Bild und gehört nicht zu z.
-import { PIXEL, leinwand } from './bilder.js';
+import { PIXEL, alsZahl, leinwand } from './bilder.js';
 import { REIHEN } from './farben.js';
 
 export const RAND = 40;                              // so weit reicht sie über den Bildschirm hinaus, in Bildpunkten
 export const BREIT = 482 + 2 * RAND, HOCH = 272 + 2 * RAND;
 const HOECHSTENS = 6;                                // so viele Schritte werden nach einem Ruckler nachgeholt
 
-export const alsZahl = (f) => { const w = parseInt(f.slice(1), 16); return (0xff000000 | ((w & 255) << 16) | (w & 0xff00) | (w >> 16)) >>> 0; };
 export const zahlen = (reihe) => REIHEN[reihe].map(alsZahl);
 
 // Zufall nur fürs Bild. Der von z darf hier nie benutzt werden, sonst laufen Online-Spiele auseinander.
@@ -81,7 +80,7 @@ export function maleSchicht(ctx, z, bild, s, rechne, punkte) {
   ctx.imageSmoothingEnabled = false;
   const { x0, y0, x1, y1 } = s.gemalt, b = x1 - x0 + 1, h = y1 - y0 + 1;      // nur das Stück, in dem etwas ist
   ctx.drawImage(s.malt.c, x0, y0, b, h, Math.round((s.ox + x0) * g + m.e), Math.round((s.oy + y0) * g + m.f), Math.round(b * g), Math.round(h * g));
-  ctx.setTransform(m);
+  ctx.setTransform(m.a, m.b, m.c, m.d, m.e, m.f);
 }
 
 // Kleine Teile, die herumfliegen: { x, y, vx, vy, dauer, fall }, x und y in Bildpunkten der Welt

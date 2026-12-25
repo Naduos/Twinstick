@@ -6,6 +6,7 @@ import { maleRaureif } from './pixel/raureif.js';
 import { kreisumriss, umrissVon } from './pixel/umriss.js';
 import { artVon } from './gegner/arten.js';
 import { REIHEN, raster, streu } from './pixel/farben.js';
+import { SICHT_B, SICHT_H } from './werte.js';
 import { BLITZDAUER } from './wirkungen.js';
 
 const BLITZ = 6;                      // Schritte, die ein Treffer am Schild aufleuchtet
@@ -38,11 +39,17 @@ function umriss(z, g, { x, y }) {
 }
 
 
+// Ein Umriss kostet viel, darum nur für die, von denen man Feuer oder Eis auch sieht
+const UM = 200;
+const zuSehen = ({ x, y }, { links, oben }) => x > links - UM && x < links + SICHT_B + UM && y > oben - UM && y < oben + SICHT_H + UM;
+
 function maleBrennende(ctx, z, bild) {
   const stellen = [];
   for (const o of alle(z)) {
     if (!o.brennt) continue;
-    const ort = bild.pos(o), rand = umriss(z, o, ort)?.rand;
+    const ort = bild.pos(o);
+    if (!zuSehen(ort, bild)) continue;
+    const rand = umriss(z, o, ort)?.rand;
     if (rand) stellen.push({ ...ort, radius: o.radius, staerke: feuerstaerke(o.brennt), umriss: rand, nr: o.id, frei: o.leben < o.maxLeben && artVon(o) ? balken(o, ort) : null });
   }
   maleFeuer(ctx, z, bild, 'brennen', stellen);
@@ -52,7 +59,9 @@ function maleVereiste(ctx, z, bild) {
   const stellen = [];
   for (const g of z.gegner) {
     if (g.tot || !g.frost) continue;
-    const voll = eismenge(z, g.frost), ort = bild.pos(g), maske = voll > 0 ? umriss(z, g, ort) : null;
+    const ort = bild.pos(g);
+    if (!zuSehen(ort, bild)) continue;
+    const voll = eismenge(z, g.frost), maske = voll > 0 ? umriss(z, g, ort) : null;
     if (maske) stellen.push({ ...ort, radius: g.radius, voll, maske, nr: g.id, weg: Math.hypot(g.x - g.altX, g.y - g.altY) });
   }
   maleRaureif(ctx, z, bild, 'frost', stellen);

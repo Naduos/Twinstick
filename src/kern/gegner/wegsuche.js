@@ -13,50 +13,86 @@ const mitte = (i) => (i + 0.5) * FELD;
 const feld = (v) => Math.floor(v / FELD);
 
 // Nur Zwischenspeicher: Alles hier lässt sich jederzeit aus dem Spielstand neu berechnen.
+// frei: pro Feld der ganzen Map 0 = noch nicht nachgesehen, 1 = frei, 2 = belegt
 const speicher = new WeakMap();
 function speicherFuer(z) {
-  let s = speicher.get(z.welt.waende);
-  if (s?.einrichtung !== z.einrichtung) speicher.set(z.welt.waende, (s = { einrichtung: z.einrichtung, frei: new Map(), schluessel: '', karte: null }));
+  const { breite, hoehe, waende } = z.welt, { einrichtung } = z;
+  let s = speicher.get(z);
+  if (s?.waende === waende && s.anzahl === waende.length && s.einrichtung === einrichtung) return s;
+  const b = Math.ceil(breite / FELD), h = Math.ceil(hoehe / FELD);
+  // Geht eine Tür zu oder ein Fass kaputt, sieht er nur rund um diese Stelle neu nach.
+  if (!s || s.breite !== breite || s.hoehe !== hoehe || !vergissUmgebung(s, z)) s = { breite, hoehe, b, h, frei: new Uint8Array(b * h) };
+  Object.assign(s, { waende, anzahl: waende.length, einrichtung, schluessel: '', karte: null });
+  speicher.set(z, s);
   return s;
 }
 
-function istFrei(z, s, i, j) {
-  const k = i * 100003 + j;
-  let f = s.frei.get(k);
-  if (f === undefined) {
-    const x = mitte(i), y = mitte(j);
-    f = x > 0 && y > 0 && x < z.welt.breite && y < z.welt.hoehe && !imWeg(z, x, y, PLATZ);
-    s.frei.set(k, f);
-  }
-  return f;
+const HOECHSTENS = 60;     // ändert sich mehr auf einmal, ist es eine andere Map
+
+function unterschied(alt, neu) {
+  if (alt === neu) return [];
+  const a = new Set(alt), n = new Set(neu);
+  return [...alt.filter((o) => !n.has(o)), ...neu.filter((o) => !a.has(o))];
 }
 
+function vergissUmgebung(s, z) {
+  if (s.waende === z.welt.waende && s.anzahl !== s.waende.length) return false;       // jemand hat eine Wand in dieselbe Liste gelegt
+  const waende = unterschied(s.waende, z.welt.waende), dinge = unterschied(s.einrichtung, z.einrichtung);
+  if (waende.length + dinge.length > HOECHSTENS) return false;
+  const kaesten = [...waende, ...dinge.map((d) => {
+    const b = d.b ?? 2 * d.radius, h = d.h ?? 2 * d.radius;
+    return { x: d.x - b / 2, y: d.y - h / 2, b, h };
+  })];
+  const grenze = (v, bis) => Math.max(0, Math.min(bis, v));
+  for (const k of kaesten) {
+    const i0 = grenze(feld(k.x - PLATZ) - 1, s.b), i1 = grenze(feld(k.x + k.b + PLATZ) + 2, s.b);
+    const j0 = grenze(feld(k.y - PLATZ) - 1, s.h), j1 = grenze(feld(k.y + k.h + PLATZ) + 2, s.h);
+    for (let j = j0; j < j1; j++) s.frei.fill(0, j * s.b + i0, j * s.b + i1);
+  }
+  return true;
+}
+
+function istFrei(z, s, i, j) {
+  if (i < 0 || j < 0 || i >= s.b || j >= s.h) return false;
+  const k = j * s.b + i;
+  if (!s.frei[k]) {
+    const x = mitte(i), y = mitte(j);
+    s.frei[k] = x < s.breite && y < s.hoehe && !imWeg(z, x, y, PLATZ) ? 1 : 2;
+  }
+  return s.frei[k] === 1;
+}
+
+// Entfernung zum nächsten Ziel für alle Felder rundherum. Kosten sind höchstens 14, darum reichen 15 Eimer.
+const eimer = Array.from({ length: 15 }, () => []);
 function berechne(z, s, ziele) {
   const i0 = Math.floor(ziele.reduce((a, t) => a + t.i, 0) / ziele.length) - WEITE;
   const j0 = Math.floor(ziele.reduce((a, t) => a + t.j, 0) / ziele.length) - WEITE;
   const weit = new Int32Array(BREITE * BREITE).fill(WEIT_WEG);
-  const eimer = Array.from({ length: 15 }, () => []);
   let offen = 0;
-  const lege = (i, j, w) => {
-    const a = i - i0, b = j - j0;
-    if (a < 0 || b < 0 || a >= BREITE || b >= BREITE) return;
-    const n = b * BREITE + a;
-    if (w >= weit[n]) return;
-    weit[n] = w; eimer[w % 15].push(n, w); offen++;
-  };
-  for (const t of ziele) lege(t.i, t.j, 0);
+  for (const e of eimer) e.length = 0;
+  for (const t of ziele) {
+    const a = t.i - i0, b = t.j - j0;
+    if (a < 0 || b < 0 || a >= BREITE || b >= BREITE || !weit[b * BREITE + a]) continue;
+    weit[b * BREITE + a] = 0; eimer[0].push(b * BREITE + a, 0); offen++;
+  }
   for (let w = 0; offen > 0; w++) {
     const e = eimer[w % 15];
     for (let q = 0; q < e.length; q += 2) {
       offen--;
       const n = e[q];
       if (weit[n] !== e[q + 1]) continue;
-      const i = (n % BREITE) + i0, j = Math.floor(n / BREITE) + j0;
-      for (const [di, dj, kosten] of NACHBARN) {
-        if (!istFrei(z, s, i + di, j + dj)) continue;
+      const a = n % BREITE, b = (n - a) / BREITE, i = a + i0, j = b + j0;
+      const rechts = istFrei(z, s, i + 1, j), links = istFrei(z, s, i - 1, j), unten = istFrei(z, s, i, j + 1), oben = istFrei(z, s, i, j - 1);
+      for (let r = 0; r < 8; r++) {
+        const di = NACHBARN[r][0], dj = NACHBARN[r][1], kosten = NACHBARN[r][2];
         // Nicht schräg um eine Ecke schneiden.
-        if (di && dj && !(istFrei(z, s, i + di, j) && istFrei(z, s, i, j + dj))) continue;
-        lege(i + di, j + dj, w + kosten);
+        if (di && !(di > 0 ? rechts : links)) continue;
+        if (dj && !(dj > 0 ? unten : oben)) continue;
+        const na = a + di, nb = b + dj;
+        if (na < 0 || nb < 0 || na >= BREITE || nb >= BREITE) continue;
+        const m = nb * BREITE + na, neu = w + kosten;
+        if (neu >= weit[m] || (di && dj && !istFrei(z, s, i + di, j + dj))) continue;
+        weit[m] = neu; eimer[neu % 15].push(m, neu); offen++;
       }
     }
     e.length = 0;
