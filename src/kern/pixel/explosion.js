@@ -5,8 +5,8 @@ import { PIXEL, figurAus, maleFigur, maleSchein } from './bilder.js';
 
 const BILDER = 12;
 const VOLL = 104;                 // ab diesem Radius zählt eine Explosion ganz, so groß ist die vom Raketenwerfer
-const VIELE = 3;                  // bis zu so vielen frischen Explosionen im Bild bleiben alle ganz deckend
-const MINDESTENS = 0.5;           //  durchsichtiger werden sie nie
+const VIELE = 2;                  // bis zu so vielen frischen Explosionen im Bild bleiben alle ganz deckend
+const MINDESTENS = 0.5;           // durchsichtiger werden sie nie
 export { EXPLOSIONSDAUER };
 
 // r = Radius in Bildpunkten, t = Fortschritt von 0 bis 1
@@ -39,12 +39,12 @@ export function explosionsbild(r, t) {
 }
 
 // Wie deckend jede Explosion gemalt wird, 1 = ganz. Je mehr zugleich im Bild sind, desto durchsichtiger werden alle.
-// Eine Explosion zählt mit ihrer Größe und immer weniger, je älter sie ist. So springt das Bild nicht.
+// Eine Explosion zählt mit ihrer Größe, ab der Hälfte ihrer Dauer immer weniger. So springt das Bild nicht, wenn sie verlischt.
 export function deckkraftVon(z, { links, oben }) {
   let summe = 0;
   for (const { x, y, radius, ab, knall = true } of [...z.knalle, ...(z.explosionen ?? [])]) {
     const imBild = x > links - radius && x < links + SICHT_B + radius && y > oben - radius && y < oben + SICHT_H + radius;
-    if (knall && imBild) summe += Math.min(1, (radius / VOLL) ** 2) * Math.max(0, 1 - (z.schritt - ab) / EXPLOSIONSDAUER);
+    if (knall && imBild) summe += Math.min(1, (radius / VOLL) ** 2) * Math.max(0, Math.min(1, 2 - (2 * (z.schritt - ab)) / EXPLOSIONSDAUER));
   }
   return Math.max(MINDESTENS, Math.min(1, VIELE / summe));
 }
