@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { REIHEN, SPIELERREIHE, UMRISS } from '../src/kern/pixel/farben.js';
 import { baue } from '../src/kern/pixel/figur.js';
 import { bodenstueck, lampenVon } from '../src/kern/pixel/boden.js';
-import { explosionsbild } from '../src/kern/pixel/explosion.js';
+import { EXPLOSIONSDAUER, deckkraftVon, explosionsbild } from '../src/kern/pixel/explosion.js';
 import { eckwand } from '../src/kern/formen.js';
 import { BILD, oberkoerper } from '../src/roboter/teile.js';
 import { schlaeger } from '../src/gegner/bilder/schlaeger.js';
@@ -106,4 +106,21 @@ test('Was explodieren kann, ist rot, alles andere nicht', () => {
     const anteil = farben.filter((f) => REIHEN.rot.includes(f)).length / farben.filter((f) => f && f !== UMRISS).length;
     assert.ok(explosiv ? anteil > 0.4 : anteil < 0.2, `${art}: ${Math.round(anteil * 100)} % rot`);
   }
+});
+
+test('Viele Explosionen im Bild werden durchsichtiger, aber nie unter 50 %', () => {
+  const bild = { links: 0, oben: 0 }, mit = (anzahl, anders = {}, explosionen) => {
+    const knalle = Array.from({ length: anzahl }, () => ({ x: 600, y: 300, radius: 104, ab: 100, ...anders }));
+    return deckkraftVon({ schritt: 100, knalle, explosionen }, bild);
+  };
+  assert.equal(mit(0), 1);
+  assert.equal(mit(3), 1);
+  assert.equal(mit(4), 0.75);
+  assert.equal(mit(20), 0.5);
+  assert.equal(mit(20, { x: 5000 }), 1);                             // außerhalb vom Bild
+  assert.equal(mit(20, { ab: 100 - EXPLOSIONSDAUER }), 1);           // schon vorbei
+  assert.equal(mit(12, { radius: 52 }), 1);                          // kleine zählen weniger
+  const explodierer = { x: 600, y: 300, radius: 130, ab: 100 };
+  assert.equal(mit(3, {}, [{ ...explodierer, knall: true }]), 0.75);
+  assert.equal(mit(3, {}, [{ ...explodierer, knall: false }]), 1);   // wartet noch
 });

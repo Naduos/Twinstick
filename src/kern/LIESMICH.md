@@ -208,7 +208,7 @@ Alles ist Pixelgrafik in 2D. Ein Bildpunkt ist `PIXEL` groß, das sind 480 x 270
 - `LEBENSREIHE` in `farben.js`: Rot über Gelb bis Grün für Lebensbalken.
 - `pixel/feuer.js`: `maleFeuer(ctx, z, bild, name, stellen)` ist loderndes Feuer, an Figuren oder am Boden. `maleBrandfleck(...)` malt verkohlten Boden darunter.
 - `pixel/raureif.js`: `maleRaureif(ctx, z, bild, name, stellen)` ist Eis auf Figuren oder am Boden. Beide in jedem Bild aufrufen, auch mit leerer Liste. Die Felder stehen oben in den Dateien.
-- `pixel/explosion.js`: `maleExplosion(ctx, x, y, radius, alter)` und `maleWarnkreis(ctx, x, y, radius)`.
+- `pixel/explosion.js`: `maleExplosion(ctx, x, y, radius, alter, deckkraft)` und `maleWarnkreis(ctx, x, y, radius)`. `deckkraftVon(z, bild)` macht Explosionen durchsichtiger, wenn viele zugleich im Bild sind. Es zählt `z.knalle` und `z.explosionen`.
 - Boden, Wände und Wandlampen malt der Kern selbst nach `welt.waende`. Dafür muss `level` nichts tun.
 
 ## Online
