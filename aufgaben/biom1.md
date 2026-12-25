@@ -5,4 +5,4 @@
   - [x] Teil 1
   - [x] Teil 2, baut auf Teil 1 auf
   - [x] Teil 3, baut auf Teil 2 auf
-- [ ] Was Gegner ohne Frost bremst, zeigt kein Eis mehr (in Arbeit). Baut auf Raureif im Kern auf
+- [x] Was Gegner ohne Frost bremst, zeigt kein Eis mehr. Baut auf Raureif im Kern auf

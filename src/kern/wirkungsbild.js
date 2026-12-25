@@ -1,43 +1,61 @@
-// Malt Flammen an allem, was brennt, Eis an allem, was friert, Kettenblitze und Schilde um alles, was einen hat.
+// Malt Feuer an allem, was brennt, Raureif an allem, was friert, Kettenblitze und Schilde um alles, was einen hat.
 import { system } from './systeme.js';
-import { PIXEL, figur, figurAus, maleFigur, maleSchein } from './pixel/bilder.js';
+import { PIXEL, figurAus, maleFigur, maleSchein } from './pixel/bilder.js';
+import { maleFeuer } from './pixel/feuer.js';
+import { maleRaureif } from './pixel/raureif.js';
+import { kreisrand, umrissVon } from './pixel/umriss.js';
+import { artVon } from './gegner/arten.js';
 import { REIHEN, raster, streu } from './pixel/farben.js';
 import { BLITZDAUER } from './wirkungen.js';
 
 const BLITZ = 6;                      // Schritte, die ein Treffer am Schild aufleuchtet
 const ENDE = 60;                      // so lange vorher blinkt ein Schild, der abläuft
 
-const flamme = (n) => figur(`flamme/${n}`, 10, 12, () => {
-  const s = [-1, 0, 1, 0][n];
-  return [
-    { form: 'vieleck', punkte: [[-3, 4], [-3.4, 0], [s, -5], [3.4, 0], [3, 4]], farbe: 'feuer', ton: 2, flach: true },
-    { form: 'vieleck', punkte: [[-2, 4], [-2, 1], [s * 0.6, -2.4], [2, 1], [2, 4]], farbe: 'feuer', ton: 3, flach: true },
-    { form: 'vieleck', punkte: [[-1, 4], [0, 1], [1, 4]], farbe: 'feuer', ton: 5, flach: true },
-  ];
-});
+const VIEL = 5;                       // mit so vielen Stapeln mehr als einem ist das Feuer am größten
+const WACHSEN = 28;                   // Schritte, in denen das Eis wächst und am Ende wieder schmilzt
 
-function maleFlammen(ctx, z, o, { x, y }) {
-  maleSchein(ctx, x, y, 16, 'feuer', 0.4);
-  [[-0.5, 0.1], [0.45, 0.3], [0, -0.35]].forEach(([dx, dy], i) => {
-    maleFigur(ctx, flamme((Math.floor(z.schritt / 5) + i + o.id) % 4), x + dx * o.radius, y + dy * o.radius);
-  });
+// Wie groß das Feuer ist, von 0 bis 1. Kleine Stapel, zum Beispiel von weiteren Treffern eines Fächers, zählen nur zum Teil.
+export function feuerstaerke({ stapel }) {
+  const meiste = Math.max(...stapel.map((s) => s.schaden)), summe = stapel.reduce((n, s) => n + s.schaden, 0);
+  return meiste > 0 ? Math.min(1, 0.15 + (0.85 * (summe / meiste - 1)) / VIEL) : 0.15;
 }
 
-const eiskristall = (n) => figur(`eiskristall/${n}`, 10, 10, () => [
-  { form: 'vieleck', punkte: [[-1.8, 3.6], [-2.4, -0.4], [n - 0.5, -4.2], [2.2, 0.2], [1.8, 3.6]], farbe: 'blau', ton: 4, flach: true },
-  { form: 'vieleck', punkte: [[-1.2, 3], [-1.4, 0], [n - 0.5, -3], [0, 1]], farbe: 'blau', ton: 5, flach: true },
-]);
+// Wie viel Eis zu sehen ist, von 0 bis 1
+export const eismenge = (z, { eisAb, eisBis }) => Math.max(0, Math.min(1, (z.schritt - eisAb + 1) / WACHSEN, (eisBis - z.schritt) / WACHSEN));
 
-// Eiskristalle am unteren Rand, darüber glitzert es
-function maleFrost(ctx, z, o, { x, y }) {
-  maleSchein(ctx, x, y, Math.round(o.radius / PIXEL) + 6, 'blau', 0.45);
-  [[-0.75, 0.5], [-0.2, 0.85], [0.4, 0.75], [0.85, 0.3]].forEach(([dx, dy], i) => maleFigur(ctx, eiskristall(i % 2), x + dx * o.radius, y + dy * o.radius));
-  const takt = Math.floor(z.schritt / 8);
-  ctx.fillStyle = REIHEN.blau[5];
-  for (let i = 0; i < 3; i++) {
-    const dx = streu(takt, o.id, i) * 2 - 1, dy = streu(takt, o.id, i + 9) * 2 - 1;
-    ctx.fillRect(x + Math.round((dx * o.radius) / PIXEL) * PIXEL, y + Math.round((dy * o.radius) / PIXEL) * PIXEL, PIXEL, PIXEL);
+// Hier malt gegner den Lebensbalken, sobald jemand getroffen ist. Dort bleibt er frei von Flammen.
+const balken = (g, { x, y }) => ({ x: x - g.radius - PIXEL, y: y - g.radius - 20 - PIXEL, b: 2 * g.radius + 2 * PIXEL, h: 4 * PIXEL });
+
+// Den Umriss auszurechnen kostet Zeit, deshalb gilt er 2 Schritte lang und wird für Feuer und Eis gemeinsam benutzt.
+const umrisse = new WeakMap();
+function umriss(z, g, { x, y }) {
+  const alt = umrisse.get(g), alter = alt ? z.schritt - alt.ab : -1;
+  if (alter >= 0 && alter < 2) return alt.umriss;
+  const neu = umrissVon((ctx) => artVon(g).malePixel(ctx, z, g, x, y), x, y, g.radius);
+  umrisse.set(g, { ab: z.schritt, umriss: neu });
+  return neu;
+}
+
+
+function maleBrennende(ctx, z, bild) {
+  const stellen = [];
+  for (const o of alle(z)) {
+    if (!o.brennt) continue;
+    // Bosse malen sich selbst, dort brennt ein Kreis.
+    const ort = bild.pos(o), rand = o.team === 'gegner' && artVon(o) ? umriss(z, o, ort)?.rand : kreisrand(o.radius);
+    if (rand) stellen.push({ ...ort, radius: o.radius, staerke: feuerstaerke(o.brennt), umriss: rand, nr: o.id, frei: o.leben < o.maxLeben && artVon(o) ? balken(o, ort) : null });
   }
+  maleFeuer(ctx, z, bild, 'brennen', stellen);
+}
+
+function maleVereiste(ctx, z, bild) {
+  const stellen = [];
+  for (const g of z.gegner) {
+    if (g.tot || !g.frost || !artVon(g)) continue;
+    const voll = eismenge(z, g.frost), ort = bild.pos(g), maske = voll > 0 ? umriss(z, g, ort) : null;
+    if (maske) stellen.push({ ...ort, radius: g.radius, voll, maske, nr: g.id, weg: Math.hypot(g.x - g.altX, g.y - g.altY) });
+  }
+  maleRaureif(ctx, z, bild, 'frost', stellen);
 }
 
 // Gezackte Linie, die ihre Form alle paar Schritte ändert
@@ -89,8 +107,8 @@ const alle = (z) => [...z.gegner, ...z.spieler].filter((o) => !o.tot);
 system({
   name: 'wirkungsbild',
   zeichnen: [
-    { ebene: 43, male(ctx, z, bild) { for (const o of alle(z)) if (o.frost) maleFrost(ctx, z, o, bild.pos(o)); } },
-    { ebene: 44, male(ctx, z, bild) { for (const o of alle(z)) if (o.brennt) maleFlammen(ctx, z, o, bild.pos(o)); } },
+    { ebene: 43, male: maleVereiste },
+    { ebene: 44, male: maleBrennende },
     { ebene: 46, male(ctx, z, bild) { for (const o of alle(z)) if (o.schild) maleSchild(ctx, z, o, bild.pos(o)); } },
     { ebene: 51, male(ctx, z) { for (const b of z.blitze) maleBlitz(ctx, z, b); } },
   ],

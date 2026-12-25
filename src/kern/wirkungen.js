@@ -38,11 +38,15 @@ export function rechneBrennen(z) {
 export const HOECHSTFROST = 0.7;       // langsamer wird niemand, egal wie viel Frost zusammenkommt
 
 // Macht ein Ziel langsamer. anteil: 0.2 = 20 % langsamer, dauer: in Schritten. Es zählt der stärkere Frost und die längere Zeit.
+// eis: false bremst nur und zeigt keinen Raureif, für alles, was nicht kalt ist.
 // Wirkt nur auf Gegner mit friert: true, deren Bereich beim Fahren mit tempofaktor(z, g) rechnet. Bosse haben das nicht.
-export function friereEin(z, ziel, { anteil, dauer }) {
+export function friereEin(z, ziel, { anteil, dauer, eis = true }) {
   if (ziel.tot || !ziel.friert) return;
-  const alt = ziel.frost;
-  ziel.frost = { anteil: Math.min(HOECHSTFROST, Math.max(anteil, alt?.anteil ?? 0)), bis: Math.max(z.schritt + dauer, alt?.bis ?? 0) };
+  const alt = ziel.frost, kalt = alt && alt.eisBis > z.schritt, bis = z.schritt + dauer;
+  ziel.frost = {
+    anteil: Math.min(HOECHSTFROST, Math.max(anteil, alt?.anteil ?? 0)), bis: Math.max(bis, alt?.bis ?? 0),
+    eisAb: kalt ? alt.eisAb : z.schritt, eisBis: Math.max(eis ? bis : 0, alt?.eisBis ?? 0),       // nur fürs Bild
+  };
 }
 
 // So schnell ist jemand noch: 1 = normal, 0.8 = 20 % langsamer

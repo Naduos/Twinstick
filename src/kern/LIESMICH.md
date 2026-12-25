@@ -64,7 +64,7 @@
 - `gibSchild(z, ziel, { leben, dauer })` aus `schaden.js` gibt einen Schild rundum. Gemalt wird er vom Kern. Ereignisse: `schildGetroffen` (`ziel, menge, von`) und `schildWeg` (`ziel`).
 - `zuendeAn(z, ziel, { schaden, dauer }, von)` aus `wirkungen.js` zündet etwas ohne Geschoss an. Jeder Aufruf legt einen Stapel auf. Bei Feuer, in dem man steht, `quelle: 'name'` mitgeben: Davon gibt es nur einen Stapel, der sich verlängert.
 - Splitter und Blitz geben `brennen` und `frost` des Schusses voll weiter. Sie lösen selbst nie Splitter oder Blitze aus, damit keine Endlosketten entstehen.
-- Frost wirkt nur auf Gegner mit `friert: true` in `neuerGegner(...)`. Ihr Bereich rechnet beim Fahren selbst `tempo * tempofaktor(z, g)` aus `wirkungen.js`. Bosse haben `friert` nicht.
+- Frost wirkt nur auf Gegner mit `friert: true` in `neuerGegner(...)`. Ihr Bereich rechnet beim Fahren selbst `tempo * tempofaktor(z, g)` aus `wirkungen.js`. Bosse haben `friert` nicht. Mit `eis: false` bremst `friereEin(...)` nur und zeigt keinen Raureif.
 - `explodiere(z, { x, y, radius, schaden, von, nurGegner })` aus `einrichtung.js` macht eine Explosion mit Bild. Bei Waffen der Spieler immer `nurGegner: true`.
 
 ## Gegenstände und Slots
@@ -198,6 +198,8 @@ Alles ist Pixelgrafik in 2D. Ein Bildpunkt ist `PIXEL` groß, das sind 480 x 270
 - `maleGross(ctx, bild, x, y, 3)` malt ein Bild größer, `maleRoboterbild(ctx, z, s, x, y, 3)` aus `pixel/roboterbild.js` einen ganzen Roboter, beides für Menüs.
 - `pixel/schrift.js`: `maleText(ctx, text, x, y, reihe, gross)` für Schrift, die Mitte liegt bei (x, y).
 - `LEBENSREIHE` in `farben.js`: Rot über Gelb bis Grün für Lebensbalken.
+- `pixel/feuer.js`: `maleFeuer(ctx, z, bild, name, stellen)` ist loderndes Feuer, an Figuren oder am Boden. `maleBrandfleck(...)` malt verkohlten Boden darunter.
+- `pixel/raureif.js`: `maleRaureif(ctx, z, bild, name, stellen)` ist Eis auf Figuren oder am Boden. Beide in jedem Bild aufrufen, auch mit leerer Liste. Die Felder stehen oben in den Dateien.
 - `pixel/explosion.js`: `maleExplosion(ctx, x, y, radius, alter)` und `maleWarnkreis(ctx, x, y, radius)`.
 - Boden, Wände und Wandlampen malt der Kern selbst nach `welt.waende`. Dafür muss `level` nichts tun.
 
