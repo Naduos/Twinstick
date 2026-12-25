@@ -29,6 +29,9 @@ export function entferneSchild(z, ziel) {
   melde(z, 'schildWeg', { ziel });
 }
 
+// So viel mehr macht dieser Spieler gerade mit allem, auch mit Feuer, das schon brennt: s.mehrSchaden = 0.5 ist 50 % mehr.
+const mehrVon = (z, von) => z.spieler.find((s) => s.id === von)?.mehrSchaden ?? 0;
+
 // Zieht Leben ab. Gibt true zurück, wenn der Treffer gezählt hat.
 // von: id des Angreifers (oder null)
 // Mit ziel.schutz = 0.25 bekommt ein Spieler 25 % weniger Schaden. Ein Schild fängt den Rest vorher ab. Ist der letzte Boss besiegt, nimmt kein Spieler mehr Schaden.
@@ -36,6 +39,7 @@ export function entferneSchild(z, ziel) {
 export function verletze(z, ziel, menge, von = null) {
   if (ziel.tot || menge <= 0 || z.schritt < (ziel.schonBis ?? 0)) return false;
   const hilfen = z.entwickler?.hilfen;                       // Testhilfen, siehe entwickler.js
+  if (ziel.team === 'gegner') menge *= 1 + mehrVon(z, von);
   if (hilfen?.einTreffer && ziel.team === 'gegner') menge = Math.max(menge, ziel.leben + (ziel.schild?.rest ?? 0));
   if (ziel.team === 'spieler') {
     if (z.run.siegAm !== null || hilfen?.unverwundbar) return false;

@@ -96,6 +96,8 @@ Alles dazu steht in `gegenstaende.js`, die Felder stehen oben in der Datei.
 - `passtInSlot`, `passtHinein` und `freiePlaetze` prüfen nur. Ein- und Ausbauen gehört zu `roboter`.
 - `SELTENHEITEN` hat Name, Slots, Stärke und Farbe jeder Stufe.
 - Einzigartige Gegenstände haben `einzigartig: true` und gibt es nur in der Stufe `einzigartig`. `alleSorten`, `findbareSorten` und das Aufzählen von `SELTENHEITEN` lassen sie weg, damit sie nirgends aus Versehen auftauchen. `einzigartigeSorten(art)` nennt sie, `neuerGegenstand(z, sorte)` gibt ihnen von selbst die richtige Stufe.
+- `plaetze: 0` bei `gegenstand(...)`: In diesen Gegenstand passen keine Erweiterungen, egal in welcher Stufe.
+- `s.mehrSchaden = 0.5` macht alles, womit ein Spieler Gegner trifft, 50 % stärker, auch Feuer und Explosionen. Es zählt der Wert im Moment des Treffers. `verletze` rechnet das selbst.
 - Bilder von einzigartigen Gegenständen gehen durch `schimmer(bild, name)` aus `pixel/schimmer.js`. Schrift in der Farbreihe `tuerkis` schimmert von selbst.
 
 ## Tasten und Pause

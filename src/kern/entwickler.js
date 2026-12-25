@@ -13,7 +13,7 @@
 //                 plaetze gibt es nur bei der Standardwaffe
 import { BASIS, alleBiome } from './biome.js';
 import { bosseIn, endbosse } from './bosse.js';
-import { SELTENHEITEN, SLOTS, alleSorten, einzigartigeSorten, istEinzigartig, neuerGegenstand, passtHinein, passtInSlot, stecktSchon } from './gegenstaende.js';
+import { SELTENHEITEN, SLOTS, alleSorten, einzigartigeSorten, istEinzigartig, neuerGegenstand, passtHinein, passtInSlot, plaetzeVon, stecktSchon } from './gegenstaende.js';
 import { LEVEL_PRO_ABSCHNITT, STATIONEN, bossStation } from './run.js';
 import { neueId } from './schaden.js';
 import { lies, schreibe } from './speicher.js';
@@ -50,7 +50,7 @@ const keineHilfen = () => Object.fromEntries(HILFEN.map((h) => [h, false]));
 const stufe = (sorte, s) => (istEinzigartig(sorte) ? 'einzigartig' : SELTENHEITEN[s] && !SELTENHEITEN[s].eigen ? s : 'haeufig');
 const gibtEs = (art, sorte) => alleSorten(art).includes(sorte) || einzigartigeSorten(art).includes(sorte);
 export const leereAusruestung = () => ({ slots: { standardwaffe: { sorte: 'standardwaffe', seltenheit: 'haeufig', plaetze: WAFFENPLAETZE[0], erweiterungen: [] }, schulterL: null, schulterR: null, ruecken: null }, karten: [] });
-export const plaetzeIn = (g) => g.plaetze ?? SELTENHEITEN[g.seltenheit].slots;
+export const plaetzeIn = (g) => plaetzeVon(g);
 
 function pruefeSlot(slot, g) {
   if (!g || !gibtEs(SLOTS[slot].art, g.sorte)) return null;
