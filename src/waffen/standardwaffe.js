@@ -5,12 +5,12 @@ import { station } from '../kern/run.js';
 import { zufall } from '../kern/zufall.js';
 import { schiesseFaecher } from './faecher.js';
 import { aussehenVon } from './schussbild.js';
-import { nacheinander } from './strahl.js';
 import { PROJEKTIL, SCHADEN, trefferWerte } from './treffer.js';
 
 export const MUENDUNG = 38;           // Abstand vom Mittelpunkt des Roboters bis zum Rohrende
 const PLAETZE_AM_ANFANG = 3;          // mit jedem neuen Abschnitt kommt einer dazu
 const SALVENABSTAND = 4;              // Schritte zwischen den Schüssen eines Doppelschusses
+const STRAHLABSTAND = 7;              // bei Strahlen mehr, sonst sehen zwei auf derselben Linie wie einer aus
 
 gegenstand('standardwaffe', {
   name: 'Standardwaffe',
@@ -75,9 +75,9 @@ function beginneSalve(z, s, w) {
   // Bruchteile bleiben erhalten, damit jede Schussrate genau stimmt.
   const start = f.bereitAb !== null && z.schritt - f.bereitAb < 1 ? f.bereitAb : z.schritt;
   f.bereitAb = start + pause;
-  f.rest = nacheinander(w);
+  f.rest = w.schuesse;
   f.naechster = start;
-  f.abstand = Math.min(SALVENABSTAND, pause / w.schuesse);
+  f.abstand = Math.min(w.strahl ? STRAHLABSTAND : SALVENABSTAND, pause / w.schuesse);
   const ab = (zufall(z.zufall) * 2 - 1) * w.streuung;
   const x = s.ziel.x - s.ziel.y * ab, y = s.ziel.y + s.ziel.x * ab, l = Math.sqrt(x * x + y * y);
   f.richtung = { x: x / l, y: y / l };        // gilt für die ganze Salve, so liegt sie auf einer Linie

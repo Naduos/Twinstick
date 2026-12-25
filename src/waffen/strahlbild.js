@@ -8,7 +8,7 @@ import { STRAHLDAUER } from '../kern/strahl.js';
 import { PIXEL, maleSchein } from '../kern/pixel/bilder.js';
 import { REIHEN, SPIELERREIHE, streu } from '../kern/pixel/farben.js';
 
-const HELL = 3;                       // Schritte in voller Breite, danach wird er dünner
+const HELL = 2;                       // Schritte in voller Breite, danach wird er schnell dünn: So sieht man beim Doppelschuss zwei
 const LICHTABSTAND = 36;              // Pixel zwischen zwei Lichtscheinen, bei vielen Strahlen mehr
 
 // Ein Band entlang des Wegs. breite(l) und versatz(l): halbe Breite und Abstand zur Mitte in Bildpunkten, l = Weg bis dorthin
@@ -108,7 +108,7 @@ export function maleStrahlen(ctx, z) {
   const abstand = LICHTABSTAND * Math.max(1, z.strahlen.length / 3);
   for (const g of z.strahlen) {
     const alter = z.schritt - g.ab, reihe = SPIELERREIHE[FARBEN.indexOf(g.farbe)] ?? 'rot';
-    const rest = alter < HELL ? 1 : 1 - (alter - HELL) / (STRAHLDAUER - HELL), b = Math.max(0.5, (g.breite / PIXEL) * rest);
+    const rest = alter < HELL ? 1 : (1 - (alter - HELL) / (STRAHLDAUER - HELL)) ** 3, b = Math.max(0.5, (g.breite / PIXEL) * rest);
     const male = (farbe, breite, quer) => band(ctx, g.punkte, farbe, breite, quer);
     maleLicht(ctx, g.punkte, reihe, Math.round(g.breite / PIXEL) + 12, 0.3 * rest, abstand);
     (WAFFEN[g.aussehen] ?? WAFFEN.sonst)(male, REIHEN[reihe], b, alter, g.id);

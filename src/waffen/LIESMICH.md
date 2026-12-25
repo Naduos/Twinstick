@@ -28,9 +28,9 @@
 - **Streuschuss** (`faecher.js`): Trifft ein Fächer denselben Gegner mehrmals, macht der erste Treffer vollen Schaden, jeder weitere 25 %, auch bei Explosionen. Mit Doppelschuss kommt der ganze Fächer zweimal, jeder zählt für sich. Von selbst zielt nur der mittlere Schuss leicht mit, mit eingebautem Zielsucher lenken alle.
 - **Brennen** stapelt: Jeder Treffer legt einen eigenen Stapel auf, der einzeln abläuft, auch Splitter und Blitz. Trifft ein Fächer denselben Gegner mehrmals, ist der erste Stapel voll, jeder weitere 25 %. Mehrere in einer Waffe zählen zusammen. Was den Schaden erhöht, erhöht auch das Feuer: Mehr Schaden und mehrere Strahlen. Ein einzelner Strahl macht es nicht schwächer. Eine neue Erweiterung mit mehr `schaden` braucht denselben Anteil bei `feuerkraft`.
 - **Splitter und Kettenblitz** (`treffer.js`): Bei Raketen und Granaten fliegen die Splitter rundum, und der Blitz springt auf Gegner, die die Explosion nicht getroffen hat.
-- **Strahl** (`strahl.js`, `strahlbild.js`): Aus jedem Schuss wird ein Strahl, der sofort alle Gegner bis zur Wand trifft. Einrichtung stoppt ihn, Durchschlag lässt ihn durch 1 bis 4 Dinge gehen.
+- **Strahl** (`faecher.js`, `strahlbild.js`): Aus jedem Schuss wird ein Strahl, der sofort alle Gegner bis zur Wand trifft. Einrichtung stoppt ihn, Durchschlag lässt ihn durch 1 bis 4 Dinge gehen.
   - Raketen- und Granatwerfer: Jeder getroffene Gegner löst eine Explosion aus, dazu eine am Ende. Die erste trifft einen Gegner voll, jede weitere mit 25 %. Der Granatwerfer schießt sofort beim Drücken, ohne Zielkreis.
-  - Doppelschuss macht zwei Strahlen nebeneinander, Streuschuss einen Fächer. Zielsucher biegt ihn. Splitter, Kettenblitz, Brennen und Frost wirken an jedem Getroffenen.
+  - Doppelschuss macht zwei Strahlen kurz nacheinander auf derselben Linie, Streuschuss einen Fächer. Zielsucher biegt ihn. Splitter, Kettenblitz, Brennen und Frost wirken an jedem Getroffenen.
   - Mehrere Strahlen: Es zählt der Abzug des seltensten, jeder weitere gibt 30 % mehr Schaden und Breite. Die Explosionen werden davon nicht größer.
   - Er gibt der Waffe das Keyword Fläche dazu. Wird er ausgebaut, bleibt Größe in der Standardwaffe stecken, wirkt aber erst mit einem neuen Strahl.
 - **Kettenblitz, Frost und Brennen** haben das Keyword Schaden und wirken immer, wenn der Gegenstand, in dem sie stecken, Schaden macht. Folgeschaden (Feuer, Blitze, Splitter) startet keine neuen Blitze.
@@ -51,7 +51,7 @@ Damit Kettenblitz, Frost und Brennen wirken:
 Damit alle Erweiterungen wirken, auch der Strahl:
 
 1. `...SCHADEN` und `...PROJEKTIL` aus `treffer.js` in `werte` aufnehmen, bei Bedarf mit eigener `strahlbreite` (halbe Breite in Pixeln).
-2. Immer mit `schiesseFaecher(...)` schießen, nie direkt mit `schiesse(...)`. Mit eingebautem Strahl werden daraus von selbst Strahlen. Wie viele Schüsse nacheinander kommen, sagt `nacheinander(w)`.
+2. Immer mit `schiesseFaecher(...)` schießen, nie direkt mit `schiesse(...)`. Mit eingebautem Strahl werden daraus von selbst Strahlen.
 3. Fliegt das Geschoss nicht geradeaus, bei `w.strahl` mit `geradeaus(...)` schießen, siehe `tools/granatwerfer.js`.
 4. Ein eigenes Aussehen für den Strahl kommt in `strahlbild.js` unter dem Namen des Geschossbilds dazu. Ohne sieht er aus wie der von der Standardwaffe.
 
