@@ -9,7 +9,7 @@ import { imKampfbereich } from '../../kern/kamera.js';
 import { DRAUSSEN, SICHT_B } from '../../kern/werte.js';
 
 const SCHADEN = 0.5, SCHUSSRATE = 0.5;      // Anteil von der Hauptwaffe
-const REICHWEITE = SICHT_B * (0.5 + DRAUSSEN);   // so weit sieht sie Gegner
+const REICHWEITE = SICHT_B / 2 + DRAUSSEN;   // so weit sieht sie Gegner
 const ABSTAND = 56, ROHR = 16;
 const COS = 0.99966, SIN = 0.02618;          // 1,5 Grad pro Schritt, eine Runde in 4 Sekunden
 

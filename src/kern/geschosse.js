@@ -21,7 +21,7 @@ const BOMBENFLUG = 0.35;              // Sekunden, die eine kleine Bombe unterwe
 
 // richtung     {x, y}, Länge 1
 // tempo        Pixel pro Sekunde
-// reichweite   Pixel, null = unbegrenzt (bis zum Bildschirmrand, bei Spielern 25 % weiter, siehe DRAUSSEN)
+// reichweite   Pixel, null = unbegrenzt (bis zum Bildschirmrand, bei Spielern 200 Pixel weiter, siehe DRAUSSEN)
 // durchWaende  true, wenn ein Modifier das erlaubt. Es fliegt dann auch durch Einrichtung
 // zaehltAls    als wie viele Schüsse es bei Einrichtung zählt, zum Beispiel mehr bei Raketen
 // aussehen     Name des Bildes, siehe geschossbild.js

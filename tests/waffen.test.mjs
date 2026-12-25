@@ -113,7 +113,7 @@ test('Genau diese vierzehn Erweiterungen passen in die Standardwaffe und haben e
   }
 });
 
-test('Schießt bis 25 % außerhalb des Bildschirms', () => {
+test('Schießt bis 200 Pixel außerhalb des Bildschirms', () => {
   const { z, s } = mit();
   setzeWelt(z, leererRaum(4000, 2000));
   spielSchritt(z, [LEER, null]);
@@ -122,7 +122,7 @@ test('Schießt bis 25 % außerhalb des Bildschirms', () => {
     spielSchritt(z, [ziele(0), null]);
     for (const g of z.geschosse) weit = Math.max(weit, g.x - z.kamera.x);
   }
-  assert.ok(s.x < z.kamera.x + 100 && weit > SICHT_B * 0.75 - 20, `${weit}`);
+  assert.ok(s.x < z.kamera.x + 100 && weit > SICHT_B / 2 + 180, `${weit}`);
 });
 
 test('Mehr Schaden: 40 %, legendär 70 %, gleiche addieren sich', () => {
