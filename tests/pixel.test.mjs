@@ -114,13 +114,16 @@ test('Viele Explosionen im Bild werden durchsichtiger, aber nie unter 50 %', () 
     return deckkraftVon({ schritt: 100, knalle, explosionen }, bild);
   };
   assert.equal(mit(0), 1);
-  assert.equal(mit(3), 1);
-  assert.equal(mit(4), 0.75);
+  assert.equal(mit(2), 1);
+  assert.equal(mit(3), 2 / 3);
+  assert.equal(mit(4), 0.5);
   assert.equal(mit(20), 0.5);
+  assert.equal(mit(4, { ab: 100 - EXPLOSIONSDAUER / 2 }), 0.5);      // bis zur Hälfte zählt sie ganz
+  assert.equal(mit(4, { ab: 100 - EXPLOSIONSDAUER * 0.75 }), 1);
   assert.equal(mit(20, { x: 5000 }), 1);                             // außerhalb vom Bild
   assert.equal(mit(20, { ab: 100 - EXPLOSIONSDAUER }), 1);           // schon vorbei
-  assert.equal(mit(12, { radius: 52 }), 1);                          // kleine zählen weniger
+  assert.equal(mit(8, { radius: 52 }), 1);                           // kleine zählen weniger
   const explodierer = { x: 600, y: 300, radius: 130, ab: 100 };
-  assert.equal(mit(3, {}, [{ ...explodierer, knall: true }]), 0.75);
-  assert.equal(mit(3, {}, [{ ...explodierer, knall: false }]), 1);   // wartet noch
+  assert.equal(mit(2, {}, [{ ...explodierer, knall: true }]), 2 / 3);
+  assert.equal(mit(2, {}, [{ ...explodierer, knall: false }]), 1);   // wartet noch
 });
