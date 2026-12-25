@@ -93,7 +93,7 @@ Panzerung, Reparatur und Schild wirkt. Weitschuss gibt es nicht mehr. Weitere ko
   schnell, und auf Bosse wirkt er nicht.
 - Kettenblitz, Brennen und Frost wirken immer, wenn der Gegenstand, in dem sie stecken, Schaden macht, auch ohne
   Projektil. Beim Sprint fängt jeder Gerammte Feuer, friert und startet einen eigenen Blitz, und man sieht sie in der
-  Spur. Brennschaden löst nichts aus. Auf Drohne, Brandspur und Explosivfässer wirken sie nicht.
+  Spur. Brennschaden löst nichts aus. Auf Brandspur und Explosivfässer wirken sie nicht, auf die Drohne schon.
 - **Größe** (Fläche): macht Explosionen von Raketen und Granaten und die Schockwelle 30 bis 53 % größer. Zukünftige Waffen mit Fläche
   bekommen auch das Keyword Fläche.
 - **Langzeit** (Dauer): Der Schild und die Flamme des Flammenwerfers halten 40 bis 70 % länger.
@@ -290,7 +290,8 @@ einen dazu.
 - **Erste Karten:** Vorerst sind es nur vier, weitere kommen in Phase 6.
   - Notfallkern: überlebt einmal pro Level einen tödlichen Treffer, mit 25 Leben und 2 Sekunden Schutz.
   - Brandspur: Feuer hinter dem Roboter, liegt 2 Sekunden, 10 Schaden pro Sekunde, nur an Gegnern.
-  - Drohne: kreist um den Roboter und schießt 2 Mal pro Sekunde mit 5 Schaden.
+  - Drohne: kreist um den Roboter und zielt selbst. Sie schießt dieselben Schüsse wie die Hauptwaffe ihres Spielers,
+    mit 50 % weniger Schaden und 50 % weniger Schussfrequenz. Alle Erweiterungen der Hauptwaffe zählen mit.
   - Speed-Boost: fährt dauerhaft 25 % schneller.
 - Boss-Arenen sind fest gebaut, jeder Boss hat seine eigene. Man kommt in einem Aufzug an. Ist
   der Boss besiegt, öffnet sich ein zweiter Aufzug, der ins nächste Level fährt, sobald alle
