@@ -8,7 +8,7 @@ import { leererRaum, setzeWelt } from '../src/kern/welt.js';
 import { neuerGegner, verletze } from '../src/kern/schaden.js';
 import { melde } from '../src/kern/systeme.js';
 import { LEER } from '../src/kern/eingabe/format.js';
-import { alleSorten, beschreibung, neuerGegenstand, passtHinein, werteVon } from '../src/kern/gegenstaende.js';
+import { alleSorten, beschreibung, neuerGegenstand, passtHinein, stecktSchon, werteVon } from '../src/kern/gegenstaende.js';
 import { ladestand } from '../src/kern/ladungen.js';
 import { EXPLOSION, FLAECHE } from '../src/waffen/treffer.js';
 import { neueBeute } from '../src/funde/beute.js';
@@ -127,13 +127,13 @@ test('Notfall: unter 35 % Leben heilt die Reparatur mehr und der Schild ist stä
   nah(s.schild.rest, 35); nah(t.schild.rest, 63);
 });
 
-test('Notfall in der Panzerung: 25 % weniger Schaden, aber nur mit wenig Leben, höchstens 75 %', () => {
+test('Notfall in der Panzerung: 25 % weniger Schaden, aber nur mit wenig Leben, und nur einer passt hinein', () => {
   const { z, s } = spiel({ ruecken: ['panzerung', 'notfall'] });
   lauf(z, 1); verletze(z, s, 20); assert.equal(s.leben, 130);
   s.leben = 40; s.schonBis = 0;
   lauf(z, 1); verletze(z, s, 20); assert.equal(s.leben, 25);
-  s.slots.ruecken.erweiterungen = [1, 2].map(() => neuerGegenstand(z, 'notfall', 'legendaer'));
-  lauf(z, 1); assert.equal(s.schutz, 0.75);
+  assert.ok(stecktSchon({ sorte: 'notfall' }, s.slots.ruecken));
+  for (const sorte of ['reparatur', 'schildgenerator']) assert.ok(!stecktSchon({ sorte: 'notfall' }, { sorte, erweiterungen: [{ sorte: 'notfall' }] }), sorte);
 });
 
 test('Teilen: Mitspieler bekommt 15 % von Panzerung und Reparatur dazu und einen stärkeren Schild, der Träger behält alles', () => {
