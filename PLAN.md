@@ -95,6 +95,28 @@ Panzerung, Reparatur und Schild wirkt. Weitschuss gibt es nicht mehr. Weitere ko
   auf. In jede Waffe und jedes Tool passt nur einer, ein zweiter kann den ersten nur ersetzen.
   Er zielt zusätzlich mit, häufig so stark wie ein häufiger (grauer) Zielsucher, jede Stufe nur minimal mehr.
 
+**Neun weitere Erweiterungen** (fertig). Sie zählen zusätzlich zu den 10 neuen Erweiterungen aus Paket 6.14. Alle Werte
+stehen in `src/waffen/LIESMICH.md`.
+
+- **Ladung** (Cooldown): Schulter-Tools haben 1 bis 4 Ladungen mehr, sie laden nacheinander auf. Die Standardwaffe spart in
+  Feuerpausen 2 bis 8 Schüsse an und feuert sie dreimal so schnell ab. Kleine Punkte am Slot zeigen, was bereit ist.
+- **Gedränge** (Fläche): 15 bis 26 % mehr Schaden pro weiterem Gegner, der gleichzeitig getroffen wird, ohne Grenze.
+  Bei der Schockwelle zählen beim Auslösen alle im Kreis.
+- **Explosiv** (Projektil): Jeder Aufprall löst zusätzlich eine Explosion mit 25 bis 44 % Schaden aus und zerstört
+  Einrichtung im Kreis. Gibt die Keywords Explosion und Fläche dazu. Raketen und Granaten explodieren zweimal zugleich.
+- **Nachbeben** (Explosion): Eine halbe Sekunde später folgt am selben Ort eine Explosion mit 40 bis 70 % Schaden.
+  Mehrere beben nacheinander.
+- **Streubombe** (Explosion): 3 bis 6 kleine Bomben fliegen gleichmäßig rundum, jede macht 25 % Schaden im halben Kreis.
+  Mit Nachbeben beben auch sie nach.
+- **Implosion** (Explosion): zieht Getroffene 40 bis 70 % des Wegs zur Mitte, zähe Gegner halb so weit, Bosse nicht.
+  Angriffe unterbricht sie nicht. Auch Nachbeben und kleine Bomben ziehen.
+- **Nachladen** (Dauer): Jeder besiegte Gegner verlängert den Schild um 1 bis 1,75 Sekunden, ohne Grenze. Es zählen die
+  Gegner beider Spieler.
+- **Notfall** (Leben): Unter 35 % Leben sind Schild und Reparatur 80 bis 140 % stärker. Mit Panzerung bekommt man dann 25
+  bis 44 % weniger Schaden. Beim Schild zählt das Leben jedes Spielers für sich.
+- **Teilen** (Leben): Der Mitspieler bekommt 15 bis 45 % von Reparatur und Panzerung dazu, und sein Schild hält so viel
+  mehr aus. Der Träger behält alles. Allein gespielt kommt Teilen nicht vor.
+
 Erweiterungen kann man wieder aus einem Slot entfernen, aber dann sind sie
 verloren.
 
