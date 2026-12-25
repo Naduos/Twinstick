@@ -129,6 +129,7 @@ stehen in `src/waffen/LIESMICH.md`.
   Gegner beider Spieler. Der Flammenwerfer brennt genauso länger, aber höchstens doppelt so lang.
 - **Notfall** (Leben): Unter 35 % Leben sind Schild und Reparatur 80 bis 140 % stärker. Mit Panzerung bekommt man dann 25
   bis 44 % weniger Schaden. Beim Schild zählt das Leben jedes Spielers für sich.
+  In die Panzerung passt nur ein Notfall, in Schild und Reparatur mehrere.
 - **Teilen** (Leben): Der Mitspieler bekommt 15 bis 45 % von Reparatur und Panzerung dazu, und sein Schild hält so viel
   mehr aus. Der Träger behält alles. Allein gespielt kommt Teilen nicht vor.
 

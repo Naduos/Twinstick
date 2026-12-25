@@ -29,3 +29,4 @@
 - [x] Balance: Flammenwerfer macht über längere Zeit ähnlich viel Schaden wie Raketen- und Granatwerfer. Baut auf „Schulter-Tools Störimpuls und Flammenwerfer“ auf
 - [x] Die Drohne schießt mit der Standardwaffe ihres Spielers. Baut auf Paket 4.4 und 3.2 auf
 - [x] Flammenwerfer: 50 % mehr Reichweite und 25 % mehr Schaden. Baut auf „Balance: Flammenwerfer“ auf
+- [x] Balance: Nur noch ein Notfall passt in die Panzerung. Baut auf „Neun neue Erweiterungen“ und auf `einzeln` als Liste im Bereich `kern` auf

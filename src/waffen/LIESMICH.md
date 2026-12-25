@@ -61,7 +61,7 @@
 - Nachbeben und kleine Bomben ziehen auch, kleine Bomben beben auch nach. Beide geben Feuer und Frost weiter, lösen aber keine Splitter, Blitze oder neuen Bomben aus.
 - Bei Streuschuss und Strahl gilt auch für Explosionen, Beben und Bomben: Am selben Gegner zählt die erste voll, jede weitere 25 %.
 - **Nachladen**: verlängert beide Schilde ohne Grenze, den Flammenwerfer höchstens auf das Doppelte, Gegner beider Spieler zählen. Voller wird der Schild nicht. Kleine Gegner mit `anteil` zählen entsprechend weniger, Selbstsprengung zählt nicht.
-- **Notfall** (`tools/leben.js`): unter 35 % Leben, jeder Empfänger für sich. In der Panzerung höchstens 75 % weniger Schaden.
+- **Notfall** (`tools/leben.js`): unter 35 % Leben, jeder Empfänger für sich. In die Panzerung passt nur einer (`einzeln: ['panzerung']`), in Schild und Reparatur mehrere. Mit Teilen kommt der Anteil vom Notfall des Mitspielers dazu.
 - **Teilen**: Der Träger behält alles. Bei Panzerung und Reparatur egal wie weit weg, der Schild des Mitspielers wird stärker und reicht weiter nur bis 320. Allein gespielt kommt Teilen nicht als Fund vor.
 
 ## Neue Waffe oder neues Tool mit Cooldown, Fläche, Explosion, Dauer oder Leben
