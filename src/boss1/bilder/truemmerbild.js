@@ -23,7 +23,7 @@ function teile(k) {
     { form: 'linie', x: s * q * 0.7, y: -c * q * 0.6, x2: s * (q + 7), y2: -c * (q + 6), dick: 2, farbe: 'metall', ton: 4 },
   ];
 }
-for (let k = 1; k <= DECKE.brocken; k++) einrichtungsbild(`${TRUEMMER}${k}`, { b: GROSS, h: GROSS, teile: () => teile(k) });
+for (let k = 1; k <= DECKE.brocken[1]; k++) einrichtungsbild(`${TRUEMMER}${k}`, { b: GROSS, h: GROSS, teile: () => teile(k) });
 
 function kreis(px) {
   for (let y = -KREIS; y <= KREIS; y++) {
