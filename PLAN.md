@@ -66,14 +66,17 @@ Panzerung, Reparatur und Schild wirkt. Weitschuss gibt es nicht mehr. Weitere ko
   erste Treffer vollen Schaden, jeder weitere 25 %. Mit Doppelschuss kommt der ganze Fächer zweimal hintereinander.
   Von selbst zielt nur der mittlere Schuss leicht mit, mit eingebautem Zielsucher lenken alle.
 - **Splitter** (Projektil): Beim Treffer fliegen 2 bis 5 Splitter mit je 30 % Schaden weiter.
-- **Kettenblitz** (Projektil): springt auf 1 bis 4 Gegner daneben über, mit 40 % Schaden.
+- **Kettenblitz** (Schaden): springt auf 1 bis 4 Gegner daneben über, mit 40 % Schaden.
   Splitter und Kettenblitz geben Brennen und Frost voll weiter, lösen aber selbst keine neuen Splitter oder Blitze aus.
-- **Brennen** (Projektil): 5, 10, 15 oder 20 Schaden pro Sekunde je nach Seltenheit, 3 Sekunden lang. Feuer stapelt:
+- **Brennen** (Schaden): 5, 10, 15 oder 20 Schaden pro Sekunde je nach Seltenheit, 3 Sekunden lang. Feuer stapelt:
   Jeder Treffer legt einen eigenen Stapel auf, der einzeln abläuft. Erweiterungen, die den Schaden erhöhen, erhöhen
   auch das Feuer. Trifft ein Fächer vom Streuschuss denselben Gegner mehrmals, legt der erste Treffer volles Feuer
   auf, jeder weitere 25 %. Die Brandspur bleibt ein einziger Stapel, egal wie lange ein Gegner darin steht.
-- **Frost** (Projektil): Getroffene Gegner fahren 2 Sekunden lang 20 bis 35 % langsamer. Ihre Geschosse bleiben gleich
+- **Frost** (Schaden): Getroffene Gegner fahren 2 Sekunden lang 20 bis 35 % langsamer. Ihre Geschosse bleiben gleich
   schnell, und auf Bosse wirkt er nicht.
+- Kettenblitz, Brennen und Frost wirken immer, wenn der Gegenstand, in dem sie stecken, Schaden macht, auch ohne
+  Projektil. Beim Sprint fängt jeder Gerammte Feuer, friert und startet einen eigenen Blitz, und man sieht sie in der
+  Spur. Brennschaden löst nichts aus. Auf Drohne, Brandspur und Explosivfässer wirken sie nicht.
 - **Größe** (Fläche): macht Explosionen von Raketen und Granaten 30 bis 53 % größer. Zukünftige Waffen mit Fläche
   bekommen auch das Keyword Fläche.
 - **Langzeit** (Dauer): Der Schild hält 40 bis 70 % länger.
