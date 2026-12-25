@@ -82,9 +82,9 @@ export function maleFigur(ctx, f, x, y, hoehe = 0) {
 // Dasselbe Bild größer, zum Beispiel für Menüs. gross ist eine ganze Zahl.
 export const maleGross = (ctx, f, x, y, gross) => setze(ctx, f.bild, x, y, f.b * gross, f.h * gross);
 
-// Lichtschein um Lampen und Schüsse, radius in Bildpunkten.
-export function maleSchein(ctx, x, y, radius, farbe, staerke = 0.35) {
-  const s = merke(`schein/${radius}/${farbe}`, () => {
+// Das Bild vom Lichtschein, radius in Bildpunkten.
+export const scheinbild = (radius, farbe) =>
+  merke(`schein/${radius}/${farbe}`, () => {
     const g = radius * 2, farben = [];
     for (let i = 0; i < g * g; i++) {
       const px = i % g, py = Math.floor(i / g);
@@ -93,6 +93,10 @@ export function maleSchein(ctx, x, y, radius, farbe, staerke = 0.35) {
     }
     return alsBild({ b: g, h: g, farben });
   });
+
+// Lichtschein um Lampen und Schüsse, radius in Bildpunkten.
+export function maleSchein(ctx, x, y, radius, farbe, staerke = 0.35) {
+  const s = scheinbild(radius, farbe);
   ctx.save();
   ctx.globalAlpha = staerke;
   ctx.globalCompositeOperation = 'lighter';

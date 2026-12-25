@@ -1,12 +1,12 @@
 // Explosion als Pixelbild. Gedacht für alles, was explodiert.
 import { REIHEN, raster, streu } from './farben.js';
 import { EXPLOSIONSDAUER, SICHT_B, SICHT_H } from '../werte.js';
-import { PIXEL, figurAus, maleFigur, maleSchein } from './bilder.js';
+import { PIXEL, figurAus, leinwand, maleFigur, maleSchein, scheinbild } from './bilder.js';
 
 const BILDER = 12;
-const VOLL = 104;                 // ab diesem Radius zählt eine Explosion ganz, so groß ist die vom Raketenwerfer
-const VIELE = 2;                  // bis zu so vielen frischen Explosionen im Bild bleiben alle ganz deckend
-const MINDESTENS = 0.5;           // durchsichtiger werden sie nie
+const VIEL = 0.075;               // bis zu diesem Anteil vom Bildschirm bleiben alle ganz deckend, eine Rakete bedeckt knapp 0.04
+const MINDESTENS = 0.5;           // durchsichtiger werden sie nie, erreicht beim Doppelten von VIEL
+const FELD = 40;                  // so grob wird die bedeckte Fläche gemessen, in Weltmaßen
 export { EXPLOSIONSDAUER };
 
 // r = Radius in Bildpunkten, t = Fortschritt von 0 bis 1
@@ -38,26 +38,84 @@ export function explosionsbild(r, t) {
   return { b: g, h: g, farben };
 }
 
-// Wie deckend jede Explosion gemalt wird, 1 = ganz. Je mehr zugleich im Bild sind, desto durchsichtiger werden alle.
-// Eine Explosion zählt mit ihrer Größe, ab der Hälfte ihrer Dauer immer weniger. So springt das Bild nicht, wenn sie verlischt.
-export function deckkraftVon(z, { links, oben }) {
-  let summe = 0;
-  for (const { x, y, radius, ab, knall = true } of [...z.knalle, ...(z.explosionen ?? [])]) {
-    const imBild = x > links - radius && x < links + SICHT_B + radius && y > oben - radius && y < oben + SICHT_H + radius;
-    if (knall && imBild) summe += Math.min(1, (radius / VOLL) ** 2) * Math.max(0, Math.min(1, 2 - (2 * (z.schritt - ab)) / EXPLOSIONSDAUER));
+const laufende = (z) => [...z.knalle, ...(z.explosionen ?? []).filter((e) => e.knall)];
+
+// Mit Rand, denn der Lichtschein reicht weiter als die Explosion.
+const imBild = ({ x, y, radius }, { links, oben }) => {
+  const r = radius * 1.7;
+  return x > links - r && x < links + SICHT_B + r && y > oben - r && y < oben + SICHT_H + r;
+};
+
+// Anteil vom Bildschirm, den Explosionen bedecken, 0 bis 1. Liegen mehrere übereinander, zählt die Fläche nur einmal.
+// Ab der Hälfte ihrer Dauer zählt eine Explosion immer weniger. So springt das Bild nicht, wenn sie verlischt.
+export function bedeckt(z, { links, oben }) {
+  const spalten = SICHT_B / FELD, zeilen = SICHT_H / FELD, felder = new Float64Array(spalten * zeilen);
+  for (const { x, y, radius, ab } of laufende(z)) {
+    const zaehlt = Math.min(1, 2 - (2 * (z.schritt - ab)) / EXPLOSIONSDAUER), mx = (x - links) / FELD - 0.5, my = (y - oben) / FELD - 0.5, r = radius / FELD;
+    if (zaehlt <= 0) continue;
+    for (let j = Math.max(0, Math.ceil(my - r)); j <= Math.min(zeilen - 1, my + r); j++) {
+      for (let i = Math.max(0, Math.ceil(mx - r)); i <= Math.min(spalten - 1, mx + r); i++) {
+        const n = j * spalten + i;
+        if ((i - mx) ** 2 + (j - my) ** 2 <= r * r && felder[n] < zaehlt) felder[n] = zaehlt;
+      }
+    }
   }
-  return Math.max(MINDESTENS, Math.min(1, VIELE / summe));
+  return felder.reduce((a, b) => a + b, 0) / felder.length;
 }
 
-// radius in Weltmaßen, alter = Schritte seit dem Knall. Malt nichts mehr, wenn sie vorbei ist.
-export function maleExplosion(ctx, x, y, radius, alter, deckkraft = 1) {
-  const n = Math.floor((alter / EXPLOSIONSDAUER) * BILDER), r = Math.round(radius / PIXEL);
-  if (n < 0 || n >= BILDER) return;
-  maleSchein(ctx, x, y, Math.round(r * 1.6), 'feuer', 0.55 * (1 - n / BILDER) * deckkraft);
-  const vorher = ctx.globalAlpha;
-  ctx.globalAlpha = vorher * deckkraft;
-  maleFigur(ctx, figurAus(`explosion/${r}/${n}`, () => explosionsbild(r, n / BILDER)), x, y);
-  ctx.globalAlpha = vorher;
+// Wie deckend die Explosionen gemalt werden, 1 = ganz. Je mehr vom Bildschirm sie bedecken, desto durchsichtiger werden alle.
+export const deckkraftVon = (z, bild) => Math.max(MINDESTENS, Math.min(1, VIEL / bedeckt(z, bild)));
+
+// Welches Bild gerade dran ist, oder null, wenn die Explosion vorbei ist.
+function bildnummer(alter) {
+  const n = Math.floor((alter / EXPLOSIONSDAUER) * BILDER);
+  return n < 0 || n >= BILDER ? null : n;
+}
+
+const ballVon = (radius, n) => {
+  const r = Math.round(radius / PIXEL);
+  return figurAus(`explosion/${r}/${n}`, () => explosionsbild(r, n / BILDER));
+};
+const lichtVon = (radius) => scheinbild(Math.round(Math.round(radius / PIXEL) * 1.6), 'feuer');
+const lichtstaerke = (n) => 0.55 * (1 - n / BILDER);
+
+// Eine einzelne Explosion. radius in Weltmaßen, alter = Schritte seit dem Knall. Malt nichts mehr, wenn sie vorbei ist.
+export function maleExplosion(ctx, x, y, radius, alter) {
+  const n = bildnummer(alter);
+  if (n === null) return;
+  maleSchein(ctx, x, y, Math.round(Math.round(radius / PIXEL) * 1.6), 'feuer', lichtstaerke(n));
+  maleFigur(ctx, ballVon(radius, n), x, y);
+}
+
+// Malt erst alles deckend auf ein eigenes kleines Blatt und legt das dann einmal durchsichtig über das Bild.
+// So deckt ein ganzer Stapel nur so viel wie ein einzelnes Teil davon. Ein Punkt auf dem Blatt ist ein Bildpunkt,
+// und das Raster liegt fest in der Welt, damit beim Fahren nichts zittert.
+let blatt = null;
+function maleGemeinsam(ctx, { links, oben }, deckkraft, mischung, male) {
+  const b = SICHT_B / PIXEL + 2, h = SICHT_H / PIXEL + 2, x = Math.floor(links / PIXEL), y = Math.floor(oben / PIXEL);
+  blatt ??= leinwand(b, h).getContext('2d');
+  blatt.setTransform(1, 0, 0, 1, 0, 0);
+  blatt.clearRect(0, 0, b, h);
+  blatt.setTransform(1 / PIXEL, 0, 0, 1 / PIXEL, -x, -y);
+  male(blatt);
+  ctx.save();
+  ctx.globalAlpha = deckkraft;
+  ctx.globalCompositeOperation = mischung;
+  maleFigur(ctx, { bild: blatt.canvas, b, h }, (x + b / 2) * PIXEL, (y + h / 2) * PIXEL);
+  ctx.restore();
+}
+
+// Alle laufenden Explosionen im Spiel zusammen, auch die der Explodierer.
+export function maleExplosionen(ctx, z, bild) {
+  const alle = laufende(z).filter((e) => imBild(e, bild) && bildnummer(z.schritt - e.ab) !== null)
+    .map(({ x, y, radius, ab }) => ({ x, y, radius, n: bildnummer(z.schritt - ab) }));
+  if (!alle.length) return;
+  const deckkraft = deckkraftVon(z, bild);
+  maleGemeinsam(ctx, bild, deckkraft, 'lighter', (c) => {
+    for (const { x, y, radius, n } of alle) { c.globalAlpha = lichtstaerke(n); maleFigur(c, lichtVon(radius), x, y); }
+    c.globalAlpha = 1;
+  });
+  maleGemeinsam(ctx, bild, deckkraft, 'source-over', (c) => { for (const { x, y, radius, n } of alle) maleFigur(c, ballVon(radius, n), x, y); });
 }
 
 // Gestrichelter Kreis am Boden mit gerasterter Fläche: So weit reicht die Explosion.
