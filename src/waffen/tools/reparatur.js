@@ -5,6 +5,7 @@ import { maleText } from '../../kern/pixel/schrift.js';
 import { LEBEN, anteilFuer } from './leben.js';
 import { verlaengereSchilde } from './schildgenerator.js';
 
+const HOECHSTENS = 0.66;              // weiter als bis 66 % des maximalen Lebens heilt sie niemanden
 const DAUER = 50;                     // Schritte, die man die Heilung sieht
 
 gegenstand('reparatur', {
@@ -31,9 +32,11 @@ gegenstand('reparatur', {
 });
 
 // Haben beide eine Reparatur mit Teilen, kommen zwei Heilungen zugleich und zählen im Bild zusammen.
-function heile(z, p, menge) {
+// Wer schon über der Grenze ist, behält sein Leben. Gezeigt wird nur, was wirklich dazukommt.
+function heile(z, p, heilung) {
+  const menge = Math.min(heilung, Math.round(p.maxLeben * HOECHSTENS - p.leben));
   if (menge <= 0) return;
-  p.leben = Math.min(p.maxLeben, p.leben + menge);
+  p.leben += menge;
   p.repariert = { ab: z.schritt, menge: menge + (p.repariert?.ab === z.schritt ? p.repariert.menge : 0) };
 }
 

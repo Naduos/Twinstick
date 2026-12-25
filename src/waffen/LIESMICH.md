@@ -104,7 +104,7 @@ Jedes Tool hat eine eigene Datei in `tools/`, dazu eine Zeile in `tools/index.js
 | Sprint | Schaden, Cooldown | 208 weit in Fahrtrichtung, unverwundbar, **25 Schaden** beim Rammen. Jeder Gerammte startet einen eigenen Kettenblitz | 4 s |
 | Schockwelle | Schaden, Cooldown, Fläche | Ring bis 160 Abstand, läuft in 0,4 s nach außen und trifft jeden einmal, **40 Schaden**. Bleibt am Startort. Wände und Einrichtung wie bei einer Explosion, ein Kettenblitz pro Welle | 6 s |
 | Panzerung | Leben | **+50 maximale Leben**, heilt beim Einbauen um so viel | |
-| Reparatur | Leben | nach je 5 getöteten Gegnern **20 Leben** | |
+| Reparatur | Leben | nach je 5 getöteten Gegnern **20 Leben**, höchstens bis 66 % des maximalen Lebens, auch beim Mitspieler über Teilen | |
 
 - Schulter-Tools lösen pro Drücken einmal aus und melden sich mit `schultertool(...)` aus `tools/schulter.js` an. Schaden von Rakete und Granate steckt ganz in der Explosion.
 - Der Cooldown heißt `schussrate`, also Benutzungen pro Sekunde, damit Schnellfeuer darauf wirkt.
