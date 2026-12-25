@@ -7,7 +7,7 @@ import { PIXEL, figurAus, maleFigur, maleSchein } from './pixel/bilder.js';
 import { baue } from './pixel/figur.js';
 import { REIHEN } from './pixel/farben.js';
 import { alsTruemmer, gefaerbt, mitRissen } from './pixel/schaeden.js';
-import { maleExplosion, maleWarnkreis } from './pixel/explosion.js';
+import { deckkraftVon, maleExplosion, maleWarnkreis } from './pixel/explosion.js';
 
 const BLITZ = 5;                                     // Schritte, die ein Treffer aufblitzt
 const UM = 200;                                      // so weit reichen Licht und Warnkreis über ein Ding hinaus
@@ -62,12 +62,17 @@ function maleEinrichtung(ctx, z, bild) {
   }
 }
 
+function maleKnalle(ctx, z, bild) {
+  const deckkraft = deckkraftVon(z, bild);
+  for (const k of z.knalle) maleExplosion(ctx, k.x, k.y, k.radius, z.schritt - k.ab, deckkraft);
+}
+
 system({
   name: 'einrichtungsbild',
   zeichnen: [
     { ebene: 8, male(ctx, z, bild) { for (const d of z.truemmer) if (imBild(d, bild)) maleFigur(ctx, bildVon(d, 'truemmer'), d.x, d.y); } },
     { ebene: 15, male: maleEinrichtung },
-    { ebene: 42, male(ctx, z) { for (const k of z.knalle) maleExplosion(ctx, k.x, k.y, k.radius, z.schritt - k.ab); } },
+    { ebene: 42, male: maleKnalle },
     { ebene: 9, male(ctx, z) { for (const k of z.folgeknalle) maleBeben(ctx, k.x, k.y, k.radius, (z.schritt - k.seit) / (k.ab - k.seit)); } },
     { ebene: 43, male(ctx, z) { for (const k of z.knalle) if (k.sog) maleSog(ctx, k.x, k.y, k.radius, z.schritt - k.ab); } },
   ],

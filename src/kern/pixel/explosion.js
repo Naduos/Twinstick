@@ -1,9 +1,12 @@
 // Explosion als Pixelbild. Gedacht für alles, was explodiert.
 import { REIHEN, raster, streu } from './farben.js';
-import { EXPLOSIONSDAUER } from '../werte.js';
+import { EXPLOSIONSDAUER, SICHT_B, SICHT_H } from '../werte.js';
 import { PIXEL, figurAus, maleFigur, maleSchein } from './bilder.js';
 
 const BILDER = 12;
+const VOLL = 104;                 // ab diesem Radius zählt eine Explosion ganz, so groß ist die vom Raketenwerfer
+const VIELE = 3;                  // bis zu so vielen frischen Explosionen im Bild bleiben alle ganz deckend
+const MINDESTENS = 0.5;           //  durchsichtiger werden sie nie
 export { EXPLOSIONSDAUER };
 
 // r = Radius in Bildpunkten, t = Fortschritt von 0 bis 1
@@ -33,12 +36,26 @@ export function explosionsbild(r, t) {
   return { b: g, h: g, farben };
 }
 
+// Wie deckend jede Explosion gemalt wird, 1 = ganz. Je mehr zugleich im Bild sind, desto durchsichtiger werden alle.
+// Eine Explosion zählt mit ihrer Größe und immer weniger, je älter sie ist. So springt das Bild nicht.
+export function deckkraftVon(z, { links, oben }) {
+  let summe = 0;
+  for (const { x, y, radius, ab, knall = true } of [...z.knalle, ...(z.explosionen ?? [])]) {
+    const imBild = x > links - radius && x < links + SICHT_B + radius && y > oben - radius && y < oben + SICHT_H + radius;
+    if (knall && imBild) summe += Math.min(1, (radius / VOLL) ** 2) * Math.max(0, 1 - (z.schritt - ab) / EXPLOSIONSDAUER);
+  }
+  return Math.max(MINDESTENS, Math.min(1, VIELE / summe));
+}
+
 // radius in Weltmaßen, alter = Schritte seit dem Knall. Malt nichts mehr, wenn sie vorbei ist.
-export function maleExplosion(ctx, x, y, radius, alter) {
+export function maleExplosion(ctx, x, y, radius, alter, deckkraft = 1) {
   const n = Math.floor((alter / EXPLOSIONSDAUER) * BILDER), r = Math.round(radius / PIXEL);
   if (n < 0 || n >= BILDER) return;
-  maleSchein(ctx, x, y, Math.round(r * 1.6), 'feuer', 0.55 * (1 - n / BILDER));
+  maleSchein(ctx, x, y, Math.round(r * 1.6), 'feuer', 0.55 * (1 - n / BILDER) * deckkraft);
+  const vorher = ctx.globalAlpha;
+  ctx.globalAlpha = vorher * deckkraft;
   maleFigur(ctx, figurAus(`explosion/${r}/${n}`, () => explosionsbild(r, n / BILDER)), x, y);
+  ctx.globalAlpha = vorher;
 }
 
 // Gestrichelter Kreis am Boden mit gerasterter Fläche: So weit reicht die Explosion.
