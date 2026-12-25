@@ -3,20 +3,12 @@
 import { verbesserung } from '../../kern/verbesserungen.js';
 import { zuendeAn } from '../../kern/wirkungen.js';
 import { kreiseTreffen } from '../../kern/kollision.js';
-import { figur, maleFigur, maleSchein } from '../../kern/pixel/bilder.js';
+import { maleBrandfleck, maleFeuer } from '../../kern/pixel/feuer.js';
 
 export const SCHADEN = 10, LIEGT = 120;      // Schaden pro Sekunde, Schritte
 const ABSTAND = 24, RADIUS = 18;
+const FLAMMEN = 17, VERLOESCHEN = 50;        // so breit lodert es, und so viele Schritte vor dem Ende wird es kleiner
 const NACHBRENNEN = 30;                      // Schritte: So oft zählt der Kern beim Brennen Schaden
-
-const zungen = (n) => {
-  const s = [-1.5, 0, 1.5, 0][n], h = [0, -1.5, 0, 1][n];
-  return [
-    { form: 'vieleck', punkte: [[-6, 6], [-6.5, 1], [-3.5, -3 + h], [-1.5, 0], [s, -8 - h], [3, -1], [5, -4 - h], [6.5, 2], [6, 6]], farbe: 'feuer', ton: 2, flach: true },
-    { form: 'vieleck', punkte: [[-4, 6], [-4, 2], [-1.5, 1], [s * 0.6, -4 - h], [2.5, 1], [4, 2], [4, 6]], farbe: 'feuer', ton: 3, flach: true },
-    { form: 'vieleck', punkte: [[-2, 6], [s * 0.3, 0], [2, 6]], farbe: 'feuer', ton: 5, flach: true },
-  ];
-};
 
 verbesserung('brandspur', {
   name: 'Brandspur', farbe: 'feuer',
@@ -40,16 +32,12 @@ export function rechneSpur(z) {
   z.brandspur = z.brandspur.filter((f) => z.schritt < f.bis);
   for (const g of z.gegner) {
     const f = !g.tot && z.brandspur.find((o) => kreiseTreffen(o, g));
-    if (f) zuendeAn(z, g, { schaden: SCHADEN, dauer: NACHBRENNEN }, f.von);
+    if (f) zuendeAn(z, g, { schaden: SCHADEN, dauer: NACHBRENNEN, quelle: 'brandspur' }, f.von);
   }
 }
 
-export function maleSpur(ctx, z) {
-  for (const f of z.brandspur) {
-    const rest = f.bis - z.schritt, n = (Math.floor(z.schritt / 6) + f.nr) % 4;
-    ctx.globalAlpha = Math.min(1, rest / 30);
-    maleSchein(ctx, f.x, f.y, 12, 'feuer', 0.3 * Math.min(1, rest / 30));
-    maleFigur(ctx, figur(`brandspur/${n}`, 16, 18, () => zungen(n)), f.x, f.y);
-    ctx.globalAlpha = 1;
-  }
+export function maleSpur(ctx, z, bild) {
+  const stellen = z.brandspur.map((f) => ({ x: f.x, y: f.y, radius: FLAMMEN, staerke: Math.min(1, (f.bis - z.schritt) / VERLOESCHEN), nr: f.nr }));
+  for (const f of stellen) maleBrandfleck(ctx, f.x, f.y, f.staerke, f.nr);
+  maleFeuer(ctx, z, bild, 'brandspur', stellen);
 }

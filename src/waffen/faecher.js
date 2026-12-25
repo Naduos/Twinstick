@@ -12,10 +12,15 @@ export const faecherbreite = (anzahl) => Math.min(HOECHSTENS, (20 + 4 * anzahl) 
 // Seitliche Abweichung für einen Winkel bis 45 Grad: der Tangens als Reihe, denn Math.tan rundet je nach Browser anders.
 const seitlich = (w) => w * (1 + w * w * (1 / 3 + w * w * (2 / 15 + (w * w * 17) / 315)));
 
+// Schießt alles, was das Keyword Projektil hat. Mit der Erweiterung Strahl werden daraus von selbst Strahlen.
 // angaben: wie bei schiesse(). w.faecher: so viele Schüsse kommen dazu, gleich viele auf jede Seite.
 // vonSelbst: so viel zielt die Waffe ohne Zielsucher mit, das gilt nur für den mittleren Schuss.
 // aussen(richtung) => Angaben, die für diesen äußeren Schuss anders sind, freiwillig.
-export function schiesseFaecher(z, w, angaben, { vonSelbst = 0, aussen = () => ({}) } = {}) {
+export function schiesseFaecher(z, w, angaben, wie = {}) {
+  faechereAuf(z, w, w.strahl ? { ...angaben, strahl: w.strahlbreite } : angaben, wie);
+}
+
+function faechereAuf(z, w, angaben, { vonSelbst = 0, aussen = () => ({}) }) {
   const jeSeite = Math.round(w.faecher / 2);
   if (!jeSeite) { schiesse(z, angaben); return; }
   const gruppe = neueId(z), anzahl = 2 * jeSeite + 1, schritt = faecherbreite(anzahl) / (anzahl - 1), { x, y } = angaben.richtung;

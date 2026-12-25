@@ -49,31 +49,39 @@
 | Feld | Wirkung |
 |---|---|
 | `explosion: { radius, schaden }` | explodiert beim Aufprall und am Ende der Reichweite. Bei Spielern verletzt das nur Gegner |
+| `explosion` mit `dazu`, `gedraenge`, `zieht`, `beben`, `bomben` | zweiter Knall, mehr Schaden pro Getroffenem, Sog zur Mitte, Nachbeben, kleine Bomben. Genaueres oben in `geschosse.js`, gerechnet in `folgeknall.js` |
 | `bogen: true` | fliegt über jede Einrichtung, aber nicht über Gegner und Wände. Braucht `reichweite` |
 | `durchschlag: 2` | fliegt durch 2 Gegner hindurch |
 | `abprallen: 3` | prallt 3 Mal von Wänden ab, nicht von Einrichtung |
 | `verfolgen: 5` | lenkt zu dem Gegner, der am genauesten in Flugrichtung liegt, 2 ist leicht, 8 ist stark |
-| `brennen: { schaden, dauer }` | zündet Getroffene an, mit `explosion` alle im Kreis. Schaden pro Sekunde, Dauer in Schritten |
+| `brennen: { schaden, dauer }` | zündet Getroffene an, mit `explosion` alle im Kreis. Schaden pro Sekunde, Dauer in Schritten. Jeder Treffer ist ein eigener Stapel, der einzeln abläuft |
 | `frost: { anteil, dauer }` | macht Getroffene langsamer, mit `explosion` alle im Kreis. `anteil: 0.2` ist 20 % langsamer |
 | `splitter: { anzahl, anteil }` | beim Treffer fliegen Splitter weiter, jeder mit diesem Anteil vom Schaden. Mit `explosion` fliegen sie rundum |
 | `blitz: { anzahl, anteil }` | springt vom Getroffenen auf so viele andere über, höchstens 240 weit |
-| `gruppe: neueId(z)` | gleiche Zahl für alle Geschosse eines Fächers: Am selben Ziel macht nur das erste vollen Schaden, jedes weitere 25 % |
-| `aussehen: 'rakete'` | Bild, es gibt `schuss`, `rakete`, `granate` und `splitter`. Neue mit `geschossbild(...)` aus `geschossbild.js` |
+| `gruppe: neueId(z)` | gleiche Zahl für alle Geschosse eines Fächers: Am selben Ziel macht nur das erste vollen Schaden und volles Feuer, jedes weitere 25 % |
+| `strahl: 9` | wird ein Strahl mit dieser halben Breite: trifft sofort alle Gegner bis zur Wand, `durchschlag` zählt nur Einrichtung. Er steht danach in `z.strahlen`, siehe `strahl.js`. Gemalt wird er von `waffen` |
+| `aussehen: 'rakete'` | Bild, es gibt `schuss`, `rakete`, `granate`, `bombe` und `splitter`. Neue mit `geschossbild(...)` aus `geschossbild.js` |
 
+- `s.schutz = 0.25` gibt einem Spieler 25 % weniger Schaden.
+- Ein Sog zieht nur Gegner mit `friert: true`. Bosse haben das nicht und bleiben stehen.
 - `gibSchild(z, ziel, { leben, dauer })` aus `schaden.js` gibt einen Schild rundum. Gemalt wird er vom Kern. Ereignisse: `schildGetroffen` (`ziel, menge, von`) und `schildWeg` (`ziel`).
-- `zuendeAn(z, ziel, { schaden, dauer }, von)` aus `wirkungen.js` zündet etwas ohne Geschoss an.
+- `zuendeAn(z, ziel, { schaden, dauer }, von)` aus `wirkungen.js` zündet etwas ohne Geschoss an. Jeder Aufruf legt einen Stapel auf. Bei Feuer, in dem man steht, `quelle: 'name'` mitgeben: Davon gibt es nur einen Stapel, der sich verlängert.
 - Splitter und Blitz geben `brennen` und `frost` des Schusses voll weiter. Sie lösen selbst nie Splitter oder Blitze aus, damit keine Endlosketten entstehen.
-- Frost wirkt nur auf Gegner mit `friert: true` in `neuerGegner(...)`. Ihr Bereich rechnet beim Fahren selbst `tempo * tempofaktor(z, g)` aus `wirkungen.js`. Bosse haben `friert` nicht.
+- Frost wirkt nur auf Gegner mit `friert: true` in `neuerGegner(...)`. Ihr Bereich rechnet beim Fahren selbst `tempo * tempofaktor(z, g)` aus `wirkungen.js`. Bosse haben `friert` nicht. Mit `eis: false` bremst `friereEin(...)` nur und zeigt keinen Raureif.
 - `explodiere(z, { x, y, radius, schaden, von, nurGegner })` aus `einrichtung.js` macht eine Explosion mit Bild. Bei Waffen der Spieler immer `nurGegner: true`.
 
 ## Gegenstände und Slots
 
 Alles dazu steht in `gegenstaende.js`, die Felder stehen oben in der Datei.
 
-- `gegenstand('raketenwerfer', { name, art, keywords, werte, besser, teile })` meldet eine Sorte an, Erweiterungen haben `mehr` und `dazu` statt `werte`.
+- `gegenstand('raketenwerfer', { name, art, keywords, werte, besser, teile })` meldet eine Sorte an, Erweiterungen haben `mehr`, `dazu` und `zusammen` statt `werte`. Mit `gibt` bringen sie dem Gegenstand Keywords mit, `mal` rechnet einen Faktor ganz am Ende, und mit `einzeln: true` passen sie nur einmal in jeden Gegenstand.
 - `neuerGegenstand(z, sorte, seltenheit)` macht ein Stück davon. Es ist reines JSON, eingebaute Erweiterungen stehen in `erweiterungen`.
 - `werteVon(g)` rechnet die fertigen Werte mit Seltenheit und Erweiterungen aus. Waffen immer damit rechnen, nie mit den Grundwerten.
 - `s.slots` hat pro Spieler `standardwaffe`, `schulterL`, `schulterR` und `ruecken`, am Anfang alle `null`. Der Kern füllt sie nicht selbst.
+- `keywordsVon(g)` nennt alle Keywords, auch die von eingebauten Erweiterungen. `passtHinein(e, g)` braucht darum den ganzen Gegenstand, nicht nur die Sorte.
+- `stecktSchon(e, g, platz)` sagt, ob von einer Erweiterung mit `einzeln` schon eine an einem anderen Platz steckt. Vor dem Einbauen zusätzlich zu `passtHinein` prüfen.
+- `findbareSorten(z, art)` nennt, was gerade als Fund vorkommen darf. Mit `nurZuZweit: true` fehlt eine Erweiterung, wenn man allein spielt.
+- `ladungen.js`: Tools mit mehreren Ladungen. `ladestand(z, g)` sagt, wie viele bereit sind.
 - `passtInSlot`, `passtHinein` und `freiePlaetze` prüfen nur. Ein- und Ausbauen gehört zu `roboter`.
 - `SELTENHEITEN` hat Name, Slots, Stärke und Farbe jeder Stufe.
 
@@ -126,8 +134,9 @@ Menüs meldet ein Bereich mit `menue(z, eingaben)` an. Das läuft im Startmenü 
 `biom('biom1', { map })` aus `biome.js` meldet ein Biom an. Wie die Map aussehen muss und was es sonst mitbringen kann (Übergänge, Türen, Wellen, den Blick durch das Loch), steht in `src/level/LIESMICH.md` unter "Ein Biom bauen".
 
 - Der erste Abschnitt ist immer die Basis (`BASIS`). Sie ist nicht angemeldet, ihre Maps macht `level`.
-- In Abschnitt 2 und 3 kommen die angemeldeten Biome in zufälliger Reihenfolge. Fehlt eins, steht dort die Basis.
+- Abschnitt 2 ist immer `biom1`, Abschnitt 3 immer `biom2`. Fehlt eins, steht dort die Basis.
 - Ein Biom ohne eigenen Boss bekommt einen aus der Basis.
+- Mit `boden(welt, x0, y0, g)` malt ein Biom Boden und Wände selbst. Es gibt `g * g` Farben wie `'#1c2727'` zurück, Reihe für Reihe, für die Bildpunkte ab `(x0, y0)`. Ein Bildpunkt ist `PIXEL` groß. Ohne `boden` sieht es aus wie in der Basis.
 - Ein Biom bringt alles in seinem eigenen Bereich mit und ändert dafür keine Datei in `gegner`, `klang` oder `level`.
 
 ### Eigene Gegner eines Bioms
@@ -180,6 +189,8 @@ Wände sind Rechtecke `{x, y, b, h}` oder schräg. Für schräge und runde Wänd
 - `eckwand([{x, y}, ...])` baut eine Wand mit beliebigen Ecken, ohne Einbuchtung. Sie kommt genauso in `welt.waende` und hat zusätzlich `ecken`.
 - `ellipse(mx, my, rx, ry, proViertel)` gibt Punkte auf einem Kreis oder einer Ellipse. Für runde Räume zwei Ringe nehmen und je zwei Nachbarpunkte zu einer `eckwand` verbinden, Beispiel in `testhilfe.js`.
 
+Räume und Gänge einer Map sind Gebiete, `src/kern/gebiete.js` sagt, wer in welchem ist: `imGebiet(gebiet, punkt)` und `gebieteBei(welt, punkt)`. Ein Gebiet kann mit `stuecke` jede Form haben.
+
 Roboter gleiten an allen Wänden entlang. Wird es zwischen zwei Wänden zu eng, bleiben sie stehen.
 
 ## Grafik
@@ -193,6 +204,8 @@ Alles ist Pixelgrafik in 2D. Ein Bildpunkt ist `PIXEL` groß, das sind 480 x 270
 - `maleGross(ctx, bild, x, y, 3)` malt ein Bild größer, `maleRoboterbild(ctx, z, s, x, y, 3)` aus `pixel/roboterbild.js` einen ganzen Roboter, beides für Menüs.
 - `pixel/schrift.js`: `maleText(ctx, text, x, y, reihe, gross)` für Schrift, die Mitte liegt bei (x, y).
 - `LEBENSREIHE` in `farben.js`: Rot über Gelb bis Grün für Lebensbalken.
+- `pixel/feuer.js`: `maleFeuer(ctx, z, bild, name, stellen)` ist loderndes Feuer, an Figuren oder am Boden. `maleBrandfleck(...)` malt verkohlten Boden darunter.
+- `pixel/raureif.js`: `maleRaureif(ctx, z, bild, name, stellen)` ist Eis auf Figuren oder am Boden. Beide in jedem Bild aufrufen, auch mit leerer Liste. Die Felder stehen oben in den Dateien.
 - `pixel/explosion.js`: `maleExplosion(ctx, x, y, radius, alter)` und `maleWarnkreis(ctx, x, y, radius)`.
 - Boden, Wände und Wandlampen malt der Kern selbst nach `welt.waende`. Dafür muss `level` nichts tun.
 
@@ -221,6 +234,12 @@ Bricht die Verbindung mitten im Run ab:
 Ausprobieren ohne Internet: `dist/index.html#onlinetest` zeigt zwei Spiele nebeneinander, die verbunden sind. Unten stellt man Laufzeit und Schwankung ein. Die blau umrandete Hälfte bekommt Tastatur und Controller, ein Klick wechselt. `#raumtest` ist dasselbe ohne automatische Verbindung, für das Menü, der Code ist `TEST`. "Leitung trennen" probiert den Abbruch aus.
 
 ## Testen
+
+Das Entwicklermenü (Punkt "Entwickler" im Startmenü und im Pausemenü, nicht online) startet in jedem Biom, Level und Boss, gibt jedem Spieler eine Ausrüstung und hat Testhilfen. Die Regeln stehen in `entwickler.js`, das Menü in `src/anzeige/entwickler/`.
+
+- Neue Biome, Bosse, Tools, Erweiterungen und Karten erscheinen darin von selbst, sobald sie angemeldet sind. Es zeigt für Biome und Bosse nur neutrale Namen, das soll so bleiben.
+- `z.entwickler` ist `null`, solange nichts davon benutzt wird. Sonst zählt der Run nicht für Rekorde.
+- Zum Springen meldet es `springe`, dann baut `level` die Map für die Station nach `z.run.nummer`.
 
 `dist/index.html#test` stellt Zielpuppen und Einrichtung auf. Die rote schießt. Die Kisten halten von links nach rechts 2, 5, 10 Schüsse und unendlich viele aus. Der Raum hat runde und schräge Wände zum Ausprobieren. L1 oder Q schießt reihum mit allen besonderen Geschossen, R1 oder E gibt einen Schild. Am Fundstück unten hält A oder F das Spiel an und lässt es weiterlaufen.
 

@@ -1,6 +1,6 @@
 // Was ein Spieler im Umbau-Menü mit seiner Auswahl gerade tun kann. Regeln und Tastenzeile benutzen dieselbe Liste.
 // Aktion: { text, tu, halten }. halten: Die Taste muss eine halbe Sekunde gedrückt bleiben, weil etwas verloren geht.
-import { SLOTS, beschreibung, freiePlaetze, passtHinein, passtInSlot } from '../../kern/gegenstaende.js';
+import { SLOTS, beschreibung, freiePlaetze, passtHinein, passtInSlot, stecktSchon } from '../../kern/gegenstaende.js';
 import { melde } from '../../kern/systeme.js';
 import { dabei, passtInZeile } from './masse.js';
 
@@ -16,13 +16,17 @@ export function passtDorthin(s, fund, slot) {
   return slot !== FEST && passtInSlot(fund, slot);
 }
 
+// Welche eingebaute Erweiterung man zuerst zum Ersetzen anbietet. Passt der Fund nur einmal hinein, ist es die gleiche.
+export const zuErsetzen = (fund, g) => (stecktSchon(fund, g) ? g.erweiterungen.findIndex((e) => e.sorte === fund.sorte) : 0);
+export const passtDazu = (fund, g) => freiePlaetze(g) > 0 && !stecktSchon(fund, g);
+
 // Womit man anfängt: erst freie Plätze, sonst der erste, der passt. stelle -1 = das Fenster selbst, ab 0 die Erweiterungen
 export function vorschlag(s, fund) {
   const passend = fund ? Object.keys(SLOTS).filter((slot) => passtDorthin(s, fund, slot)) : [];
   if (!passend.length) return { slot: FEST, stelle: -1 };
   if (!istErweiterung(fund)) return { slot: passend.find((slot) => !s.slots[slot]) ?? passend[0], stelle: -1 };
-  const frei = passend.find((slot) => freiePlaetze(s.slots[slot]) > 0);
-  return frei ? { slot: frei, stelle: s.slots[frei].erweiterungen.length } : { slot: passend[0], stelle: 0 };
+  const frei = passend.find((slot) => passtDazu(fund, s.slots[slot]));
+  return frei ? { slot: frei, stelle: s.slots[frei].erweiterungen.length } : { slot: passend[0], stelle: zuErsetzen(fund, s.slots[passend[0]]) };
 }
 
 function einbauen(z, seite, stelle) {
@@ -45,8 +49,8 @@ export function aktionen(z, seite) {
   if (fund && passtDorthin(s, fund, slot)) {
     if (!istErweiterung(fund)) {
       if (stelle < 0) liste.aufheben = { text: g ? 'Tauschen' : 'Einbauen', tu: () => einbauen(z, seite) };
-    } else if (erweiterung) liste.aufheben = { text: 'Halten: Ersetzen', halten: true, tu: () => einbauen(z, seite, stelle) };
-    else if (freiePlaetze(g) > 0) liste.aufheben = { text: 'Einbauen', tu: () => einbauen(z, seite) };
+    } else if (erweiterung && !stecktSchon(fund, g, stelle)) liste.aufheben = { text: 'Halten: Ersetzen', halten: true, tu: () => einbauen(z, seite, stelle) };
+    else if (!erweiterung && passtDazu(fund, g)) liste.aufheben = { text: 'Einbauen', tu: () => einbauen(z, seite) };
   }
   if (erweiterung) liste.ablegen = { text: 'Halten: Ausbauen', halten: true, tu: () => melde(z, 'ausbauen', { spieler: s, slot, platz: stelle }) };
   else if (g && stelle < 0 && slot !== FEST) liste.ablegen = { text: 'Ablegen', tu: () => melde(z, 'ausbauen', { spieler: s, slot }) };

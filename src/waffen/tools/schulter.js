@@ -2,15 +2,17 @@
 // Ein Tool meldet sich mit schultertool('name', {...}) an:
 //   druecke(z, s, g, w, slot)      Taste neu gedrückt und Tool bereit. w = fertige Werte
 //   schuss(z, s, w, slot, weite)   ein einzelner Schuss, nur für Tools mit Projektil
-// Der Cooldown steht im Gegenstand (benutztAm, bereitAb), so wandert er beim Umstecken mit.
+// Der Cooldown steht im Gegenstand, so wandert er beim Umstecken mit. Mit Ladung gibt es mehrere, siehe kern/ladungen.js.
 import { TAKT } from '../../kern/werte.js';
 import { SLOTS, werteVon } from '../../kern/gegenstaende.js';
 import { PIXEL } from '../../kern/pixel/bilder.js';
-import { trefferWerte } from '../treffer.js';
+import { stimmeAb, verbraucheLadung } from '../../kern/ladungen.js';
+import { explosionVon, trefferWerte } from '../treffer.js';
 
 export const SCHULTERN = Object.keys(SLOTS).filter((slot) => SLOTS[slot].art === 'schulter');
 const SALVENABSTAND = 8;              // Schritte zwischen den Schüssen eines Doppelschusses
 const VORN = 24, SEITLICH = 8 * PIXEL;
+const TREFFPUNKT = 420;               // so weit vor dem Roboter kreuzt ein gerader Schuss die Ziellinie
 
 const tools = new Map();
 export const schultertool = (sorte, t) => tools.set(sorte, t);
@@ -19,8 +21,7 @@ export const bereit = (z, g) => z.schritt >= (g.bereitAb ?? 0);
 
 // schussrate: so oft pro Sekunde, wie bei der Standardwaffe. Darauf wirkt Schnellfeuer.
 export function verbrauche(z, g, w) {
-  g.benutztAm = z.schritt;
-  g.bereitAb = z.schritt + Math.round(1 / (w.schussrate * TAKT));
+  verbraucheLadung(z, g, Math.round(1 / (w.schussrate * TAKT)));
 }
 
 // Schritte seit dem letzten Benutzen und bis zum nächsten, für die Animationen
@@ -33,6 +34,13 @@ export function schultermuendung(s, slot) {
   return { x: s.x + s.ziel.x * VORN + s.ziel.y * seite, y: s.y + s.ziel.y * VORN - s.ziel.x * seite };
 }
 
+// Ort und Richtung für alles, was geradeaus fliegt.
+export function geradeaus(s, slot) {
+  const ab = schultermuendung(s, slot);
+  const dx = s.x + s.ziel.x * TREFFPUNKT - ab.x, dy = s.y + s.ziel.y * TREFFPUNKT - ab.y, l = Math.sqrt(dx * dx + dy * dy);
+  return { ...ab, richtung: { x: dx / l, y: dy / l } };
+}
+
 // Alle Schüsse einer Salve, der erste sofort. weite: nur beim Granatwerfer
 export function feuere(z, s, g, w, slot, weite = null) {
   verbrauche(z, g, w);
@@ -42,7 +50,7 @@ export function feuere(z, s, g, w, slot, weite = null) {
 // Fertige Werte in dem Format, das schiesse() im Kern braucht. Der ganze Schaden steckt in der Explosion.
 export const knallWerte = (w) => ({
   tempo: w.tempo, schaden: 0, durchschlag: w.durchschlag, verfolgen: w.verfolgen,
-  explosion: { radius: w.explosionsradius, schaden: (w.schaden * w.salvenschaden) / w.schuesse },
+  explosion: explosionVon(w, (w.schaden * w.salvenschaden) / w.schuesse, w.explosionsradius),
   ...trefferWerte(w),
 });
 
@@ -50,6 +58,7 @@ export const knallWerte = (w) => ({
 export function rechneSchultern(z, s) {
   for (const slot of SCHULTERN) {
     const g = s.slots[slot], tool = g && tools.get(g.sorte);
+    if (tool) stimmeAb(z, g);
     if (tool && z.neu[s.platz][slot] && bereit(z, g)) tool.druecke(z, s, g, werteVon(g), slot);
   }
 }

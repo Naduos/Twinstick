@@ -13,3 +13,12 @@
 - [x] Sechs neue Erweiterungen (aus Phase 6 vorgezogen): Streuschuss, Splitter, Kettenblitz, Frost, Langzeit und Größe, mit Grafik. Baut auf 3.2, 3.4 und der Vorbereitung in `kern` auf
 - [x] Streuschuss: weitere Treffer am selben Gegner machen 25 % statt 50 % Schaden. Baut auf den sechs neuen Erweiterungen auf
 - [x] Streuschuss fächert doppelt so weit auf: 32, 40, 48, 56 Grad. Baut auf den sechs neuen Erweiterungen auf
+- [x] Erweiterung Strahl: Aus Schüssen, Raketen und Granaten wird ein kurzer Strahl durch alle Gegner bis zur Wand. Er gibt das Keyword Fläche dazu. Mit Grafik und Geräusch. Baut auf 3.2, 3.4 und den sechs neuen Erweiterungen auf
+- [x] Brennen macht 5, 10, 15 oder 20 Schaden pro Sekunde je nach Seltenheit, und Erweiterungen mit mehr Schaden erhöhen auch das Feuer. Baut auf „Feuer stapelt“ in `kern` auf
+- [x] Kettenblitz, Frost und Brennen haben das Keyword Schaden statt Projektil und wirken auch beim Sprint, mit Spur. Baut auf 3.4 und den sechs neuen Erweiterungen auf
+- [x] Schulter-Tool Schockwelle: ein Ring um den Roboter, der von innen nach außen läuft und jeden Gegner einmal trifft. Mit Grafik. Baut auf 3.4 und „Kettenblitz, Frost und Brennen auf Schaden“ auf
+- [x] Spur beim Sprint mit loderndem Feuer und Raureif aus `kern`. Baut auf „Kettenblitz, Frost und Brennen auf Schaden“ und „Feuer und Eis als Pixeleffekte“ in `kern` auf
+- [x] Doppelschuss macht mit dem Strahl zwei Strahlen kurz nacheinander statt nebeneinander. Baut auf dem Strahl auf
+- [x] Erweiterung Sniper: viel mehr Schaden, dafür 70 % weniger Schüsse, mit Grafik. Baut auf „Grundlage für den Sniper“ in `kern` auf
+- [x] Der Sniper zielt zusätzlich mit, häufig so stark wie ein häufiger Zielsucher, jede Stufe minimal mehr. Baut auf der Erweiterung Sniper auf
+- [x] Neun neue Erweiterungen: Ladung, Gedränge, Explosiv, Nachbeben, Streubombe, Implosion, Nachladen, Notfall und Teilen, mit Grafik. Baut auf „Grundlage für neun neue Erweiterungen“ in `kern` auf

@@ -13,6 +13,9 @@ const AUFTRITT = { teleport: 'teleport', luke: 'luke', decke: 'landung' };
 
 const EIGENER_KLANG = ['rakete', 'granate', 'drohne', 'splitter'];          // alle anderen Geschosse der Spieler klingen wie die Standardwaffe
 
+// Strahlen von Raketen- und Granatwerfer klingen schwerer
+const klangVon = (g) => (g.aussehen === 'bombe' ? 'splitter' : g.strahl ? (g.explosion ? 'strahlSchwer' : 'strahl') : EIGENER_KLANG.includes(g.aussehen) ? g.aussehen : 'schuss');
+
 const knallName = (radius) => (radius < 117 ? 'knallKlein' : radius < 143 ? 'knallMittel' : 'knallGross');
 
 // Piept genau dann, wenn das Blinken angeht, also immer schneller. rest: Schritte bis zum Knall
@@ -31,7 +34,7 @@ export function neuerBeobachter(ton) {
   function schuesse(z) {
     for (const g of neu('geschosse', z.geschosse, (o) => o.id)) {
       if (g.team === 'spieler') {
-        const s = z.spieler.find((p) => p.id === g.von), name = EIGENER_KLANG.includes(g.aussehen) ? g.aussehen : 'schuss';
+        const s = z.spieler.find((p) => p.id === g.von), name = klangVon(g);
         ton(name, { x: g.x, y: g.y, hoehe: SPIELERHOEHE[s?.platz] ?? 1, wer: g.von });
       } else {
         const a = z.gegner.find((o) => o.id === g.von);
@@ -51,7 +54,7 @@ export function neuerBeobachter(ton) {
     for (const [zustand, name] of [['schlagen', 'schlag'], ['springen', 'sprung']]) {
       for (const g of neu(zustand, z.gegner.filter((o) => o.zustand === zustand), (o) => o.id)) ton(name, { x: g.x, y: g.y, hoehe: GROESSE[g.staerke] ?? 1, wer: g.id });
     }
-    for (const a of neu('auftritte', (z.auftritte ?? []).filter((o) => o.da), (o) => `${o.ab}/${o.x}/${o.y}`)) ton(AUFTRITT[a.wie] ?? 'teleport', a);
+    for (const a of neu('auftritte', (z.auftritte ?? []).filter((o) => o.da), (o) => `${o.ab}/${o.x}/${o.y}`)) ton(AUFTRITT[a.wie] ?? (tonVon(a.wie) ? a.wie : 'teleport'), a);
   }
 
   // Zweiter Boss. Ohne Ort klingt es in der ganzen Halle gleich laut.

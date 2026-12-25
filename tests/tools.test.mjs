@@ -11,6 +11,7 @@ import { melde } from '../src/kern/systeme.js';
 import { LEER } from '../src/kern/eingabe/format.js';
 import { alleSorten, beschreibung, neuerGegenstand, passtHinein, werteVon } from '../src/kern/gegenstaende.js';
 import { baue } from '../src/kern/pixel/figur.js';
+import { SCHADEN } from '../src/waffen/treffer.js';
 import { oberkoerperbild } from '../src/roboter/teile.js';
 import { animationen, slotname } from '../src/roboter/slotteile.js';
 
@@ -38,14 +39,15 @@ function gib(z, s, slot, sorte, stufe = 'haeufig', ...erweiterungen) {
 const lauf = (z, n, e = LEER) => { for (let i = 0; i < n; i++) spielSchritt(z, [e, LEER]); };
 const gegner = (z, dx, dy = 0, leben = 200) => neuerGegner(z, { art: 'x', x: X + dx, y: Y + dy, radius: 20, leben });
 
-test('Alle sechs Tools mit den abgesprochenen Keywords', () => {
+test('Alle sieben Tools mit den abgesprochenen Keywords', () => {
   const k = (sorte) => beschreibung({ sorte }).keywords.toSorted().join(' ');
-  assert.deepEqual(alleSorten('schulter').toSorted(), ['granatwerfer', 'raketenwerfer', 'schildgenerator', 'sprint']);
+  assert.deepEqual(alleSorten('schulter').toSorted(), ['granatwerfer', 'raketenwerfer', 'schildgenerator', 'schockwelle', 'sprint']);
   assert.deepEqual(alleSorten('ruecken').toSorted(), ['panzerung', 'reparatur']);
   assert.equal(k('raketenwerfer'), 'cooldown explosion flaeche projektil schaden');
   assert.equal(k('granatwerfer'), 'cooldown explosion flaeche projektil schaden');
   assert.equal(k('schildgenerator'), 'cooldown dauer leben');
   assert.equal(k('sprint'), 'cooldown schaden');
+  assert.equal(k('schockwelle'), 'cooldown flaeche schaden');
   assert.deepEqual([k('panzerung'), k('reparatur')], ['leben', 'leben']);
   const passt = alleSorten().filter((sorte) => beschreibung({ sorte }).art !== 'erweiterung' && passtHinein({ sorte: 'verstaerkung' }, { sorte }));
   assert.deepEqual(passt.toSorted(), ['panzerung', 'reparatur', 'schildgenerator']);
@@ -159,6 +161,91 @@ test('Sprint: 4 Roboterbreiten, unverwundbar, durch Gegner hindurch, jeder bekom
   assert.deepEqual([a.leben, b.leben], [175, 175]);
 });
 
+test('Kettenblitz, Frost und Brennen passen überall, wo Schaden steht, und nur dort', () => {
+  for (const sorte of alleSorten().filter((s) => beschreibung({ sorte: s }).art !== 'erweiterung')) {
+    const da = beschreibung({ sorte }).keywords.includes('schaden');
+    for (const e of ['kettenblitz', 'frost', 'brennen']) assert.equal(passtHinein({ sorte: e }, { sorte }), da, `${e} in ${sorte}`);
+    if (da) for (const wert of Object.keys(SCHADEN)) assert.ok(wert in beschreibung({ sorte }).werte, `${sorte}: ${wert} fehlt, ...SCHADEN in werte aufnehmen`);
+  }
+});
+
+test('Sprint mit Brennen, Frost und Kettenblitz: jeder Gerammte brennt, friert und startet einen Blitz', () => {
+  const { z, s } = spiel();
+  gib(z, s, 'schulterL', 'sprint', 'legendaer', 'brennen', 'frost', 'kettenblitz');
+  const a = gegner(z, 70), b = gegner(z, 140), daneben = gegner(z, 160, 60);
+  for (const g of [a, b, daneben]) g.friert = true;
+  lauf(z, 12, L);
+  const ramme = 43.75, blitz = ramme * 0.4;     // a blitzt zu b, b zu dem daneben. Blitze starten keine neuen
+  assert.deepEqual([a, b, daneben].map((g) => 200 - g.leben), [ramme, ramme + blitz, blitz]);
+  assert.deepEqual([a, b, daneben].map((g) => g.brennt.stapel.length), [1, 2, 1]);
+  assert.deepEqual([a, b, daneben].map((g) => g.frost.anteil), [0.2, 0.2, 0.2]);
+  assert.deepEqual(JSON.parse(JSON.stringify(s)), s);
+});
+
+test('Sprint lässt Feuer und Eis auf seinem Weg liegen, nur mit Brennen oder Frost, und es vergeht', () => {
+  const spur = (...erweiterungen) => {
+    const { z, s } = spiel();
+    gib(z, s, 'schulterL', 'sprint', 'legendaer', ...erweiterungen);
+    lauf(z, 12, L);
+    return { z, s };
+  };
+  assert.equal(spur('kettenblitz').s.sprintspur.length, 0);
+  const { z, s } = spur('frost');
+  assert.equal(s.sprintspur.length, 10);
+  assert.ok(s.sprintspur.every((f) => f.eis && !f.feuer && f.x >= X && f.x < X + 208));
+  const drauf = gegner(z, 100);
+  lauf(z, 45);
+  assert.deepEqual([s.sprintspur, drauf.leben, !!drauf.frost], [[], 200, false]);
+});
+
+test('Sprint ohne Erweiterung zündet nicht an, friert nicht ein und blitzt nicht', () => {
+  const { z } = spiel({ schulterL: 'sprint' }), a = gegner(z, 70);
+  a.friert = true;
+  lauf(z, 12, L);
+  assert.deepEqual([!!a.brennt, !!a.frost, z.blitze.length], [false, false, 0]);
+});
+
+test('Schockwelle: 40 Schaden an jedem im Kreis, von innen nach außen, alle 6 Sekunden', () => {
+  const { z, s, t } = spiel({ schulterL: 'schockwelle' }), nah = gegner(z, 60), fern = gegner(z, 0, -170), weit = gegner(z, 185);
+  t.x = X - 80; t.y = Y;
+  lauf(z, 8, L);
+  assert.deepEqual([nah.leben, fern.leben], [160, 200]);
+  s.x += 100;                         // sie bleibt, wo sie gestartet ist
+  lauf(z, 30, L);
+  assert.deepEqual([nah.leben, fern.leben, weit.leben, s.leben, t.leben], [160, 160, 200, 100, 100]);
+  assert.deepEqual(s.wellen, []);
+  lauf(z, 1); lauf(z, 300, L);        // zu früh gedrückt
+  assert.equal(nah.leben, 160);
+  s.x = X; s.y = Y;
+  lauf(z, 30); lauf(z, 30, L);
+  assert.equal(nah.leben, 120);
+});
+
+test('Schockwelle: Wände schützen, Einrichtung geht kaputt, Fässer gehen hoch', () => {
+  const w = leererRaum(), kiste = { art: 'kiste', x: X, y: Y + 110, b: 60, h: 60, hoch: true, haelt: 'schwer' };
+  const fass = { art: 'fass', x: X - 120, y: Y, radius: 20, hoch: true, haelt: 'leicht', explosiv: { schaden: 30, radius: 130 } };
+  const fest = { art: 'kiste', x: X, y: Y - 110, b: 60, h: 60, hoch: true };
+  const { z } = spiel({ schulterL: 'schockwelle' }, { waende: [...w.waende, { x: X + 60, y: Y - 200, b: 10, h: 400 }], einrichtung: [kiste, fass, fest] });
+  z.spieler[1].x = X + 500;
+  const dahinter = gegner(z, 110);
+  lauf(z, 26, L);
+  assert.equal(dahinter.leben, 200);
+  assert.deepEqual(z.einrichtung.map((d) => d.y), [Y, Y - 110]);
+  assert.ok(z.einrichtung[0].knalltAb);
+});
+
+test('Schockwelle mit Größe, Brennen, Frost und Kettenblitz: ein Blitz pro Welle auf Gegner außerhalb', () => {
+  const { z, s } = spiel();
+  gib(z, s, 'schulterL', 'schockwelle', 'legendaer', 'groesse', 'brennen', 'frost', 'kettenblitz');
+  const a = gegner(z, 70), b = gegner(z, 0, 215), aussen = gegner(z, 300);
+  for (const g of [a, b, aussen]) g.friert = true;
+  lauf(z, 5, L);
+  assert.deepEqual(JSON.parse(JSON.stringify(s)), s);
+  lauf(z, 21, L);
+  assert.deepEqual([a, b, aussen].map((g) => 200 - g.leben), [70, 70, 28]);
+  assert.deepEqual([a, b, aussen].map((g) => [g.brennt.stapel.length, g.frost.anteil]), [[1, 0.2], [1, 0.2], [1, 0.2]]);
+});
+
 test('Sprint geht nicht durch Wände', () => {
   const w = leererRaum(), { z, s } = spiel({ schulterL: 'sprint' }, { waende: [...w.waende, { x: X + 80, y: Y - 200, b: 10, h: 400 }] });
   lauf(z, 30, L);
@@ -205,6 +292,18 @@ test('Reparatur: nach je 5 getöteten Gegnern beider Spieler 20 Leben, Selbstspr
   assert.equal(s.leben, 100);
 });
 
+test('Reparatur: Kleine Gegner mit anteil 0.2 zählen zu fünft wie einer', () => {
+  const { z, s } = spiel({ ruecken: 'reparatur' });
+  s.leben = 50;
+  const toete = (n, anteil) => { for (let i = 0; i < n; i++) { const g = gegner(z, 300, 0, 10); if (anteil) g.anteil = anteil; verletze(z, g, 10, s.id); } };
+  toete(24, 0.2);
+  assert.equal(s.leben, 50);
+  toete(1, 0.2);
+  assert.equal(s.leben, 70);
+  toete(4); toete(5, 0.2);
+  assert.equal(s.leben, 90);
+});
+
 test('Seltenheit macht Schaden, Schild, Leben und Heilung besser, aber nicht den Cooldown', () => {
   const { z } = spiel(), w = (sorte) => werteVon(neuerGegenstand(z, sorte, 'legendaer'));
   assert.deepEqual([w('raketenwerfer').schaden, w('granatwerfer').schaden, w('sprint').schaden], [105, 78.75, 43.75]);
@@ -223,7 +322,7 @@ test('Tote benutzen keine Tools, und alles bleibt reines JSON', () => {
 
 test('Jedes Bild jeder Animation lässt sich malen und sieht anders aus', () => {
   const { z } = spiel();
-  for (const [sorte, anzahl] of Object.entries({ raketenwerfer: 5, granatwerfer: 5, schildgenerator: 5, sprint: 4, panzerung: 2, reparatur: 3 })) {
+  for (const [sorte, anzahl] of Object.entries({ raketenwerfer: 5, granatwerfer: 5, schildgenerator: 5, sprint: 4, schockwelle: 6, panzerung: 2, reparatur: 3 })) {
     const bilder = Array.from({ length: anzahl }, (_, nr) => JSON.stringify(baue(28, 18, beschreibung({ sorte }).teile(nr)).farben));
     assert.equal(new Set(bilder).size, anzahl, sorte);
     assert.equal(JSON.stringify(baue(28, 18, beschreibung({ sorte }).teile()).farben), bilder[0]);

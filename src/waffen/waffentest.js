@@ -6,7 +6,7 @@
 import { system } from '../kern/systeme.js';
 import { SICHT_B } from '../kern/werte.js';
 import { leererRaum, setzeWelt } from '../kern/welt.js';
-import { SELTENHEITEN, alleSorten, beschreibung, freiePlaetze, neuerGegenstand, passtHinein } from '../kern/gegenstaende.js';
+import { SELTENHEITEN, alleSorten, beschreibung, freiePlaetze, neuerGegenstand, passtHinein, stecktSchon } from '../kern/gegenstaende.js';
 import { figur, maleFigur } from '../kern/pixel/bilder.js';
 import { maleText } from '../kern/pixel/schrift.js';
 import { BESCHRIFTUNG } from '../kern/pixel/tasten.js';
@@ -16,15 +16,18 @@ const STUFEN = Object.keys(SELTENHEITEN);
 // Drei hintereinander für den Durchschlag, eine weit weg, eine fährt für den Zielsucher.
 const PUPPEN = [[320, 0], [400, 0], [480, 0], [-560, 0], [-250, -150], [0, 260], [0, -270, true]];
 
-const erweiterungen = () => alleSorten('erweiterung').filter((sorte) => passtHinein({ sorte }, { sorte: 'standardwaffe' }));
+// Mit Explosiv, denn das bringt die Keywords Explosion und Fläche mit.
+const PROBE = { sorte: 'standardwaffe', erweiterungen: [{ sorte: 'explosiv' }] };
+const erweiterungen = () => alleSorten('erweiterung').filter((sorte) => passtHinein({ sorte }, PROBE));
 
 function bediene(z, s) {
   const neu = z.neu[s.platz], t = s.waffentest, waffe = s.slots.standardwaffe;
   if (neu.schulterL) t.sorte = (t.sorte + 1) % erweiterungen().length;
   if (neu.aufheben) t.stufe = (t.stufe + 1) % STUFEN.length;
   if (!neu.schulterR) return;
-  if (freiePlaetze(waffe) > 0) waffe.erweiterungen.push(neuerGegenstand(z, erweiterungen()[t.sorte], STUFEN[t.stufe]));
-  else waffe.erweiterungen = [];
+  const neue = neuerGegenstand(z, erweiterungen()[t.sorte], STUFEN[t.stufe]);
+  if (freiePlaetze(waffe) <= 0) waffe.erweiterungen = [];
+  else if (passtHinein(neue, waffe) && !stecktSchon(neue, waffe)) waffe.erweiterungen.push(neue);
 }
 
 const bildVon = (sorte) => figur(`gegenstand/${sorte}`, 28, 18, beschreibung({ sorte }).teile);

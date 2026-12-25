@@ -105,6 +105,33 @@ test('Erweiterung: freier Platz sofort, ersetzen nur mit Halten', () => {
   assert.equal(z.umbau.fund, null);
 });
 
+test('Zweiter Sniper: trotz freiem Platz nur gegen den ersten tauschbar', () => {
+  const { z, s, neu, schritt, druecke, finde, auswahl } = spiel(), waffe = s.slots.standardwaffe;
+  const [schnell, alt] = waffe.erweiterungen = [neu('schnellfeuer'), neu('sniper')], e = finde(neu('sniper', 'selten'));
+  assert.deepEqual(auswahl(), ['standardwaffe', 1], 'gleich beim alten');
+  for (const [dahin, stelle] of [[-1, 0], [-1, -1]]) {
+    druecke(fahr(dahin, 0));
+    assert.deepEqual(auswahl(), ['standardwaffe', stelle]);
+    const { titel, text } = beschreibe(z, z.umbau.seiten[0]);
+    for (const t of [titel, ...text]) assert.ok(kann(t) && textbreite(t) <= WERTE.b - 10, t);
+    assert.equal(text[0], 'Sniper steckt schon');
+    schritt(A, LEER, HALTEDAUER + 1); schritt();
+    assert.deepEqual(waffe.erweiterungen, [schnell, alt]);
+  }
+  for (let i = 0; i < 4; i++) druecke(fahr(1, 0));
+  assert.deepEqual(auswahl(), ['standardwaffe', 1], 'der freie Platz ist nicht wählbar');
+  schritt(A, LEER, HALTEDAUER + 1);
+  assert.deepEqual(waffe.erweiterungen, [schnell, e]);
+});
+
+test('Zweiter Sniper: Vorschlag ist ein Tool, in dem noch keiner steckt', () => {
+  const { s, neu, finde, auswahl } = spiel();
+  s.slots.standardwaffe.erweiterungen = [neu('sniper')];
+  s.slots.schulterL = neu('raketenwerfer');
+  finde(neu('sniper'));
+  assert.deepEqual(auswahl(), ['schulterL', 0]);
+});
+
 test('Ausbauen mit Halten, dann rückt die Auswahl zurecht. Weiter halten baut nicht noch eine aus', () => {
   const { z, s, neu, schritt, druecke, finde, auswahl } = spiel(), waffe = s.slots.standardwaffe;
   waffe.erweiterungen = [neu('schnellfeuer'), neu('durchschlag')];
@@ -188,6 +215,8 @@ test('Maus halten: rechts ausbauen, wegziehen bricht ab', () => {
 test('Werte vorher und nachher: besser, schlechter und leerer Slot', () => {
   const { s, neu } = spiel(), waffe = s.slots.standardwaffe, rakete = neu('raketenwerfer');
   assert.deepEqual(vergleiche(waffe, mitErweiterung(waffe, neu('mehrSchaden'))), [{ text: 'Schaden', vorher: '10', nachher: '14', gut: 1 }]);
+  const feuer = neu('raketenwerfer', 'haeufig', neu('brennen'));
+  assert.deepEqual(vergleiche(feuer, mitErweiterung(feuer, neu('mehrSchaden')))[1], { text: 'Brennen', vorher: '5', nachher: '7', gut: 1 });
   const schnell = neu('raketenwerfer', 'haeufig', neu('schnellfeuer'));
   assert.deepEqual(vergleiche(schnell, ohneErweiterung(schnell, 0)), [{ text: 'Ladezeit', vorher: '2,9 s', nachher: '4 s', gut: -1 }]);
   assert.equal(vergleiche(null, rakete)[0].vorher, '-');

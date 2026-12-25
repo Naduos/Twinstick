@@ -5,7 +5,7 @@ import { platine } from './platine.js';
 // Der Name steht groß da, weil die Pixelschrift aus ß zwei Zeichen macht und sich dann in der Breite verrechnet.
 gegenstand('groesse', {
   name: 'GRÖSSE', art: 'erweiterung', keywords: ['flaeche'],
-  mehr: { explosionsradius: 0.3 },
+  mehr: { explosionsradius: 0.3, knallradius: 0.3, strahlbreite: 0.3, wellenradius: 0.3 },
   teile: platine([
     { form: 'kreis', r: 2, farbe: 'gruen', ton: 5 },
     { form: 'ring', r: 3.2, dick: 1, farbe: 'gruen', ton: 3 },

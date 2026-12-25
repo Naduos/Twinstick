@@ -2,7 +2,7 @@
 import { plaetzeVon } from '../../kern/gegenstaende.js';
 import { PIXEL } from '../../kern/pixel/bilder.js';
 import { BESCHRIFTUNG } from '../../kern/pixel/tasten.js';
-import { fundVon, istErweiterung, passtDorthin, spielerVon, zeileninhalt } from './aktionen.js';
+import { fundVon, istErweiterung, passtDazu, passtDorthin, spielerVon, zeileninhalt, zuErsetzen } from './aktionen.js';
 import { FENSTER, GEBEN_Y, PLATZ, SLOTREIHE, TASTEN_Y, fensterX, gebenfeld, linksVon, platzAbstand, tastenzeile } from './masse.js';
 
 const AUSGESCHLAGEN = 0.5;
@@ -12,7 +12,7 @@ const ERSTE_PAUSE = 18, PAUSE = 8;     // Schritte, bis eine gehaltene Richtung 
 function letzteStelle(z, seite, slot) {
   const s = spielerVon(z, seite), g = s.slots[slot], fund = fundVon(z, seite);
   if (!g) return -1;
-  const auchFreie = fund && istErweiterung(fund) && passtDorthin(s, fund, slot);
+  const auchFreie = fund && istErweiterung(fund) && passtDorthin(s, fund, slot) && passtDazu(fund, g);
   return Math.min(plaetzeVon(g), g.erweiterungen.length + (auchFreie ? 1 : 0)) - 1;
 }
 
@@ -33,7 +33,7 @@ function gleichPassend(z, seite, slot) {
   if (!fund) return seite.stelle;
   if (!istErweiterung(fund) || !passtDorthin(s, fund, slot)) return -1;
   const letzte = letzteStelle(z, seite, slot);
-  return s.slots[slot].erweiterungen[letzte] ? 0 : letzte;               // alles voll: vorne anfangen
+  return s.slots[slot].erweiterungen[letzte] ? zuErsetzen(fund, s.slots[slot]) : letzte;
 }
 
 export function bewegeAuswahl(z, seite, { x, y }) {

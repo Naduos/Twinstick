@@ -5,11 +5,13 @@ import { station } from '../kern/run.js';
 import { zufall } from '../kern/zufall.js';
 import { schiesseFaecher } from './faecher.js';
 import { aussehenVon } from './schussbild.js';
-import { trefferWerte } from './treffer.js';
+import { PROJEKTIL, SCHADEN, explosionVon, trefferWerte } from './treffer.js';
 
 export const MUENDUNG = 38;           // Abstand vom Mittelpunkt des Roboters bis zum Rohrende
 const PLAETZE_AM_ANFANG = 3;          // mit jedem neuen Abschnitt kommt einer dazu
 const SALVENABSTAND = 4;              // Schritte zwischen den Schüssen eines Doppelschusses
+const SPARTEMPO = 3;                  // angesparte Schüsse kommen so viel schneller
+const STRAHLABSTAND = 7;              // bei Strahlen mehr, sonst sehen zwei auf derselben Linie wie einer aus
 
 gegenstand('standardwaffe', {
   name: 'Standardwaffe',
@@ -20,15 +22,10 @@ gegenstand('standardwaffe', {
     schussrate: 3,                    // Schüsse (oder Salven) pro Sekunde
     tempo: 900,                       // Pixel pro Sekunde
     streuung: 0.04,                   // seitliche Abweichung, etwa 2 Grad nach links oder rechts
-    schuesse: 1,                      // so viele kurz hintereinander
-    salvenschaden: 1,                 // Schaden aller Schüsse einer Salve zusammen, 1.5 = 50 % mehr
-    faecher: 0,                       // so viele Schüsse kommen als Fächer dazu
-    durchschlag: 0,                   // durch so viele Gegner geht ein Schuss hindurch
-    brennen: 0,                       // Schaden pro Sekunde
-    brenndauer: 3,                    // Sekunden
-    frost: 0,                         // 0.2 = Getroffene sind 20 % langsamer
-    splitter: 0,                      // so viele fliegen beim Treffer weiter
-    blitz: 0,                         // auf so viele Gegner springt ein Blitz über
+    ...SCHADEN,
+    ...PROJEKTIL,
+    strahlbreite: 9,
+    vorrat: 0,                        // Ladung: so viele Schüsse spart sie in Feuerpausen an
     verfolgen: 2,                     // zielt von sich aus leicht mit, wie ein häufiger Zielsucher; 8 ist stark
   },
   // Rückstoß: So viele Bildpunkte steckt das Rohr gerade weiter hinten.
@@ -54,13 +51,15 @@ export function erweiterePlaetze(z) {
 }
 
 // Was die Waffe gerade tut. Steht beim Spieler, nicht am Gegenstand.
+// gespart: angesparte Schüsse, spartAb: dann kommt der nächste dazu
 // bereitAb: nächste Salve, zuletzt: letzter Schuss, rest: so viele Schüsse der Salve fehlen noch
-export const neuesFeuer = () => ({ bereitAb: null, zuletzt: null, rest: 0, naechster: 0, abstand: 0, richtung: null });
+export const neuesFeuer = () => ({ bereitAb: null, zuletzt: null, rest: 0, naechster: 0, abstand: 0, richtung: null, gespart: 0, spartAb: null });
 
 // Fertige Werte in dem Format, das schiesse() im Kern braucht.
 export function geschossWerte(w) {
+  const schaden = (w.schaden * w.salvenschaden) / w.schuesse;
   return {
-    schaden: (w.schaden * w.salvenschaden) / w.schuesse, tempo: w.tempo,
+    schaden, tempo: w.tempo, explosion: explosionVon(w, schaden), gedraenge: w.gedraenge,
     durchschlag: w.durchschlag, verfolgen: w.verfolgen, ...trefferWerte(w),
   };
 }
@@ -76,16 +75,29 @@ function gibSchussAb(z, s, w, waffe) {
 }
 
 function beginneSalve(z, s, w) {
-  const f = s.feuer, pause = 1 / (w.schussrate * TAKT);
+  const f = s.feuer, schnell = f.gespart > 0, pause = 1 / (w.schussrate * TAKT * (schnell ? SPARTEMPO : 1));
+  if (schnell) f.gespart--;
   // Bruchteile bleiben erhalten, damit jede Schussrate genau stimmt.
   const start = f.bereitAb !== null && z.schritt - f.bereitAb < 1 ? f.bereitAb : z.schritt;
   f.bereitAb = start + pause;
   f.rest = w.schuesse;
   f.naechster = start;
-  f.abstand = Math.min(SALVENABSTAND, pause / w.schuesse);
+  f.abstand = Math.min(w.strahl ? STRAHLABSTAND : SALVENABSTAND, pause / w.schuesse);
   const ab = (zufall(z.zufall) * 2 - 1) * w.streuung;
   const x = s.ziel.x - s.ziel.y * ab, y = s.ziel.y + s.ziel.x * ab, l = Math.sqrt(x * x + y * y);
   f.richtung = { x: x / l, y: y / l };        // gilt für die ganze Salve, so liegt sie auf einer Linie
+}
+
+// In einer Feuerpause kommt im normalen Schusstakt je ein Schuss in den Vorrat. Doppelschuss und Fächer zählen als einer.
+function spare(z, s, w, feuern) {
+  const f = s.feuer;
+  f.gespart = Math.min(f.gespart, w.vorrat);
+  if (feuern || f.rest || f.gespart >= w.vorrat) { f.spartAb = null; return; }
+  const pause = 1 / (w.schussrate * TAKT);
+  f.spartAb ??= Math.max(z.schritt, f.bereitAb ?? 0) + pause;
+  if (z.schritt < f.spartAb) return;
+  f.gespart++;
+  f.spartAb += pause;
 }
 
 // Schießt automatisch weiter, solange "feuern" an ist (rechter Stick ausgelenkt oder linke Maustaste).
@@ -93,9 +105,9 @@ function beginneSalve(z, s, w) {
 export function feuereStandardwaffe(z, s, feuern) {
   const f = s.feuer, waffe = s.slots.standardwaffe;
   if (!waffe) { f.rest = 0; return; }
-  const neu = feuern && (f.bereitAb === null || z.schritt >= f.bereitAb);
+  const w = werteVon(waffe), neu = feuern && (f.bereitAb === null || z.schritt >= f.bereitAb);
+  spare(z, s, w, feuern);
   if (!neu && !f.rest) return;
-  const w = werteVon(waffe);
   const schiesseFaellige = () => {
     while (f.rest > 0 && z.schritt >= f.naechster) {
       gibSchussAb(z, s, w, waffe);

@@ -1,5 +1,6 @@
 // Malt Einrichtung mit Rissen, Aufblitzen und Blinken, dazu Trümmer und Explosionen.
 import { system } from './systeme.js';
+import { maleBeben, maleSog } from './pixel/sog.js';
 import { BLINKEN } from './einrichtung.js';
 import { SICHT_B, SICHT_H } from './werte.js';
 import { PIXEL, figurAus, maleFigur, maleSchein } from './pixel/bilder.js';
@@ -67,5 +68,7 @@ system({
     { ebene: 8, male(ctx, z, bild) { for (const d of z.truemmer) if (imBild(d, bild)) maleFigur(ctx, bildVon(d, 'truemmer'), d.x, d.y); } },
     { ebene: 15, male: maleEinrichtung },
     { ebene: 42, male(ctx, z) { for (const k of z.knalle) maleExplosion(ctx, k.x, k.y, k.radius, z.schritt - k.ab); } },
+    { ebene: 9, male(ctx, z) { for (const k of z.folgeknalle) maleBeben(ctx, k.x, k.y, k.radius, (z.schritt - k.seit) / (k.ab - k.seit)); } },
+    { ebene: 43, male(ctx, z) { for (const k of z.knalle) if (k.sog) maleSog(ctx, k.x, k.y, k.radius, z.schritt - k.ab); } },
   ],
 });

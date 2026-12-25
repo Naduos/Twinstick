@@ -4,7 +4,9 @@ import { alleSysteme, melde } from './systeme.js';
 import { neuerZufall, zufall } from './zufall.js';
 import { leererRaum, platzFuerNeuen, setzeWelt, startplatz, wechsleWelt } from './welt.js';
 import { rechneEinrichtung } from './einrichtung.js';
+import { rechneFolgeknalle, rechneZug } from './folgeknall.js';
 import { bewegeGeschosse } from './geschosse.js';
+import { rechneStrahlen } from './strahl.js';
 import { lebende, neueId } from './schaden.js';
 import { PLAETZE, SPIELER_LEBEN } from './werte.js';
 import { halteZusammen, richteKamera } from './kamera.js';
@@ -15,6 +17,7 @@ import { holeZurueck } from './abwesend.js';
 import { LEER } from './eingabe/format.js';
 import { wuerfleRun } from './auswahl.js';
 import { gewonnen, leereBilanz, neuerRunstand } from './run.js';
+import { beginneAlsEntwickler } from './entwickler.js';
 import './platzhalterboss.js';
 
 // phase: siehe lauf.js
@@ -32,6 +35,7 @@ export function neuesSpiel(startwert, phase = 'offen') {
     abwesend: null,
     countdown: 0,
     wunsch: null,
+    entwickler: null,
     run: { ...neuerRunstand(), ...wuerfleRun(startwert) },
     boss: null,
     zufall: neuerZufall(startwert),
@@ -91,10 +95,11 @@ function neuAnfangen(z, phase) {
 }
 
 function neuerRun(z, eingaben) {
-  const { abwesend } = z;
+  const { abwesend, entwickler } = z;
   if (abwesend) { eingaben = [...eingaben]; eingaben[abwesend.platz] = abwesend.da ? LEER : null; }      // wer zuschaut, ist jetzt dabei
   neuAnfangen(z, 'laeuft');
   nimmAuf(z, eingaben);
+  if (entwickler?.vonVorn) beginneAlsEntwickler(z);
 }
 
 // Bricht den Run ab und geht ins Startmenü, zum Beispiel wenn das Spiel wegen eines Abbruchs steht
@@ -153,9 +158,12 @@ export function spielSchritt(z, eingaben) {
   richteKamera(z);
   bewegeGeschosse(z);
   rechneEinrichtung(z);
+  rechneFolgeknalle(z);
+  rechneZug(z);
   rechneBrennen(z);
   rechneFrost(z);
   rechneBlitze(z);
+  rechneStrahlen(z);
   rechneSchilde(z);
   z.gegner = lebende(z.gegner);
   if (z.phase !== 'laeuft') return;

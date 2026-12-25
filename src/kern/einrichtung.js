@@ -43,16 +43,19 @@ function raeumeWeg(z, ding, von) {
   melde(z, 'einrichtungZerstoert', { ding, von });
 }
 
-// Trifft ein Schuss ein hohes Ding? Nur Schüsse der Spieler beschädigen es.
+// Ein Schuss trifft ein Ding. Nur Schüsse der Spieler beschädigen es.
+export function beschaedige(z, ding, g) {
+  if (g.team !== 'spieler' || !(ding.rest > 0)) return;
+  ding.getroffenAm = z.schritt;
+  ding.rest = Math.max(0, ding.rest - g.zaehltAls);
+  if (ding.rest === 0) zerstoere(z, ding, g.von);
+}
+
+// Trifft ein Schuss ein hohes Ding?
 export function schussAnEinrichtung(z, g) {
   const ding = haeltSchuss(z, g.x, g.y, g.radius);
-  if (!ding) return false;
-  if (g.team === 'spieler' && ding.rest > 0) {
-    ding.getroffenAm = z.schritt;
-    ding.rest = Math.max(0, ding.rest - g.zaehltAls);
-    if (ding.rest === 0) zerstoere(z, ding, g.von);
-  }
-  return true;
+  if (ding) beschaedige(z, ding, g);
+  return !!ding;
 }
 
 export function wandDazwischen(z, a, b) {
@@ -64,16 +67,18 @@ export function wandDazwischen(z, a, b) {
 
 // Schaden einer Explosion { x, y, radius, schaden, von, nurGegner }: überall im Kreis gleich, an Spielern und Gegnern.
 // brennen: { schaden, dauer } zündet alle Getroffenen an, frost: { anteil, dauer } macht sie langsamer. Beides freiwillig.
-// mal: (ziel) => Zahl, mit der der Schaden dieses Ziels malgenommen wird, freiwillig.
+// mal: (ziel) => Zahl, mit der Schaden und Feuer dieses Ziels malgenommen wird, freiwillig.
+// gedraenge: 0.15 = 15 % mehr Schaden und Feuer für jeden weiteren Getroffenen, freiwillig.
 // nurGegner: true verschont die Spieler, so ist es bei ihren eigenen Waffen.
 // Zerstörbare Einrichtung geht immer ganz kaputt. Nur Wände schützen. Gibt alle Getroffenen zurück.
 export function explosionsschaden(z, e) {
   const trifft = (p, dazu) => (p.x - e.x) ** 2 + (p.y - e.y) ** 2 <= (e.radius + dazu) ** 2 && !wandDazwischen(z, e, p);
-  const getroffen = [];
-  for (const o of e.nurGegner ? [...z.gegner] : [...z.spieler, ...z.gegner]) {
-    if (o.tot || !trifft(o, o.radius)) continue;
-    const zaehlt = verletze(z, o, e.schaden * (e.mal?.(o) ?? 1), e.von) || o.team === 'gegner';
-    if (e.brennen && zaehlt) zuendeAn(z, o, e.brennen, e.von);
+  const imKreis = (e.nurGegner ? z.gegner : [...z.spieler, ...z.gegner]).filter((o) => !o.tot && trifft(o, o.radius)), getroffen = [];
+  const mehr = 1 + (e.gedraenge ?? 0) * Math.max(0, imKreis.length - 1);
+  for (const o of imKreis) {
+    if (o.tot) continue;
+    const mal = (e.mal?.(o) ?? 1) * mehr, zaehlt = verletze(z, o, e.schaden * mal, e.von) || o.team === 'gegner';
+    if (e.brennen && zaehlt) zuendeAn(z, o, e.brennen, e.von, mal);
     if (e.frost && zaehlt) friereEin(z, o, e.frost);
     getroffen.push(o);
   }
@@ -82,8 +87,9 @@ export function explosionsschaden(z, e) {
 }
 
 // Explosion mit Bild und Schaden. Gibt alle Getroffenen zurück.
-export function explodiere(z, { id = neueId(z), ...e }) {
-  z.knalle.push({ id, x: e.x, y: e.y, radius: e.radius, ab: z.schritt });
+// bild: { sog, beben } malt sie anders, freiwillig, siehe pixel/sog.js.
+export function explodiere(z, { id = neueId(z), bild = {}, ...e }) {
+  z.knalle.push({ ...bild, id, x: e.x, y: e.y, radius: e.radius, ab: z.schritt });
   return explosionsschaden(z, e);
 }
 

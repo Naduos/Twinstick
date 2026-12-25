@@ -1,6 +1,7 @@
 // Verteilt Plätze für Gegner: 2 bis 5 pro Raum, je nach Größe, aber keine in Türräumen. In etwa der Hälfte der Gänge
 // stehen auch welche: 1 in schmalen, 1 bis 2 in breiten. Das gilt für Level 1, bis Level 6 werden es doppelt so viele.
 import { waehle, zufall, zufallGanz } from '../kern/zufall.js';
+import { imGebiet } from '../kern/gebiete.js';
 import { imWeg } from '../kern/kollision.js';
 import { FELD } from './raster.js';
 import { bandUnter } from './foerderband.js';
@@ -43,10 +44,12 @@ export function vermehre(q, anzahl, mehr) {
 
 // Sucht zufällige Stellen in einem Raum. Es können weniger als anzahl sein, wenn der Platz nicht reicht.
 export function sucheStellen(q, r, anzahl, passt) {
+  // Schmale, krumme Gebiete füllen ihr Rechteck kaum aus, darum entsprechend öfter probieren
+  const versuche = r.stuecke ? Math.ceil((200 * r.b * r.h) / r.stuecke.reduce((n, s) => n + s.b * s.h, 0)) : 200;
   const hier = [];
-  for (let versuch = 0; versuch < 200 && hier.length < anzahl; versuch++) {
+  for (let versuch = 0; versuch < versuche && hier.length < anzahl; versuch++) {
     const p = { x: Math.round(r.x + zufall(q) * r.b), y: Math.round(r.y + zufall(q) * r.h) };
-    if (passt(p) && hier.every((g) => weitGenug(g, p, UNTEREINANDER))) hier.push(p);
+    if (imGebiet(r, p) && passt(p) && hier.every((g) => weitGenug(g, p, UNTEREINANDER))) hier.push(p);
   }
   return hier;
 }

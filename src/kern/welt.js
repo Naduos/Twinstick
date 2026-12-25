@@ -54,6 +54,8 @@ export function wechsleWelt(z) {
   z.geschosse = [];
   z.treffgruppen = [];
   z.blitze = [];
+  z.folgeknalle = [];
+  z.strahlen = [];
   stelleEinrichtungAuf(z);
   for (const s of z.spieler) {
     const p = startplatz(z, s.platz);

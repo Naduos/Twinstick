@@ -83,7 +83,7 @@ test('Kettenblitz einer Explosion trifft nur, wen sie nicht selbst getroffen hat
 
 test('Splitter und Kettenblitz geben Feuer und Frost voll weiter und lösen selbst nichts Neues aus', () => {
   const wirkung = { brennen: { schaden: 8, dauer: 180 }, frost: { anteil: 0.35, dauer: 120 } };
-  const pruefe = (s) => assert.deepEqual(s.ziele.map((g) => [g.brennt?.schaden ?? 0, tempofaktor(s.z, g)]), s.ziele.map(() => [8, 0.65]));
+  const pruefe = (s) => assert.deepEqual(s.ziele.map((g) => [g.brennt?.stapel[0].schaden ?? 0, tempofaktor(s.z, g)]), s.ziele.map(() => [8, 0.65]));
 
   const splitter = spiel([[100, 0], [220, 0]]);
   schuss(splitter, { ...wirkung, splitter: { anzahl: 3, anteil: 0.3 } });

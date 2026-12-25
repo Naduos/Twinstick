@@ -3,17 +3,19 @@
 import { SICHT_B, SICHT_H, TAKT } from './werte.js';
 import { abprallrichtung, inWand, kreiseTreffen } from './kollision.js';
 import { melde } from './systeme.js';
-import { explodiere, schussAnEinrichtung, wandDazwischen } from './einrichtung.js';
+import { schussAnEinrichtung, wandDazwischen } from './einrichtung.js';
+import { malGruppe, raeumeGruppenAuf, sprenge } from './folgeknall.js';
 import { neueId, verletze } from './schaden.js';
 import { aendereSchuss } from './verbesserungen.js';
+import { dreheZu, merkeStrahl, verfolgeStrahl } from './strahl.js';
 import { BLITZWEITE, friereEin, springeUeber, zuendeAn } from './wirkungen.js';
 
 const SUCHWEITE = SICHT_B;            // so weit sieht ein verfolgendes Geschoss
-const NOCH_EIN_TREFFER = 0.25;        // so viel Schaden macht jedes weitere Geschoss einer gruppe am selben Ziel
 const SPLITTERTEMPO = 800;
 const SPLITTERWINKEL = 0.5;           // seitlicher Abstand zwischen zwei Splittern
 // Dreht um den goldenen Winkel (cos und sin fest ausgerechnet). So verteilen sich beliebig viele Splitter rundum.
 const GOLDEN = { c: -0.7373688780783197, s: 0.6754902942615238 };
+const BOMBENFLUG = 0.35;              // Sekunden, die eine kleine Bombe unterwegs ist
 
 // richtung     {x, y}, Länge 1
 // tempo        Pixel pro Sekunde
@@ -25,6 +27,13 @@ const GOLDEN = { c: -0.7373688780783197, s: 0.6754902942615238 };
 // Besondere Fähigkeiten, alle freiwillig und beliebig kombinierbar:
 // explosion    { radius, schaden }: explodiert beim Aufprall und am Ende der Reichweite.
 //              Bei Spielern verletzt das nur Gegner. Getroffene bekommen schaden und explosion.schaden
+//              Dazu passt, alles freiwillig:
+//                dazu       { radius, schaden }: zweite Explosion zur gleichen Zeit am selben Ort
+//                gedraenge  0.15 = 15 % mehr Schaden und Feuer für jeden weiteren, den dieselbe Explosion trifft
+//                zieht      0.4 = zieht die Getroffenen 40 % des Wegs zur Mitte, zähe halb so weit, Bosse nicht
+//                beben      [0.4, 0.5]: danach bebt es zweimal nach, erst mit 40, dann mit 50 % Schaden
+//                bomben     { anzahl, anteil }: so viele kleine Bomben fliegen rundum, jede mit diesem Anteil vom Schaden
+//                           und halbem Kreis. Auch sie ziehen und beben nach, werfen aber keine neuen Bomben
 // bogen        true: fliegt über jede Einrichtung, aber nicht über Gegner und Wände. Braucht reichweite
 // durchschlag  durch so viele Gegner fliegt es hindurch, jeden trifft es nur einmal
 // abprallen    so oft prallt es von Wänden ab
@@ -33,10 +42,15 @@ const GOLDEN = { c: -0.7373688780783197, s: 0.6754902942615238 };
 // frost        { anteil, dauer }: macht Getroffene langsamer, bei einer Explosion alle im Kreis
 // splitter     { anzahl, anteil }: beim Treffer fliegen so viele Splitter weiter, jeder mit diesem Anteil vom Schaden.
 //              Bei einer Explosion fliegen sie rundum, auch wenn sie niemanden trifft
-//              brennen und frost geben sie voll weiter. Splitter und Blitz lösen nie neue aus, sonst gäbe es Endlosketten
+//              brennen und frost geben sie voll weiter, jeder Treffer ist ein eigener Stapel Feuer.
+//              Splitter und Blitz lösen nie neue aus, sonst gäbe es Endlosketten
 // blitz        { anzahl, anteil }: vom Getroffenen springt ein Blitz auf so viele andere über, mit brennen und frost
-// gruppe       eine neueId(z) für alle Geschosse eines Fächers: Nur das erste macht einem Ziel vollen Schaden,
+// gruppe       eine neueId(z) für alle Geschosse eines Fächers: Nur das erste macht einem Ziel vollen Schaden und Feuer,
 //              jedes weitere 25 %. Gilt auch für ihre Explosionen
+// strahl       halbe Breite in Pixeln: Es wird ein Strahl, der sofort alles bis zur Wand trifft, siehe strahl.js.
+//              Er geht durch alle Gegner, und jeder löst explosion, splitter und blitz aus. durchschlag zählt hier nur
+//              Einrichtung. Mit explosion knallt es auch am Ende. radius, reichweite und bogen gelten nicht
+// gedraenge    nur mit strahl: so viel mehr Schaden und Feuer für jeden weiteren, den der Strahl trifft
 export function schiesse(z, angaben) {
   const schuss = { ...angaben };
   aendereSchuss(z, schuss);
@@ -47,13 +61,13 @@ function fliegeLos(z, schuss) {
   const {
     x, y, richtung, team, schaden = 0, tempo, radius = 5, reichweite = null, durchWaende = false, zaehltAls = 1, farbe = '#ffffff', von = null,
     aussehen = 'schuss', explosion = null, bogen = false, durchschlag = 0, abprallen = 0, verfolgen = 0, brennen = null,
-    frost = null, splitter = null, blitz = null, gruppe = null,
+    frost = null, splitter = null, blitz = null, gruppe = null, strahl = null, gedraenge = 0, teil = '', ueberAlle = false,
   } = schuss;
   if (bogen && reichweite === null) throw new Error('Ein Geschoss mit bogen braucht eine reichweite');
   const g = {
     id: neueId(z), x, y, altX: x, altY: y, richtung: { x: richtung.x, y: richtung.y },
     team, schaden, tempo, radius, rest: reichweite, weit: reichweite, durchWaende, zaehltAls, farbe, von, weg: false,
-    aussehen, explosion, bogen, durchschlag, abprallen, verfolgen, brennen, frost, splitter, blitz, gruppe, schon: [],
+    aussehen, explosion, bogen, durchschlag, abprallen, verfolgen, brennen, frost, splitter, blitz, gruppe, strahl, gedraenge, teil, ueberAlle, schon: [],
   };
   z.geschosse.push(g);
   return g;
@@ -63,16 +77,6 @@ const imBild = (z, g) =>
   Math.abs(g.x - z.kamera.x) <= SICHT_B / 2 && Math.abs(g.y - z.kamera.y) <= SICHT_H / 2;
 
 const zieleVon = (z, g) => (g.team === 'spieler' ? z.gegner : z.spieler);
-
-// Hat schon ein anderes Geschoss derselben Gruppe dieses Ziel getroffen? Merkt sich den Treffer.
-function malGruppe(z, gruppe, ziel) {
-  if (gruppe === null) return 1;
-  let eintrag = z.treffgruppen.find((e) => e.gruppe === gruppe);
-  if (!eintrag) z.treffgruppen.push(eintrag = { gruppe, getroffen: [] });
-  if (eintrag.getroffen.includes(ziel.id)) return NOCH_EIN_TREFFER;
-  eintrag.getroffen.push(ziel.id);
-  return 1;
-}
 
 function zersplittere(z, g, schaden, ohne, rundum) {
   const { anzahl, anteil } = g.splitter;
@@ -89,16 +93,38 @@ function zersplittere(z, g, schaden, ohne, rundum) {
   }
 }
 
-// ziel: wen das Geschoss direkt getroffen hat, sonst null
+// ziel: wen das Geschoss direkt getroffen hat, sonst null. Gibt die ids aller Getroffenen zurück
 function knalle(z, g, x, y, ziel = null) {
-  if (!g.explosion) return;
-  const { radius, schaden } = g.explosion;
-  const getroffen = explodiere(z, {
-    x, y, radius, schaden, brennen: g.brennen, frost: g.frost, von: g.von, nurGegner: g.team === 'spieler', mal: (o) => malGruppe(z, g.gruppe, o),
-  }).map((o) => o.id);
-  g.x = x; g.y = y;                    // Splitter starten nie in einer Wand
+  if (!g.explosion) return [];
+  const { bomben, ...explosion } = g.explosion, { radius } = explosion, schaden = Math.max(g.schaden, explosion.schaden);
+  const getroffen = sprenge(z, { ...explosion, x, y, brennen: g.brennen, frost: g.frost, von: g.von, nurGegner: g.team === 'spieler', gruppe: g.gruppe, teil: g.teil });
+  g.x = x; g.y = y;                    // Splitter und Bomben starten nie in einer Wand
+  if (bomben) streue(z, g, bomben);
   if (g.splitter) zersplittere(z, g, schaden, ziel ? [ziel.id] : [], true);
   if (g.blitz && getroffen.length) blitze(z, g, { x, y }, schaden, getroffen, radius + BLITZWEITE);
+  return getroffen;
+}
+
+// Dreht eine Richtung um 1/n eines Kreises. Kosinus und Sinus als Reihe, denn Math.cos rundet je nach Browser anders.
+function drehung(n) {
+  const w = 6.283185307179586 / n;
+  let c = 1, s = w, a = 1, b = w;
+  for (let i = 1; i < 16; i++) { a *= -(w * w) / ((2 * i - 1) * 2 * i); b *= -(w * w) / (2 * i * (2 * i + 1)); c += a; s += b; }
+  return { c, s };
+}
+
+// Kleine Bomben fliegen gleichmäßig rundum über alle Gegner hinweg und landen am Rand der Explosion.
+function streue(z, g, { anzahl, anteil }) {
+  const { bomben, dazu, radius, schaden, ...rest } = g.explosion, { c, s } = drehung(anzahl);
+  const explosion = { ...rest, radius: radius / 2, schaden: (schaden + (dazu?.schaden ?? 0)) * anteil };
+  let r = g.richtung;
+  for (let i = 0; i < anzahl; i++) {
+    fliegeLos(z, {
+      x: g.x, y: g.y, richtung: r, team: g.team, tempo: radius / BOMBENFLUG, radius: 6, reichweite: radius, bogen: true, ueberAlle: true,
+      farbe: g.farbe, von: g.von, aussehen: 'bombe', explosion, brennen: g.brennen, frost: g.frost, gruppe: g.gruppe, teil: `${g.teil}s${i}`,
+    });
+    r = { x: r.x * c - r.y * s, y: r.x * s + r.y * c };
+  }
 }
 
 function blitze(z, g, ort, schaden, ohne, weite) {
@@ -126,11 +152,13 @@ function stoppe(z, g, vorher) {
 function trifftZiel(z, g, ziel) {
   if (g.durchschlag > 0) { g.durchschlag--; g.schon.push(ziel.id); }
   else g.weg = true;
-  const schaden = g.schaden > 0 ? g.schaden * malGruppe(z, g.gruppe, ziel) : 0;
-  const zaehlt = verletze(z, ziel, schaden, g.von) || ziel.team === 'gegner';   // ein geschützter Spieler fängt kein Feuer
-  if (g.brennen && zaehlt) zuendeAn(z, ziel, g.brennen, g.von);
+  // Steckt der Schaden ganz in der Explosion, zählt erst sie als Treffer.
+  const mal = g.schaden > 0 || !g.explosion ? malGruppe(z, g.gruppe, g.teil, ziel) * (g.staerker ?? 1) : 1;
+  const zaehlt = verletze(z, ziel, g.schaden * mal, g.von) || ziel.team === 'gegner';   // ein geschützter Spieler fängt kein Feuer
   if (g.frost && zaehlt) friereEin(z, ziel, g.frost);
-  if (g.explosion) { knalle(z, g, g.x, g.y, ziel); return; }
+  const imKnall = knalle(z, g, g.x, g.y, ziel);      // die Explosion zündet selbst an, sonst gäbe ein Treffer zwei Stapel
+  if (g.brennen && zaehlt && !imKnall.includes(ziel.id)) zuendeAn(z, ziel, g.brennen, g.von, mal);
+  if (g.explosion) return;
   if (g.splitter) zersplittere(z, g, g.schaden, [ziel.id], false);
   if (g.blitz) blitze(z, g, { x: ziel.x, y: ziel.y }, g.schaden, [ziel.id], BLITZWEITE);
 }
@@ -141,13 +169,14 @@ function pruefe(z, g, vorher) {
     if (inWand(z, g.x, g.y, g.radius)) { trifftWand(z, g, vorher); return; }
     if (!g.bogen && schussAnEinrichtung(z, g)) { stoppe(z, g, vorher); return; }
   }
+  if (g.ueberAlle) return;
   const ziel = zieleVon(z, g).find((o) => !o.tot && !g.schon.includes(o.id) && kreiseTreffen(g, o));
   if (ziel) trifftZiel(z, g, ziel);
 }
 
 // Lenkt zu dem Ziel, das am genauesten in Flugrichtung liegt und nicht hinter einer Wand steht.
 // Nicht zum nächsten: Sonst zieht ein naher Gegner am Rand die Schüsse von dem weg, auf den man zielt.
-function lenke(z, g) {
+function sucheZiel(z, g) {
   let best = null;
   for (const o of zieleVon(z, g)) {
     if (o.tot || g.schon.includes(o.id)) continue;
@@ -156,21 +185,32 @@ function lenke(z, g) {
     const genau = (dx * g.richtung.x + dy * g.richtung.y) / d;       // 1 = genau voraus, 0 = seitlich
     if (genau <= 0 || (best && genau <= best.genau)) continue;
     if (!g.durchWaende && wandDazwischen(z, g, o)) continue;
-    best = { genau, x: dx / d, y: dy / d };
+    best = { genau, ziel: o };
   }
-  if (!best) return;
-  const f = Math.min(1, g.verfolgen * TAKT), x = g.richtung.x + (best.x - g.richtung.x) * f, y = g.richtung.y + (best.y - g.richtung.y) * f;
-  const l = Math.sqrt(x * x + y * y);
-  g.richtung = { x: x / l, y: y / l };
+  return best?.ziel ?? null;
+}
+
+// Alle Treffer eines Strahls auf einmal. Erst steht der ganze Weg fest, dann kommt der Schaden:
+// So löst auch jemand noch seine Explosion aus, den schon die Explosion vor ihm zerstört hat.
+function strahle(z, g) {
+  g.weg = true;
+  const weg = verfolgeStrahl(z, g, { ziele: zieleVon(z, g), suche: () => sucheZiel(z, g), imBild: (o) => imBild(z, o) });
+  merkeStrahl(z, g, weg);
+  if (g.explosion) g.gruppe ??= neueId(z);        // mehrere Explosionen am selben Ziel: nur die erste zählt voll
+  const staerker = 1 + g.gedraenge * Math.max(0, weg.treffer.length - 1);
+  for (const { ziel, richtung } of weg.treffer) trifftZiel(z, { ...g, x: ziel.x, y: ziel.y, richtung, durchschlag: 0, staerker }, ziel);
+  if (weg.ende) stoppe(z, g, weg.ende);
 }
 
 export function bewegeGeschosse(z) {
   for (const g of z.geschosse) {
+    if (g.strahl) { strahle(z, g); continue; }
     let weg = g.tempo * TAKT;
     if (g.rest !== null) weg = Math.min(weg, g.rest);
     // In kleinen Stücken, damit schnelle Geschosse nichts überspringen.
     const teile = Math.max(1, Math.ceil(weg / Math.max(2, g.radius)));
-    if (g.verfolgen > 0) lenke(z, g);
+    const ziel = g.verfolgen > 0 && sucheZiel(z, g);
+    if (ziel) dreheZu(g, ziel, Math.min(1, g.verfolgen * TAKT));
     pruefe(z, g, { x: g.x, y: g.y });
     for (let i = 0; i < teile && !g.weg; i++) {
       const vorher = { x: g.x, y: g.y };
@@ -184,5 +224,5 @@ export function bewegeGeschosse(z) {
     }
   }
   z.geschosse = z.geschosse.filter((g) => !g.weg);
-  if (z.treffgruppen.length) z.treffgruppen = z.treffgruppen.filter((e) => z.geschosse.some((g) => g.gruppe === e.gruppe));
+  raeumeGruppenAuf(z);
 }

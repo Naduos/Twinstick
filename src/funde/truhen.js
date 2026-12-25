@@ -1,5 +1,6 @@
 // Truhen stehen im Schatzraum (Einrichtung "truhe" aus "level"). Sie sind verriegelt, bis alle Wellen dort
 // besiegt sind. Dann öffnet man sie mit der Aufheben-Taste, und der Fund liegt davor.
+import { imGebiet } from '../kern/gebiete.js';
 import { naechsterPunkt } from '../kern/kollision.js';
 import { figur, maleFigur, maleSchein } from '../kern/pixel/bilder.js';
 import { maleText } from '../kern/pixel/schrift.js';
@@ -15,8 +16,7 @@ const DAVOR = 26, DANEBEN = 55;        // vor der Truhe und neben dem Roboter, s
 const truhen = (z) => z.einrichtung.filter((d) => d.art === 'truhe');
 
 export function verriegelt(z, d) {
-  const im = (r) => d.x >= r.x && d.x <= r.x + r.b && d.y >= r.y && d.y <= r.y + r.h;
-  return (z.tuerraeume ?? []).some((t) => t.zustand !== 'frei' && im(z.welt.raeume.find((r) => r.id === t.raum)));
+  return (z.tuerraeume ?? []).some((t) => t.zustand !== 'frei' && imGebiet(z.welt.raeume.find((r) => r.id === t.raum), d));
 }
 
 // Die nächste geschlossene Truhe vor diesem Spieler, oder null

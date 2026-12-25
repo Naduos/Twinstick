@@ -4,14 +4,15 @@ import '../src/roboter/index.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
 import { leererRaum, setzeWelt } from '../src/kern/welt.js';
 import { schiesse } from '../src/kern/geschosse.js';
-import { gibSchild, neuerGegner, verletze } from '../src/kern/schaden.js';
+import { gibSchild, neueId, neuerGegner, verletze } from '../src/kern/schaden.js';
+import { zuendeAn } from '../src/kern/wirkungen.js';
 import { haltAn, weiter } from '../src/kern/lauf.js';
 import { system } from '../src/kern/systeme.js';
 import { eckwand } from '../src/kern/formen.js';
 import { LEER } from '../src/kern/eingabe/format.js';
 import { leseController } from '../src/kern/eingabe/controller.js';
 import {
-  SELTENHEITEN, freiePlaetze, gegenstand, neuerGegenstand, passtHinein, passtInSlot, werteVon,
+  SELTENHEITEN, freiePlaetze, gegenstand, neuerGegenstand, passtHinein, passtInSlot, stecktSchon, werteVon,
 } from '../src/kern/gegenstaende.js';
 
 let pausen = 0;
@@ -33,6 +34,7 @@ gegenstand('platte', { name: 'Platte', art: 'ruecken', keywords: ['dauer'], wert
 gegenstand('doppel', { name: 'Doppel', art: 'erweiterung', keywords: ['projektil'], dazu: { geschosse: 1 } });
 gegenstand('prall', { name: 'Prall', art: 'erweiterung', keywords: ['projektil'], dazu: { prall: [1, 1, 2, 3] } });
 gegenstand('schnell', { name: 'Schnell', art: 'erweiterung', keywords: ['cooldown'], mehr: { pause: -0.2, schaden: 0.2 } });
+gegenstand('bremse', { name: 'Bremse', art: 'erweiterung', keywords: ['projektil'], einzeln: true, mal: { pause: 0.5, geschosse: 2 } });
 
 test('Seltenheit: 2 bis 5 Plätze, 25 % besser pro Stufe', () => {
   const z = spiel();
@@ -52,6 +54,17 @@ test('Erweiterungen addieren sich, seltene wirken stärker, kein Wert wird 0', (
   g.erweiterungen = Array.from({ length: 9 }, () => neuerGegenstand(z, 'schnell'));
   assert.equal(werteVon(g).pause, 10);
   assert.deepEqual(JSON.parse(JSON.stringify(g)), g);
+});
+
+test('Ein Faktor mit mal zählt ganz am Ende, und einzeln passt nur einmal hinein', () => {
+  const z = spiel(), g = neuerGegenstand(z, 'werfer'), bremse = neuerGegenstand(z, 'bremse', 'legendaer');
+  assert.equal(stecktSchon(bremse, g), false);
+  g.erweiterungen = [neuerGegenstand(z, 'schnell'), bremse, neuerGegenstand(z, 'doppel')];
+  const w = werteVon(g);
+  assert.ok(Math.abs(w.pause - 40) < 1e-9 && Math.abs(w.geschosse - 4) < 1e-9, 'erst alles andere, dann der Faktor');
+  const neue = neuerGegenstand(z, 'bremse');
+  assert.deepEqual([stecktSchon(neue, g), stecktSchon(neue, g, 0), stecktSchon(neue, g, 1)], [true, true, false]);
+  assert.equal(stecktSchon(neuerGegenstand(z, 'doppel'), g), false);
 });
 
 test('Was wo hineinpasst, richtet sich nach Art und Keywords', () => {
@@ -141,6 +154,41 @@ test('Brennen: Schaden über Zeit, danach ist es vorbei', () => {
   schuss(z, { brennen: { schaden: 10, dauer: 120 } });
   warte(z, 300);
   assert.deepEqual([g.leben, g.brennt], [70, null]);
+});
+
+test('Brennen stapelt: Jeder Treffer zählt dazu und läuft einzeln ab', () => {
+  const z = spiel(), g = gegner(z, 1150);
+  zuendeAn(z, g, { schaden: 10, dauer: 120 }, 1);
+  warte(z, 65);
+  assert.equal(g.leben, 90);
+  zuendeAn(z, g, { schaden: 10, dauer: 120 }, 1);
+  warte(z, 57);                                         // der erste ist gerade abgelaufen, der zweite nicht
+  assert.deepEqual([g.leben, g.brennt.stapel.length], [70, 1]);
+  warte(z, 120);
+  assert.deepEqual([g.leben, g.brennt], [60, null]);
+});
+
+test('Brennen: Mit quelle bleibt es ein einziger Stapel, neben anderem Feuer', () => {
+  const z = spiel(), g = gegner(z, 1150);
+  zuendeAn(z, g, { schaden: 10, dauer: 60 }, 1);
+  for (let i = 0; i < 60; i++) { zuendeAn(z, g, { schaden: 10, dauer: 30, quelle: 'spur' }, 1); warte(z, 1); }
+  assert.deepEqual([g.leben, g.brennt.stapel.length], [80, 1]);
+});
+
+test('Brennen: Ein direkter Treffer mit Explosion legt nur einen Stapel auf', () => {
+  const z = spiel(), g = gegner(z, 1150);
+  schuss(z, { schaden: 0, explosion: KNALL, brennen: { schaden: 5, dauer: 600 } });
+  warte(z, 20);
+  assert.equal(g.brennt.stapel.length, 1);
+});
+
+test('Brennen: Im Fächer legt der erste Treffer volles Feuer auf, jeder weitere 25 %, auch bei Explosionen', () => {
+  for (const extra of [{}, { schaden: 0, explosion: KNALL }]) {
+    const z = spiel(), g = gegner(z, 1150, 720, 1000), gruppe = neueId(z);
+    for (let i = 0; i < 3; i++) schuss(z, { gruppe, brennen: { schaden: 20, dauer: 600 }, ...extra });
+    warte(z, 20);
+    assert.deepEqual(g.brennt.stapel.map((s) => s.schaden), [20, 5, 5]);
+  }
 });
 
 test('Schild: fängt ab, bis er aufgebraucht ist, der Rest kommt durch', () => {

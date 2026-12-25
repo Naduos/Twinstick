@@ -3,7 +3,7 @@ import { platine } from './platine.js';
 
 // Vom Getroffenen springt ein Blitz weiter. Sein Schaden steht in treffer.js.
 gegenstand('kettenblitz', {
-  name: 'Kettenblitz', art: 'erweiterung', keywords: ['projektil'],
+  name: 'Kettenblitz', art: 'erweiterung', keywords: ['schaden'],
   dazu: { blitz: [1, 2, 3, 4] },
   teile: platine([
     { form: 'vieleck', punkte: [[1.6, -5.4], [-3.6, 0.6], [-0.4, 0.6], [-1.8, 5.4], [3.8, -1.2], [0.6, -1.2], [3.4, -5.4]], farbe: 'violett', ton: 3 },

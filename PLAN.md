@@ -45,6 +45,10 @@ Projektil, Schaden, Cooldown, Explosion, Fläche, Dauer und Leben.
   Schaden abfängt. Er hält 5 Sekunden, alle 12 Sekunden.
 - **Sprint:** kurzer Satz in Fahrtrichtung, dabei unverwundbar. Jeder gerammte Gegner bekommt 25
   Schaden, alle 4 Sekunden.
+- **Schockwelle** (später dazugekommen): Ein Ring läuft um den Roboter von innen nach außen und trifft jeden
+  Gegner im Kreis einmal, 40 Schaden, Abstand bis 160, alle 6 Sekunden. Er bleibt dort, wo er ausgelöst wurde.
+  Wände halten ihn auf, Einrichtung geht kaputt wie bei einer Explosion. Ein Kettenblitz pro Welle. Keywords:
+  Schaden, Cooldown und Fläche. Zählt nicht zu den 8 neuen Tools aus Paket 6.13.
 - **Panzerung:** 50 maximale Leben mehr. Beim Einbauen heilt sie um so viel, beim Ausbauen gehen sie
   wieder verloren, mindestens 1 bleibt.
 - **Reparatur:** heilt nach je 5 getöteten Gegnern auf einmal 20 Leben. Es zählen die Gegner beider Spieler.
@@ -55,7 +59,7 @@ ein eigenes Bild mit Animation am Roboter, dasselbe Bild liegt am Boden.
 **Erweiterungen:** Sie werden in Waffen und Tools installiert und wirken auf deren
 Keywords. Beispiel: Bei Projektil entsteht ein Doppelschuss. Einbauen kann man sie
 nur, wo das Keyword passt. Dieselbe Erweiterung darf mehrfach in einer Waffe stecken,
-die Wirkung addiert sich. Alle Erweiterungen gelten für die Standardwaffe
+die Wirkung addiert sich. Nur den Sniper gibt es höchstens einmal pro Waffe oder Tool. Alle Erweiterungen gelten für die Standardwaffe
 und für Tools. Am Anfang gibt es 8: die sieben aus 3.2 und Verstärkung, die mit dem Keyword Leben auf
 Panzerung, Reparatur und Schild wirkt. Weitschuss gibt es nicht mehr. Weitere kommen später.
 
@@ -64,15 +68,54 @@ Panzerung, Reparatur und Schild wirkt. Weitschuss gibt es nicht mehr. Weitere ko
 - **Streuschuss** (Projektil): schießt einen Fächer aus 3, 5, 7 oder 9 Schüssen, je nach Seltenheit. Mit höherer Stufe
   wird er etwas breiter, die Schüsse liegen trotzdem enger. Trifft ein Fächer denselben Gegner mehrmals, macht der
   erste Treffer vollen Schaden, jeder weitere 25 %. Mit Doppelschuss kommt der ganze Fächer zweimal hintereinander.
-  Von selbst zielt nur der mittlere Schuss leicht mit, mit eingebautem Zielsucher lenken alle.
+  Von selbst zielt nur der mittlere Schuss leicht mit, mit eingebautem Zielsucher oder Sniper lenken alle.
 - **Splitter** (Projektil): Beim Treffer fliegen 2 bis 5 Splitter mit je 30 % Schaden weiter.
-- **Kettenblitz** (Projektil): springt auf 1 bis 4 Gegner daneben über, mit 40 % Schaden.
+- **Kettenblitz** (Schaden): springt auf 1 bis 4 Gegner daneben über, mit 40 % Schaden.
   Splitter und Kettenblitz geben Brennen und Frost voll weiter, lösen aber selbst keine neuen Splitter oder Blitze aus.
-- **Frost** (Projektil): Getroffene Gegner fahren 2 Sekunden lang 20 bis 35 % langsamer. Ihre Geschosse bleiben gleich
+- **Brennen** (Schaden): 5, 10, 15 oder 20 Schaden pro Sekunde je nach Seltenheit, 3 Sekunden lang. Feuer stapelt:
+  Jeder Treffer legt einen eigenen Stapel auf, der einzeln abläuft. Erweiterungen, die den Schaden erhöhen, erhöhen
+  auch das Feuer. Trifft ein Fächer vom Streuschuss denselben Gegner mehrmals, legt der erste Treffer volles Feuer
+  auf, jeder weitere 25 %. Die Brandspur bleibt ein einziger Stapel, egal wie lange ein Gegner darin steht.
+- **Frost** (Schaden): Getroffene Gegner fahren 2 Sekunden lang 20 bis 35 % langsamer. Ihre Geschosse bleiben gleich
   schnell, und auf Bosse wirkt er nicht.
-- **Größe** (Fläche): macht Explosionen von Raketen und Granaten 30 bis 53 % größer. Zukünftige Waffen mit Fläche
+- Kettenblitz, Brennen und Frost wirken immer, wenn der Gegenstand, in dem sie stecken, Schaden macht, auch ohne
+  Projektil. Beim Sprint fängt jeder Gerammte Feuer, friert und startet einen eigenen Blitz, und man sieht sie in der
+  Spur. Brennschaden löst nichts aus. Auf Drohne, Brandspur und Explosivfässer wirken sie nicht.
+- **Größe** (Fläche): macht Explosionen von Raketen und Granaten und die Schockwelle 30 bis 53 % größer. Zukünftige Waffen mit Fläche
   bekommen auch das Keyword Fläche.
 - **Langzeit** (Dauer): Der Schild hält 40 bis 70 % länger.
+- **Strahl** (Projektil, fertig): Aus jedem Schuss wird ein kurzer Strahl in der Farbe des Spielers. Er trifft sofort und
+  geht durch alle Gegner bis zur Wand. Dafür macht er 30 bis 5 % weniger Schaden und hat 30 bis 5 % weniger Fläche.
+  Einrichtung stoppt ihn, mit Durchschlag geht er durch 1 bis 4 Dinge. Mit Zielsucher biegt er sich zum Gegner.
+  Raketen- und Granatwerfer lösen damit an jedem getroffenen Gegner eine Explosion aus, der Zielkreis fällt weg.
+  Er gibt der Waffe das Keyword Fläche dazu: Größe und künftige Effekte mit Fläche wirken dann auch auf ihn.
+  Er soll mit allen künftigen Projektilen funktionieren.
+- **Sniper** (Projektil, fertig): 4-, 5-, 6- oder 7-facher Schaden je nach Seltenheit, dafür auf jeder Stufe 70 % weniger
+  Schüsse, Tools laden entsprechend länger. Schnellfeuer wirkt nur auf die gebremste Schussrate und hebt die Bremse nicht
+  auf. In jede Waffe und jedes Tool passt nur einer, ein zweiter kann den ersten nur ersetzen.
+  Er zielt zusätzlich mit, häufig so stark wie ein häufiger (grauer) Zielsucher, jede Stufe nur minimal mehr.
+
+**Neun weitere Erweiterungen** (fertig). Sie zählen zusätzlich zu den 10 neuen Erweiterungen aus Paket 6.14. Alle Werte
+stehen in `src/waffen/LIESMICH.md`.
+
+- **Ladung** (Cooldown): Schulter-Tools haben 1 bis 4 Ladungen mehr, sie laden nacheinander auf. Die Standardwaffe spart in
+  Feuerpausen 2 bis 8 Schüsse an und feuert sie dreimal so schnell ab. Kleine Punkte am Slot zeigen, was bereit ist.
+- **Gedränge** (Fläche): 15 bis 26 % mehr Schaden pro weiterem Gegner, der gleichzeitig getroffen wird, ohne Grenze.
+  Bei der Schockwelle zählen beim Auslösen alle im Kreis.
+- **Explosiv** (Projektil): Jeder Aufprall löst zusätzlich eine Explosion mit 25 bis 44 % Schaden aus und zerstört
+  Einrichtung im Kreis. Gibt die Keywords Explosion und Fläche dazu. Raketen und Granaten explodieren zweimal zugleich.
+- **Nachbeben** (Explosion): Eine halbe Sekunde später folgt am selben Ort eine Explosion mit 40 bis 70 % Schaden.
+  Mehrere beben nacheinander.
+- **Streubombe** (Explosion): 3 bis 6 kleine Bomben fliegen gleichmäßig rundum, jede macht 25 % Schaden im halben Kreis.
+  Mit Nachbeben beben auch sie nach.
+- **Implosion** (Explosion): zieht Getroffene 40 bis 70 % des Wegs zur Mitte, zähe Gegner halb so weit, Bosse nicht.
+  Angriffe unterbricht sie nicht. Auch Nachbeben und kleine Bomben ziehen.
+- **Nachladen** (Dauer): Jeder besiegte Gegner verlängert den Schild um 1 bis 1,75 Sekunden, ohne Grenze. Es zählen die
+  Gegner beider Spieler.
+- **Notfall** (Leben): Unter 35 % Leben sind Schild und Reparatur 80 bis 140 % stärker. Mit Panzerung bekommt man dann 25
+  bis 44 % weniger Schaden. Beim Schild zählt das Leben jedes Spielers für sich.
+- **Teilen** (Leben): Der Mitspieler bekommt 15 bis 45 % von Reparatur und Panzerung dazu, und sein Schild hält so viel
+  mehr aus. Der Träger behält alles. Allein gespielt kommt Teilen nicht vor.
 
 Erweiterungen kann man wieder aus einem Slot entfernen, aber dann sind sie
 verloren.
@@ -219,8 +262,7 @@ einen dazu.
 - **Vorerst** spielen alle drei Abschnitte in der Basis, bis die neuen Biome fertig sind. Solange es
   noch keinen Endboss gibt, ist der Run nach dem dritten Boss gewonnen.
 - Der erste Abschnitt ist eine Sci-Fi-Basis. Der zweite ist immer das Biom von Robert
-  (Level 4 bis 6), der dritte immer das Biom von Naduos (Level 7 bis 9). Im Spiel ist die Reihenfolge
-  noch zufällig, bis das in `kern` geändert ist.
+  (Level 4 bis 6), der dritte immer das Biom von Naduos (Level 7 bis 9).
 - Jeder Abschnitt besteht aus 3 Einzelleveln und endet mit einem
   Bosskampf.
 - Nach jedem Boss bekommt jeder Spieler drei zufällige Verbesserungskarten und wählt eine
@@ -337,7 +379,9 @@ Sie ist halb durchsichtig, etwa ein Sechstel des Bildschirms breit und zeigt ein
 Ausschnitt von etwa zwei Räumen in jede Richtung um die Spieler. Räume haben ihre
 echte Form und erscheinen, sobald ein Spieler darin war. Gänge sieht man dunkel bis
 zum nächsten Raum und hell, wenn man hindurchgefahren ist. Markiert sind beide
-Spieler und der Ausgang, sobald man in seinem Raum war.
+Spieler und der Ausgang, sobald man in seinem Raum war. Gegner sind kleine rote Punkte: Man
+sieht alle in dem Raum oder Gang, in dem gerade ein Spieler ist. In anderen Biomen gilt
+dasselbe für jedes Gebiet, egal welche Form es hat.
 
 **Erste Gegner:** Zum Testen drei Typen, in der Basis sind alle drei Roboter:
 Nahkampf, Fernkampf und einer, der nahe kommt und dann explodiert. Die Explosion
@@ -677,12 +721,12 @@ Zum Schluss spielt ihr zusammen.
 | 1 | 6.0 (fertig) | `kern` | Gemeinsame Grundlage: drei Abschnitte und danach der Endboss, Biome und mehrere mögliche Bosse anmelden, der Zufall wählt aus. Solange ein Biom fehlt, kommt an seiner Stelle die Basis | 5.0 bis 5.4 |
 | 2 | 6.1 (fertig) | `level`, `boss1`, `boss2` | Die Basis wird das erste Biom mit zwei möglichen Bossen. Aufzüge, Türräume und Wellen gehen in jedem Biom, das Loch führt ins Freie | 6.0 |
 | 2 | 6.2 (fertig) | `gegner`, `funde`, `klang`, `anzeige` | Gegner und Funde steigen bis Level 9. Jedes Biom kann eigene Gegner und Geräusche mitbringen, ohne gemeinsame Dateien zu ändern. Anzeigen für drei Abschnitte und Endboss | 6.0 |
-| 3 | 6.3 | `biom1` | Biom von Robert: Kartengenerator, Einrichtung und Grafik | 6.1 |
-| 3 | 6.4 | `biom2` | Biom von Naduos: Kartengenerator, Einrichtung und Grafik | 6.1 |
-| 4 | 6.5 | `biom1` | Biom von Robert: eigene Gegner | 6.2, 6.3 |
-| 4 | 6.6 | `biom2` | Biom von Naduos: eigene Gegner | 6.2, 6.4 |
-| 5 | 6.7 | `boss3` | Biom von Robert: erster Boss mit Arena | 6.2, 6.3 |
-| 5 | 6.8 | `boss5` | Biom von Naduos: erster Boss mit Arena | 6.2, 6.4 |
+| 3 | 6.3 (fertig) | `biom1` | Biom von Robert: Kartengenerator, Einrichtung und Grafik | 6.1 |
+| 3 | 6.4 (fertig) | `biom2` | Biom von Naduos: Kartengenerator, Einrichtung und Grafik | 6.1 |
+| 4 | 6.5 (fertig) | `biom1` | Biom von Robert: eigene Gegner | 6.2, 6.3 |
+| 4 | 6.6 (fertig) | `biom2` | Biom von Naduos: eigene Gegner | 6.2, 6.4 |
+| 5 | 6.7 (fertig) | `boss3` | Biom von Robert: erster Boss mit Arena | 6.2, 6.3 |
+| 5 | 6.8 (fertig) | `boss5` | Biom von Naduos: erster Boss mit Arena | 6.2, 6.4 |
 | 6 | 6.9 | `boss4` | Biom von Robert: zweiter Boss mit Arena | 6.2, 6.3 |
 | 6 | 6.10 | `boss6` | Biom von Naduos: zweiter Boss mit Arena | 6.2, 6.4 |
 | 7 | 6.11 | `endboss1` | Endboss von Robert mit Arena | 6.1, 6.2 |

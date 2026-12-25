@@ -32,3 +32,14 @@
 - [x] Paket 6.2, Teil kern: Grundlage für eigene Gegner und Geräusche jedes Bioms. Baut auf 6.0 auf
 - [x] Nach Paket 6.1: Bosse nur noch über `biom` anmelden, Hinweise für Biome auf den neuen Stand bringen. Baut auf 6.1 auf
 - [x] Splitter und Kettenblitz geben Feuer und Frost voll weiter, ohne Endlosketten. Baut auf der Vorbereitung für neue Erweiterungen auf
+- [x] Ein Biom kann Boden und Wände selbst malen, dazu die Farbe Pink. Baut auf 6.0 auf
+- [x] Feste Reihenfolge der Biome: Abschnitt 2 ist `biom1`, Abschnitt 3 `biom2`. Vorarbeit für 6.3 und 6.4, baut auf 6.0 auf
+- [x] Gebiete einer Map dürfen jede Form haben: gemeinsame Prüfung, ob jemand in einem Gebiet ist. Vorarbeit für 6.3 und 6.4, baut auf 6.1 auf
+- [x] Entwicklermenü: Startpunkt, Ausrüstung und Testhilfen zum Testen, nur an einem PC. Baut auf 6.0 auf
+- [x] Grundlage für den Strahl: Ein Schuss trifft sofort alles auf seinem Weg bis zur Wand. Erweiterungen können Keywords mitbringen und zusammen gerechnet werden. Baut auf 3.0 auf
+- [x] Pixelbilder werden viel schneller gerechnet und sehen genau gleich aus, gegen kurzes Ruckeln bei großen Bildern
+- [x] Feuer stapelt: Jeder Treffer legt einen eigenen Stapel auf, der einzeln abläuft. Die Brandspur bleibt ein einziger Stapel. Baut auf der Vorarbeit für Paket 3.4 auf
+- [x] Weitere Treffer eines Fächers am selben Gegner legen nur 25 % Feuer auf, wie beim Schaden. Baut auf „Feuer stapelt“ auf
+- [x] Feuer und Eis als Pixeleffekte statt fester Bilder: Lodernd und Raureif, auch für Spuren am Boden. Baut auf „Feuer stapelt“ auf
+- [x] Grundlage für den Sniper: Eine Erweiterung kann festlegen, dass sie nur einmal in einen Gegenstand passt, und einen Wert ganz am Ende malnehmen. Baut auf 3.0 auf
+- [x] Grundlage für neun neue Erweiterungen: Explosionen können nachbeben, kleine Bomben streuen, Gegner zur Mitte ziehen und mit jedem weiteren Getroffenen stärker werden, dazu Ladungen für Tools und weniger Schaden für Spieler. Baut auf der Vorbereitung für neue Erweiterungen und der Grundlage für den Strahl auf

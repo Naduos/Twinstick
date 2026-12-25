@@ -9,3 +9,9 @@
 - [x] Paket 5.4: Anzeige beim Online-Abbruch: Hinweis, Tafel, Countdown, Zurück zum Run, Zuschauen, Endscreen. Baut auf 5.2 und 5.3 auf
 - [x] Paket 6.2, Teil anzeige: "Abschnitt 2" groß am Anfang jedes Abschnitts, "Endboss" in Pausemenü, Endscreen und Rekorden. Baut auf 6.0 auf
 - [x] Am Abschnittsanfang steht der Name des Bioms (aus `level`) statt "Abschnitt 2". Baut auf 6.1 und 6.2 auf
+- [x] Minimap für Gebiete in jeder Form, rote Punkte auch in Gängen. Vorarbeit für 6.3 und 6.4, baut auf 2.11 und 6.1 auf
+- [x] Entwicklermenü im Startmenü und Pausemenü, mit fertigen Ausrüstungen. Baut auf 4.2 und dem Teil in `kern` auf
+- [x] Umbau-Menü: zeigt die Fläche vorher und nachher und Keywords, die eine Erweiterung mitbringt. Baut auf 3.5 und der Grundlage für den Strahl auf
+- [x] Umbau-Menü zeigt den Umkreis der Schockwelle unter „Fläche“. Baut auf der Schockwelle in `waffen` auf
+- [x] Erweiterungen, die nur einmal passen, lassen sich kein zweites Mal einbauen, nur ersetzen. Baut auf „Grundlage für den Sniper“ in `kern` auf
+- [x] Punkte für die Ladungen über den Schulterfeldern, neue Werte im Umbau-Menü. Baut auf „Grundlage für neun neue Erweiterungen“ in `kern` auf

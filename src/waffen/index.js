@@ -2,7 +2,8 @@ import { system } from '../kern/systeme.js';
 import './erweiterungen/index.js';
 import { maleMuendungsfeuer } from './bild.js';
 import { erweiterePlaetze, feuereStandardwaffe, neueStandardwaffe, neuesFeuer } from './standardwaffe.js';
-import { beendeTools, maleHeilung, maleSprint, maleZielkreise, merkePanzertreffer, neueTools, pausiereTools, rechneTools, zaehleTote } from './tools/index.js';
+import { maleStrahlen } from './strahlbild.js';
+import { beendeTools, maleHeilung, maleSchockwellen, maleSprint, maleSpuren, maleZielkreise, merkePanzertreffer, neueTools, pausiereTools, rechneTools, zaehleTote } from './tools/index.js';
 import { schalteWaffentestEin } from './waffentest.js';
 import { schalteTooltestEin } from './tooltest.js';
 
@@ -19,7 +20,7 @@ system({
     getroffen: merkePanzertreffer,
     gestorben: zaehleTote,
   },
-  pause(z) { z.spieler.forEach(pausiereTools); },
+  pause(z) { for (const s of z.spieler) pausiereTools(z, s); },
   schritt(z, eingaben) {
     for (const s of z.spieler) {
       if (s.tot) s.feuer.rest = 0;
@@ -28,9 +29,12 @@ system({
     }
   },
   zeichnen: [
+    { ebene: 17, male: maleSpuren },
     { ebene: 18, male: maleZielkreise },
+    { ebene: 19, male: maleSchockwellen },
     { ebene: 39, male: maleSprint },
     { ebene: 45, male: maleMuendungsfeuer },
+    { ebene: 49, male: maleStrahlen },
     { ebene: 56, male: maleHeilung },
   ],
 });

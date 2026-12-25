@@ -2,29 +2,31 @@
 //   raeume   Nummern der Räume, in denen schon jemand war
 //   gaenge   { Nummer: [Anfang, Ende] }, true = an diesem Ende war schon jemand.
 //            Gänge, in denen noch niemand war, fehlen.
+import { gebieteBei, imGebiet } from '../kern/gebiete.js';
 import { lebende } from '../kern/schaden.js';
 
-export const neueErkundung = () => ({ raeume: [], gaenge: {} });
+const DANEBEN = 60;                    // so knapp neben einem Gebiet gehört ein Spieler noch dazu, etwa in einer Tür
 
-const drin = (r, p) => p.x >= r.x && p.y >= r.y && p.x < r.x + r.b && p.y < r.y + r.h;
+export const neueErkundung = () => ({ raeume: [], gaenge: {} });
 
 export function erkunde(z) {
   const { raeume, gaenge } = z.minimap;
   for (const s of lebende(z.spieler)) {
-    for (const r of z.welt.raeume ?? []) if (drin(r, s) && !raeume.includes(r.id)) raeume.push(r.id);
+    for (const r of z.welt.raeume ?? []) if (imGebiet(r, s) && !raeume.includes(r.id)) raeume.push(r.id);
     for (const g of z.welt.gaenge ?? []) {
-      if (!g.stuecke.some((t) => drin(t, s))) continue;
+      if (!imGebiet(g, s)) continue;
       const enden = (gaenge[g.id] ??= [false, false]);
       // Die letzten beiden Stücke eines Gangs sind seine zwei Enden.
-      g.stuecke.slice(-2).forEach((t, i) => { if (drin(t, s)) enden[i] = true; });
+      g.stuecke.slice(-2).forEach((t, i) => { if (imGebiet(t, s)) enden[i] = true; });
     }
   }
 }
 
-// Alle lebenden Gegner in Räumen, in denen gerade ein lebender Spieler ist
+// Alle lebenden Gegner in den Räumen und Gängen, in denen gerade ein lebender Spieler ist.
+// Jeder Gegner gehört zu einem Gebiet, notfalls zum nächsten, damit keiner auf der Karte fehlt.
 export function gegnerInSicht(z) {
-  const raeume = z.welt.raeume.filter((r) => lebende(z.spieler).some((s) => drin(r, s)));
-  return lebende(z.gegner).filter((g) => raeume.some((r) => drin(r, g)));
+  const hier = new Set(lebende(z.spieler).flatMap((s) => gebieteBei(z.welt, s, DANEBEN)));
+  return hier.size ? lebende(z.gegner).filter((g) => gebieteBei(z.welt, g).some((r) => hier.has(r))) : [];
 }
 
 // 'hell' = ganz durchgefahren, 'dunkel' = bekannt, null = noch nicht zu sehen.

@@ -1,5 +1,5 @@
 // Was gefunden wird: Chancen für Gegner und Seltenheit. Alle Zahlen zum Anpassen stehen hier oben.
-import { alleSorten, neuerGegenstand } from '../kern/gegenstaende.js';
+import { findbareSorten, neuerGegenstand } from '../kern/gegenstaende.js';
 import { station } from '../kern/run.js';
 import { waehle, zufall } from '../kern/zufall.js';
 import { legeHin } from './boden.js';
@@ -59,7 +59,7 @@ function seltenheit(z, verteilung) {
 
 // Ein zufälliger Fund, oder null, wenn noch kein Gegenstand angemeldet ist.
 export function neueBeute(z, quelle) {
-  const tools = [...alleSorten('schulter'), ...alleSorten('ruecken')], erweiterungen = alleSorten('erweiterung');
+  const tools = [...findbareSorten(z, 'schulter'), ...findbareSorten(z, 'ruecken')], erweiterungen = findbareSorten(z, 'erweiterung');
   const [zuerst, sonst] = zufall(z.zufall) < ANTEIL_TOOLS ? [tools, erweiterungen] : [erweiterungen, tools];
   const sorten = zuerst.length ? zuerst : sonst;
   return sorten.length ? neuerGegenstand(z, waehle(z.zufall, sorten), seltenheit(z, anteile(quelle, station(z).levelImRun))) : null;
@@ -83,7 +83,7 @@ export function beuteVomGegner(z, { ziel }) {
 
 // Nach dem letzten Boss ist der Run gewonnen, da nützen Funde nichts mehr.
 export function beuteVomBoss(z, { x, y, letzter }) {
-  const sorten = alleSorten('erweiterung');
+  const sorten = findbareSorten(z, 'erweiterung');
   if (letzter || !sorten.length) return;
   const verteilung = VOM_BOSS[station(z).abschnitt - 1];
   for (let i = 0; i < BOSS_FUNDE; i++) legeHin(z, { gegenstand: neuerGegenstand(z, waehle(z.zufall, sorten), seltenheit(z, verteilung)), x, y });
