@@ -48,3 +48,4 @@
 - [x] Der Kampf reicht an jeder Seite 200 Pixel über den Bildschirm hinaus statt 25 %. Baut auf „Kampf bis 25 % außerhalb des Bildschirms“ auf
 - [x] Sind viele Explosionen zugleich im Bild, werden sie durchsichtiger: ab der vierten großen, höchstens bis 50 % deckend. Baut auf 2.12 auf
 - [x] Kamera schwenkt in Zielrichtung voraus statt in Laufrichtung. Baut auf „Kamera schwenkt in Laufrichtung voraus“ auf
+- [ ] Grundlage für die Seltenheit Einzigartig: eigene Stufe mit türkisem Schimmer, die Zeit anhalten und Flächen, die eine Weile Schaden machen. Baut auf „Grundlage für neun neue Erweiterungen“ auf (in Arbeit)
