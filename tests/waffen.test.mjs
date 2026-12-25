@@ -7,6 +7,7 @@ import { neuerGegner } from '../src/kern/schaden.js';
 import { LEER, stick } from '../src/kern/eingabe/format.js';
 import { alleSorten, beschreibung, freiePlaetze, neuerGegenstand, passtHinein, werteVon } from '../src/kern/gegenstaende.js';
 import { baue } from '../src/kern/pixel/figur.js';
+import { feuerschaden } from '../src/waffen/treffer.js';
 import { neuesFeuer } from '../src/waffen/standardwaffe.js';
 import { aussehenVon } from '../src/waffen/schussbild.js';
 import { bossStation } from '../src/kern/run.js';
@@ -184,6 +185,25 @@ test('Brennen macht 5 Schaden pro Sekunde, 3 Sekunden lang', () => {
   s.tot = true;
   for (let i = 0; i < 300; i++) spielSchritt(z, [LEER, null]);
   nah(g.leben, 75);
+});
+
+test('Brennen: 5 Schaden pro Sekunde mehr pro Seltenheit, Mehr Schaden erhöht ihn, ein Strahl schwächt ihn nicht', () => {
+  const feuer = (...e) => feuerschaden(werteVon(mit(...e).waffe));
+  STUFEN.forEach((stufe, i) => nah(feuer(['brennen', stufe]), 5 * (i + 1)));
+  nah(feuer(['brennen', 'haeufig'], ['brennen', 'selten']), 15);
+  nah(feuer(['brennen', 'selten'], ['mehrSchaden', 'haeufig']), 14);
+  nah(feuer(['brennen', 'selten'], ['strahl', 'haeufig']), 10);
+  nah(feuer(['brennen', 'selten'], ['strahl', 'legendaer'], ['strahl', 'legendaer']), 12.5);
+});
+
+test('Brennen: Mehrere Treffer stapeln sich', () => {
+  const { z, s } = mit(['brennen', 'selten']);
+  const g = neuerGegner(z, { art: 'x', x: s.x + 100, y: s.y, radius: 28, leben: 1000 });
+  for (let i = 0; i < 60; i++) spielSchritt(z, [ziele(0), null]);
+  assert.equal(g.brennt.stapel.length, 3);
+  s.tot = true;
+  for (let i = 0; i < 300; i++) spielSchritt(z, [LEER, null]);
+  nah(g.leben, 1000 - 3 * 10 - 3 * 30);
 });
 
 test('Zielt von sich aus leicht mit, Zielsucher verstärken das', () => {

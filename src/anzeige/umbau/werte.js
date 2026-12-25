@@ -12,7 +12,7 @@ const ZEILEN = [
   { text: 'Schüsse pro Sekunde', nur: 'standardwaffe', wert: (w) => w.schussrate },
   { text: 'Ladezeit', nicht: 'standardwaffe', einheit: ' s', besser: -1, wert: (w) => (w.schussrate ? 1 / w.schussrate : undefined) },
   { text: 'Schüsse', wert: (w) => (w.schuesse ? w.schuesse * (1 + (w.faecher ?? 0)) : undefined) },
-  { text: 'Brennen', wert: (w) => w.brennen },
+  { text: 'Brennen', wert: (w) => (w.brennen === undefined ? undefined : w.brennen * w.feuerkraft) },
   { text: 'Frost', einheit: ' %', wert: (w) => (w.frost === undefined ? undefined : w.frost * 100) },
   { text: 'Splitter', wert: (w) => w.splitter },
   { text: 'Kettenblitz', wert: (w) => w.blitz },
