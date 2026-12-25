@@ -6,7 +6,7 @@ import { zufall } from '../kern/zufall.js';
 import { schiesseFaecher } from './faecher.js';
 import { aussehenVon } from './schussbild.js';
 import { nacheinander } from './strahl.js';
-import { PROJEKTIL, trefferWerte } from './treffer.js';
+import { PROJEKTIL, SCHADEN, trefferWerte } from './treffer.js';
 
 export const MUENDUNG = 38;           // Abstand vom Mittelpunkt des Roboters bis zum Rohrende
 const PLAETZE_AM_ANFANG = 3;          // mit jedem neuen Abschnitt kommt einer dazu
@@ -21,6 +21,7 @@ gegenstand('standardwaffe', {
     schussrate: 3,                    // Schüsse (oder Salven) pro Sekunde
     tempo: 900,                       // Pixel pro Sekunde
     streuung: 0.04,                   // seitliche Abweichung, etwa 2 Grad nach links oder rechts
+    ...SCHADEN,
     ...PROJEKTIL,
     strahlbreite: 9,
     verfolgen: 2,                     // zielt von sich aus leicht mit, wie ein häufiger Zielsucher; 8 ist stark

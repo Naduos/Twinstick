@@ -11,6 +11,7 @@ import { melde } from '../src/kern/systeme.js';
 import { LEER } from '../src/kern/eingabe/format.js';
 import { alleSorten, beschreibung, neuerGegenstand, passtHinein, werteVon } from '../src/kern/gegenstaende.js';
 import { baue } from '../src/kern/pixel/figur.js';
+import { SCHADEN } from '../src/waffen/treffer.js';
 import { oberkoerperbild } from '../src/roboter/teile.js';
 import { animationen, slotname } from '../src/roboter/slotteile.js';
 
@@ -157,6 +158,34 @@ test('Sprint: 4 Roboterbreiten, unverwundbar, durch Gegner hindurch, jeder bekom
   assert.equal(s.sprint, null);
   assert.ok(Math.abs(s.x - X - 208) < 1, `${s.x - X}`);
   assert.deepEqual([a.leben, b.leben], [175, 175]);
+});
+
+test('Kettenblitz, Frost und Brennen passen überall, wo Schaden steht, und nur dort', () => {
+  for (const sorte of alleSorten().filter((s) => beschreibung({ sorte: s }).art !== 'erweiterung')) {
+    const da = beschreibung({ sorte }).keywords.includes('schaden');
+    for (const e of ['kettenblitz', 'frost', 'brennen']) assert.equal(passtHinein({ sorte: e }, { sorte }), da, `${e} in ${sorte}`);
+    if (da) for (const wert of Object.keys(SCHADEN)) assert.ok(wert in beschreibung({ sorte }).werte, `${sorte}: ${wert} fehlt, ...SCHADEN in werte aufnehmen`);
+  }
+});
+
+test('Sprint mit Brennen, Frost und Kettenblitz: jeder Gerammte brennt, friert und startet einen Blitz', () => {
+  const { z, s } = spiel();
+  gib(z, s, 'schulterL', 'sprint', 'legendaer', 'brennen', 'frost', 'kettenblitz');
+  const a = gegner(z, 70), b = gegner(z, 140), daneben = gegner(z, 160, 60);
+  for (const g of [a, b, daneben]) g.friert = true;
+  lauf(z, 12, L);
+  const ramme = 43.75, blitz = ramme * 0.4;     // a blitzt zu b, b zu dem daneben. Blitze starten keine neuen
+  assert.deepEqual([a, b, daneben].map((g) => 200 - g.leben), [ramme, ramme + blitz, blitz]);
+  assert.deepEqual([a, b, daneben].map((g) => g.brennt.stapel.length), [1, 2, 1]);
+  assert.deepEqual([a, b, daneben].map((g) => g.frost.anteil), [0.2, 0.2, 0.2]);
+  assert.deepEqual(JSON.parse(JSON.stringify(s)), s);
+});
+
+test('Sprint ohne Erweiterung zündet nicht an, friert nicht ein und blitzt nicht', () => {
+  const { z } = spiel({ schulterL: 'sprint' }), a = gegner(z, 70);
+  a.friert = true;
+  lauf(z, 12, L);
+  assert.deepEqual([!!a.brennt, !!a.frost, z.blitze.length], [false, false, 0]);
 });
 
 test('Sprint geht nicht durch Wände', () => {

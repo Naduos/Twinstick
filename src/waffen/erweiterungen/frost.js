@@ -3,7 +3,7 @@ import { platine } from './platine.js';
 
 // Getroffene Gegner fahren 2 Sekunden lang langsamer. Bosse nicht, und Geschosse bleiben gleich schnell.
 gegenstand('frost', {
-  name: 'Frost', art: 'erweiterung', keywords: ['projektil'],
+  name: 'Frost', art: 'erweiterung', keywords: ['schaden'],
   dazu: { frost: [0.2, 0.25, 0.3, 0.35] },
   teile: platine([
     ...[[0, 5], [4.33, 2.5], [4.33, -2.5]].map(([x, y]) => ({ form: 'linie', x: -x, y: -y, x2: x, y2: y, dick: 1.1, farbe: 'blau', ton: 4 })),
