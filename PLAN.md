@@ -222,7 +222,7 @@ offenen Hangar von einem Bildschirm Größe. Sind alle aus dem Aufzug, springt e
   zwischendurch den Boss mit einem grünen Strahl. Jede hält 40 Leben aus und kommt 15 Sekunden nach
   ihrem Tod durch ein Rolltor wieder. Etwa jede achte lässt Heilung fallen.
 - **Laser:** Eine breite rote Bahn am Boden folgt beim Laden einem zufälligen Spieler, die letzten
-  0,35 Sekunden steht sie fest. Dann geht ein Strahl bis zur Wand und macht 70 Schaden. Beim Laden summt es
+  0,35 Sekunden steht sie fest. Dann geht ein Strahl bis zur Wand und macht 60 Schaden. Beim Laden summt es
   hörbar lauter, das ist eine Ausnahme von der Regel zu den Warntönen.
 - **Bewegung:** Steht er, dreht sich nur die Kanone, der Körper nie. Er bewegt sich nur durch Sprünge.
   Animationen und Geräusche sollen Schwere und Gewicht vermitteln.
