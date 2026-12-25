@@ -1,8 +1,9 @@
 // Die große Karte: alles, was die Spieler schon kennen, halb durchsichtig über dem laufenden Spiel.
-// Sie ist so groß, wie es passt, und die Mitte des Bekannten liegt in der Mitte des Bildschirms.
+// Sie ist immer gleich groß. Passt nicht alles auf den Bildschirm, fährt sie mit dem Spieler mit.
 import { SICHT_B, SICHT_H } from '../kern/werte.js';
 import { lebende } from '../kern/schaden.js';
 import { karteOffen } from '../kern/grossekarte.js';
+import { onlineStand } from '../kern/netz/sitzung.js';
 import { gebieteBei } from '../kern/gebiete.js';
 import { beschreibung } from '../kern/gegenstaende.js';
 import { PIXEL } from '../kern/pixel/bilder.js';
@@ -14,21 +15,25 @@ import { kartenbild } from './kartenbild.js';
 import { maleZeichen } from './kartenzeichen.js';
 import { maleFlaeche } from './stift.js';
 
-const PUNKT = PIXEL / 2;                             // ein Kartenfeld auf der Minimap, hier in halben Schritten größer
-// So viele davon passen zwischen Legende, Lebensbalken und Tastenzeile: hoch und schmal oder breit und flach
-const PLATZ = [{ b: 560, h: 472 }, { b: 900, h: 320 }];
-const GROESSTE = 5;
+const PUNKT = PIXEL / 2;                             // so groß ist ein Kartenfeld auf der Minimap
+const FELD = 2;                                      // und so viel größer ist es hier, immer gleich
+const PLATZ = { b: 900, h: 472 };                    // so viele PUNKT der Karte sind gut zu sehen, unten steht die Tastenzeile
 const LEGENDE = [['erweiterung', 'metall', 'Erweiterung'], ['tool', 'metall', 'Tool / Waffe'], ['reparatur', 'mint', 'Reparatur']];
 
-// Wo die Karte liegt: Größe eines Felds und Ecke der ganzen Karte, in PUNKT
-export function kartenlage(teil) {
-  const passt = Math.max(...PLATZ.map(({ b, h }) => Math.min(b / teil.b, h / teil.h)));
-  const feld = Math.max(1, Math.min(GROESSTE, Math.floor(passt * 2) / 2));
-  return {
-    feld,
-    x: Math.round((SICHT_B / PUNKT - teil.b * feld) / 2) - teil.x * feld,
-    y: Math.round((SICHT_H / PUNKT - teil.h * feld) / 2) - teil.y * feld,
-  };
+// Wo die Ecke der ganzen Karte liegt, in PUNKT. Passt alles Bekannte hinein, steht es in der Mitte des Bildschirms.
+// Sonst steht der Spieler in der Mitte, und die Karte fährt mit. spieler: seine Stelle in Kartenfeldern
+export function kartenlage(teil, spieler) {
+  const passt = teil.b * FELD <= PLATZ.b && teil.h * FELD <= PLATZ.h;
+  const mitte = passt || !spieler ? { x: teil.x + teil.b / 2, y: teil.y + teil.h / 2 } : spieler;
+  return { feld: FELD, x: Math.round(SICHT_B / PUNKT / 2 - mitte.x * FELD), y: Math.round(SICHT_H / PUNKT / 2 - mitte.y * FELD) };
+}
+
+// Online der eigene Roboter, an einem gemeinsamen Bildschirm die Mitte zwischen beiden. Wer tot ist, zählt nicht mit.
+export function kartenmitte(z, pos, platz = onlineStand()?.platz) {
+  const da = lebende(z.spieler), eigener = da.filter((s) => s.platz === platz), wer = (eigener.length ? eigener : da).map(pos);
+  if (!wer.length) return null;
+  const mittel = (achse) => wer.reduce((n, p) => n + p[achse], 0) / wer.length / MASS;
+  return { x: mittel('x'), y: mittel('y') };
 }
 
 // Funde und Reparaturen, die in einem Raum oder Gang liegen, in dem schon jemand war
@@ -48,6 +53,7 @@ function maleLegende(ctx) {
 
 function maleTasten(ctx) {
   maleFlaeche(ctx, 'karte/tasten', 170, 250, 140, 20, (m) => {
+    m.kasten(2, 0, 136, 20, UMRISS, 0.7);              // die Karte kann bis hierher reichen
     for (const [taste, x, b] of [['Select', 6, 42], ['Tab', 52, 24]]) {
       m.rahmen(x, 3, b, 14, REIHEN.metall[2], REIHEN.wand[3]);
       m.text(taste, x + b / 2, 10);
@@ -63,7 +69,7 @@ export function maleGrosseKarte(ctx, z, { pos }) {
   ctx.fillRect(0, 0, SICHT_B, SICHT_H);
   const { bild, teil } = kartenbild(z);
   if (teil) {
-    const { feld, x, y } = kartenlage(teil);
+    const { feld, x, y } = kartenlage(teil, kartenmitte(z, pos));
     ctx.globalAlpha = 0.65;
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(bild, x * PUNKT, y * PUNKT, bild.width * feld * PUNKT, bild.height * feld * PUNKT);
