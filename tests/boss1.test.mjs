@@ -189,11 +189,11 @@ function heilanteil(zwei, treffer) {
   return geheilt / schaden;
 }
 test('Die Drohnen heilen spürbar, aber nie so viel, wie er abbekommt', () => {
-  assert.ok(DROHNEN.heilt * DROHNEN.zugleich < 1);
+  assert.ok(DROHNEN.zusammen < 1);
   for (const zwei of [true, false]) {
     for (const treffer of [10, 30]) {
       const teil = heilanteil(zwei, treffer);
-      assert.ok(teil > 0.15 && teil < 0.85, `${zwei} ${treffer}: ${teil}`);
+      assert.ok(teil > 0.15 && teil < 0.95, `${zwei} ${treffer}: ${teil}`);
     }
   }
   assert.ok(gehoert.includes('drohnenheilung'));

@@ -16,6 +16,6 @@ export const DROHNEN = {
   allein: 4, zuZweit: 7, leben: 40, radius: 24, wiederNach: 900, wiederNachWut: 675, heilungsfund: 1 / 8,
   takt: 180, schiessen: 360, heilen: 180, zugleich: 2,
   // Jede Drohne heilt einen Teil des Schadens, den der Boss gerade abbekommt, mindestens heiltWenig Leben pro Sekunde.
-  // heilt mal zugleich muss unter 1 bleiben, sonst ist er nicht mehr zu besiegen.
-  heilt: 0.4, heiltWenig: 4, gemessenUeber: 240,
+  // zusammen: Mehr als diesen Anteil heilen alle zusammen nie. Muss unter 1 bleiben, sonst ist er nicht mehr zu besiegen.
+  heilt: 0.55, zusammen: 0.9, heiltWenig: 6, gemessenUeber: 240,
 };

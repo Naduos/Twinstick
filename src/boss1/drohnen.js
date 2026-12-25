@@ -72,7 +72,7 @@ export function rechneDrohnen(z, b, boss) {
     if (drohnen(z).filter((g) => !g.geht).length < hoechstens(z)) setzeHin(neueDrohne(z, TORE[s % 2]), TORE[s % 2]);
   }
   const runde = DROHNEN.schiessen + DROHNEN.heilen, n = hoechstens(z);
-  let heilen = 0;
+  let heilen = 0, uebrig = DROHNEN.zusammen;
   for (const g of drohnen(z)) {
     g.heilt = false;
     if (g.geht) {
@@ -88,7 +88,9 @@ export function rechneDrohnen(z, b, boss) {
     const t = (z.schritt + Math.floor((g.nr * runde) / n)) % runde;
     if (t >= DROHNEN.schiessen && daran && heilen < DROHNEN.zugleich && b.zustand === 'steht' && boss.leben < heilgrenze(b, boss)) {
       g.heilt = true; heilen++;
-      boss.leben = Math.min(heilgrenze(b, boss), boss.leben + Math.max(DROHNEN.heiltWenig, DROHNEN.heilt * b.schaden) * TAKT);
+      const teil = Math.min(DROHNEN.heilt, uebrig);
+      uebrig -= teil;
+      boss.leben = Math.min(heilgrenze(b, boss), boss.leben + Math.max(DROHNEN.heiltWenig, teil * b.schaden) * TAKT);
       continue;
     }
     const laden = drohnen(z).filter((o) => o.laser).length;
