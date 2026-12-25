@@ -31,3 +31,4 @@
 - [x] Flammenwerfer: 50 % mehr Reichweite und 25 % mehr Schaden. Baut auf „Balance: Flammenwerfer“ auf
 - [x] Balance: Nur noch ein Notfall passt in die Panzerung. Baut auf „Neun neue Erweiterungen“ und auf `einzeln` als Liste im Bereich `kern` auf
 - [x] Fünf einzigartige Gegenstände: Zeitstopp, Spiegeln, Standardisierung, Turretmode und Kernschmelze, mit Bildern. Baut auf „Grundlage für die Seltenheit Einzigartig“ in `kern` auf
+- [ ] Turretmode: Umbau dauert je 0,4 s auf und ab. Baut auf „Fünf einzigartige Gegenstände“ auf (in Arbeit)
