@@ -72,6 +72,7 @@ export function starteSpiel() {
   }
 
   function bild(jetzt) {
+    requestAnimationFrame(bild);                          // zuerst: Ein Fehler in diesem Bild hält das Spiel nicht für immer an
     const sekunden = Math.max(0, (jetzt - zuletzt) / 1000), vorher = z.phase, online = onlineStand();
     zuletzt = jetzt;
     const eigene = () => leseEigene(online.platz, aufBildschirm);
@@ -81,7 +82,6 @@ export function starteSpiel() {
     vibriereBeiTreffer();
     passeAn(canvas);
     male(ctx, z, t);
-    requestAnimationFrame(bild);
   }
   requestAnimationFrame(bild);
 }

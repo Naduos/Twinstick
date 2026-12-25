@@ -87,11 +87,11 @@ test('Sog: 40 % des Wegs, zähe halb so weit, Bosse nicht, Wände halten auf', (
   const vorher = s.ziele.map((g) => ({ x: g.x, y: g.y }));
   schuss(s, knall({ zieht: 0.4 }));
   warte(s.z, 1);
-  while (!s.ziele[1].zug) warte(s.z, 1);
+  while (!s.ziele[1].gezogen) warte(s.z, 1);
   const mitte = s.z.knalle[0];
   warte(s.z, 20);
   const soll = [0.4, 0.4, 0.2, 0];
-  s.ziele.forEach((g, i) => { nah(g.x, vorher[i].x + (mitte.x - vorher[i].x) * soll[i]); nah(g.y, vorher[i].y + (mitte.y - vorher[i].y) * soll[i]); assert.ok(!g.zug); });
+  s.ziele.forEach((g, i) => { nah(g.x, vorher[i].x + (mitte.x - vorher[i].x) * soll[i]); nah(g.y, vorher[i].y + (mitte.y - vorher[i].y) * soll[i]); assert.ok(!g.gezogen); });
   const w = spiel([[100, 0], [100, 70]], [{ x: 40, y: 34, b: 30, h: 12 }]);
   schuss(w, knall({ zieht: 1 }));
   warte(w.z, 40);

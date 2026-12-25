@@ -9,6 +9,7 @@ import '../src/biom1/index.js';
 import { artVon, artenIn } from '../src/kern/gegner/arten.js';
 import { eigeneNamen } from '../src/kern/klaenge.js';
 import { LEER } from '../src/kern/eingabe/format.js';
+import { sprenge } from '../src/kern/folgeknall.js';
 import { verletze } from '../src/kern/schaden.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
 import { melde } from '../src/kern/systeme.js';
@@ -363,4 +364,16 @@ test('Level 3: genug Gegner, 3 bis 5 Kultisten an jedem Altar, Wellen aus Käfer
       assert.ok(hat(0, 'rollkaefer', 'springkaefer') && hat(1, 'krieger', 'spucker') && hat(2, 'drohne'));
     }
   }
+});
+
+test('Zieht eine Implosion ein Kabelpaar, zieht es sein Kabel trotzdem weiter', () => {
+  const z = spiel(), paar = [auf(z, 'kabelpaar', 200, -120), auf(z, 'kabelpaar', 200, 120)];
+  bis(z, () => paar[0].zustand === 'ziehen');
+  const richtung = paar[0].zug;
+  sprenge(z, { x: paar[0].x + 50, y: paar[0].y, radius: 100, schaden: 1, nurGegner: true, zieht: 0.4 });
+  assert.ok(paar[0].gezogen);
+  laufe(z, 30);
+  assert.equal(paar[0].gezogen, null);
+  assert.equal(paar[0].zug, richtung);
+  bis(z, () => paar[0].zustand === 'ruhen');
 });

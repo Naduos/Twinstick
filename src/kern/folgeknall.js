@@ -62,10 +62,11 @@ export function beginneFlaeche(z, f) {
 }
 
 // anteil: 0.4 = 40 % des Wegs zur Mitte. Bosse haben kein friert und bleiben stehen.
+// Das Feld heißt gezogen: Gegner haben eigene Felder, und zug gehört schon dem Kabelpaar aus biom1.
 function ziehe(o, mitte, anteil) {
   if (o.tot || !o.friert) return;
   const f = (Math.min(1, anteil) * (o.staerke === 'zaeh' ? ZAEH : 1)) / ZUGDAUER;
-  o.zug = { x: (mitte.x - o.x) * f, y: (mitte.y - o.y) * f, rest: ZUGDAUER };
+  o.gezogen = { x: (mitte.x - o.x) * f, y: (mitte.y - o.y) * f, rest: ZUGDAUER };
 }
 
 export function rechneFolgeknalle(z) {
@@ -77,8 +78,8 @@ export function rechneFolgeknalle(z) {
 // Der Gegner macht dabei weiter, was er gerade tut. Wände und Einrichtung halten ihn auf.
 export function rechneZug(z) {
   for (const o of z.gegner) {
-    if (!o.zug) continue;
-    if (!o.tot) bewegeKreis(z, o, o.zug.x, o.zug.y);
-    if (--o.zug.rest <= 0 || o.tot) o.zug = null;
+    if (!o.gezogen) continue;
+    if (!o.tot) bewegeKreis(z, o, o.gezogen.x, o.gezogen.y);
+    if (--o.gezogen.rest <= 0 || o.tot) o.gezogen = null;
   }
 }
