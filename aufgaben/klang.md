@@ -10,3 +10,4 @@
 - [x] Paket 5.4: Geräusche für den Countdown nach einem Online-Abbruch. Baut auf 5.3 auf
 - [x] Paket 6.2, Teil klang: Jedes Biom kann eigene Geräusche mitbringen. Baut auf 6.0 und 6.2 (kern) auf
 - [x] Geräusch für den Strahl. Baut auf 3.7 und der Grundlage für den Strahl auf
+- [ ] Geräusch für die Schockwelle. Baut auf 3.7 auf (in Arbeit)
