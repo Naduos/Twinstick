@@ -1,4 +1,5 @@
 import { PIXEL, figur, maleFigur, maleSchein } from '../kern/pixel/bilder.js';
+import { schimmer } from '../kern/pixel/schimmer.js';
 import { maleText, textbreite } from '../kern/pixel/schrift.js';
 import { maleTaste } from '../kern/pixel/tasten.js';
 import { SELTENHEITEN, beschreibung } from '../kern/gegenstaende.js';
@@ -7,7 +8,10 @@ import { inReichweite } from './aufheben.js';
 const HEILZEIT = 50;                   // Schritte, die man "+25" sieht
 
 export const farbeVon = (g) => SELTENHEITEN[g.seltenheit].farbe;
-const bildVon = (g) => figur(`gegenstand/${g.sorte}`, 28, 18, beschreibung(g).teile ?? (() => []));
+function bildVon(g) {
+  const f = figur(`gegenstand/${g.sorte}`, 28, 18, beschreibung(g).teile ?? (() => []));
+  return beschreibung(g).einzigartig ? schimmer(f, g.sorte) : f;
+}
 const puls = (z, id) => Math.sin((z.schritt + id * 17) / 22);
 
 // Schraubenschlüssel, schräg liegend: rechts oben das offene Maul, links unten der Ring

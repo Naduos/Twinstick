@@ -19,4 +19,4 @@
 - [x] Reichweite des Flammenwerfers im Umbau-Menü. Baut auf 3.5 auf
 - [x] Große Karte über den ganzen Bildschirm, mit Funden, Reparaturen und Legende. Baut auf 2.11, 3.3 und der Taste für die große Karte in `kern` auf
 - [x] Rote Punkte auch für nahe Gegner nebenan, wenn zwei Räume offen ineinander übergehen, etwa Schluchten. Baut auf „Minimap für Gebiete in jeder Form“ auf
-- [ ] Einzigartige Gegenstände in Umbau-Menü, Schulterfeldern, Endscreen und Entwicklermenü. Baut auf „Grundlage für die Seltenheit Einzigartig“ in `kern` auf (in Arbeit)
+- [x] Einzigartige Gegenstände in Umbau-Menü, Schulterfeldern, Endscreen und Entwicklermenü. Baut auf „Grundlage für die Seltenheit Einzigartig“ in `kern` auf

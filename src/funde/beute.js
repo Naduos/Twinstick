@@ -3,6 +3,7 @@ import { findbareSorten, neuerGegenstand } from '../kern/gegenstaende.js';
 import { station } from '../kern/run.js';
 import { waehle, zufall } from '../kern/zufall.js';
 import { legeHin } from './boden.js';
+import { vomBoss } from './einzigartig.js';
 
 // Chance, dass ein Gegner etwas fallen lässt. Level 1 hat etwa 60 Gegner, zusammen sind das rund 15 Funde.
 export const VOM_GEGNER = { schwach: 0.145, mittel: 0.236, zaeh: 0.38 };
@@ -84,7 +85,10 @@ export function beuteVomGegner(z, { ziel }) {
 // Nach dem letzten Boss ist der Run gewonnen, da nützen Funde nichts mehr.
 export function beuteVomBoss(z, { x, y, letzter }) {
   const sorten = findbareSorten(z, 'erweiterung');
-  if (letzter || !sorten.length) return;
+  if (letzter) return;
+  const besonders = vomBoss(z);
+  if (besonders) legeHin(z, { gegenstand: besonders, x, y });
+  if (!sorten.length) return;
   const verteilung = VOM_BOSS[station(z).abschnitt - 1];
   for (let i = 0; i < BOSS_FUNDE; i++) legeHin(z, { gegenstand: neuerGegenstand(z, waehle(z.zufall, sorten), seltenheit(z, verteilung)), x, y });
 }

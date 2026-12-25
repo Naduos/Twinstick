@@ -7,6 +7,7 @@ import { maleText } from '../kern/pixel/schrift.js';
 import { maleTaste } from '../kern/pixel/tasten.js';
 import { inReichweite } from './aufheben.js';
 import { neueBeute } from './beute.js';
+import { ausTruhe } from './einzigartig.js';
 import { abstand, legeHin } from './boden.js';
 
 export const ARMLAENGE = 60;           // vom Roboter bis zum Rand der Truhe
@@ -44,8 +45,10 @@ export const wollenOeffnen = (z) => z.spieler.filter((s) => z.neu[s.platz].aufhe
 
 export function oeffne(z, { s, d }) {
   if (!z.einrichtung.includes(d)) return;                         // der Mitspieler war im selben Schritt schneller
-  z.einrichtung = z.einrichtung.map((e) => (e === d ? { ...d, art: 'truheOffen', offenAb: z.schritt } : e));
-  const gegenstand = neueBeute(z, 'truhe');
+  const offen = { ...d, art: 'truheOffen', offenAb: z.schritt };
+  z.einrichtung = z.einrichtung.map((e) => (e === d ? offen : e));
+  const besonders = ausTruhe(z), gegenstand = besonders ?? neueBeute(z, 'truhe');
+  if (besonders) offen.einzigartig = true;
   if (!gegenstand) return;
   const p = naechsterPunkt(d, s.x, s.y), weit = abstand(p, s) || 1;
   const rx = (s.x - p.x) / weit, ry = (s.y - p.y) / weit;
@@ -64,7 +67,7 @@ export function maleTruhen(ctx, z) {
   for (const d of z.einrichtung) {
     if (d.art !== 'truheOffen' || d.offenAb === undefined) continue;
     const alter = z.schritt - d.offenAb;
-    if (alter < LEUCHTEN) maleSchein(ctx, d.x, d.y, 48, 'gelb', 1 - alter / LEUCHTEN);
+    if (alter < LEUCHTEN) maleSchein(ctx, d.x, d.y, d.einzigartig ? 72 : 48, d.einzigartig ? 'tuerkis' : 'gelb', 1 - alter / LEUCHTEN);
   }
 }
 

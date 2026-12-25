@@ -1,8 +1,8 @@
 // Was unten im Feld steht: worum es geht und was sich ändert.
-import { SLOTS, stecktSchon } from '../../kern/gegenstaende.js';
+import { SLOTS, beschreibung, stecktSchon } from '../../kern/gegenstaende.js';
 import { nameVon } from '../gegenstandsbild.js';
 import { fundVon, istErweiterung, passtDazu, passtDorthin, spielerVon } from './aktionen.js';
-import { mitErweiterung, ohneErweiterung, vergleiche } from './werte.js';
+import { MEHR_GEHT_NICHT, mitErweiterung, ohneErweiterung, vergleiche } from './werte.js';
 
 const LANG = { standardwaffe: 'Standardwaffe', schulterL: 'Linke Schulter', schulterR: 'Rechte Schulter', ruecken: 'Rücken' };
 
@@ -11,8 +11,13 @@ function faellt(g) {
   return n ? [`Fällt mit ${n} ${n === 1 ? 'Erweiterung' : 'Erweiterungen'}`, 'auf den Boden'] : ['Fällt auf den Boden'];
 }
 
-// { titel, warnung, werte, text }
+// { titel, warnung, werte, text, kurz }. kurz: Was ein einzigartiger Fund tut, in einer Zeile. Sie steht als kurz in seiner Beschreibung.
 export function beschreibe(z, seite) {
+  const fund = fundVon(z, seite), inhalt = beschreibeSlot(z, seite), kurz = fund && inhalt.werte ? beschreibung(fund).kurz : undefined;
+  return kurz ? { ...inhalt, kurz, werte: inhalt.werte.slice(0, MEHR_GEHT_NICHT - 1) } : inhalt;
+}
+
+function beschreibeSlot(z, seite) {
   const s = spielerVon(z, seite), { slot, stelle } = seite, g = s.slots[slot], fund = fundVon(z, seite), e = g?.erweiterungen[stelle];
   if (fund && passtDorthin(s, fund, slot)) {
     if (!istErweiterung(fund)) {
