@@ -76,7 +76,7 @@ function malePfeil(m, x, y, farbe) {
 }
 
 function maleWerte(m, z, seite, x) {
-  const { titel, warnung, werte = [], text = [] } = beschreibe(z, seite), l = x + WERTE.x + 5;
+  const { titel, warnung, werte = [], text = [], kurz } = beschreibe(z, seite), l = x + WERTE.x + 5;
   m.rahmen(x + WERTE.x, WERTE.y, WERTE.b, WERTE.h, REIHEN.wand[3], DUNKEL);
   m.textAb(titel, l, WERTE.y + 8, warnung ? 'rot' : 'metall');
   werte.forEach(({ text: was, vorher, nachher, gut }, i) => {
@@ -86,7 +86,8 @@ function maleWerte(m, z, seite, x) {
     malePfeil(m, x + 174, y, REIHEN[reihe][gut ? 4 : 3]);
     m.textAb(nachher, x + 186, y, reihe);
   });
-  if (!werte.length) text.forEach((t, i) => m.textAb(t, l, WERTE.y + 20 + i * 11));
+  if (kurz) m.textAb(kurz, l, WERTE.y + 19 + 2 * 10, 'tuerkis');
+  else if (!werte.length) text.forEach((t, i) => m.textAb(t, l, WERTE.y + 20 + i * 11));
 }
 
 function maleSeite(m, z, seite) {

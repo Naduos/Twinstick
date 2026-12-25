@@ -1,6 +1,8 @@
 import { system } from '../kern/systeme.js';
+import { rueckeVor } from '../kern/zeitstopp.js';
 import { hebeAuf } from './aufheben.js';
 import { legeHin, nebenFunden } from './boden.js';
+import { nochKeine } from './einzigartig.js';
 import { haltePlatzFrei } from './platz.js';
 import { lasseHeilungFallen, sammleHeilung, verteileHeilungen, vielleichtVomGegner } from './heilung.js';
 import { beuteVomBoss, beuteVomGegner } from './beute.js';
@@ -12,7 +14,8 @@ import { schalteFundtestEin } from './fundtest.js';
 system({
   name: 'funde',
   reihenfolge: 150,                    // nach "roboter" und "level": Alle stehen, und die Türen sind gestellt
-  start(z) { z.funde = []; z.heilungen = []; },
+  imZeitstopp: true,                   // aufheben und Truhen öffnen geht auch, während die Zeit steht
+  start(z) { z.funde = []; z.heilungen = []; z.einzigartige = nochKeine(); },
   neuerSpieler(z, s) { s.geheilt = null; },
   bei: {
     neueWelt(z) {                      // was liegen blieb, bleibt im alten Level
@@ -27,6 +30,7 @@ system({
     legeFund: legeHin,
   },
   schritt(z) {
+    if (z.zeitstopp) for (const s of z.spieler) rueckeVor(s.geheilt, 'am');
     haltePlatzFrei(z, z.funde, (f) => nebenFunden(z, f));
     haltePlatzFrei(z, z.heilungen, () => undefined);
     sammleHeilung(z);

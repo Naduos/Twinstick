@@ -11,6 +11,7 @@ import { oeffne, rechneMenue } from './umbau/menue.js';
 
 system({
   name: 'anzeige',
+  imZeitstopp: true,
   reihenfolge: 200,                                  // erst fahren alle, dann wird nachgesehen, wo sie sind
   start(z) { z.umbau = null; },
   bei: {

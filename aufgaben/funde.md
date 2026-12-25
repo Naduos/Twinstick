@@ -14,3 +14,4 @@
 - [x] Heilgegenstände zeigen immer eine ganze Zahl an, auch wenn man voll geheilt wird. Baut auf 3.3 auf
 - [x] Heilung und Truhen richten sich nach der echten Form eines Gebiets. Vorarbeit für 6.3 und 6.4, baut auf 3.3 und 6.1 auf
 - [x] Die Erweiterung Teilen kommt allein gespielt nicht als Fund vor. Baut auf „Grundlage für neun neue Erweiterungen“ in `kern` auf
+- [x] Einzigartige Funde: 4 bis 5 pro Run, aus Truhen und von Bossen, jeder nur einmal. Baut auf „Grundlage für die Seltenheit Einzigartig“ in `kern` auf

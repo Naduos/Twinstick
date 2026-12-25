@@ -14,7 +14,7 @@ Andere Bereiche importieren hier nichts.
 - `umbau/menue.js`: Regeln. `umbau/aktionen.js`: was gerade geht. `umbau/auswahl.js`: Auswahl mit Stick, Tasten und Maus.
 - `umbau/masse.js`: wo was steht. Malen und Maus benutzen dieselben Zahlen.
 - `umbau/werte.js`: Werte vorher und nachher. Bekommt ein Gegenstand einen neuen Wert, dort eine Zeile ergänzen.
-- `umbau/text.js`: Texte im Wertefeld. `umbau/kleinschrift.js`: die kleine Schrift für Keywords.
+- `umbau/text.js`: Texte im Wertefeld. Hat ein einzigartiger Fund in seiner Beschreibung `kurz`, steht das dort als letzte Zeile, höchstens 35 Zeichen und ohne scharfes S. `umbau/kleinschrift.js`: die kleine Schrift für Keywords.
 
 ## Startmenü, Pausemenü und Endscreen (`menues/`)
 

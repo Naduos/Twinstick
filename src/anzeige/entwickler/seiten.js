@@ -9,11 +9,12 @@ import {
   HILFEN, ORTE, WAFFENPLAETZE, ausruestungVon, beginneAlsEntwickler, einstellung, hilfen, kannSpringen, plaetzeIn, schalteHilfe,
   setzeAusruestung, setzeOrt, springe, startpunkte,
 } from '../../kern/entwickler.js';
-import { SELTENHEITEN, SLOTS, alleSorten, beschreibung, passtHinein, stecktSchon } from '../../kern/gegenstaende.js';
+import { SELTENHEITEN, SLOTS, alleSorten, beschreibung, einzigartigeSorten, istEinzigartig, passtHinein, stecktSchon } from '../../kern/gegenstaende.js';
 import { beginneRun, oeffneBeitritt, weiter } from '../../kern/lauf.js';
 import { alleVerbesserungen, karte } from '../../kern/verbesserungen.js';
 import { SETS, gleich, setVon, welchesSet } from './sets.js';
 
+const sortenVon = (art) => [...alleSorten(art), ...einzigartigeSorten(art)];         // hier gibt es auch die Einzigartigen, immer in ihrer eigenen Stufe
 const STUFEN = Object.keys(SELTENHEITEN);
 const HILFSNAMEN = { unverwundbar: 'Unverwundbar', einTreffer: 'Gegner: ein Treffer', ohneCooldown: 'Tools ohne Cooldown' };
 export const SLOTNAMEN = { standardwaffe: 'Waffe', schulterL: 'Links', schulterR: 'Rechts', ruecken: 'Rücken' };
@@ -84,14 +85,14 @@ const stelleSet = (z, r) => {
 const fuerBeide = (z) => setzeAusruestung(z, 1 - wer(z), ausruestung(z));
 
 const stelleTool = (slot) => (z, r) => aendere(z, (a) => {
-  const alt = a.slots[slot], sorte = naechster([null, ...alleSorten(SLOTS[slot].art)], alt?.sorte ?? null, r);
+  const alt = a.slots[slot], sorte = naechster([null, ...sortenVon(SLOTS[slot].art)], alt?.sorte ?? null, r);
   a.slots[slot] = sorte && { sorte, seltenheit: alt?.seltenheit ?? 'haeufig', erweiterungen: alt?.erweiterungen ?? [] };     // was nicht passt, fällt weg
 });
 const stelleStufe = (slot) => (z, r) => aendere(z, (a) => {
   const g = a.slots[slot];
   if (!g) return;
   if (g.plaetze) g.plaetze = naechster(WAFFENPLAETZE, g.plaetze, r);
-  else g.seltenheit = naechster(STUFEN, g.seltenheit, r);
+  else if (!istEinzigartig(g.sorte)) g.seltenheit = naechster(STUFEN, g.seltenheit, r);
 });
 const schalteKarte = (sorte) => (z) => aendere(z, (a) => { a.karten = a.karten.includes(sorte) ? a.karten.filter((k) => k !== sorte) : [...a.karten, sorte]; });
 
@@ -109,7 +110,7 @@ function kartenpunkte(a) {
 function oeffneErweiterung(slot, stelle, e) {
   return (z, m) => {
     const passende = passendeZu(ausruestung(z).slots[slot]);
-    Object.assign(m, { seite: 'erweiterung', slot, stelle, stufe: e?.seltenheit ?? m.stufe ?? 'haeufig', zurWahl: m.wahl, wahl: Math.max(0, passende.indexOf(e?.sorte)) });
+    Object.assign(m, { seite: 'erweiterung', slot, stelle, stufe: e && !istEinzigartig(e.sorte) ? e.seltenheit : m.stufe ?? 'haeufig', zurWahl: m.wahl, wahl: Math.max(0, passende.indexOf(e?.sorte)) });
   };
 }
 
@@ -143,7 +144,7 @@ function ausruestungspunkte(z) {
 
 // --- Eine Erweiterung aussuchen
 
-const passendeZu = (g, platz) => alleSorten('erweiterung').filter((sorte) => g && passtHinein({ sorte }, g) && !stecktSchon({ sorte }, g, platz));
+const passendeZu = (g, platz) => sortenVon('erweiterung').filter((sorte) => g && passtHinein({ sorte }, g) && !stecktSchon({ sorte }, g, platz));
 export const offenerSlot = (z) => ausruestung(z).slots[z.menue?.slot ?? 'standardwaffe'];
 const zurAusruestung = (z, m) => Object.assign(m, { seite: 'ausruestung', wahl: m.zurWahl });
 
@@ -162,7 +163,7 @@ function erweiterungspunkte(z) {
   const [spalten, abstand, gross] = sorten.length > 16 ? [10, 28, 24] : [8, 35, 28];
   return [
     ...sorten.map((sorte, i) => ({
-      ...feld({ art: 'platz', text: '', x: 104 + (i % spalten) * abstand, y: 62 + Math.floor(i / spalten) * abstand, b: gross, h: gross, e: { sorte, seltenheit: jetzt } }, nimm(sorte)),
+      ...feld({ art: 'platz', text: '', x: 104 + (i % spalten) * abstand, y: 62 + Math.floor(i / spalten) * abstand, b: gross, h: gross, e: { sorte, seltenheit: istEinzigartig(sorte) ? 'einzigartig' : jetzt } }, nimm(sorte)),
       seitlich: stelleSeltenheit,
     })),
     ...STUFEN.map((s, i) => ({

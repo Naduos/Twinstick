@@ -4,7 +4,7 @@
 import { system } from '../kern/systeme.js';
 import { neueId } from '../kern/schaden.js';
 import { leererRaum, setzeWelt } from '../kern/welt.js';
-import { SELTENHEITEN, alleSorten, neuerGegenstand } from '../kern/gegenstaende.js';
+import { SELTENHEITEN, alleSorten, einzigartigeSorten, neuerGegenstand } from '../kern/gegenstaende.js';
 import { legeHin } from './boden.js';
 import { legeHeilung } from './heilung.js';
 import { werkzeugkiste } from './werkzeugkiste.js';
@@ -19,6 +19,7 @@ function legeAlles(z) {
   reihe(alleSorten('schulter'), -230);
   reihe(alleSorten('ruecken'), 200);
   reihe(erweiterungen, 300);
+  einzigartigeSorten().forEach((sorte, i, alle) => legeHin(z, { gegenstand: neuerGegenstand(z, sorte), x: x + (i - (alle.length - 1) / 2) * 140, y: y - 330 }));
   z.einrichtung = [...z.einrichtung, ...[-300, 300].flatMap((dx) => [
     { art: 'truhe', x: x + dx, y: y - 80, b: 84, h: 57, hoch: true, id: neueId(z), schuesse: null, rest: null, getroffenAm: null, knalltAb: null },
     werkzeugkiste(z, x + dx, y + 70),
