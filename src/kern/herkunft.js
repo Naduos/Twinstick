@@ -38,6 +38,18 @@ export function verstaerkt(h, wer, faktor) {
   return { ...h, mal: h.mal * faktor, kraefte };
 }
 
+// Dieselbe Herkunft steht nur einmal in liste. Gibt ihre Stelle zurück, ohne Herkunft null
+export function merke(liste, h) {
+  if (!h) return null;
+  const i = liste.findIndex((o) => o === h || gleich(o, h));
+  return i < 0 ? liste.push(h) - 1 : i;
+}
+function gleich(a, b) {
+  if (a.mal !== b.mal || a.waffe !== b.waffe || a.durch.length !== b.durch.length || a.durch.some((s, i) => s !== b.durch[i])) return false;
+  const namen = Object.keys(a.kraefte);
+  return namen.length === Object.keys(b.kraefte).length && namen.every((n) => a.kraefte[n] === b.kraefte[n]);
+}
+
 // { teil: Anteil am Schaden }, zusammen 1
 export function teileAuf({ durch: wer, mal, kraefte }) {
   const teile = {}, dazu = (teil, wert) => { teile[teil] = (teile[teil] ?? 0) + wert; };
@@ -51,7 +63,7 @@ export function teileAuf({ durch: wer, mal, kraefte }) {
 export function zaehle(s, woher, menge) {
   if (!s || !woher) return;
   if (Array.isArray(woher)) {
-    const summe = woher.reduce((a, w) => a + w.schaden, 0);
+    const summe = woher.reduce((a, w) => a + w.schaden, 0);       // ist sie leer, passiert nichts
     for (const w of woher) zaehle(s, w.woher, (menge * w.schaden) / summe);
     return;
   }

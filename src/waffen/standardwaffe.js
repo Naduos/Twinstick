@@ -4,6 +4,7 @@ import { beschreibung, gegenstand, neuerGegenstand, werteVon } from '../kern/geg
 import { naechsteStation, station } from '../kern/run.js';
 import { zufall } from '../kern/zufall.js';
 import { schiesseFaecher } from './faecher.js';
+import { herkunftVon } from './herkunft.js';
 import { aussehenVon } from './schussbild.js';
 import { laeuftAn, mitTank } from './tools/tankmode.js';
 import { PROJEKTIL, SCHADEN, explosionVon, trefferWerte } from './treffer.js';
@@ -63,6 +64,7 @@ export function gibPlatzNachBoss(z) {
 // Was die Waffe gerade tut. Steht beim Spieler, nicht am Gegenstand.
 // gespart: angesparte Schüsse, spartAb: dann kommt der nächste dazu
 // bereitAb: nächste Salve, zuletzt: letzter Schuss, rest: so viele Schüsse der Salve fehlen noch
+// woher, ohne, uhr: für die Statistik, siehe herkunft.js
 export const neuesFeuer = () => ({ bereitAb: null, zuletzt: null, rest: 0, naechster: 0, abstand: 0, richtung: null, gespart: 0, spartAb: null });
 
 // Fertige Werte in dem Format, das schiesse() im Kern braucht.
@@ -75,18 +77,20 @@ export function geschossWerte(w) {
 }
 
 // Alles, was mit der Standardwaffe schießt, ist ein Schütze: der Roboter oder seine Drohne.
+// als, rate: nur bei der Drohne, siehe herkunft.js
 // { f: Feuer wie bei neuesFeuer(), waffe, w: fertige Werte, x, y, ziel: Richtung, rohr: Abstand bis zum Rohrende }
-function gibSchussAb(z, s, { f, waffe, w, x, y, rohr }) {
-  const { richtung } = f;
+function gibSchussAb(z, s, { f, waffe, w: werte, x, y, rohr }) {
+  const { richtung, woher, ohne } = f, w = { ...werte, ohne };
   schiesseFaecher(z, w, {
     ...geschossWerte(w),
     x: x + richtung.x * rohr, y: y + richtung.y * rohr, richtung,
-    team: 'spieler', farbe: FARBEN[s.platz], von: s.id, aussehen: aussehenVon(waffe),
+    team: 'spieler', farbe: FARBEN[s.platz], von: s.id, aussehen: aussehenVon(waffe), woher,
   }, { vonSelbst: beschreibung(waffe).werte.verfolgen, um: { x, y, ziel: richtung } });
   f.zuletzt = z.schritt;
 }
 
-function beginneSalve(z, { f, w, ziel }) {
+function beginneSalve(z, { f, w, ziel, waffe, als, rate }) {
+  Object.assign(f, herkunftVon(z, waffe, w, f, { als, rate }));
   const schnell = f.gespart > 0, pause = 1 / (w.schussrate * TAKT * (schnell ? SPARTEMPO : 1));
   if (schnell) f.gespart--;
   // Bruchteile bleiben erhalten, damit jede Schussrate genau stimmt.
@@ -140,5 +144,5 @@ export function feuereDrohne(z, s) {
   const d = s.drohne, f = s.drohnenfeuer, waffe = s.slots.standardwaffe;
   if (!d || !waffe) { f.rest = 0; return; }
   const w = werteVon(waffe);
-  feuere(z, s, { ...d, f, waffe, w: { ...w, schaden: w.schaden * d.schaden, schussrate: w.schussrate * d.schussrate } }, !!d.ziel);
+  feuere(z, s, { ...d, als: 'drohne', rate: d.schussrate, f, waffe, w: { ...w, schaden: w.schaden * d.schaden, schussrate: w.schussrate * d.schussrate } }, !!d.ziel);
 }

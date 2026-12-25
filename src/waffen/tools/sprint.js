@@ -45,7 +45,7 @@ schultertool('sprint', {
     if (s.sprint || s.tank) return;   // der andere Sprint läuft noch, und ein Panzer sprintet nicht
     const { x, y } = loestSelbstAus(g) ? s.ziel : s.fahrt;
     verbrauche(z, g, w);
-    s.sprint = { rest: w.strecke, x, y, schaden: w.schaden, wirkung: trefferWerte(w), schon: [] };
+    s.sprint = { rest: w.strecke, x, y, schaden: w.schaden, wirkung: trefferWerte(w), woher: w.woher, schon: [] };
   },
 });
 
@@ -62,7 +62,7 @@ export function rechneSprint(z, s) {
   for (const g of [...z.gegner]) {
     if (g.tot || p.schon.includes(g.id) || !kreiseTreffen(s, g)) continue;
     p.schon.push(g.id);
-    triff(z, s, g, p.schaden, p.wirkung);
+    triff(z, s, g, p.schaden, p.wirkung, p.woher);
   }
   if (p.rest <= 0) s.sprint = null;
 }

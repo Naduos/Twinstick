@@ -1,6 +1,7 @@
 // Brandspur: Wer fährt, lässt Feuer liegen. Gegner darin fangen an zu brennen, Spieler nicht.
 // z.brandspur = [{ x, y, radius, bis, von, nr }], v.letzte = Stelle der letzten Flamme
 import { verbesserung } from '../../kern/verbesserungen.js';
+import { neueHerkunft } from '../../kern/herkunft.js';
 import { zuendeAn } from '../../kern/wirkungen.js';
 import { kreiseTreffen } from '../../kern/kollision.js';
 import { maleBrandfleck, maleFeuer } from '../../kern/pixel/feuer.js';
@@ -8,6 +9,7 @@ import { maleBrandfleck, maleFeuer } from '../../kern/pixel/feuer.js';
 export const SCHADEN = 10, LIEGT = 120;      // Schaden pro Sekunde, Schritte
 const ABSTAND = 24, RADIUS = 18;
 const FLAMMEN = 17, VERLOESCHEN = 50;        // so breit lodert es, und so viele Schritte vor dem Ende wird es kleiner
+const HERKUNFT = neueHerkunft('brandspur');   // eigene Zeile in der Statistik
 const NACHBRENNEN = 30;                      // Schritte: So oft zählt der Kern beim Brennen Schaden
 
 verbesserung('brandspur', {
@@ -32,7 +34,7 @@ export function rechneSpur(z) {
   z.brandspur = z.brandspur.filter((f) => z.schritt < f.bis);
   for (const g of z.gegner) {
     const f = !g.tot && z.brandspur.find((o) => kreiseTreffen(o, g));
-    if (f) zuendeAn(z, g, { schaden: SCHADEN, dauer: NACHBRENNEN, quelle: 'brandspur' }, f.von);
+    if (f) zuendeAn(z, g, { schaden: SCHADEN, dauer: NACHBRENNEN, quelle: 'brandspur' }, f.von, 1, 0, HERKUNFT);
   }
 }
 

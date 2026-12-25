@@ -1,7 +1,7 @@
 // Was für Waffen und Tools gilt, während die Zeit steht, siehe kern/zeitstopp.js.
 // Sie laden und schießen weiter, die Schüsse hängen in der Luft. Ringe beginnen erst danach zu laufen.
 // Treffer ohne Geschoss werden in s.nachher aufgehoben und zählen dann alle auf einmal:
-//   { art: 'treffer', ziel, schaden, wirkung }    ziel: id des Gegners
+//   { art: 'treffer', ziel, schaden, wirkung, woher }    ziel: id des Gegners
 //   { art: 'sprung', ort, angaben }               Kettenblitz, wie bei springeUeber(), ohne ziele
 //   { art: 'ding', ding, zaehltAls }              Einrichtung, ding: ihre id
 //   { art: 'klang', name, x, y }
@@ -14,9 +14,9 @@ import { triffGegner } from '../treffer.js';
 import { SCHULTERN } from './schulter.js';
 
 const MACH = {
-  treffer(z, s, { ziel, schaden, wirkung }) {
+  treffer(z, s, { ziel, schaden, wirkung, woher }) {
     const g = z.gegner.find((o) => o.id === ziel);
-    if (g && !g.tot) triffGegner(z, g, schaden, wirkung, s.id);
+    if (g && !g.tot) triffGegner(z, g, schaden, wirkung, s.id, woher);
   },
   sprung(z, s, { ort, angaben }) { springeUeber(z, ort, { ...angaben, ziele: z.gegner, von: s.id }); },
   ding(z, s, { ding, zaehltAls }) {
@@ -30,7 +30,7 @@ const MACH = {
 function mache(z, s, was) {
   if (zeitSteht(z)) s.nachher.push(was); else MACH[was.art](z, s, was);
 }
-export const triff = (z, s, g, schaden, wirkung) => mache(z, s, { art: 'treffer', ziel: g.id, schaden, wirkung });
+export const triff = (z, s, g, schaden, wirkung, woher) => mache(z, s, { art: 'treffer', ziel: g.id, schaden, wirkung, woher });
 export const blitze = (z, s, ort, angaben) => mache(z, s, { art: 'sprung', ort, angaben });
 export const zerstoere = (z, s, d, zaehltAls) => mache(z, s, { art: 'ding', ding: d.id, zaehltAls });
 export const klinge = (z, s, name) => mache(z, s, { art: 'klang', name, x: s.x, y: s.y });

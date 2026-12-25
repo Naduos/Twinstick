@@ -5,6 +5,7 @@ import { B, H, dunkel, titel } from './bausteine.js';
 import { maleEnde } from './endscreen.js';
 import { menueVon } from './logik.js';
 import { SEITEN } from './seiten.js';
+import { maleAufschluesselung, maleStatistik } from './statistikbild.js';
 import { maleBereit, maleCodeeingabe, maleOnline, maleRaumfehler, maleSuche, maleWarten } from './onlinebild.js';
 import { maleBeitritt, maleHauptmenue, maleHintergrund } from './startbild.js';
 import { maleEinstellungen, maleNachfrage, malePause, maleRekorde } from './tafeln.js';
@@ -12,10 +13,11 @@ import { maleEinstellungen, maleNachfrage, malePause, maleRekorde } from './tafe
 const BILDER = {
   haupt: maleHauptmenue, beitritt: maleBeitritt, rekorde: maleRekorde, einstellungen: maleEinstellungen,
   pause: malePause, nachfrage: maleNachfrage, ende: maleEnde,
+  statistik: maleStatistik, aufschluesselung: maleAufschluesselung,
   entwickler: maleEntwickler, ausruestung: maleAusruestung, erweiterung: maleErweiterung,
   online: maleOnline, warten: maleWarten, eingabe: maleCodeeingabe, suche: maleSuche, raumfehler: maleRaumfehler, bereit: maleBereit,
 };
-const DUNKEL = { pause: 0.66, einstellungen: 0.72, rekorde: 0.72, nachfrage: 0.76, raumfehler: 0.76, ende: 0.8, entwickler: 0.78, ausruestung: 0.8, erweiterung: 0.8 };
+const DUNKEL = { pause: 0.66, einstellungen: 0.72, rekorde: 0.72, nachfrage: 0.76, raumfehler: 0.76, ende: 0.8, entwickler: 0.78, ausruestung: 0.8, erweiterung: 0.8, statistik: 0.84, aufschluesselung: 0.84 };
 const OHNE_TITEL = ['entwickler', 'ausruestung', 'erweiterung'];
 
 // Vor dem Endscreen wird es langsam dunkel, damit man das Ende noch sieht.

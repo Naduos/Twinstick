@@ -8,6 +8,7 @@ import { SLOTS, keywordsVon, werteVon } from '../../kern/gegenstaende.js';
 import { PIXEL } from '../../kern/pixel/bilder.js';
 import { stimmeAb, verbraucheLadung } from '../../kern/ladungen.js';
 import { loestSelbstAus } from '../erweiterungen/standardisierung.js';
+import { herkunftVon } from '../herkunft.js';
 import { explosionVon, trefferWerte } from '../treffer.js';
 import { imUmbau, mitTank } from './tankmode.js';
 
@@ -22,7 +23,9 @@ export const schultertool = (sorte, t) => tools.set(sorte, t);
 export const bereit = (z, g) => z.schritt >= (g.bereitAb ?? 0);
 
 // schussrate: so oft pro Sekunde, wie bei der Standardwaffe. Darauf wirkt Schnellfeuer.
+// Bei allem mit Schaden stehen danach woher und ohne in w, für die Statistik, siehe ../herkunft.js.
 export function verbrauche(z, g, w) {
+  if (w.schaden) Object.assign(w, herkunftVon(z, g, w, g));
   verbraucheLadung(z, g, Math.round(1 / (w.schussrate * TAKT)));
 }
 
@@ -53,7 +56,7 @@ export function feuere(z, s, g, w, slot, weite = null) {
 export const knallWerte = (w) => ({
   tempo: w.tempo, schaden: 0, durchschlag: w.durchschlag, verfolgen: w.verfolgen,
   explosion: explosionVon(w, (w.schaden * w.salvenschaden) / w.schuesse, w.explosionsradius),
-  ...trefferWerte(w),
+  ...trefferWerte(w), woher: w.woher,
 });
 
 const IMMER = ['schockwelle'];         // wirkt rundum, darum löst Standardisierung sie auch ohne Zielen aus

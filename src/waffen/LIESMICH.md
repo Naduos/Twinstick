@@ -103,6 +103,10 @@ Damit Kettenblitz, Frost und Brennen wirken:
 
 `tests/tools.test.mjs` prüft, dass alles mit dem Keyword Schaden die Werte hat.
 
+3. Damit der Schaden in der Statistik steht: Mit Geschoss `...knallWerte(w)` oder `woher: w.woher` mitgeben, sonst `w.woher` als letzten Wert von `triffGegner(...)`. `w.woher` steht nach `verbrauche(z, g, w)` bereit.
+
+Eine neue Erweiterung, die `schaden`, `salvenschaden` oder `schussrate` ändert, zählt von selbst mit. Bringt sie zusätzliche Treffer, gehört dort `durch(woher, 'name')` hin, siehe `herkunft.js` hier und in `src/kern/`.
+
 ## Neue Waffe oder neues Tool mit Projektil
 
 Damit alle Erweiterungen wirken, auch der Strahl:

@@ -2,6 +2,7 @@
 // Er bleibt dort, wo er gestartet ist. Wände halten ihn auf, Einrichtung geht kaputt wie bei einer Explosion.
 import { gegenstand } from '../../kern/gegenstaende.js';
 import { beschaedige, wandDazwischen } from '../../kern/einrichtung.js';
+import { durch, verstaerkt } from '../../kern/herkunft.js';
 import { naechsterPunkt } from '../../kern/kollision.js';
 import { BLITZWEITE, springeUeber } from '../../kern/wirkungen.js';
 import { FLAECHE, SCHADEN, trefferWerte, triffGegner } from '../treffer.js';
@@ -42,7 +43,7 @@ schultertool('schockwelle', {
     // Gedränge zählt gleich beim Auslösen alle im Kreis, damit jeder denselben Schaden bekommt.
     const imKreis = z.gegner.filter((o) => !o.tot && (o.x - s.x) ** 2 + (o.y - s.y) ** 2 <= (w.wellenradius + o.radius) ** 2 && !wandDazwischen(z, s, o)).length;
     const mehr = 1 + w.gedraenge * Math.max(0, imKreis - 1), wirkung = trefferWerte(w);
-    s.wellen.push({ ab: z.schritt, x: s.x, y: s.y, radius: w.wellenradius, schaden: w.schaden * mehr, wirkung, schon: [] });
+    s.wellen.push({ ab: z.schritt, x: s.x, y: s.y, radius: w.wellenradius, schaden: w.schaden * mehr, wirkung, schon: [], woher: verstaerkt(w.woher, 'gedraenge', mehr), grundradius: w.ohne?.wellenradius ?? w.wellenradius });
     klinge(z, s, 'schockwelle');
   },
 });
@@ -51,12 +52,13 @@ schultertool('schockwelle', {
 export const ringweite = (z, welle) => welle.radius * Math.min(1, (z.schritt - welle.ab + 1) / DAUER);
 
 function breiteAus(z, s, welle) {
-  const weit = ringweite(z, welle), { x, y, schon, schaden, wirkung } = welle;
+  const weit = ringweite(z, welle), { x, y, schon, schaden, wirkung, woher, grundradius } = welle;
   const erreicht = (p, dazu) => (p.x - x) ** 2 + (p.y - y) ** 2 <= (weit + dazu) ** 2 && !wandDazwischen(z, welle, p);
   for (const g of [...z.gegner]) {
     if (g.tot || schon.includes(g.id) || !erreicht(g, g.radius)) continue;
     schon.push(g.id);
-    triffGegner(z, g, schaden, { ...wirkung, blitz: null }, s.id);
+    const aussen = (g.x - x) ** 2 + (g.y - y) ** 2 > (grundradius + g.radius) ** 2;
+    triffGegner(z, g, schaden, { ...wirkung, blitz: null }, s.id, aussen ? durch(woher, 'groesse') : woher);
   }
   for (const d of z.einrichtung) {
     if (d.rest > 0 && erreicht(naechsterPunkt(d, x, y), 0)) beschaedige(z, d, { team: 'spieler', zaehltAls: d.rest, von: s.id });
@@ -64,9 +66,9 @@ function breiteAus(z, s, welle) {
 }
 
 // Kettenblitz: einer pro Welle, wenn sie ganz außen ist, auf Gegner, die sie nicht getroffen hat. Wie bei Rakete und Granate.
-function blitze(z, s, { x, y, radius, schaden, schon, wirkung: { blitz, brennen, frost } }) {
+function blitze(z, s, { x, y, radius, schaden, schon, woher, wirkung: { blitz, brennen, frost } }) {
   if (!blitz || !schon.length) return;
-  springeUeber(z, { x, y }, { ziele: z.gegner, anzahl: blitz.anzahl, schaden: schaden * blitz.anteil, von: s.id, ohne: schon, weite: radius + BLITZWEITE, brennen, frost });
+  springeUeber(z, { x, y }, { ziele: z.gegner, anzahl: blitz.anzahl, schaden: schaden * blitz.anteil, von: s.id, ohne: schon, weite: radius + BLITZWEITE, brennen, frost, woher });
 }
 
 export function rechneSchockwellen(z, s) {

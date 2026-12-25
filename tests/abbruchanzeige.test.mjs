@@ -99,16 +99,16 @@ test('Mit zerstörtem Roboter geht es nicht allein weiter', () => {
 test('Code kopieren steht nur im Pausemenü, solange der andere fehlt', () => {
   const { z, warte, druecke, reisse } = imRun();
   const punkte = () => SEITEN.pause.punkte(z).map((p) => p.text);
-  assert.equal(punkte().length, 4);
+  assert.equal(punkte().length, 5);
   reisse(); warte(350); druecke('waehlen');
   assert.equal(punkte().at(-1), 'Code kopieren');
   spielSchritt(z, [taste('pause'), null]); spielSchritt(z, [LEER, null]);
   spielSchritt(z, [taste('hoch'), null]);
-  assert.equal(z.menue.wahl, 4);
+  assert.equal(z.menue.wahl, 5);
   an.verbunden({ sende() {}, schliesse() {} });
-  assert.equal(punkte().length, 4);
+  assert.equal(punkte().length, 5);
   spielSchritt(z, [LEER, LEER]);
-  assert.equal(menueVon(z).wahl, 3, 'die Auswahl bleibt auf einem Punkt, den es gibt');
+  assert.equal(menueVon(z).wahl, 4, 'die Auswahl bleibt auf einem Punkt, den es gibt');
 });
 
 test('Umbau-Menü: Verschwindet der andere, geht es zu, und der Fund liegt wieder da', () => {

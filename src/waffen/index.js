@@ -11,6 +11,7 @@ system({
   name: 'waffen',
   imZeitstopp: true,
   reihenfolge: 20,                    // nach "roboter", damit die Zielrichtung aktuell ist
+  start(z) { z.waffenuhr = 0; },      // zählt auch weiter, solange die Zeit steht, siehe herkunft.js
   neuerSpieler(z, s) {
     s.slots.standardwaffe = neueStandardwaffe(z);
     s.feuer = neuesFeuer();
@@ -26,6 +27,7 @@ system({
   },
   pause(z) { for (const s of z.spieler) pausiereTools(z, s); },
   schritt(z, eingaben) {
+    z.waffenuhr++;
     for (const s of z.spieler) {
       laufeWeiter(z, s);
       if (s.tot) { s.feuer.rest = s.drohnenfeuer.rest = 0; s.drohne = null; }

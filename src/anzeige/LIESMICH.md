@@ -23,6 +23,11 @@ Andere Bereiche importieren hier nichts.
 - `startbild.js`, `tafeln.js`, `endscreen.js` malen die Seiten, `bausteine.js` hat Rahmen, Menüpunkte und Tastenzeile.
 - `szene/`: die beiden Zellen im Startmenü und der Ausbruch. Der Ablauf steht oben in `szene.js`. Dabei kommen die Ereignisse `gitterStoss` und `gitterBruch` mit `{ spieler }`, `klang` macht daraus Geräusche.
 
+### Statistik
+
+- `statistik.js`: die Seiten Statistik und Aufschlüsselung, dazu, welche Zeilen es gibt. `statistikbild.js` malt sie. Gezählt wird im Kern, siehe `src/kern/herkunft.js`.
+- Eine neue Erweiterung mit eigenem Schaden kommt in `EIGENER_SCHADEN`, dann ist ihr Balken orange.
+
 ### Entwicklermenü (`entwickler/`)
 
 - `seiten.js`: die drei Seiten mit allen Feldern, `bild.js` malt sie, `sets.js` sind die fertigen Ausrüstungen. Was gilt und gemerkt wird, steht in `src/kern/entwickler.js`.
