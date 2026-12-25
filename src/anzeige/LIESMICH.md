@@ -9,6 +9,7 @@ Andere Bereiche importieren hier nichts.
 ## Dateien
 
 - `schulterfelder.js`: die zwei Felder über dem Lebensbalken. Sie lesen `benutztAm` und `bereitAb` aus dem Gegenstand.
+- `minimap.js` und `grossekarte.js`: beide Karten. `kartenbild.js` malt dafür das Bild, `kartenzeichen.js` die Zeichen auf der großen Karte.
 - `stift.js`: malt scharf im Pixelraster. `gegenstandsbild.js`: Bild, Name und Farbe eines Gegenstands.
 - `umbau/menue.js`: Regeln. `umbau/aktionen.js`: was gerade geht. `umbau/auswahl.js`: Auswahl mit Stick, Tasten und Maus.
 - `umbau/masse.js`: wo was steht. Malen und Maus benutzen dieselben Zahlen.

@@ -1,6 +1,7 @@
 // Malt Tür und Lampen am Ausgang, das Abdunkeln und die Levelnummer.
 import { SICHT_B, SICHT_H } from '../kern/werte.js';
 import { bossVon } from '../kern/bosse.js';
+import { karteOffen } from '../kern/grossekarte.js';
 import { station } from '../kern/run.js';
 import { lebende } from '../kern/schaden.js';
 import { UMRISS } from '../kern/pixel/farben.js';
@@ -81,7 +82,7 @@ export const abschnittsname = (z) => (z.welt.boss || station(z).level > 1 ? null
 export function maleNummer(ctx, z) {
   if (z.phase === 'start' || !z.welt.aufzuege) return;
   const text = levelname(z), seit = z.schritt - z.level.seit;
-  maleText(ctx, text, KLEIN.x, z.welt.raeume ? KLEIN.y : OHNE_MINIMAP);
+  maleText(ctx, text, KLEIN.x, z.welt.raeume && !karteOffen(z) ? KLEIN.y : OHNE_MINIMAP);
   if (seit >= NUMMER_GROSS || z.phase === 'verloren') return;
   ctx.globalAlpha = Math.min(1, (NUMMER_GROSS - seit) / NUMMER_WEG);
   maleText(ctx, text, SICHT_B / 2, SICHT_H / 2 - 170, 'mint', 5);       // knapp über dem Aufzug
