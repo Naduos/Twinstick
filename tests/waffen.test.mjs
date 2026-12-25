@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import '../src/roboter/index.js';
 import '../src/waffen/index.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
-import { neuerGegner } from '../src/kern/schaden.js';
+import { neuerGegner, verletze } from '../src/kern/schaden.js';
 import { LEER, stick } from '../src/kern/eingabe/format.js';
 import { alleSorten, beschreibung, freiePlaetze, neuerGegenstand, passtHinein, werteVon } from '../src/kern/gegenstaende.js';
 import { baue } from '../src/kern/pixel/figur.js';
 import { neuesFeuer } from '../src/waffen/standardwaffe.js';
 import { aussehenVon } from '../src/waffen/schussbild.js';
-import { bossStation } from '../src/kern/run.js';
+import { STATIONEN, bossStation } from '../src/kern/run.js';
 import { SICHT_B } from '../src/kern/werte.js';
 import { leererRaum, setzeWelt } from '../src/kern/welt.js';
 
@@ -175,6 +175,25 @@ test('Mit dem zweiten Abschnitt bekommt die Standardwaffe einen Platz dazu, Erwe
   }
   assert.deepEqual(plaetze, [3, 3, 3, 4, 4, 4, 4].map((n) => waffen.map(() => n)));
   assert.deepEqual(waffen[0].erweiterungen, [drin]);
+});
+
+test('Nach einem Boss ist der neue Platz sofort da, auch für einen toten Spieler, vor dem Endboss kommt keiner mehr', () => {
+  const nachBoss = (nummer, vorher) => {
+    const z = neuesSpiel(1);
+    spielSchritt(z, [LEER, LEER]);
+    z.run.nummer = nummer;
+    z.run.endboss = 'irgendeiner';
+    z.spieler[1].tot = true;
+    for (const s of z.spieler) s.slots.standardwaffe.plaetze = vorher;
+    const teile = [0, 1].map(() => neuerGegner(z, { x: 100, y: 100, radius: 20, leben: 10 }));
+    z.boss = { sorte: 'test', ids: teile.map((t) => t.id), weg: 0 };
+    return teile.map((t) => { verletze(z, t, 99, {}); return z.spieler.map((s) => s.slots.standardwaffe.plaetze); });
+  };
+  assert.deepEqual(nachBoss(bossStation(1), 3), [[3, 3], [4, 4]]);      // erst wenn alle Teile besiegt sind
+  assert.deepEqual(nachBoss(bossStation(2), 4), [[4, 4], [5, 5]]);
+  assert.deepEqual(nachBoss(bossStation(3), 5), [[5, 5], [5, 5]]);
+  assert.deepEqual(nachBoss(STATIONEN, 5), [[5, 5], [5, 5]]);
+  assert.deepEqual(nachBoss(bossStation(1), 5), [[5, 5], [5, 5]]);      // mehr aus dem Entwicklermenü bleibt
 });
 
 test('Auch volle Waffen mit 6 legendären Plätzen verlieren keinen Schuss', () => {

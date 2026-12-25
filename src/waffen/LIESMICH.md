@@ -1,6 +1,6 @@
 # waffen: Standardwaffe, Tools und Erweiterungen
 
-- `standardwaffe.js` meldet die Waffe an. Sie steckt als Gegenstand in `s.slots.standardwaffe` und hat in Abschnitt 1 3 Plätze (`plaetze`), mit jedem neuen Abschnitt einen mehr. Was sie gerade tut, steht in `s.feuer`.
+- `standardwaffe.js` meldet die Waffe an. Sie steckt als Gegenstand in `s.slots.standardwaffe` und hat in Abschnitt 1 3 Plätze (`plaetze`), nach jedem besiegten Boss sofort einen mehr (höchstens 5, vor dem Endboss kommt keiner mehr dazu). Was sie gerade tut, steht in `s.feuer`.
 - Alle Werte kommen aus `werteVon(...)`. Ein neuer Wert muss auch bei der Waffe stehen, sonst wirkt eine Erweiterung nicht darauf.
 - Die Waffe schießt automatisch weiter, solange `feuern` in der Eingabe an ist: rechter Stick ausgelenkt oder linke Maustaste gehalten. Sonst schießt sie nicht.
 - Alle Waffen schießen bis zum Bildschirmrand, eine Reichweite als Wert gibt es nicht.

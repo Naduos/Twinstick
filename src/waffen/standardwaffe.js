@@ -1,7 +1,7 @@
 // Die Standardwaffe: ein Gegenstand im Slot "standardwaffe", schießt in Zielrichtung, solange der Stick ausgelenkt ist.
 import { FARBEN, TAKT } from '../kern/werte.js';
 import { beschreibung, gegenstand, neuerGegenstand, werteVon } from '../kern/gegenstaende.js';
-import { station } from '../kern/run.js';
+import { naechsteStation, station } from '../kern/run.js';
 import { zufall } from '../kern/zufall.js';
 import { schiesseFaecher } from './faecher.js';
 import { aussehenVon } from './schussbild.js';
@@ -9,7 +9,7 @@ import { laeuftAn, mitTurm } from './tools/turretmode.js';
 import { PROJEKTIL, SCHADEN, explosionVon, trefferWerte } from './treffer.js';
 
 export const MUENDUNG = 38;           // Abstand vom Mittelpunkt des Roboters bis zum Rohrende
-const PLAETZE_AM_ANFANG = 3;          // mit jedem neuen Abschnitt kommt einer dazu
+const PLAETZE_AM_ANFANG = 3;          // mit jedem besiegten Boss kommt einer dazu, vor dem Endboss nicht mehr
 const SALVENABSTAND = 4;              // Schritte zwischen den Schüssen eines Doppelschusses
 const SPARTEMPO = 3;                  // angesparte Schüsse kommen so viel schneller
 const STRAHLABSTAND = 7;              // bei Strahlen mehr, sonst sehen zwei auf derselben Linie wie einer aus
@@ -42,13 +42,22 @@ gegenstand('standardwaffe', {
   ],
 });
 
-const plaetzeJetzt = (z) => PLAETZE_AM_ANFANG + station(z).abschnitt - 1;
+const plaetzeBei = ({ abschnitt }) => PLAETZE_AM_ANFANG + abschnitt - 1;
+const plaetzeJetzt = (z) => plaetzeBei(station(z));
 
 export const neueStandardwaffe = (z) => ({ ...neuerGegenstand(z, 'standardwaffe'), plaetze: plaetzeJetzt(z) });
 
-// Bei jeder neuen Map: Im neuen Abschnitt hat die Waffe einen Platz mehr. Was drinsteckt, bleibt.
+// Bei jeder neuen Map: So viele Plätze, wie zum Abschnitt gehören. Was drinsteckt, bleibt.
 export function erweiterePlaetze(z) {
   for (const { slots: { standardwaffe } } of z.spieler) if (standardwaffe) standardwaffe.plaetze = plaetzeJetzt(z);
+}
+
+// Ist ein Boss besiegt, gibt es den Platz des nächsten Abschnitts sofort, damit seine Funde gleich hineinpassen.
+// Mehr Plätze aus dem Entwicklermenü bleiben.
+export function gibPlatzNachBoss(z) {
+  const naechste = naechsteStation(z);
+  if (!naechste) return;
+  for (const { slots: { standardwaffe: w } } of z.spieler) if (w) w.plaetze = Math.max(w.plaetze, plaetzeBei(naechste));
 }
 
 // Was die Waffe gerade tut. Steht beim Spieler, nicht am Gegenstand.

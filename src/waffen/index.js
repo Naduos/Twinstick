@@ -1,7 +1,7 @@
 import { system } from '../kern/systeme.js';
 import './erweiterungen/index.js';
 import { maleMuendungsfeuer } from './bild.js';
-import { erweiterePlaetze, feuereDrohne, feuereStandardwaffe, neueStandardwaffe, neuesFeuer } from './standardwaffe.js';
+import { erweiterePlaetze, feuereDrohne, feuereStandardwaffe, gibPlatzNachBoss, neueStandardwaffe, neuesFeuer } from './standardwaffe.js';
 import { maleStrahlen } from './strahlbild.js';
 import { beendeTools, laufeWeiter, maleFlammen, maleHeilung, maleImpulse, maleSchockwellen, maleSprint, maleSpuren, maleZielkreise, merkePanzertreffer, neueTools, pausiereTools, rechneTools, zaehleTote } from './tools/index.js';
 import { schalteWaffentestEin } from './waffentest.js';
@@ -20,6 +20,7 @@ system({
   },
   bei: {
     neueWelt(z) { for (const s of z.spieler) { beendeTools(s); s.drohne = null; } erweiterePlaetze(z); },
+    bossBesiegt: gibPlatzNachBoss,
     getroffen: merkePanzertreffer,
     gestorben: zaehleTote,
   },
