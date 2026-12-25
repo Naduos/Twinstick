@@ -64,6 +64,8 @@ export const TOENE = {
   schildWeg: { laut: 0.16, schichten: [eck(660, 150, 0.3, 1.4, 0.4), rausch(8000, 3000, 0.12, 2.5, 0.3)] },
   sprint: { laut: 0.2, schichten: [rausch(1800, 8500, 0.26, 1.5, 0.6, { a: 0.015 }), eck(150, 420, 0.2, 1.5, 0.35)] },
   schockwelle: { laut: 0.32, schichten: [eck(210, 38, 0.5, 1.5, 0.7), rausch(900, 5200, 0.4, 1.3, 0.55, { a: 0.03 }), eck(620, 180, 0.22, 1.8, 0.25)] },
+  stoerimpuls: { laut: 0.26, schichten: [eck(1500, 190, 0.42, 1.2, 0.45), eck(1590, 170, 0.42, 1.2, 0.3), rausch(11000, 3500, 0.4, 1.4, 0.4), eck(90, 260, 0.2, 1.4, 0.4)] },
+  flammenwerfer: { laut: 0.2, schichten: [rausch(1500, 3000, 0.62, 0.7, 0.8, { a: 0.1 }), rausch(420, 260, 0.62, 0.8, 0.6, { a: 0.08 }), eck(70, 48, 0.5, 1, 0.2, { a: 0.05 })] },
   reparatur: { laut: 0.15, schichten: melodie([[392, 0.06], [494, 0.06], [587, 0.06], [784, 0.2]]) },
 
   // Funde

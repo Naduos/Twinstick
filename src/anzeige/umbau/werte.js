@@ -6,7 +6,7 @@ const prozent = (name) => (w) => (w[name] === undefined ? undefined : w[name] * 
 // Was angezeigt wird, das Wichtigste zuerst. besser: 1 = mehr ist besser, -1 = weniger ist besser
 const ZEILEN = [
   { text: 'Schaden', wert: (w) => w.schaden === undefined ? undefined : w.schaden * (w.salvenschaden ?? 1) },
-  { text: 'Fläche', wert: (w) => (w.strahl ? w.strahlbreite * 2 : w.wellenradius) },        // Breite des Strahls oder Umkreis der Schockwelle
+  { text: 'Fläche', wert: (w) => (w.strahl ? w.strahlbreite * 2 : w.wellenradius ?? w.flammenweite) },        // Breite des Strahls, Umkreis von Schockwelle und Störimpuls, Länge der Flamme
   { text: 'Explosion', wert: (w) => w.explosionsradius ?? (w.knall ? w.knallradius : undefined) },
   { text: 'Explosiv', einheit: ' %', wert: prozent('knall') },
   { text: 'Leben', wert: (w) => w.leben },
