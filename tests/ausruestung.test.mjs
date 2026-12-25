@@ -5,6 +5,7 @@ import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
 import { leererRaum, setzeWelt } from '../src/kern/welt.js';
 import { schiesse } from '../src/kern/geschosse.js';
 import { gibSchild, neuerGegner, verletze } from '../src/kern/schaden.js';
+import { zuendeAn } from '../src/kern/wirkungen.js';
 import { haltAn, weiter } from '../src/kern/lauf.js';
 import { system } from '../src/kern/systeme.js';
 import { eckwand } from '../src/kern/formen.js';
@@ -141,6 +142,32 @@ test('Brennen: Schaden über Zeit, danach ist es vorbei', () => {
   schuss(z, { brennen: { schaden: 10, dauer: 120 } });
   warte(z, 300);
   assert.deepEqual([g.leben, g.brennt], [70, null]);
+});
+
+test('Brennen stapelt: Jeder Treffer zählt dazu und läuft einzeln ab', () => {
+  const z = spiel(), g = gegner(z, 1150);
+  zuendeAn(z, g, { schaden: 10, dauer: 120 }, 1);
+  warte(z, 65);
+  assert.equal(g.leben, 90);
+  zuendeAn(z, g, { schaden: 10, dauer: 120 }, 1);
+  warte(z, 57);                                         // der erste ist gerade abgelaufen, der zweite nicht
+  assert.deepEqual([g.leben, g.brennt.stapel.length], [70, 1]);
+  warte(z, 120);
+  assert.deepEqual([g.leben, g.brennt], [60, null]);
+});
+
+test('Brennen: Mit quelle bleibt es ein einziger Stapel, neben anderem Feuer', () => {
+  const z = spiel(), g = gegner(z, 1150);
+  zuendeAn(z, g, { schaden: 10, dauer: 60 }, 1);
+  for (let i = 0; i < 60; i++) { zuendeAn(z, g, { schaden: 10, dauer: 30, quelle: 'spur' }, 1); warte(z, 1); }
+  assert.deepEqual([g.leben, g.brennt.stapel.length], [80, 1]);
+});
+
+test('Brennen: Ein direkter Treffer mit Explosion legt nur einen Stapel auf', () => {
+  const z = spiel(), g = gegner(z, 1150);
+  schuss(z, { schaden: 0, explosion: KNALL, brennen: { schaden: 5, dauer: 600 } });
+  warte(z, 20);
+  assert.equal(g.brennt.stapel.length, 1);
 });
 
 test('Schild: fängt ab, bis er aufgebraucht ist, der Rest kommt durch', () => {
