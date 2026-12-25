@@ -6,9 +6,9 @@ import { REIHEN, SPIELERREIHE, raster, streu } from '../../kern/pixel/farben.js'
 import { ringweite } from './schockwelle.js';
 
 const STRAHLEN = 180;                 // in so vielen Richtungen wird nach Wänden gesehen
-const DICK = 9;                       // so dick ist der Ring mit seinem Schweif, in Bildpunkten
-const TON = [5, 5, 4, 4, 3, 3, 2, 2, 1];      // von der Vorderkante nach innen
-const DICHT = [1, 1, 1, 1, 0.8, 0.6, 0.45, 0.3, 0.2];
+const DICK = 15;                      // so dick ist der Ring mit seinem Schweif, in Bildpunkten
+const TON = [5, 5, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 1, 1];     // von der Vorderkante nach innen
+const DICHT = [1, 1, 1, 1, 0.9, 0.85, 0.75, 0.65, 0.55, 0.5, 0.4, 0.35, 0.25, 0.2, 0.12];
 
 // Wie weit die Welle in jeder Richtung kommt. Pro Welle nur einmal gerechnet.
 const freiBis = new WeakMap();
@@ -33,13 +33,15 @@ function maleRing(ctx, z, s, welle) {
   const verblasst = r * PIXEL > welle.radius * 0.8 ? 1 : 0;       // ganz außen wird er dunkler
   for (let i = 0; i < n; i++) {
     const w = (i / n) * 2 * Math.PI, frei = weiten[Math.floor((i / n) * STRAHLEN)] / PIXEL;
-    const fleck = Math.floor((i / n) * r * 2.2), bunt = zusatz.length && streu(fleck, takt, s.id) < 0.45 ? zusatz[fleck % zusatz.length] : null;
+    const fleck = Math.floor((i / n) * r * 1.3), bunt = zusatz.length && streu(fleck, takt, s.id) < 0.45 ? zusatz[fleck % zusatz.length] : null;
     for (let t = 0; t < DICK; t++) {
       const d = r - t;
       if (d < 0 || d > frei) continue;
       const px = mx + Math.round(Math.cos(w) * d), py = my + Math.round(Math.sin(w) * d);
       if (raster(px, py) > DICHT[t]) continue;
-      ctx.fillStyle = REIHEN[bunt ?? SPIELERREIHE[s.platz]][Math.max(1, TON[t] - verblasst)];
+      // Eis bleibt weiß, sonst geht es im blauen Ring unter
+      const ton = bunt === 'blau' && t < 6 ? 5 : Math.max(1, TON[t] - (bunt && t < 2 ? 1 : verblasst));
+      ctx.fillStyle = REIHEN[bunt ?? SPIELERREIHE[s.platz]][ton];
       ctx.fillRect(px * PIXEL, py * PIXEL, PIXEL, PIXEL);
     }
   }
