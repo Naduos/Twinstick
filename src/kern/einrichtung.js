@@ -9,6 +9,7 @@
 //   explosiv   { schaden, radius }: blinkt erst und explodiert dann, zum Beispiel EXPLOSIVFASS
 // Im Spiel liegt sie in z.einrichtung, Zerstörtes in z.truemmer.
 import { haeltSchuss, inWand, naechsterPunkt } from './kollision.js';
+import { durch, verstaerkt } from './herkunft.js';
 import { neueId, verletze } from './schaden.js';
 import { melde } from './systeme.js';
 import { friereEin, zuendeAn } from './wirkungen.js';
@@ -74,15 +75,19 @@ export const werImKreis = (z, e) => (e.nurGegner ? z.gegner : [...z.spieler, ...
 // brennen: { schaden, dauer } oder { anteil, dauer } zündet alle Getroffenen an, frost: { anteil, dauer } macht sie langsamer. Beides freiwillig.
 // mal: (ziel) => Zahl, mit der Schaden und Feuer dieses Ziels malgenommen wird, freiwillig.
 // gedraenge: 0.15 = 15 % mehr Schaden und Feuer für jeden weiteren Getroffenen, freiwillig.
+// woher: Herkunft für die Statistik, siehe herkunft.js. durch: Erweiterung, die diese Explosion macht, grundradius: so groß
+// wäre sie ohne die Erweiterung Größe. Alles freiwillig.
 // nurGegner: true verschont die Spieler, so ist es bei ihren eigenen Waffen.
 // Zerstörbare Einrichtung geht immer ganz kaputt. Nur Wände schützen. Gibt alle Getroffenen zurück.
 export function explosionsschaden(z, e) {
   const imKreis = werImKreis(z, e), getroffen = [];
   const mehr = 1 + (e.gedraenge ?? 0) * Math.max(0, imKreis.length - 1);
+  const innen = verstaerkt(e.durch ? durch(e.woher, e.durch) : e.woher ?? null, 'gedraenge', mehr), aussen = durch(innen, 'groesse');
   for (const o of imKreis) {
     if (o.tot) continue;
-    const mal = (e.mal?.(o) ?? 1) * mehr, zaehlt = verletze(z, o, e.schaden * mal, e.von) || o.team === 'gegner';
-    if (e.brennen && zaehlt) zuendeAn(z, o, e.brennen, e.von, mal, e.schaden * mal);
+    const woher = e.grundradius < e.radius && (o.x - e.x) ** 2 + (o.y - e.y) ** 2 > (e.grundradius + o.radius) ** 2 ? aussen : innen;
+    const mal = (e.mal?.(o) ?? 1) * mehr, zaehlt = verletze(z, o, e.schaden * mal, e.von, woher) || o.team === 'gegner';
+    if (e.brennen && zaehlt) zuendeAn(z, o, e.brennen, e.von, mal, e.schaden * mal, woher);
     if (e.frost && zaehlt) friereEin(z, o, e.frost);
     getroffen.push(o);
   }

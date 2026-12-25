@@ -11,6 +11,7 @@
 //   gilt      false, wenn an der Stelle eines Bosses eine normale Map kam. Dann zählt der Run nicht für Rekorde
 //   biome, bosse, endboss   was in diesem Run vorkommt, am Anfang ausgewürfelt, siehe auswahl.js
 // }
+import { zaehle } from './herkunft.js';
 import { melde, system } from './systeme.js';
 
 export const ABSCHNITTE = 3, LEVEL_PRO_ABSCHNITT = 3;
@@ -22,6 +23,7 @@ export const neuerRunstand = () => ({ nummer: 0, besiegt: 0, siegAm: null, gilt:
 
 // Was ein Spieler im Run geschafft hat, steht in spieler.bilanz: besiegte Gegner, gemachter und
 // genommener Schaden in Leben und wie oft er gestorben ist.
+// Mit welcher Waffe und welcher Erweiterung, steht genauer in spieler.statistik, siehe herkunft.js.
 export const leereBilanz = () => ({ besiegt: 0, gemacht: 0, genommen: 0, tode: 0 });
 const werWar = (z, id) => z.spieler.find((s) => s.id === id);
 
@@ -71,10 +73,12 @@ system({
   name: 'run',
   reihenfolge: 0,
   bei: {
-    getroffen(z, { ziel, weg, von }) {
+    getroffen(z, { ziel, weg, von, woher }) {
       if (ziel.team === 'spieler') { ziel.bilanz.genommen += weg; return; }
       const s = werWar(z, von);
-      if (s) s.bilanz.gemacht += weg;
+      if (!s) return;
+      s.bilanz.gemacht += weg;
+      zaehle(s, woher, weg);
     },
     gestorben(z, { ziel, von }) {
       if (ziel.team === 'spieler') ziel.bilanz.tode++;

@@ -115,6 +115,24 @@ export function stecktSchon(erweiterung, g, platz = -1) {
 export const plaetzeVon = (g) => (beschreibung(g).art === 'erweiterung' ? 0 : g.plaetze ?? beschreibung(g).plaetze ?? SELTENHEITEN[g.seltenheit].slots);
 export const freiePlaetze = (g) => plaetzeVon(g) - g.erweiterungen.length;
 
+// Was die Erweiterungen an einem Wert ändern, für die Statistik, siehe herkunft.js:
+//   { anteile: { mehrSchaden: 0.4, streuschuss: -0.1 }, faktor: 1.3, mal: { sniper: 0.3 } }
+// faktor ist, was alle Anteile zusammen ausmachen, mal kommt danach noch dazu.
+export function beitraege(g, name) {
+  const anteile = {}, mal = {};
+  const dazu = (sorte, a) => { if (a) anteile[sorte] = (anteile[sorte] ?? 0) + a; };
+  for (const e of g.erweiterungen) {
+    const b = beschreibung(e);
+    dazu(e.sorte, (b.mehr[name] ?? 0) * SELTENHEITEN[e.seltenheit].faktor);
+    if (b.mal[name]) mal[e.sorte] = (mal[e.sorte] ?? 1) * b.mal[name];
+  }
+  for (const sorte of new Set(g.erweiterungen.map((e) => e.sorte))) {
+    const stufen = g.erweiterungen.filter((e) => e.sorte === sorte).map((e) => STUFEN.indexOf(e.seltenheit));
+    dazu(sorte, beschreibung({ sorte }).zusammen?.(stufen)[name] ?? 0);
+  }
+  return { anteile, faktor: Math.max(KLEINSTER_ANTEIL, Object.values(anteile).reduce((a, b) => a + b, 1)), mal };
+}
+
 // Anteile aller Erweiterungen, die zusammen gerechnet werden: eine Liste mit { wert: anteil } pro Sorte
 function gemeinsame(g) {
   return [...new Set(g.erweiterungen.map((e) => e.sorte))].filter((sorte) => beschreibung({ sorte }).zusammen)

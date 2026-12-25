@@ -2,6 +2,7 @@
 // Kleine Bomben fliegen als Geschosse weiter, siehe geschosse.js.
 import { explodiere, werImKreis } from './einrichtung.js';
 import { legeFlaeche } from './flaechen.js';
+import { durch, zaehle } from './herkunft.js';
 import { bewegeKreis } from './kollision.js';
 import { neueId } from './schaden.js';
 
@@ -29,7 +30,7 @@ export function raeumeGruppenAuf(z) {
 }
 
 // e: { x, y, radius, schaden, von, nurGegner, brennen, frost, gruppe, teil } und freiwillig dazu, gedraenge, zieht, beben,
-// flaeche,
+// flaeche, woher,
 // beschrieben in geschosse.js bei explosion. Gibt die ids aller Getroffenen zurück.
 export function sprenge(z, { dazu = null, zieht = 0, beben = [], gruppe = null, teil = '', ...e }, bild = {}) {
   if (e.flaeche) return [e, ...(dazu ? [{ ...e, ...dazu }] : [])].flatMap((f) => beginneFlaeche(z, { ...f, zieht, folgen: beben }));
@@ -46,7 +47,7 @@ export function sprenge(z, { dazu = null, zieht = 0, beben = [], gruppe = null, 
   }
   if (zieht > 0) for (const o of getroffen) ziehe(o, e, zieht);
   beben.forEach((anteil, i) => z.folgeknalle.push({
-    ...e, schaden: e.schaden * anteil, dazu: dazu && { ...dazu, schaden: dazu.schaden * anteil }, zieht,
+    ...e, woher: durch(e.woher, 'nachbeben'), schaden: e.schaden * anteil, dazu: dazu && { ...dazu, schaden: dazu.schaden * anteil }, zieht,
     gruppe, teil: `${teil}b${i}`, seit: z.schritt, ab: z.schritt + (i + 1) * BEBENPAUSE,
   }));
   return getroffen.map((o) => o.id);
@@ -57,8 +58,20 @@ export function sprenge(z, { dazu = null, zieht = 0, beben = [], gruppe = null, 
 export function beginneFlaeche(z, f) {
   const darin = werImKreis(z, f);
   legeFlaeche(z, { ...f, id: neueId(z) });
+  merkeExplosion(z, f, darin);
   if (f.zieht > 0) for (const o of darin) ziehe(o, f, f.zieht);
   return darin.map((o) => o.id);
+}
+
+// Statistik: Ohne Kernschmelze hätte es hier einmal geknallt. So viel bekommt die Waffe, und die Fläche gibt es ab.
+function merkeExplosion(z, f, darin) {
+  const s = f.woher && z.spieler.find((p) => p.id === f.von), woher = f.durch ? durch(f.woher, f.durch) : f.woher;
+  if (!s) return;
+  for (const o of darin) {
+    const menge = Math.min(o.leben, f.schaden);
+    zaehle(s, woher, menge);
+    zaehle(s, durch(woher, 'kernschmelze'), -menge);
+  }
 }
 
 // anteil: 0.4 = 40 % des Wegs zur Mitte. Bosse haben kein friert und bleiben stehen.

@@ -23,9 +23,16 @@ export function dreheZu(g, o, f) {
   g.richtung = { x: x / l, y: y / l };
 }
 
+function zurStrecke(o, a, b) {
+  const x = b.x - a.x, y = b.y - a.y, lang = x * x + y * y;
+  const t = lang ? Math.max(0, Math.min(1, ((o.x - a.x) * x + (o.y - a.y) * y) / lang)) : 0;
+  return Math.sqrt((a.x + x * t - o.x) ** 2 + (a.y + y * t - o.y) ** 2);
+}
+
 // Schiebt g bis ans Ende und beschädigt unterwegs Einrichtung. Wer getroffen wird, bekommt noch keinen Schaden.
 // ziele: wen er treffen kann, suche(): zu wem er sich biegt, nochDa(g): ist er noch im Kampfbereich?
-// Gibt { punkte, treffer: [{ ziel, x, y, richtung }], ende } zurück
+// Gibt { punkte, treffer: [{ ziel, x, y, richtung, durchDing, aussen }], ende } zurück.
+// durchDing: erst hinter Einrichtung getroffen, aussen: nur weil er breiter als g.grundbreite ist
 export function verfolgeStrahl(z, g, { ziele, suche, nochDa }) {
   const punkte = [{ x: g.x, y: g.y }], treffer = [], durch = [];
   let ziel = null, sucheAb = 0, ende = null, vorher = { x: g.x, y: g.y };
@@ -48,7 +55,7 @@ export function verfolgeStrahl(z, g, { ziele, suche, nochDa }) {
     for (const o of ziele) {
       if (o.tot || g.schon.includes(o.id) || (o.x - g.x) ** 2 + (o.y - g.y) ** 2 >= (g.strahl + o.radius) ** 2) continue;
       g.schon.push(o.id);
-      treffer.push({ ziel: o, x: g.x, y: g.y, richtung: g.richtung });
+      treffer.push({ ziel: o, x: g.x, y: g.y, richtung: g.richtung, durchDing: durch.length > 0, aussen: false });
     }
     if (g.verfolgen > 0) {
       if (ziel && (g.schon.includes(ziel.id) || !istVorn(g, ziel))) { ziel = null; sucheAb = i; }
@@ -60,6 +67,7 @@ export function verfolgeStrahl(z, g, { ziele, suche, nochDa }) {
   }
   g.x = vorher.x; g.y = vorher.y;
   punkte.push(vorher);
+  if (g.grundbreite < g.strahl) for (const t of treffer) t.aussen = !punkte.some((p, i) => i && zurStrecke(t.ziel, punkte[i - 1], p) < g.grundbreite + t.ziel.radius);
   return { punkte, treffer, ende };
 }
 
