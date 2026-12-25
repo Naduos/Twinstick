@@ -68,7 +68,7 @@ function fuegeSpielerHinzu(z, platz) {
     platz, x, y, altX: x, altY: y, radius: 26,
     id: neueId(z), team: 'spieler', leben: SPIELER_LEBEN, maxLeben: SPIELER_LEBEN, tot: false, schonBis: 0,
     slots: leereSlots(), verbesserungen: [],
-    bilanz: leereBilanz(), dabeiSeit: z.still,
+    bilanz: leereBilanz(), statistik: {}, dabeiSeit: z.still,
   };
   z.spieler.push(s);
   z.spieler.sort((a, b) => a.platz - b.platz);

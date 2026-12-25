@@ -1,4 +1,5 @@
 // Wirkungen, die eine Weile anhalten: Brennen, Frost und Schilde. Dazu der Kettenblitz. Rechnet der Kern selbst, einmal pro Schritt.
+import { durch, verstaerkt } from './herkunft.js';
 import { entferneSchild, neueId, verletze } from './schaden.js';
 import { wandDazwischen } from './einrichtung.js';
 import { melde } from './systeme.js';
@@ -11,14 +12,16 @@ export const BRENNTAKT = 30;          // alle halbe Sekunde ein kleiner Schaden
 // Jedes Mal kommt ein eigener Stapel dazu, der einzeln abläuft. Der Schaden aller Stapel zählt zusammen.
 // quelle: Name für Feuer, in dem man steht. Davon gibt es nur einen Stapel, er wird verlängert statt verdoppelt.
 // mal: damit wird schaden malgenommen, zum Beispiel 0.25. Bei anteil steckt das schon in treffer.
-// ziel.brennt = { naechster, stapel: [{ schaden, ab, bis, von, quelle }] }, oder null
-export function zuendeAn(z, ziel, { schaden: fest = 0, anteil = 0, dauer, quelle = null }, von = null, mal = 1, treffer = 0) {
+// woher: Herkunft des Treffers für die Statistik. eingebaut: so viel vom Anteil bringt die Waffe schon ohne Erweiterung mit
+// ziel.brennt = { naechster, stapel: [{ schaden, ab, bis, von, quelle, woher }] }, oder null
+export function zuendeAn(z, ziel, { schaden: fest = 0, anteil = 0, dauer, quelle = null, eingebaut = 0 }, von = null, mal = 1, treffer = 0, woher = null) {
   const schaden = anteil > 0 ? (anteil * treffer) / (dauer * TAKT) : fest * mal;
   if (ziel.tot || schaden <= 0) return;
+  if (anteil > 0) woher = eingebaut > 0 ? verstaerkt(woher, 'brennen', anteil / eingebaut) : durch(woher, 'brennen');
   const b = ziel.brennt ??= { naechster: z.schritt + BRENNTAKT, stapel: [] }, bis = z.schritt + dauer;
   const alt = quelle && b.stapel.find((s) => s.quelle === quelle);
-  if (alt) Object.assign(alt, { schaden: Math.max(schaden, alt.schaden), bis: Math.max(bis, alt.bis), von });
-  else b.stapel.push({ schaden, ab: z.schritt, bis, von, quelle });
+  if (alt) Object.assign(alt, { schaden: Math.max(schaden, alt.schaden), bis: Math.max(bis, alt.bis), von, woher });
+  else b.stapel.push({ schaden, ab: z.schritt, bis, von, quelle, woher });
 }
 
 // Alle Stapel zählen im selben Takt, jeder nur in seiner Zeit. Pro Verursacher gibt es einen Treffer.
@@ -29,8 +32,14 @@ export function rechneBrennen(z) {
     if (!o.tot && z.schritt >= b.naechster) {
       b.naechster += BRENNTAKT;
       const summen = new Map();
-      for (const s of b.stapel) if (s.ab < z.schritt) summen.set(s.von, (summen.get(s.von) ?? 0) + s.schaden);
-      for (const [von, schaden] of summen) verletze(z, o, (schaden * BRENNTAKT) / 60, von);
+      for (const { ab, von, schaden, woher } of b.stapel) {
+        if (ab >= z.schritt) continue;
+        const summe = summen.get(von) ?? { schaden: 0, woher: [] };
+        summe.schaden += schaden;
+        summe.woher.push({ woher, schaden });
+        summen.set(von, summe);
+      }
+      for (const [von, { schaden, woher }] of summen) verletze(z, o, (schaden * BRENNTAKT) / 60, von, woher);
     }
     b.stapel = b.stapel.filter((s) => z.schritt < s.bis);
     if (o.tot || !b.stapel.length) o.brennt = null;
@@ -64,8 +73,10 @@ export const BLITZDAUER = 12;          // Schritte, die man ihn sieht
 // Springt von { x, y } der Reihe nach zum jeweils nächsten Ziel, nicht durch Wände. Jedes trifft er nur einmal.
 // ziele: wer getroffen werden kann, anzahl: so viele Sprünge, ohne: ids, die er auslässt, weite: so weit reicht der erste Sprung
 // brennen, frost: wirken auf jeden, den er trifft, freiwillig
+// woher: Herkunft des Treffers, von dem er kommt
 // Meldet 'blitz' mit { x, y }, wenn er mindestens einmal gesprungen ist.
-export function springeUeber(z, start, { ziele, anzahl, schaden, von = null, ohne = [], weite = BLITZWEITE, brennen = null, frost = null }) {
+export function springeUeber(z, start, { ziele, anzahl, schaden, von = null, ohne = [], weite = BLITZWEITE, brennen = null, frost = null, woher: treffer = null }) {
+  const woher = durch(treffer, 'kettenblitz');
   const schon = [...ohne];
   let ort = start, reicht = weite;
   for (let i = 0; i < anzahl; i++) {
@@ -81,8 +92,8 @@ export function springeUeber(z, start, { ziele, anzahl, schaden, von = null, ohn
     schon.push(best.id);
     ort = { x: best.x, y: best.y };
     reicht = BLITZWEITE;
-    const zaehlt = verletze(z, best, schaden, von) || best.team === 'gegner';   // ein geschützter Spieler fängt kein Feuer
-    if (brennen && zaehlt) zuendeAn(z, best, brennen, von, 1, schaden);
+    const zaehlt = verletze(z, best, schaden, von, woher) || best.team === 'gegner';   // ein geschützter Spieler fängt kein Feuer
+    if (brennen && zaehlt) zuendeAn(z, best, brennen, von, 1, schaden, woher);
     if (frost && zaehlt) friereEin(z, best, frost);
   }
 }

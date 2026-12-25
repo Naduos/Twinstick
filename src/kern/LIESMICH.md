@@ -22,7 +22,7 @@
 
 - `neuerGegner(z, { art, x, y, radius, leben })` aus `schaden.js` stellt einen Gegner in `z.gegner`. Jeder Bereich steuert und malt nur seine eigenen `art`-Namen. Tote Gegner verschwinden von selbst.
 - `schiesse(z, {...})` aus `geschosse.js` feuert ein Geschoss ab. Wände stoppen es. Schüsse der Gegner enden am Bildschirmrand, die der Spieler 200 Pixel weiter draußen (`DRAUSSEN` in `werte.js`). `reichweite` ist freiwillig, `durchWaende: true` ist für Modifier. Was noch weiter draußen abgefeuert wird, verschwindet sofort.
-- `verletze(z, ziel, menge, von)` aus `schaden.js` zieht Leben ab, auch bei Nahkampf und Explosionen. Spieler sind danach 0,5 Sekunden geschützt.
+- `verletze(z, ziel, menge, von, woher)` aus `schaden.js` zieht Leben ab, auch bei Nahkampf und Explosionen. Spieler sind danach 0,5 Sekunden geschützt.
 - `von` ist immer eine `id`, nie das Objekt selbst, sonst ist der Spielstand kein sauberes JSON.
 - Ein toter Spieler bleibt mit `tot: true` in `z.spieler`. Die Kamera folgt dann dem Lebenden.
 - Zielen alle Lebenden in eine ähnliche Richtung, schwenkt `z.kamera` dorthin voraus. Die Werte dafür stehen in `kamera.js`.
@@ -33,7 +33,7 @@
 | `spielerDabei` | `spieler` | jemand spielt neu mit |
 | `spielerWeg` | `spieler` | online: der andere ist weg und du spielst allein weiter. Sein Roboter ist schon aus `z.spieler` heraus |
 | `spielerZurueck` | `spieler` | er steigt wieder ein, kurz vor `neueWelt` |
-| `getroffen` | `ziel, menge, weg, von` | ein Treffer hat gezählt, `weg` sind die wirklich verlorenen Leben |
+| `getroffen` | `ziel, menge, weg, von, woher` | ein Treffer hat gezählt, `weg` sind die wirklich verlorenen Leben |
 | `gestorben` | `ziel, von` | Leben ist auf 0 |
 | `geschossAnWand` | `geschoss` | eine Wand oder Einrichtung hat ein Geschoss gestoppt |
 | `einrichtungZerstoert` | `ding, von` | Einrichtung ist kaputt, Explosives erst beim Knall |
@@ -72,6 +72,15 @@
 - Splitter und Blitz geben `brennen` und `frost` des Schusses weiter, Feuer mit `anteil` gemessen an ihrem eigenen Schaden. Sie lösen selbst nie Splitter oder Blitze aus, damit keine Endlosketten entstehen.
 - Frost wirkt nur auf Gegner mit `friert: true` in `neuerGegner(...)`. Ihr Bereich rechnet beim Fahren selbst `tempo * tempofaktor(z, g)` aus `wirkungen.js`. Bosse haben `friert` nicht. Mit `eis: false` bremst `friereEin(...)` nur und zeigt keinen Raureif.
 - `explodiere(z, { x, y, radius, schaden, von, nurGegner })` aus `einrichtung.js` macht eine Explosion mit Bild. Bei Waffen der Spieler immer `nurGegner: true`.
+
+## Woher der Schaden kommt
+
+Für die Statistik zählt `spieler.statistik[waffe][teil]`, wie viele Leben jede Waffe gekostet hat, aufgeteilt in `grund` und jede Erweiterung. Alles dazu steht oben in `herkunft.js`.
+
+- Jeder Schaden eines Spielers braucht ein `woher`, sonst fehlt er in der Statistik. Das gilt für `verletze`, `schiesse`, `explodiere`, `zuendeAn` und `springeUeber`. Bei Waffen und Tools steht es schon in ihren fertigen Werten.
+- `neueHerkunft('brandspur')` beginnt eine neue. `verstaerkt(woher, 'mehrSchaden', 1.4)` heißt: durch diese Erweiterung ist es 40 % mehr. `durch(woher, 'splitter')` heißt: Ohne sie gäbe es den Treffer nicht.
+- Splitter, Blitz, Feuer, Nachbeben, kleine Bomben, Durchschlag, Strahl, Gedränge, Größe und Kernschmelze trägt der Kern selbst ein.
+- `s.mehrSchadenDurch` sagt, von welchem Gegenstand `s.mehrSchaden` kommt.
 
 ## Zeitstopp
 

@@ -3,6 +3,7 @@
 import { melde } from './systeme.js';
 import { SCHONZEIT } from './werte.js';
 import { steckeEin } from './verbesserungen.js';
+import { verstaerkt } from './herkunft.js';
 
 export const neueId = (z) => z.naechsteId++;
 
@@ -30,16 +31,21 @@ export function entferneSchild(z, ziel) {
 }
 
 // So viel mehr macht dieser Spieler gerade mit allem, auch mit Feuer, das schon brennt: s.mehrSchaden = 0.5 ist 50 % mehr.
-const mehrVon = (z, von) => z.spieler.find((s) => s.id === von)?.mehrSchaden ?? 0;
+// s.mehrSchadenDurch: wer das macht, für die Statistik
+function staerke(z, menge, von, woher) {
+  const s = z.spieler.find((p) => p.id === von), mal = 1 + (s?.mehrSchaden ?? 0), wer = s?.mehrSchadenDurch;
+  if (mal === 1 || !woher || !wer) return { menge: menge * mal, woher };
+  return { menge: menge * mal, woher: Array.isArray(woher) ? woher.map((w) => ({ ...w, woher: verstaerkt(w.woher, wer, mal) })) : verstaerkt(woher, wer, mal) };
+}
 
 // Zieht Leben ab. Gibt true zurück, wenn der Treffer gezählt hat.
-// von: id des Angreifers (oder null)
+// von: id des Angreifers (oder null), woher: Waffe und Erweiterungen für die Statistik, siehe herkunft.js
 // Mit ziel.schutz = 0.25 bekommt ein Spieler 25 % weniger Schaden. Ein Schild fängt den Rest vorher ab. Ist der letzte Boss besiegt, nimmt kein Spieler mehr Schaden.
 // Meldet 'getroffen' (weg: so viele Leben hat das Ziel wirklich verloren) und beim letzten Treffer zusätzlich 'gestorben'.
-export function verletze(z, ziel, menge, von = null) {
+export function verletze(z, ziel, menge, von = null, woher = null) {
   if (ziel.tot || menge <= 0 || z.schritt < (ziel.schonBis ?? 0)) return false;
   const hilfen = z.entwickler?.hilfen;                       // Testhilfen, siehe entwickler.js
-  if (ziel.team === 'gegner') menge *= 1 + mehrVon(z, von);
+  if (ziel.team === 'gegner') ({ menge, woher } = staerke(z, menge, von, woher));
   if (hilfen?.einTreffer && ziel.team === 'gegner') menge = Math.max(menge, ziel.leben + (ziel.schild?.rest ?? 0));
   if (ziel.team === 'spieler') {
     if (z.run.siegAm !== null || hilfen?.unverwundbar) return false;
@@ -51,7 +57,7 @@ export function verletze(z, ziel, menge, von = null) {
   if (menge <= 0) return true;
   const weg = Math.min(ziel.leben, menge);
   ziel.leben -= weg;
-  melde(z, 'getroffen', { ziel, menge, weg, von });
+  melde(z, 'getroffen', { ziel, menge, weg, von, woher });
   if (ziel.leben === 0) {
     ziel.tot = true;
     melde(z, 'gestorben', { ziel, von });
