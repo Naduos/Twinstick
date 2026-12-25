@@ -428,9 +428,10 @@ dasselbe für jedes Gebiet, egal welche Form es hat. Gehen zwei Räume offen ine
 Schluchten, sieht man auch die Gegner von nebenan, sobald sie im Bild oder knapp daneben sind.
 
 **Große Karte:** Select am Controller oder Tab öffnet sie, noch einmal drücken schließt sie. Das Spiel
-läuft dabei weiter. Sie liegt halb durchsichtig über dem ganzen Bildschirm, ist so groß, wie es passt,
-und die Mitte von allem, was man schon kennt, liegt in der Bildschirmmitte. Die Minimap ist solange
-ausgeblendet. Zusätzlich zur Minimap zeigt sie Funde und Reparaturen, die dort liegen, wo schon jemand
+läuft dabei weiter. Sie liegt halb durchsichtig über dem ganzen Bildschirm und ist immer gleich groß,
+doppelt so groß wie die Minimap. Passt alles, was man schon kennt, auf den Bildschirm, steht es in der
+Mitte. Sonst steht der Spieler in der Mitte und die Karte fährt mit: online der eigene, an einem
+Bildschirm die Mitte zwischen beiden. Die Minimap ist solange ausgeblendet. Zusätzlich zur Minimap zeigt sie Funde und Reparaturen, die dort liegen, wo schon jemand
 war: Raute für eine Erweiterung, Dreieck für ein Tool oder eine Waffe, beide in der Farbe der
 Seltenheit, und Schraubenschlüssel für eine Reparatur. Eine kleine Legende erklärt nur diese drei. An
 einem Bildschirm gilt sie für beide, online sieht sie nur, wer sie öffnet. Beim Boss gibt es keine.
