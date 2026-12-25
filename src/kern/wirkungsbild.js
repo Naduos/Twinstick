@@ -109,7 +109,7 @@ system({
   zeichnen: [
     { ebene: 43, male: maleVereiste },
     { ebene: 44, male: maleBrennende },
-    { ebene: 46, male(ctx, z, bild) { for (const o of alle(z)) if (o.schild) maleSchild(ctx, z, o, bild.pos(o)); } },
+    { ebene: 46, imZeitstopp: true, male(ctx, z, bild) { for (const o of alle(z)) if (o.schild) maleSchild(ctx, z, o, bild.pos(o)); } },
     { ebene: 51, male(ctx, z) { for (const b of z.blitze) maleBlitz(ctx, z, b); } },
   ],
 });

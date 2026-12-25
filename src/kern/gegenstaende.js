@@ -3,7 +3,7 @@
 // Jede Sorte meldet sich einmal mit gegenstand('raketenwerfer', {...}) an:
 //   name       steht am Boden und in den Menüs
 //   art        'standardwaffe', 'schulter', 'ruecken' oder 'erweiterung'
-//   keywords   Liste aus KEYWORDS. Eine Erweiterung passt, wenn sie eines davon mit dem Gegenstand gemeinsam hat
+//   keywords   Liste aus KEYWORDS. Eine Erweiterung passt, wenn sie eines davon mit dem Gegenstand gemeinsam hat. Siehe auch alleKeywords
 //   werte      nur Waffen und Tools: Zahlen auf Stufe häufig, zum Beispiel { schaden: 40, pause: 180 }
 //   besser     welche Werte mit der Seltenheit besser werden: { schaden: 'mehr', pause: 'weniger' }
 //   mehr       nur Erweiterungen: Anteil, der dazukommt, { schaden: 0.2 } = 20 % mehr, { pause: -0.1 } = 10 % weniger.
@@ -13,7 +13,12 @@
 //              Oder eine Zahl pro Seltenheit, von häufig bis legendär: { abprallen: [1, 1, 2, 3] }
 //   mal        nur Erweiterungen: Faktor ganz am Ende, { schussrate: 0.3 } = 70 % weniger als mit allen anderen
 //              zusammen. Bei jeder Seltenheit gleich, andere Erweiterungen heben ihn nicht auf
-//   einzeln    nur Erweiterungen: true = steckt höchstens einmal in jedem Gegenstand, siehe stecktSchon()
+//   einzeln    nur Erweiterungen: true = steckt höchstens einmal in jedem Gegenstand, siehe stecktSchon().
+//              Eine Liste wie ['panzerung'] = nur in diesen Sorten höchstens einmal, in allen anderen beliebig oft
+//   alleKeywords nur Erweiterungen: true = der Gegenstand braucht alle ihre Keywords, nicht nur eines
+//   nurFuer    nur Erweiterungen: Liste von Arten, sonst passt sie nirgends, zum Beispiel ['schulter']
+//   einzigartig true = gibt es nur in der Stufe einzigartig, kommt nur aus Truhen und von Bossen und passt nur einmal hinein.
+//              Der Faktor dieser Stufe ist 1, die Werte gelten also genau so, wie sie dastehen
 //   nurZuZweit nur Erweiterungen: true = kommt allein gespielt nicht als Fund vor, siehe findbareSorten()
 //   gibt       nur Erweiterungen: Keywords, die der Gegenstand dazubekommt, solange sie darin steckt
 //   zusammen   nur Erweiterungen: (stufen) => Anteile wie bei mehr, für alle gleichen in einem Gegenstand zusammen.
@@ -38,6 +43,8 @@ export const SELTENHEITEN = {
   legendaer: { name: 'Legendär', slots: 5, faktor: 1.75, farbe: 'gelb' },
 };
 const STUFEN = Object.keys(SELTENHEITEN);
+// Die fünfte Stufe gibt es nur für einzigartige Sorten. Beim Aufzählen kommt sie nicht vor, sonst würden normale Gegenstände einzigartig.
+Object.defineProperty(SELTENHEITEN, 'einzigartig', { value: { name: 'Einzigartig', slots: 3, faktor: 1, farbe: 'tuerkis', eigen: true } });
 
 // Alle Slots eines Roboters. art: was hineinpasst, taste: womit man es auslöst (Name aus eingabe/format.js).
 export const SLOTS = {
@@ -56,6 +63,7 @@ export function gegenstand(sorte, b) {
   if (sorten.has(sorte)) throw new Error(`Gegenstand "${sorte}" gibt es schon`);
   if (!ARTEN.includes(b.art)) throw new Error(`Gegenstand "${sorte}": art "${b.art}" gibt es nicht`);
   for (const k of [...b.keywords, ...(b.gibt ?? [])]) if (!KEYWORDS[k]) throw new Error(`Gegenstand "${sorte}": Keyword "${k}" gibt es nicht`);
+  if (b.einzigartig && b.art === 'erweiterung') b = { ...b, einzeln: true };
   sorten.set(sorte, { werte: {}, besser: {}, mehr: {}, dazu: {}, mal: {}, gibt: [], ...b });
 }
 
@@ -65,14 +73,19 @@ export function beschreibung(g) {
   return b;
 }
 
-// Namen aller Sorten, auf Wunsch nur einer Art
-export const alleSorten = (art = null) => [...sorten.keys()].filter((s) => !art || sorten.get(s).art === art);
+const sortenMit = (art, einzigartig) => [...sorten.keys()].filter((s) => !!sorten.get(s).einzigartig === einzigartig && (!art || sorten.get(s).art === art));
+
+// Namen aller Sorten, auf Wunsch nur einer Art. Einzigartige stehen für sich, damit sie nirgends aus Versehen auftauchen.
+export const alleSorten = (art = null) => sortenMit(art, false);
+export const einzigartigeSorten = (art = null) => sortenMit(art, true);
+export const istEinzigartig = (sorte) => !!sorten.get(sorte)?.einzigartig;
 
 // Was gerade gefunden werden kann: allein gespielt nichts, was nur zu zweit etwas bringt
 export const findbareSorten = (z, art) => alleSorten(art).filter((s) => z.spieler.length > 1 || !sorten.get(s).nurZuZweit);
 
-export function neuerGegenstand(z, sorte, seltenheit = 'haeufig') {
+export function neuerGegenstand(z, sorte, seltenheit = istEinzigartig(sorte) ? 'einzigartig' : 'haeufig') {
   if (!SELTENHEITEN[seltenheit]) throw new Error(`Seltenheit "${seltenheit}" gibt es nicht`);
+  if (istEinzigartig(sorte) !== !!SELTENHEITEN[seltenheit].eigen) throw new Error(`"${sorte}" gibt es nicht in der Stufe "${seltenheit}"`);
   const g = { id: neueId(z), sorte, seltenheit, erweiterungen: [] };
   beschreibung(g);                     // meldet einen Schreibfehler sofort
   return g;
@@ -85,14 +98,17 @@ export const keywordsVon = (g) => [...new Set([...beschreibung(g).keywords, ...(
 
 // Passt die Erweiterung vom Keyword her? Ob noch ein Platz frei ist, sagt freiePlaetze().
 export function passtHinein(erweiterung, g) {
-  const e = beschreibung(erweiterung), da = keywordsVon(g);
-  return e.art === 'erweiterung' && beschreibung(g).art !== 'erweiterung' && e.keywords.some((k) => da.includes(k));
+  const e = beschreibung(erweiterung), { art } = beschreibung(g), da = keywordsVon(g), passt = (k) => da.includes(k);
+  if (e.art !== 'erweiterung' || art === 'erweiterung' || (e.nurFuer && !e.nurFuer.includes(art))) return false;
+  return e.alleKeywords ? e.keywords.every(passt) : e.keywords.some(passt);
 }
 
 // Gibt es von einer Erweiterung nur eine pro Gegenstand, und steckt sie schon an einem anderen Platz als diesem?
 // Mit platz ist gefragt, ob sie die Erweiterung dort ersetzen darf, ohne platz, ob sie dazukommen darf.
-export const stecktSchon = (erweiterung, g, platz = -1) =>
-  !!beschreibung(erweiterung).einzeln && g.erweiterungen.some((e, i) => i !== platz && e.sorte === erweiterung.sorte);
+export function stecktSchon(erweiterung, g, platz = -1) {
+  const { einzeln } = beschreibung(erweiterung), gilt = Array.isArray(einzeln) ? einzeln.includes(g.sorte) : !!einzeln;
+  return gilt && g.erweiterungen.some((e, i) => i !== platz && e.sorte === erweiterung.sorte);
+}
 
 // Die Standardwaffe bekommt später Plätze dazu, sie stehen dann in g.plaetze.
 export const plaetzeVon = (g) => (beschreibung(g).art === 'erweiterung' ? 0 : g.plaetze ?? SELTENHEITEN[g.seltenheit].slots);

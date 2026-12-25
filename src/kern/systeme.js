@@ -8,8 +8,10 @@
 //   menue(z, eingaben)             im Startmenü und nach Sieg oder Niederlage, denn dann läuft kein schritt, siehe lauf.js
 //   steht(z, eingabe, neu)         nur online und nur an diesem Computer, solange das Spiel wegen eines Abbruchs steht.
 //                                  neu sind die gerade gedrückten Tasten. z hier nie ändern, siehe netz/abbruch.js
+//   imZeitstopp   true: schritt läuft auch, während die Zeit steht, siehe zeitstopp.js
 //   bei: { ereignis(z, daten) }    reagiert auf melde(z, 'ereignis', daten)
-//   zeichnen: [{ ebene, fest, male(ctx, z, bild) }]   nur malen, z nie ändern
+//   zeichnen: [{ ebene, fest, imZeitstopp, male(ctx, z, bild) }]   nur malen, z nie ändern
+//                                  imZeitstopp: true bleibt im Zeitstopp bunt, wie alles aus einem System mit imZeitstopp
 const systeme = [];
 
 export function system(s) {

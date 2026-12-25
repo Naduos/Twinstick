@@ -36,6 +36,8 @@ const BOMBENFLUG = 0.35;              // Sekunden, die eine kleine Bombe unterwe
 //                beben      [0.4, 0.5]: danach bebt es zweimal nach, erst mit 40, dann mit 50 % Schaden
 //                bomben     { anzahl, anteil }: so viele kleine Bomben fliegen rundum, jede mit diesem Anteil vom Schaden
 //                           und halbem Kreis. Auch sie ziehen und beben nach, werfen aber keine neuen Bomben
+//                flaeche    { dauer, nachladen }: explodiert nicht, sondern lässt eine Fläche liegen, die dauer Schritte lang
+//                           Schaden macht, siehe flaechen.js. Splitter, Blitze und Bomben kommen einmal, wenn sie entsteht
 // bogen        true: fliegt über jede Einrichtung, aber nicht über Gegner und Wände. Braucht reichweite
 // durchschlag  durch so viele Gegner fliegt es hindurch, jeden trifft es nur einmal. Mit explosion knallt es bei jedem,
 //              am selben Gegner zählt aber nur die erste voll, jede weitere 25 %

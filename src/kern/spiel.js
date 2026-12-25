@@ -4,7 +4,9 @@ import { alleSysteme, melde } from './systeme.js';
 import { neuerZufall, zufall } from './zufall.js';
 import { leererRaum, platzFuerNeuen, setzeWelt, startplatz, wechsleWelt } from './welt.js';
 import { rechneEinrichtung } from './einrichtung.js';
-import { rechneFolgeknalle, rechneZug } from './folgeknall.js';
+import { rechneFlaechen } from './flaechen.js';
+import { lasseZeitLaufen } from './zeitstopp.js';
+import { beginneFlaeche, rechneFolgeknalle, rechneZug } from './folgeknall.js';
 import { bewegeGeschosse } from './geschosse.js';
 import { rechneStrahlen } from './strahl.js';
 import { lebende, neueId } from './schaden.js';
@@ -45,6 +47,7 @@ export function neuesSpiel(startwert, phase = 'offen') {
     naechsteWelt: null,
     kamera: { x: 0, y: 0, altX: 0, altY: 0 },
     beben: null,
+    zeitstopp: null,
     spieler: [],
     gegner: [],
     geschosse: [],
@@ -119,6 +122,16 @@ function menues(z, eingaben, was) {
   if (wunsch === 'menue') neuAnfangen(z, 'start');
 }
 
+// Die Zeit steht, siehe zeitstopp.js: z.schritt zählt nicht weiter, und es rechnet nur, was dafür angemeldet ist.
+function stehendeZeit(z, eingaben) {
+  z.zeitstopp.seit++;
+  merkePositionen(z);
+  for (const s of alleSysteme()) if (s.imZeitstopp) s.schritt?.(z, eingaben);
+  halteZusammen(z);
+  richteKamera(z, eingaben);
+  if (z.zeitstopp?.seit >= z.zeitstopp?.dauer) lasseZeitLaufen(z);
+}
+
 // eingaben: [Platz 1, Platz 2], ein Eintrag ist null, wenn dort niemand spielt.
 export function spielSchritt(z, eingaben) {
   const neu = neuGedrueckt(z, eingaben);
@@ -149,6 +162,8 @@ export function spielSchritt(z, eingaben) {
     menues(z, eingaben, 'pause');
     return;
   }
+  if (z.naechsteWelt) lasseZeitLaufen(z);
+  if (z.zeitstopp) { stehendeZeit(z, eingaben); return; }
   z.schritt++;
   schalteKarte(z);
   if (z.naechsteWelt && holeZurueck(z)) eingaben = eingaben.map((e) => e ?? LEER);
@@ -161,6 +176,7 @@ export function spielSchritt(z, eingaben) {
   bewegeGeschosse(z);
   rechneEinrichtung(z);
   rechneFolgeknalle(z);
+  rechneFlaechen(z, (f) => beginneFlaeche(z, f));
   rechneZug(z);
   rechneBrennen(z);
   rechneFrost(z);

@@ -5,6 +5,8 @@ import './bildschirme.js';
 import './geschossbild.js';
 import './einrichtungsbild.js';
 import './wirkungsbild.js';
+import './flaechenbild.js';
+import './zeitstoppbild.js';
 import './bossbalken.js';
 import { schalteTesthilfeEin } from './testhilfe.js';
 import { schalteBosstestEin } from './platzhalterboss.js';

@@ -11,6 +11,7 @@ export const REIHEN = {
   oliv: ['#0f1410', '#1d271c', '#33422c', '#4f6240', '#75875a', '#a5b381'],
   gelb: ['#2a1606', '#5c340c', '#965a12', '#cf8a1e', '#f4bd42', '#ffedab'],
   mint: ['#06201d', '#0d4138', '#1a725e', '#34ad88', '#72e6bc', '#d8ffea'],
+  tuerkis: ['#04191d', '#0a3b42', '#137079', '#22b3b8', '#66ece6', '#e0fffb'],     // nur für Einzigartiges und den Zeitstopp
   gruen: ['#0b1f0c', '#153d17', '#246b25', '#3c9e36', '#74cf58', '#d6f7b0'],
   violett: ['#170a26', '#31154f', '#57268a', '#8544c4', '#b57cf0', '#ead6ff'],
   pink: ['#2a0620', '#5a0f45', '#95206f', '#d43f9e', '#ff7cc6', '#ffd3ec'],
