@@ -68,7 +68,7 @@ Panzerung, Reparatur und Schild wirkt. Weitschuss gibt es nicht mehr. Weitere ko
 - **Streuschuss** (Projektil): schießt einen Fächer aus 3, 5, 7 oder 9 Schüssen, je nach Seltenheit. Mit höherer Stufe
   wird er etwas breiter, die Schüsse liegen trotzdem enger. Trifft ein Fächer denselben Gegner mehrmals, macht der
   erste Treffer vollen Schaden, jeder weitere 25 %. Mit Doppelschuss kommt der ganze Fächer zweimal hintereinander.
-  Von selbst zielt nur der mittlere Schuss leicht mit, mit eingebautem Zielsucher lenken alle.
+  Von selbst zielt nur der mittlere Schuss leicht mit, mit eingebautem Zielsucher oder Sniper lenken alle.
 - **Splitter** (Projektil): Beim Treffer fliegen 2 bis 5 Splitter mit je 30 % Schaden weiter.
 - **Kettenblitz** (Schaden): springt auf 1 bis 4 Gegner daneben über, mit 40 % Schaden.
   Splitter und Kettenblitz geben Brennen und Frost voll weiter, lösen aber selbst keine neuen Splitter oder Blitze aus.
@@ -93,6 +93,7 @@ Panzerung, Reparatur und Schild wirkt. Weitschuss gibt es nicht mehr. Weitere ko
 - **Sniper** (Projektil, fertig): 4-, 5-, 6- oder 7-facher Schaden je nach Seltenheit, dafür auf jeder Stufe 70 % weniger
   Schüsse, Tools laden entsprechend länger. Schnellfeuer wirkt nur auf die gebremste Schussrate und hebt die Bremse nicht
   auf. In jede Waffe und jedes Tool passt nur einer, ein zweiter kann den ersten nur ersetzen.
+  Er zielt zusätzlich mit, häufig so stark wie ein häufiger (grauer) Zielsucher, jede Stufe nur minimal mehr.
 
 Erweiterungen kann man wieder aus einem Slot entfernen, aber dann sind sie
 verloren.
