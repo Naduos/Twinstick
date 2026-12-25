@@ -15,7 +15,7 @@ import { eigenerGegner } from '../werte.js';
 const NAH = 250, DUCKEN = 24, SPRUNG = 330, SCHNELLER = 3.1, PAUSE = 46;
 const WEITE = 620, GLUEHEN = 42, LASERN = 120, KUEHLEN = 170;
 const PRANKE = 20, PRO_SEKUNDE = 25;   // Schaden, beides so wie es in diesem Level gilt
-const DREHT = 0.0105;                  // Bogenmaß pro Schritt, so langsam folgt der Strahl
+const DREHT = 0.0035;                  // Bogenmaß pro Schritt, so langsam folgt der Strahl: Wer quer dazu fährt, kommt sofort heraus
 const DICK = 9, MAUL = 42;
 
 const beide = (mache) => [-1, 1].flatMap(mache);
