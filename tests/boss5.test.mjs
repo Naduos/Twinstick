@@ -136,6 +136,7 @@ test('Minen gehen erst nach der Warnzeit hoch', () => {
   treffer.length = 0;
   while (z.schritt < m.knallt - 1) { stelle(z.spieler[0], m.x + 60, m.y); b.minen = [m]; laufe(z, 1); }
   assert.equal(vomBoss(z, MINEN.schaden).length, 0);
+  z.spieler[0].schonBis = 0;                  // falls ihn gerade ein Helfer getroffen hat
   laufe(z, 1);
   assert.equal(vomBoss(z, MINEN.schaden).length, 1);
 });
