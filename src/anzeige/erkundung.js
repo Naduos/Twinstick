@@ -36,6 +36,16 @@ function offeneNachbarn(welt) {
 
 const imKampf = (z, g) => Math.abs(g.x - z.kamera.x) <= SICHT_B / 2 + DRAUSSEN && Math.abs(g.y - z.kamera.y) <= SICHT_H / 2 + DRAUSSEN;
 
+// Die meisten Gegner stehen still, darum merkt sich die Karte ihr Gebiet, bis sie sich bewegen
+const gemerkt = new WeakMap();         // Gegner -> { welt, x, y, seine }, nur Zwischenspeicher
+function gebieteVon(welt, g) {
+  const alt = gemerkt.get(g);
+  if (alt && alt.welt === welt && alt.x === g.x && alt.y === g.y) return alt.seine;
+  const seine = gebieteBei(welt, g);
+  gemerkt.set(g, { welt, x: g.x, y: g.y, seine });
+  return seine;
+}
+
 // Alle lebenden Gegner in den Räumen und Gängen, in denen gerade ein lebender Spieler ist.
 // Jeder Gegner gehört zu einem Gebiet, notfalls zum nächsten, damit keiner auf der Karte fehlt.
 // Geht ein Raum offen in den nächsten über, sieht man die Grenze im Spiel nicht. Dann zählen auch die Gegner von
@@ -45,7 +55,7 @@ export function gegnerInSicht(z) {
   if (!hier.size) return [];
   const offen = offeneNachbarn(z.welt), nebenan = new Set([...hier].flatMap((r) => offen.get(r) ?? []));
   return lebende(z.gegner).filter((g) => {
-    const seine = gebieteBei(z.welt, g);
+    const seine = gebieteVon(z.welt, g);
     return seine.some((r) => hier.has(r)) || (seine.some((r) => nebenan.has(r)) && imKampf(z, g));
   });
 }
