@@ -12,7 +12,8 @@ function richtung(v, bisher) {
 export function fahre(z, s, eingabe) {
   if (!eingabe) return;
   const { bewegen, zielen } = eingabe;
-  s.fahrt = richtung(bewegen, s.fahrt);
   s.ziel = richtung(zielen, s.ziel);  // Stick losgelassen: Blickrichtung bleibt
+  if (s.turm) return;                 // als Geschützturm steht er fest, siehe waffen/tools/turretmode.js
+  s.fahrt = richtung(bewegen, s.fahrt);
   bewegeKreis(z, s, bewegen.x * TEMPO * TAKT, bewegen.y * TEMPO * TAKT);
 }

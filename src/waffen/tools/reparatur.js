@@ -5,6 +5,8 @@ import { maleText } from '../../kern/pixel/schrift.js';
 import { LEBEN, anteilFuer } from './leben.js';
 import { verlaengereSchilde } from './schildgenerator.js';
 import { verlaengereFlammen } from './flammenwerfer.js';
+import { verkuerzeZeitstopp } from './zeitstopp.js';
+import { verlaengereFlaechen } from '../../kern/flaechen.js';
 
 const HOECHSTENS = 0.66;              // weiter als bis 66 % des maximalen Lebens heilt sie niemanden
 const DAUER = 50;                     // Schritte, die man die Heilung sieht
@@ -47,6 +49,8 @@ export function zaehleTote(z, { ziel, von }) {
   if (ziel.team !== 'gegner' || von === ziel.id) return;
   verlaengereSchilde(z, ziel.anteil ?? 1);
   verlaengereFlammen(z, ziel.anteil ?? 1);
+  verlaengereFlaechen(z, ziel.anteil ?? 1);
+  verkuerzeZeitstopp(z, ziel.anteil ?? 1);
   for (const s of z.spieler) {
     const g = s.slots.ruecken;
     if (s.tot || g?.sorte !== 'reparatur') continue;

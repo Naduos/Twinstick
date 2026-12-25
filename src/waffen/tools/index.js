@@ -1,6 +1,10 @@
 // Alle Tools. Jedes hat eine eigene Datei und meldet sich dort selbst an.
 import './raketenwerfer.js';
 import './schildgenerator.js';
+import './zeitstopp.js';
+import { holeNach, rueckeAllesVor } from './imzeitstopp.js';
+import { rechneTurm } from './turretmode.js';
+import { zeitSteht } from '../../kern/zeitstopp.js';
 import { rechneNachschub, rechneSchultern } from './schulter.js';
 import { rechneZielen } from './granatwerfer.js';
 import { rechneSprint } from './sprint.js';
@@ -26,6 +30,8 @@ export function beendeTools(s) {
   s.wellen = [];                      // laufende Schockwellen
   s.impulse = [];                     // laufende Störimpulse
   s.verpufft = [];                    // wo sie Schüsse gelöscht haben, nur fürs Bild
+  s.turm = null;                      // Umbau zum Geschützturm, siehe turretmode.js
+  s.nachher = [];                     // Treffer aus dem Zeitstopp, die erst danach zählen
   s.flammen = {};                     // Schulter: Feuer des Flammenwerfers, das gerade brennt
 }
 
@@ -38,16 +44,25 @@ export function neueTools(s) {
 export function rechneTools(z, s, eingabe) {
   rechnePanzerung(z, s);
   if (s.tot) { beendeTools(s); return; }
+  holeNach(z, s);
+  rechneTurm(z, s);
   rechneZielen(z, s, eingabe);
-  rechneSchultern(z, s);
+  rechneSchultern(z, s, eingabe);
   rechneSprint(z, s);
-  rechneSchockwellen(z, s);
-  rechneImpulse(z, s);
+  if (!zeitSteht(z)) {
+    rechneSchockwellen(z, s);
+    rechneImpulse(z, s);
+  }
   rechneFlammen(z, s);
   rechneNachschub(z, s);
 }
 
 // Auch während man umbaut, sollen die Leben schon stimmen. Ein angefangener Wurf ist danach abgebrochen.
+// Solange die Zeit steht, einmal pro Schritt vor allem anderen
+export function laufeWeiter(z, s) {
+  if (zeitSteht(z) && !s.tot) rueckeAllesVor(z, s);
+}
+
 export function pausiereTools(z, s) {
   rechnePanzerung(z, s);
   s.zielt = {};

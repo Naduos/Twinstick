@@ -1,4 +1,5 @@
 import { system } from '../kern/systeme.js';
+import { rueckeVor, zeitSteht } from '../kern/zeitstopp.js';
 import { fahre } from './fahren.js';
 import { maleRoboter, maleTodesexplosionen, maleWracks } from './bild.js';
 import { beginneLevel, merkeTod, schuetzeAmStart, verkuerzeSchutz } from './leben.js';
@@ -8,6 +9,7 @@ import { maleSlotblitze } from './slotblitz.js';
 
 system({
   name: 'roboter',
+  imZeitstopp: true,
   reihenfolge: 10,
   neuerSpieler(z, s) {
     s.fahrt = { x: 0, y: -1 };        // Richtung der Ketten
@@ -25,6 +27,7 @@ system({
     umstecken: steckeUm,
   },
   schritt(z, eingaben) {
+    if (zeitSteht(z)) for (const s of z.spieler) rueckeVor(s.slotBlitz, ...Object.keys(s.slotBlitz));
     for (const s of z.spieler) if (!s.tot) fahre(z, s, eingaben[s.platz]);
   },
   zeichnen: [

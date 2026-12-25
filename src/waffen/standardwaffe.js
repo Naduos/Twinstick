@@ -5,6 +5,7 @@ import { station } from '../kern/run.js';
 import { zufall } from '../kern/zufall.js';
 import { schiesseFaecher } from './faecher.js';
 import { aussehenVon } from './schussbild.js';
+import { laeuftAn, mitTurm } from './tools/turretmode.js';
 import { PROJEKTIL, SCHADEN, explosionVon, trefferWerte } from './treffer.js';
 
 export const MUENDUNG = 38;           // Abstand vom Mittelpunkt des Roboters bis zum Rohrende
@@ -72,7 +73,7 @@ function gibSchussAb(z, s, { f, waffe, w, x, y, rohr }) {
     ...geschossWerte(w),
     x: x + richtung.x * rohr, y: y + richtung.y * rohr, richtung,
     team: 'spieler', farbe: FARBEN[s.platz], von: s.id, aussehen: aussehenVon(waffe),
-  }, { vonSelbst: beschreibung(waffe).werte.verfolgen });
+  }, { vonSelbst: beschreibung(waffe).werte.verfolgen, um: { x, y, ziel: richtung } });
   f.zuletzt = z.schritt;
 }
 
@@ -121,7 +122,7 @@ function feuere(z, s, schuetze, feuern) {
 export function feuereStandardwaffe(z, s, feuern) {
   const f = s.feuer, waffe = s.slots.standardwaffe;
   if (!waffe) { f.rest = 0; return; }
-  feuere(z, s, { f, waffe, w: werteVon(waffe), x: s.x, y: s.y, ziel: s.ziel, rohr: MUENDUNG }, feuern);
+  feuere(z, s, { f, waffe, w: mitTurm(s, werteVon(waffe), { rate: true }), x: s.x, y: s.y, ziel: s.ziel, rohr: MUENDUNG }, laeuftAn(z, s, feuern));
 }
 
 // Die Drohne schießt mit der Standardwaffe ihres Spielers, samt allen Erweiterungen. s.drohne schreibt die Karte in ablauf:

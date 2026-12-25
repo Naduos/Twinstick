@@ -13,6 +13,7 @@ if (imBrowser) horcheAufErlaubnis();
 
 system({
   name: 'klang',
+  imZeitstopp: true,                  // die Spieler machen weiter Geräusche
   reihenfolge: 1000,                  // zuletzt, damit alles schon passiert ist
   bei: beobachter.bei,
   schritt: beobachter.schritt,

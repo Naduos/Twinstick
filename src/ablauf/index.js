@@ -29,9 +29,9 @@ system({
   pause: rechneWahl,
   zeichnen: [
     { ebene: 17, male: maleSpur },
-    { ebene: 38, male: maleFahrtwind },
-    { ebene: 48, male: maleDrohnen },
-    { ebene: 57, male: maleNotfall },
+    { ebene: 38, imZeitstopp: true, male: maleFahrtwind },
+    { ebene: 48, imZeitstopp: true, male: maleDrohnen },
+    { ebene: 57, imZeitstopp: true, male: maleNotfall },
     { ebene: 95, fest: true, male: maleWahl },
   ],
 });

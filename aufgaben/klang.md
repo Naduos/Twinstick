@@ -14,4 +14,4 @@
 - [x] Kleine Bomben der Streubombe klingen wie Splitter. Baut auf „Grundlage für neun neue Erweiterungen“ in `kern` auf
 - [x] Geräusche für Störimpuls und Flammenwerfer. Baut auf 3.7 auf
 - [x] Die Drohne klingt wie die Hauptwaffe. Baut auf Paket 4.4 auf
-- [ ] Einzigartige Gegenstände: Geräusche für Zeitstopp, Turm und Kernschmelze. Baut auf „Grundlage für die Seltenheit Einzigartig“ in `kern` auf (in Arbeit)
+- [x] Einzigartige Gegenstände: Geräusche für Zeitstopp, Turm und Kernschmelze. Baut auf „Grundlage für die Seltenheit Einzigartig“ in `kern` auf

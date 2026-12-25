@@ -6,4 +6,4 @@
 - [x] Drohne schießt dieselben Schüsse wie die Hauptwaffe ihres Spielers, mit allen Erweiterungen, halbem Schaden und halber Schussfrequenz. Baut auf 4.4 und den Erweiterungen der Standardwaffe auf
 - [x] Drohne schießt auch auf Gegner bis 25 % außerhalb des Bildschirms. Baut auf „Kampf bis 25 % außerhalb des Bildschirms“ im Kern auf
 - [x] Drohne schießt auf Gegner bis 200 Pixel außerhalb des Bildschirms. Baut auf „200 Pixel“ im Kern auf
-- [ ] Einzigartige Gegenstände: Drohne und Fahrtwind bleiben im Zeitstopp bunt. Baut auf „Grundlage für die Seltenheit Einzigartig“ in `kern` auf (in Arbeit)
+- [x] Einzigartige Gegenstände: Drohne und Fahrtwind bleiben im Zeitstopp bunt. Baut auf „Grundlage für die Seltenheit Einzigartig“ in `kern` auf

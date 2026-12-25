@@ -27,6 +27,9 @@ export const EXPLOSION = {
   beben: [],                          // für jedes Nachbeben der Anteil vom Schaden
   bomben: 0,                          // so viele kleine Bomben fliegen beim Knall heraus
   implosion: 0,                       // 0.4 = zieht Getroffene 40 % des Wegs zur Mitte
+  schmelze: 0,                        // Kernschmelze: ab 1 bleibt statt der Explosion eine Fläche liegen
+  schmelzdauer: 3,                    // so viele Sekunden
+  nachladen: 0,                       // so viele Sekunden länger für jeden besiegten Gegner
 };
 
 // Werte, an denen die Erweiterungen für das Keyword Projektil etwas ändern.
@@ -43,6 +46,7 @@ export const PROJEKTIL = {
   strahlbreite: 12,                   // halbe Breite eines Strahls in Pixeln
   knall: 0,                           // Explosiv: Anteil vom Schaden, den jeder Aufprall als Explosion macht
   knallradius: 80,
+  spiegeln: 0,                        // 0.6 = alles fliegt auch nach hinten, mit 60 % Schaden
   ...FLAECHE, ...EXPLOSION,
 };
 
@@ -59,6 +63,7 @@ export function explosionVon(w, schaden, radius = null) {
   return erste && {
     ...erste, dazu: radius ? knall : null, gedraenge: w.gedraenge, zieht: w.implosion, beben: w.beben,
     bomben: w.bomben > 0 ? { anzahl: w.bomben, anteil: BOMBENSCHADEN } : null,
+    ...(w.schmelze > 0 && { flaeche: { dauer: Math.round(w.schmelzdauer / TAKT), nachladen: Math.round(w.nachladen / TAKT) } }),
   };
 }
 

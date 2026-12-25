@@ -5,6 +5,7 @@ import { maleExplosion } from '../kern/pixel/explosion.js';
 import { geschuetzt } from './leben.js';
 import { animationen, slotname } from './slotteile.js';
 import { fahrwerk, oberkoerperbild } from './teile.js';
+import { maleTurmfuss, maleTurmkopf } from './turm.js';
 
 const DREHUNG = Math.PI / 32;          // Winkel zwischen zwei Bildern: 64 pro Umdrehung
 const BLINKEN = 5;                    // Schritte zwischen hell und blass
@@ -14,12 +15,14 @@ function maleEinen(ctx, z, s, bild) {
   const weg = Math.floor((x * s.fahrt.x + y * s.fahrt.y) / PIXEL);      // Ketten laufen mit dem Weg mit
   const lauf = s.tot ? 0 : ((-weg % 3) + 3) % 3;
   const n = Math.round(Math.atan2(s.ziel.y, s.ziel.x) / DREHUNG);
-  const blass = z.phase !== 'start' && geschuetzt(z, s) && Math.floor(z.schritt / BLINKEN) % 2 === 1;
+  const takt = z.schritt + (z.zeitstopp?.seit ?? 0), blass = z.phase !== 'start' && geschuetzt(z, s) && Math.floor(takt / BLINKEN) % 2 === 1;
   const bilder = s.tot ? {} : animationen(z, s);
   if (blass) ctx.globalAlpha = 0.3;
-  maleFigur(ctx, gedreht(`fahrwerk/${wie}/${lauf}`, 30, s.fahrt, () => fahrwerk(farbe, lauf, s.tot)), x, y, 3);
+  if (s.turm) maleTurmfuss(ctx, s, x, y, farbe);
+  else maleFigur(ctx, gedreht(`fahrwerk/${wie}/${lauf}`, 30, s.fahrt, () => fahrwerk(farbe, lauf, s.tot)), x, y, 3);
   if (!s.tot && !blass) maleSchein(ctx, x, y, 22, farbe, 0.16);
   maleFigur(ctx, figurAus(`oberkoerper/${wie}/${slotname(s.slots, bilder)}/${n}`, () => oberkoerperbild(farbe, s.tot, s.slots, n * DREHUNG, bilder)), x, y, 1);
+  if (s.turm) maleTurmkopf(ctx, takt, s, x, y, farbe);
   ctx.globalAlpha = 1;
 }
 
