@@ -267,7 +267,7 @@ Waffe oder des Tools ab:
 | selten | 3 |
 | meisterlich | 4 |
 | legendär | 5 |
-| einzigartig | 3 |
+| einzigartig | 3, der Infuser keine |
 
 Seltenere Waffen und Tools haben außerdem bessere Werte. Auch Erweiterungen haben
 diese Seltenheitsstufen, seltene wirken stärker.
@@ -284,6 +284,9 @@ Run, für beide Spieler zusammen.
   wieder zurück. Beim Umbau steht er still und schießt nicht. Raus kommt man jederzeit, wieder hinein erst nach 5 Sekunden.
   Als Panzer fährt er halb so schnell, hat aber 50 % mehr Feuerrate und 25 % mehr Schaden, auch mit dem anderen
   Schulter-Tool. Die Standardwaffe läuft bei jedem Zielen erst 0,6 Sekunden an. Sprint geht im Tankmode nicht.
+- **Infuser** (Rücken; keine Keywords und keine Slots): Alte Dampftechnik mit Schlauch und Pumpe. Je weniger Leben, desto
+  schneller fährt der Roboter und desto mehr Schaden machen alle seine Angriffe. Ab 20 % Leben ist es am stärksten, mit 30 %
+  mehr Tempo und 75 % mehr Schaden. Pumpe und Schlauch laufen dann auch schneller, und es dampft mehr.
 - **Spiegeln** (Erweiterung; Projektil): Alles, was nach vorn fliegt, fliegt auch nach hinten, mit 60 % Schaden und allen
   anderen Erweiterungen. Es kommt hinten aus demselben Rohr, auf derselben Seite. Granaten fliegen genauso weit nach hinten.
 - **Standardisierung** (Erweiterung; braucht Cooldown und Schaden, nur Schulter): Die Ladezeit ist ein Drittel kürzer, und das
