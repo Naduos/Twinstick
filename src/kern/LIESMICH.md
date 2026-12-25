@@ -57,7 +57,7 @@
 | `frost: { anteil, dauer }` | macht Getroffene langsamer, mit `explosion` alle im Kreis. `anteil: 0.2` ist 20 % langsamer |
 | `splitter: { anzahl, anteil }` | beim Treffer fliegen Splitter weiter, jeder mit diesem Anteil vom Schaden. Mit `explosion` fliegen sie rundum |
 | `blitz: { anzahl, anteil }` | springt vom Getroffenen auf so viele andere über, höchstens 240 weit |
-| `gruppe: neueId(z)` | gleiche Zahl für alle Geschosse eines Fächers: Am selben Ziel macht nur das erste vollen Schaden, jedes weitere 25 % |
+| `gruppe: neueId(z)` | gleiche Zahl für alle Geschosse eines Fächers: Am selben Ziel macht nur das erste vollen Schaden und volles Feuer, jedes weitere 25 % |
 | `strahl: 9` | wird ein Strahl mit dieser halben Breite: trifft sofort alle Gegner bis zur Wand, `durchschlag` zählt nur Einrichtung. Er steht danach in `z.strahlen`, siehe `strahl.js`. Gemalt wird er von `waffen` |
 | `aussehen: 'rakete'` | Bild, es gibt `schuss`, `rakete`, `granate` und `splitter`. Neue mit `geschossbild(...)` aus `geschossbild.js` |
 

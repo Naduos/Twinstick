@@ -4,7 +4,7 @@ import '../src/roboter/index.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
 import { leererRaum, setzeWelt } from '../src/kern/welt.js';
 import { schiesse } from '../src/kern/geschosse.js';
-import { gibSchild, neuerGegner, verletze } from '../src/kern/schaden.js';
+import { gibSchild, neueId, neuerGegner, verletze } from '../src/kern/schaden.js';
 import { zuendeAn } from '../src/kern/wirkungen.js';
 import { haltAn, weiter } from '../src/kern/lauf.js';
 import { system } from '../src/kern/systeme.js';
@@ -168,6 +168,15 @@ test('Brennen: Ein direkter Treffer mit Explosion legt nur einen Stapel auf', ()
   schuss(z, { schaden: 0, explosion: KNALL, brennen: { schaden: 5, dauer: 600 } });
   warte(z, 20);
   assert.equal(g.brennt.stapel.length, 1);
+});
+
+test('Brennen: Im Fächer legt der erste Treffer volles Feuer auf, jeder weitere 25 %, auch bei Explosionen', () => {
+  for (const extra of [{}, { schaden: 0, explosion: KNALL }]) {
+    const z = spiel(), g = gegner(z, 1150, 720, 1000), gruppe = neueId(z);
+    for (let i = 0; i < 3; i++) schuss(z, { gruppe, brennen: { schaden: 20, dauer: 600 }, ...extra });
+    warte(z, 20);
+    assert.deepEqual(g.brennt.stapel.map((s) => s.schaden), [20, 5, 5]);
+  }
 });
 
 test('Schild: fängt ab, bis er aufgebraucht ist, der Rest kommt durch', () => {

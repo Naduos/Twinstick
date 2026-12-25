@@ -8,9 +8,11 @@ export const BRENNTAKT = 30;          // alle halbe Sekunde ein kleiner Schaden
 // Zündet ein Ziel an. schaden: pro Sekunde, dauer: in Schritten.
 // Jedes Mal kommt ein eigener Stapel dazu, der einzeln abläuft. Der Schaden aller Stapel zählt zusammen.
 // quelle: Name für Feuer, in dem man steht. Davon gibt es nur einen Stapel, er wird verlängert statt verdoppelt.
+// mal: damit wird der Schaden dieses Stapels malgenommen, zum Beispiel 0.25.
 // ziel.brennt = { naechster, stapel: [{ schaden, ab, bis, von, quelle }] }, oder null
-export function zuendeAn(z, ziel, { schaden, dauer, quelle = null }, von = null) {
+export function zuendeAn(z, ziel, { schaden: voll, dauer, quelle = null }, von = null, mal = 1) {
   if (ziel.tot) return;
+  const schaden = voll * mal;
   const b = ziel.brennt ??= { naechster: z.schritt + BRENNTAKT, stapel: [] }, bis = z.schritt + dauer;
   const alt = quelle && b.stapel.find((s) => s.quelle === quelle);
   if (alt) Object.assign(alt, { schaden: Math.max(schaden, alt.schaden), bis: Math.max(bis, alt.bis), von });
