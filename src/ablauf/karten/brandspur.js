@@ -40,7 +40,7 @@ export function rechneSpur(z) {
   z.brandspur = z.brandspur.filter((f) => z.schritt < f.bis);
   for (const g of z.gegner) {
     const f = !g.tot && z.brandspur.find((o) => kreiseTreffen(o, g));
-    if (f) zuendeAn(z, g, { schaden: SCHADEN, dauer: NACHBRENNEN }, f.von);
+    if (f) zuendeAn(z, g, { schaden: SCHADEN, dauer: NACHBRENNEN, quelle: 'brandspur' }, f.von);
   }
 }
 
