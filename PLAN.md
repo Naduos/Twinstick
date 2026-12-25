@@ -161,6 +161,10 @@ Level 9 steigen die Chancen genauso weiter. In Truhen gibt es ab Level 8 nichts 
 | Truhen | 6 | 20 % | 40 % | 28 % | 12 % |
 | Truhen | 9 | 0 % | 34 % | 42 % | 24 % |
 
+**Einzigartige Funde:** 4 bis 5 pro Run, nur aus Truhen und von Bossen. In den Abschnitten 1 und 2 liegt sicher je einer in
+einer Truhe, und je einer kommt vom Boss zu seinen anderen Funden dazu. In Abschnitt 3 liegt mit 50 % Chance noch einer in
+einer Truhe. In der Truhe ersetzt er den normalen Fund.
+
 **Bosse:** Ein besiegter Boss lässt zwei Erweiterungen fallen, nie Tools. Beim ersten Boss ist jede zu
 70 % selten und zu 30 % meisterlich, nichts ist legendär. Beim zweiten sind es 40 % selten, 50 % meisterlich und
 10 % legendär, beim dritten 10 %, 60 % und 30 %. Der letzte Boss des Runs lässt vorerst
@@ -263,9 +267,31 @@ Waffe oder des Tools ab:
 | selten | 3 |
 | meisterlich | 4 |
 | legendär | 5 |
+| einzigartig | 3 |
 
 Seltenere Waffen und Tools haben außerdem bessere Werte. Auch Erweiterungen haben
 diese Seltenheitsstufen, seltene wirken stärker.
+
+**Einzigartige Gegenstände** (Roberts Seite, fertig): Eine eigene Stufe mit eigenen Gegenständen, die es in keiner anderen gibt.
+Sie sind ganz türkis getönt, und ein weißer verpixelter Schimmer läuft schräg darüber. Jeden gibt es höchstens einmal pro
+Run, für beide Spieler zusammen.
+
+- **Zeitstopp** (Schulter; Cooldown, Dauer): Alles steht 3 Sekunden lang, auch Bosse, nur die Spieler nicht. Geht alle 25
+  Sekunden und lädt erst nach dem Stopp. Schüsse hängen in der Luft und fliegen danach los. Auch Strahl, Sprint, Flammenwerfer und
+  Schockwelle wirken erst danach. Andere Tools laden weiter. Mit Nachladen verkürzt jeder Gegner, der in den 3 Sekunden
+  danach stirbt, die Ladezeit, höchstens auf die Hälfte. Mit Ladung geht der nächste erst nach 3 Sekunden normaler Zeit.
+- **Turretmode** (Schulter; Cooldown): Der Roboter baut sich in 1,5 Sekunden zum festen Geschützturm um und in 0,7 Sekunden
+  wieder zurück. Beim Umbau steht er still und schießt nicht. Raus kommt man jederzeit, wieder hinein erst nach 5 Sekunden.
+  Als Turm hat er 50 % mehr Feuerrate und 25 % mehr Schaden, auch mit dem anderen Schulter-Tool. Die Standardwaffe läuft bei
+  jedem Zielen erst 0,6 Sekunden an. Sprint geht als Turm nicht.
+- **Spiegeln** (Erweiterung; Projektil): Alles, was nach vorn fliegt, fliegt auch nach hinten, mit 60 % Schaden und allen
+  anderen Erweiterungen. Es kommt hinten aus demselben Rohr, auf derselben Seite. Granaten fliegen genauso weit nach hinten.
+- **Standardisierung** (Erweiterung; braucht Cooldown und Schaden, nur Schulter): Die Ladezeit ist ein Drittel kürzer, und das
+  Tool löst beim Zielen von selbst aus, sobald es bereit ist. Die Schockwelle löst immer aus. Der Sprint fährt in
+  Zielrichtung, die Granate fliegt auf den Gegner, auf den man zielt. Die Schultertaste macht nichts mehr.
+- **Kernschmelze** (Erweiterung; Explosion, gibt Dauer): Statt der Explosion bleibt 3 Sekunden lang eine Fläche in der Farbe des
+  Spielers liegen. Sie macht zusammen doppelt so viel Schaden, und überlappende Flächen zählen voll. Mit Nachbeben kommt danach
+  am selben Ort noch eine.
 
 Die Standardwaffe schießt 3 Mal pro Sekunde mit je 10 Schaden, bis 200 Pixel
 außerhalb des Bildschirms und mit ganz leichter Streuung. Sie zielt von sich aus leicht mit,
