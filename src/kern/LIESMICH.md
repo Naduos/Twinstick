@@ -49,6 +49,7 @@
 | Feld | Wirkung |
 |---|---|
 | `explosion: { radius, schaden }` | explodiert beim Aufprall und am Ende der Reichweite. Bei Spielern verletzt das nur Gegner |
+| `explosion` mit `dazu`, `gedraenge`, `zieht`, `beben`, `bomben` | zweiter Knall, mehr Schaden pro Getroffenem, Sog zur Mitte, Nachbeben, kleine Bomben. Genaueres oben in `geschosse.js`, gerechnet in `folgeknall.js` |
 | `bogen: true` | fliegt über jede Einrichtung, aber nicht über Gegner und Wände. Braucht `reichweite` |
 | `durchschlag: 2` | fliegt durch 2 Gegner hindurch |
 | `abprallen: 3` | prallt 3 Mal von Wänden ab, nicht von Einrichtung |
@@ -59,8 +60,10 @@
 | `blitz: { anzahl, anteil }` | springt vom Getroffenen auf so viele andere über, höchstens 240 weit |
 | `gruppe: neueId(z)` | gleiche Zahl für alle Geschosse eines Fächers: Am selben Ziel macht nur das erste vollen Schaden und volles Feuer, jedes weitere 25 % |
 | `strahl: 9` | wird ein Strahl mit dieser halben Breite: trifft sofort alle Gegner bis zur Wand, `durchschlag` zählt nur Einrichtung. Er steht danach in `z.strahlen`, siehe `strahl.js`. Gemalt wird er von `waffen` |
-| `aussehen: 'rakete'` | Bild, es gibt `schuss`, `rakete`, `granate` und `splitter`. Neue mit `geschossbild(...)` aus `geschossbild.js` |
+| `aussehen: 'rakete'` | Bild, es gibt `schuss`, `rakete`, `granate`, `bombe` und `splitter`. Neue mit `geschossbild(...)` aus `geschossbild.js` |
 
+- `s.schutz = 0.25` gibt einem Spieler 25 % weniger Schaden.
+- Ein Sog zieht nur Gegner mit `friert: true`. Bosse haben das nicht und bleiben stehen.
 - `gibSchild(z, ziel, { leben, dauer })` aus `schaden.js` gibt einen Schild rundum. Gemalt wird er vom Kern. Ereignisse: `schildGetroffen` (`ziel, menge, von`) und `schildWeg` (`ziel`).
 - `zuendeAn(z, ziel, { schaden, dauer }, von)` aus `wirkungen.js` zündet etwas ohne Geschoss an. Jeder Aufruf legt einen Stapel auf. Bei Feuer, in dem man steht, `quelle: 'name'` mitgeben: Davon gibt es nur einen Stapel, der sich verlängert.
 - Splitter und Blitz geben `brennen` und `frost` des Schusses voll weiter. Sie lösen selbst nie Splitter oder Blitze aus, damit keine Endlosketten entstehen.
@@ -77,6 +80,8 @@ Alles dazu steht in `gegenstaende.js`, die Felder stehen oben in der Datei.
 - `s.slots` hat pro Spieler `standardwaffe`, `schulterL`, `schulterR` und `ruecken`, am Anfang alle `null`. Der Kern füllt sie nicht selbst.
 - `keywordsVon(g)` nennt alle Keywords, auch die von eingebauten Erweiterungen. `passtHinein(e, g)` braucht darum den ganzen Gegenstand, nicht nur die Sorte.
 - `stecktSchon(e, g, platz)` sagt, ob von einer Erweiterung mit `einzeln` schon eine an einem anderen Platz steckt. Vor dem Einbauen zusätzlich zu `passtHinein` prüfen.
+- `findbareSorten(z, art)` nennt, was gerade als Fund vorkommen darf. Mit `nurZuZweit: true` fehlt eine Erweiterung, wenn man allein spielt.
+- `ladungen.js`: Tools mit mehreren Ladungen. `ladestand(z, g)` sagt, wie viele bereit sind.
 - `passtInSlot`, `passtHinein` und `freiePlaetze` prüfen nur. Ein- und Ausbauen gehört zu `roboter`.
 - `SELTENHEITEN` hat Name, Slots, Stärke und Farbe jeder Stufe.
 
