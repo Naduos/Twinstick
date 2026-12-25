@@ -33,7 +33,7 @@ export function rufeAlle(z, b) { while (drohnen(z).length < hoechstens(z)) neueD
 export function setzeUmDenBoss(z, b) { for (const g of drohnen(z)) setzeHin(g, platzVon(z, b, g)); }
 
 export function drohneWeg(z, b, g) { if (!g.geht) b.neueDrohnen.push(z.schritt + wiederNach(b)); }
-// In der zweiten Phase kommen sie doppelt so schnell nach, auch die, auf die er schon wartet.
+// In der zweiten Phase kommen sie schneller nach, auch die, auf die er schon wartet.
 const wiederNach = (b) => (b.wut ? DROHNEN.wiederNachWut : DROHNEN.wiederNach);
 export function beeileNachschub(z, b) { b.neueDrohnen = b.neueDrohnen.map((s) => Math.min(s, z.schritt + wiederNach(b))); }
 

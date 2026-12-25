@@ -199,20 +199,20 @@ test('Die Drohnen heilen spürbar, aber nie so viel, wie er abbekommt', () => {
   assert.ok(gehoert.includes('drohnenheilung'));
 });
 
-test('Ab der Hälfte: Schuss an die Decke, sieben Trümmer, gleich viele Drohnen, dreifacher Laser', () => {
+test('Ab der Hälfte: Schuss an die Decke, vier bis sechs Trümmer, gleich viele Drohnen, dreifacher Laser', () => {
   const z = imKampf(), b = z.kerkermeister;
   bringeAuf(z, 0.49);
   laufe(z, 2);
   assert.equal(b.zustand, 'decke');
   bis(z, () => b.zustand === 'springt');
-  assert.equal(liegende(z).length, 7);
+  assert.ok(liegende(z).length >= 4 && liegende(z).length <= 6);
   for (const s of z.spieler) assert.ok(!inWand(z, s.x, s.y, 5));
   assert.equal(drohnen(z).length, 7);
   zaeheDrohnen(z);
   bis(z, () => b.zustand === 'steht');
   verletze(z, drohnen(z)[0], 1e7, z.spieler[0].id);
   assert.equal(drohnen(z).length, 6);
-  laufe(z, DROHNEN.wiederNach / 2 - 5);
+  laufe(z, DROHNEN.wiederNach * 0.75 - 5);
   assert.equal(drohnen(z).length, 6);
   bis(z, () => drohnen(z).length === 7, 100);
   bis(z, () => !b.laser.length);
