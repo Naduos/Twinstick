@@ -9,6 +9,7 @@ import '../src/funde/index.js';
 import '../src/boss5/index.js';
 import { GIFT, HELFER, LEBEN, LEBEN_ZU_ZWEIT, MINEN, RAKETEN, RAMM, STERBEN } from '../src/boss5/zahlen.js';
 import { abstand, helfer, istWrack, zurStrecke } from '../src/boss5/zustand.js';
+import { SCHNAPPERPLAETZE, arena } from '../src/boss5/arena.js';
 import { HEISS_AB, imHieb } from '../src/boss5/pilz.js';
 import { DUNKEL, ausgangsaufzug } from '../src/level/abfahrt.js';
 import { naechsteMap } from '../src/level/naechste.js';
@@ -21,6 +22,7 @@ import { bossStation } from '../src/kern/run.js';
 import { verletze } from '../src/kern/schaden.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
 import { melde, system } from '../src/kern/systeme.js';
+import { neuerZufall } from '../src/kern/zufall.js';
 import { setzeWelt } from '../src/kern/welt.js';
 
 const gehoert = new Set(), treffer = [];
@@ -78,12 +80,23 @@ test('Er liegt als Wrack da, bis alle auf der Lichtung sind, und ist bis zum Kam
   assert.equal(boss(z).maxLeben, LEBEN * LEBEN_ZU_ZWEIT);
 });
 
-test('Auf der Lichtung stehen vier Wracks, zwei Sporenpilze und fünf Schnapper, alles ist erreichbar', () => {
+test('Auf der Lichtung stehen vier Wracks, zwei Sporenpilze und zwei Schnapper, alles ist erreichbar', () => {
   const z = ankunft(), zahl = (art) => z.einrichtung.filter((d) => d.art.startsWith(art)).length;
-  assert.deepEqual([zahl('roboterwrack'), zahl('sporenpilz'), zahl('schnapper')], [4, 2, 5]);
-  assert.equal(z.schnapper.length, 5);
+  assert.deepEqual([zahl('roboterwrack'), zahl('sporenpilz'), zahl('schnapper')], [4, 2, 2]);
+  assert.equal(z.schnapper.length, 2);
   const wege = messeWege({ ...z.welt, waende: z.welt.waende.filter((w) => !w.tuer) }, 20, 26);
   for (const [x, y] of [[640, 100], [120, 250], [1150, 550], [1290, 360]]) assert.ok(wege.naechster({ x: x - 30, y: y - 30, b: 60, h: 60 }, x, y) >= 0, `${x}/${y}`);
+});
+
+test('Vor jedem Kampf werden zwei von fünf Plätzen für die Schnapper ausgelost', () => {
+  const zufall = neuerZufall(3), paare = new Map();
+  for (let i = 0; i < 2000; i++) {
+    const [a, b, ...rest] = arena({ zufall }).einrichtung.filter((d) => d.art === 'schnapper').map((d) => SCHNAPPERPLAETZE.findIndex(([x, y]) => x === d.x && y === d.y)).sort();
+    assert.ok(a >= 0 && b > a && !rest.length);
+    paare.set(`${a}${b}`, (paare.get(`${a}${b}`) ?? 0) + 1);
+  }
+  assert.equal(paare.size, 10);
+  for (const [paar, zahl] of paare) assert.ok(zahl > 140 && zahl < 260, `${paar}: ${zahl}`);
 });
 
 test('Raketen treffen im angezeigten Kreis, wer hinausfährt, bleibt heil', () => {
@@ -110,7 +123,7 @@ test('Beim Rammstoß steht die Bahn am Ende fest. Er trifft jeden nur einmal und
   bis(z, () => !b.bahn);
   assert.ok(abstand(boss(z), { x: x2, y: y2 }) < 1);
   assert.ok(vomBoss(z, RAMM.schaden).length <= 1);
-  assert.equal(z.einrichtung.filter((d) => d.art === 'sporenpilz' || d.art === 'schnapper').length, 7);
+  assert.equal(z.einrichtung.filter((d) => d.art === 'sporenpilz' || d.art === 'schnapper').length, 4);
   for (let i = 0; i < 12 && wracks() === 4; i++) { const [w] = z.einrichtung.filter(istWrack); bis(z, () => b.bahn); stelle(s, w.x + 80, w.y + 60); bis(z, () => !b.bahn); }
   assert.ok(wracks() < 4);
 });
@@ -123,6 +136,7 @@ test('Minen gehen erst nach der Warnzeit hoch', () => {
   treffer.length = 0;
   while (z.schritt < m.knallt - 1) { stelle(z.spieler[0], m.x + 60, m.y); b.minen = [m]; laufe(z, 1); }
   assert.equal(vomBoss(z, MINEN.schaden).length, 0);
+  z.spieler[0].schonBis = 0;                  // falls ihn gerade ein Helfer getroffen hat
   laufe(z, 1);
   assert.equal(vomBoss(z, MINEN.schaden).length, 1);
 });
