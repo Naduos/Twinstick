@@ -6,7 +6,7 @@ import { inWand } from '../../kern/kollision.js';
 import { PIXEL, maleSchein } from '../../kern/pixel/bilder.js';
 import { REIHEN, SPIELERREIHE } from '../../kern/pixel/farben.js';
 import { schiesseFaecher } from '../faecher.js';
-import { PROJEKTIL } from '../treffer.js';
+import { PROJEKTIL, SCHADEN } from '../treffer.js';
 import { SCHULTERN, bis, feuere, geradeaus, knallWerte, schultermuendung, schultertool, seit } from './schulter.js';
 
 const ANFANG = 120;                   // so weit vorn erscheint der Zielkreis
@@ -19,7 +19,7 @@ gegenstand('granatwerfer', {
   keywords: ['projektil', 'schaden', 'cooldown', 'explosion', 'flaeche'],
   werte: {
     schaden: 45, schussrate: 1 / 5, tempo: 620, explosionsradius: 156,
-    ...PROJEKTIL, strahlbreite: 21,
+    ...SCHADEN, ...PROJEKTIL, strahlbreite: 21,
   },
   besser: { schaden: 'mehr' },
   // 1 und 2: Rückstoß, 3 und 4: die Trommel dreht sich weiter

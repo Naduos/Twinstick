@@ -6,25 +6,32 @@ import { melde } from './systeme.js';
 export const BRENNTAKT = 30;          // alle halbe Sekunde ein kleiner Schaden
 
 // Zündet ein Ziel an. schaden: pro Sekunde, dauer: in Schritten.
-// Brennt es schon, zählt der stärkere Schaden und die längere Zeit.
-export function zuendeAn(z, ziel, { schaden, dauer }, von = null) {
+// Jedes Mal kommt ein eigener Stapel dazu, der einzeln abläuft. Der Schaden aller Stapel zählt zusammen.
+// quelle: Name für Feuer, in dem man steht. Davon gibt es nur einen Stapel, er wird verlängert statt verdoppelt.
+// mal: damit wird der Schaden dieses Stapels malgenommen, zum Beispiel 0.25.
+// ziel.brennt = { naechster, stapel: [{ schaden, ab, bis, von, quelle }] }, oder null
+export function zuendeAn(z, ziel, { schaden: voll, dauer, quelle = null }, von = null, mal = 1) {
   if (ziel.tot) return;
-  const alt = ziel.brennt;
-  ziel.brennt = {
-    schaden: Math.max(schaden, alt?.schaden ?? 0), bis: Math.max(z.schritt + dauer, alt?.bis ?? 0),
-    naechster: alt?.naechster ?? z.schritt + BRENNTAKT, von,
-  };
+  const schaden = voll * mal;
+  const b = ziel.brennt ??= { naechster: z.schritt + BRENNTAKT, stapel: [] }, bis = z.schritt + dauer;
+  const alt = quelle && b.stapel.find((s) => s.quelle === quelle);
+  if (alt) Object.assign(alt, { schaden: Math.max(schaden, alt.schaden), bis: Math.max(bis, alt.bis), von });
+  else b.stapel.push({ schaden, ab: z.schritt, bis, von, quelle });
 }
 
+// Alle Stapel zählen im selben Takt, jeder nur in seiner Zeit. Pro Verursacher gibt es einen Treffer.
 export function rechneBrennen(z) {
   for (const o of [...z.spieler, ...z.gegner]) {
     const b = o.brennt;
     if (!b) continue;
     if (!o.tot && z.schritt >= b.naechster) {
       b.naechster += BRENNTAKT;
-      verletze(z, o, (b.schaden * BRENNTAKT) / 60, b.von);
+      const summen = new Map();
+      for (const s of b.stapel) if (s.ab < z.schritt) summen.set(s.von, (summen.get(s.von) ?? 0) + s.schaden);
+      for (const [von, schaden] of summen) verletze(z, o, (schaden * BRENNTAKT) / 60, von);
     }
-    if (o.tot || z.schritt >= b.bis) o.brennt = null;
+    b.stapel = b.stapel.filter((s) => z.schritt < s.bis);
+    if (o.tot || !b.stapel.length) o.brennt = null;
   }
 }
 

@@ -67,7 +67,7 @@ export function wandDazwischen(z, a, b) {
 
 // Schaden einer Explosion { x, y, radius, schaden, von, nurGegner }: überall im Kreis gleich, an Spielern und Gegnern.
 // brennen: { schaden, dauer } zündet alle Getroffenen an, frost: { anteil, dauer } macht sie langsamer. Beides freiwillig.
-// mal: (ziel) => Zahl, mit der der Schaden dieses Ziels malgenommen wird, freiwillig.
+// mal: (ziel) => Zahl, mit der Schaden und Feuer dieses Ziels malgenommen wird, freiwillig.
 // nurGegner: true verschont die Spieler, so ist es bei ihren eigenen Waffen.
 // Zerstörbare Einrichtung geht immer ganz kaputt. Nur Wände schützen. Gibt alle Getroffenen zurück.
 export function explosionsschaden(z, e) {
@@ -75,8 +75,8 @@ export function explosionsschaden(z, e) {
   const getroffen = [];
   for (const o of e.nurGegner ? [...z.gegner] : [...z.spieler, ...z.gegner]) {
     if (o.tot || !trifft(o, o.radius)) continue;
-    const zaehlt = verletze(z, o, e.schaden * (e.mal?.(o) ?? 1), e.von) || o.team === 'gegner';
-    if (e.brennen && zaehlt) zuendeAn(z, o, e.brennen, e.von);
+    const mal = e.mal?.(o) ?? 1, zaehlt = verletze(z, o, e.schaden * mal, e.von) || o.team === 'gegner';
+    if (e.brennen && zaehlt) zuendeAn(z, o, e.brennen, e.von, mal);
     if (e.frost && zaehlt) friereEin(z, o, e.frost);
     getroffen.push(o);
   }

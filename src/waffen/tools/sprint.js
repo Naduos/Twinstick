@@ -1,17 +1,18 @@
 // Kurzer Satz in Fahrtrichtung: unverwundbar, durch Gegner hindurch, und wer gerammt wird, bekommt Schaden.
 import { gegenstand } from '../../kern/gegenstaende.js';
 import { bewegeKreis, kreiseTreffen } from '../../kern/kollision.js';
-import { verletze } from '../../kern/schaden.js';
 import { maleSchein } from '../../kern/pixel/bilder.js';
 import { SPIELERREIHE } from '../../kern/pixel/farben.js';
+import { SCHADEN, trefferWerte, triffGegner } from '../treffer.js';
 import { bis, schultertool, seit, verbrauche } from './schulter.js';
+import { maleSpur } from './sprintspur.js';
 
 const TEMPO = 21;                     // Pixel pro Schritt, gut dreimal so schnell wie Fahren
 
 gegenstand('sprint', {
   name: 'Sprint', art: 'schulter',
   keywords: ['schaden', 'cooldown'],
-  werte: { schaden: 25, schussrate: 1 / 4, strecke: 208 },
+  werte: { schaden: 25, schussrate: 1 / 4, strecke: 208, ...SCHADEN },
   besser: { schaden: 'mehr' },
   // 1 und 2: die Düsen feuern, 3: ausgeglüht
   animation(z, s, g) {
@@ -41,7 +42,7 @@ schultertool('sprint', {
   druecke(z, s, g, w) {
     if (s.sprint) return;             // der andere Sprint läuft noch
     verbrauche(z, g, w);
-    s.sprint = { rest: w.strecke, x: s.fahrt.x, y: s.fahrt.y, schaden: w.schaden, schon: [] };
+    s.sprint = { rest: w.strecke, x: s.fahrt.x, y: s.fahrt.y, schaden: w.schaden, wirkung: trefferWerte(w), schon: [] };
   },
 });
 
@@ -56,7 +57,7 @@ export function rechneSprint(z, s) {
   for (const g of [...z.gegner]) {
     if (g.tot || p.schon.includes(g.id) || !kreiseTreffen(s, g)) continue;
     p.schon.push(g.id);
-    verletze(z, g, p.schaden, s.id);
+    triffGegner(z, g, p.schaden, p.wirkung, s.id);
   }
   if (p.rest <= 0) s.sprint = null;
 }
@@ -66,5 +67,6 @@ export function maleSprint(ctx, z, bild) {
     if (s.tot || !s.sprint) continue;
     const { x, y } = bild.pos(s), farbe = SPIELERREIHE[s.platz];
     for (let i = 1; i <= 4; i++) maleSchein(ctx, x - s.sprint.x * i * 18, y - s.sprint.y * i * 18, 18 - i * 2, i < 3 ? farbe : 'feuer', 0.6 - i * 0.1);
+    maleSpur(ctx, z, s, { x, y });
   }
 }

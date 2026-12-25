@@ -34,9 +34,10 @@ const GOLDEN = { c: -0.7373688780783197, s: 0.6754902942615238 };
 // frost        { anteil, dauer }: macht Getroffene langsamer, bei einer Explosion alle im Kreis
 // splitter     { anzahl, anteil }: beim Treffer fliegen so viele Splitter weiter, jeder mit diesem Anteil vom Schaden.
 //              Bei einer Explosion fliegen sie rundum, auch wenn sie niemanden trifft
-//              brennen und frost geben sie voll weiter. Splitter und Blitz lösen nie neue aus, sonst gäbe es Endlosketten
+//              brennen und frost geben sie voll weiter, jeder Treffer ist ein eigener Stapel Feuer.
+//              Splitter und Blitz lösen nie neue aus, sonst gäbe es Endlosketten
 // blitz        { anzahl, anteil }: vom Getroffenen springt ein Blitz auf so viele andere über, mit brennen und frost
-// gruppe       eine neueId(z) für alle Geschosse eines Fächers: Nur das erste macht einem Ziel vollen Schaden,
+// gruppe       eine neueId(z) für alle Geschosse eines Fächers: Nur das erste macht einem Ziel vollen Schaden und Feuer,
 //              jedes weitere 25 %. Gilt auch für ihre Explosionen
 // strahl       halbe Breite in Pixeln: Es wird ein Strahl, der sofort alles bis zur Wand trifft, siehe strahl.js.
 //              Er geht durch alle Gegner, und jeder löst explosion, splitter und blitz aus. durchschlag zählt hier nur
@@ -93,9 +94,9 @@ function zersplittere(z, g, schaden, ohne, rundum) {
   }
 }
 
-// ziel: wen das Geschoss direkt getroffen hat, sonst null
+// ziel: wen das Geschoss direkt getroffen hat, sonst null. Gibt die ids aller Getroffenen zurück
 function knalle(z, g, x, y, ziel = null) {
-  if (!g.explosion) return;
+  if (!g.explosion) return [];
   const { radius, schaden } = g.explosion;
   const getroffen = explodiere(z, {
     x, y, radius, schaden, brennen: g.brennen, frost: g.frost, von: g.von, nurGegner: g.team === 'spieler', mal: (o) => malGruppe(z, g.gruppe, o),
@@ -103,6 +104,7 @@ function knalle(z, g, x, y, ziel = null) {
   g.x = x; g.y = y;                    // Splitter starten nie in einer Wand
   if (g.splitter) zersplittere(z, g, schaden, ziel ? [ziel.id] : [], true);
   if (g.blitz && getroffen.length) blitze(z, g, { x, y }, schaden, getroffen, radius + BLITZWEITE);
+  return getroffen;
 }
 
 function blitze(z, g, ort, schaden, ohne, weite) {
@@ -130,11 +132,13 @@ function stoppe(z, g, vorher) {
 function trifftZiel(z, g, ziel) {
   if (g.durchschlag > 0) { g.durchschlag--; g.schon.push(ziel.id); }
   else g.weg = true;
-  const schaden = g.schaden > 0 ? g.schaden * malGruppe(z, g.gruppe, ziel) : 0;
-  const zaehlt = verletze(z, ziel, schaden, g.von) || ziel.team === 'gegner';   // ein geschützter Spieler fängt kein Feuer
-  if (g.brennen && zaehlt) zuendeAn(z, ziel, g.brennen, g.von);
+  // Steckt der Schaden ganz in der Explosion, zählt erst sie als Treffer.
+  const mal = g.schaden > 0 || !g.explosion ? malGruppe(z, g.gruppe, ziel) : 1;
+  const zaehlt = verletze(z, ziel, g.schaden * mal, g.von) || ziel.team === 'gegner';   // ein geschützter Spieler fängt kein Feuer
   if (g.frost && zaehlt) friereEin(z, ziel, g.frost);
-  if (g.explosion) { knalle(z, g, g.x, g.y, ziel); return; }
+  const imKnall = knalle(z, g, g.x, g.y, ziel);      // die Explosion zündet selbst an, sonst gäbe ein Treffer zwei Stapel
+  if (g.brennen && zaehlt && !imKnall.includes(ziel.id)) zuendeAn(z, ziel, g.brennen, g.von, mal);
+  if (g.explosion) return;
   if (g.splitter) zersplittere(z, g, g.schaden, [ziel.id], false);
   if (g.blitz) blitze(z, g, { x: ziel.x, y: ziel.y }, g.schaden, [ziel.id], BLITZWEITE);
 }
