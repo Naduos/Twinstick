@@ -10,6 +10,8 @@ import { setzeWelt } from '../src/kern/welt.js';
 import { neuerZufall } from '../src/kern/zufall.js';
 import { LEER } from '../src/kern/eingabe/format.js';
 import { gangZustand, gegnerInSicht } from '../src/anzeige/erkundung.js';
+import { bekannteDinge, kartenlage } from '../src/anzeige/grossekarte.js';
+import { bekannterTeil } from '../src/anzeige/kartenbild.js';
 import { MASS, kartenfarben, neueKarte } from '../src/anzeige/karte.js';
 
 const maps = [1, 2, 3, 4, 5, 6].map((n) => neueBasis(neuerZufall(n)));
@@ -111,4 +113,33 @@ test('Eine neue Map beginnt wieder leer', () => {
   setzeWelt(z, neueBasis(z.zufall));
   spielSchritt(z, [LEER, null]);
   assert.deepEqual(z.minimap, { raeume: [], gaenge: {} });
+});
+
+test('Große Karte: Die Mitte des Bekannten liegt in der Bildschirmmitte, und alles passt hinein', () => {
+  for (const welt of maps) {
+    const karte = neueKarte(welt);
+    for (const anzahl of [1, 4, welt.raeume.length]) {
+      const minimap = { raeume: welt.raeume.slice(0, anzahl).map((r) => r.id), gaenge: {} };
+      const teil = bekannterTeil(kartenfarben(karte, minimap), karte.b), { feld, x, y } = kartenlage(teil);
+      assert.ok(feld >= 1 && ((teil.b * feld <= 560 && teil.h * feld <= 472) || (teil.b * feld <= 900 && teil.h * feld <= 320)), `${teil.b} x ${teil.h}`);
+      assert.ok(Math.abs(x + (teil.x + teil.b / 2) * feld - 480) <= 0.5 && Math.abs(y + (teil.y + teil.h / 2) * feld - 270) <= 0.5);
+    }
+  }
+});
+
+test('Große Karte: Funde sieht man nur, wo schon jemand war', () => {
+  const { z, stelle } = spiel(), [a, b] = z.welt.raeume.filter((r) => r.form === 'rechteck');
+  stelle(0, mitte(a));
+  const da = mitte(a), fern = mitte(b);
+  assert.deepEqual(bekannteDinge(z, [da, fern]), [da]);
+});
+
+test('Gehen zwei Räume offen ineinander über, sieht man auch die nahen Gegner nebenan', () => {
+  const z = neuesSpiel(3), raum = (id, x) => ({ id, x, y: 0, b: 1000, h: 700 });
+  setzeWelt(z, { breite: 6000, hoehe: 700, start: { x: 900, y: 350 }, waende: [], aufzuege: [], tuerraeume: [], gaenge: [], raeume: [raum(0, 0), raum(1, 1000), raum(2, 2040)] });
+  spielSchritt(z, [LEER, null]);
+  z.kamera = { ...z.kamera, x: 900, y: 350 };
+  const gegner = [100, 1200, 1950, 2100].map((x) => neuerGegner(z, { x, y: 350, radius: 20, leben: 10 }));
+  z.gegner = gegner;
+  assert.deepEqual(gegnerInSicht(z).map((g) => g.x), [100, 1200]);      // 1950 ist zu weit weg, 2100 hinter einer Wand
 });

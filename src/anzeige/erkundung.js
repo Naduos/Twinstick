@@ -2,8 +2,9 @@
 //   raeume   Nummern der Räume, in denen schon jemand war
 //   gaenge   { Nummer: [Anfang, Ende] }, true = an diesem Ende war schon jemand.
 //            Gänge, in denen noch niemand war, fehlen.
-import { gebieteBei, imGebiet } from '../kern/gebiete.js';
+import { gebieteBei, imGebiet, stueckeVon } from '../kern/gebiete.js';
 import { lebende } from '../kern/schaden.js';
+import { DRAUSSEN, SICHT_B, SICHT_H } from '../kern/werte.js';
 
 const DANEBEN = 60;                    // so knapp neben einem Gebiet gehört ein Spieler noch dazu, etwa in einer Tür
 
@@ -22,11 +23,31 @@ export function erkunde(z) {
   }
 }
 
+// Räume, die ohne Gang und ohne Wand ineinander übergehen, etwa zwei Schluchten: Raum -> Räume direkt daneben
+const nachbarn = new WeakMap();        // Map -> Nachbarn, nur Zwischenspeicher
+const beruehrt = (p, q) => p.x <= q.x + q.b && q.x <= p.x + p.b && p.y <= q.y + q.h && q.y <= p.y + p.h;
+function offeneNachbarn(welt) {
+  if (!nachbarn.has(welt)) {
+    nachbarn.set(welt, new Map((welt.raeume ?? []).map((r) => [r, welt.raeume.filter((o) => o !== r
+      && stueckeVon(r).some((p) => stueckeVon(o).some((q) => beruehrt(p, q))))])));
+  }
+  return nachbarn.get(welt);
+}
+
+const imKampf = (z, g) => Math.abs(g.x - z.kamera.x) <= SICHT_B / 2 + DRAUSSEN && Math.abs(g.y - z.kamera.y) <= SICHT_H / 2 + DRAUSSEN;
+
 // Alle lebenden Gegner in den Räumen und Gängen, in denen gerade ein lebender Spieler ist.
 // Jeder Gegner gehört zu einem Gebiet, notfalls zum nächsten, damit keiner auf der Karte fehlt.
+// Geht ein Raum offen in den nächsten über, sieht man die Grenze im Spiel nicht. Dann zählen auch die Gegner von
+// nebenan, die im Bild oder knapp daneben sind.
 export function gegnerInSicht(z) {
   const hier = new Set(lebende(z.spieler).flatMap((s) => gebieteBei(z.welt, s, DANEBEN)));
-  return hier.size ? lebende(z.gegner).filter((g) => gebieteBei(z.welt, g).some((r) => hier.has(r))) : [];
+  if (!hier.size) return [];
+  const offen = offeneNachbarn(z.welt), nebenan = new Set([...hier].flatMap((r) => offen.get(r) ?? []));
+  return lebende(z.gegner).filter((g) => {
+    const seine = gebieteBei(z.welt, g);
+    return seine.some((r) => hier.has(r)) || (seine.some((r) => nebenan.has(r)) && imKampf(z, g));
+  });
 }
 
 // 'hell' = ganz durchgefahren, 'dunkel' = bekannt, null = noch nicht zu sehen.
