@@ -1,6 +1,7 @@
 // Pixelschrift: Großbuchstaben, Ziffern und ein paar Zeichen, 5 breit und 7 hoch.
 import { REIHEN, UMRISS } from './farben.js';
 import { figurAus, maleFigur } from './bilder.js';
+import { schimmer } from './schimmer.js';
 
 // Pro Zeichen 7 Zeilen, jede Zeile ist eine Zahl mit 5 Bits (16 = ganz links, 1 = ganz rechts).
 const ZEICHEN = {
@@ -42,7 +43,8 @@ function textbild(text, reihe, gross) {
   return { b, h, farben };
 }
 
-// Malt mit der Mitte bei (x, y). reihe: Name aus farben.js, gross: ganze Zahl
+// Malt mit der Mitte bei (x, y). reihe: Name aus farben.js, gross: ganze Zahl. Türkise Schrift schimmert von selbst.
 export function maleText(ctx, text, x, y, reihe = 'metall', gross = 1) {
-  maleFigur(ctx, figurAus(`text/${reihe}/${gross}/${text}`, () => textbild(text, reihe, gross)), x, y);
+  const name = `text/${reihe}/${gross}/${text}`, f = figurAus(name, () => textbild(text, reihe, gross));
+  maleFigur(ctx, reihe === 'tuerkis' ? schimmer(f, name, false) : f, x, y);
 }

@@ -61,24 +61,27 @@ function hoehe(g) {
   return 4 * t * (1 - t) * BOGENHOEHE;
 }
 
+const maleGeschosse = (welche) => (ctx, z, bild) => {
+  for (const g of z.geschosse) {
+    if (!welche(z, g)) continue;
+    const { x, y } = bild.pos(g), farbe = reiheVon(g), r = Math.max(1.4, g.radius / 3), h = hoehe(g);
+    const { groesse, teile, umriss = true } = bilder.get(g.aussehen) ?? bilder.get('schuss');
+    const f = gedreht(`geschoss/${g.aussehen}/${farbe}/${r}`, groesse, g.richtung, () => teile(farbe, r), umriss);
+    maleSchein(ctx, x, y - h, 9, g.brennen ? 'feuer' : farbe, 0.5);
+    maleFigur(ctx, f, x, y - h, 0);
+    if (h > 0) {                  // der Schatten bleibt am Boden
+      ctx.globalAlpha = 0.4;
+      ctx.fillStyle = '#000';
+      ctx.fillRect(x - 2.5 * PIXEL, y - PIXEL, 5 * PIXEL, 2 * PIXEL);
+      ctx.globalAlpha = 1;
+    }
+  }
+};
+
 system({
   name: 'geschossbild',
-  zeichnen: [{
-    ebene: 50,
-    male(ctx, z, bild) {
-      for (const g of z.geschosse) {
-        const { x, y } = bild.pos(g), farbe = reiheVon(g), r = Math.max(1.4, g.radius / 3), h = hoehe(g);
-        const { groesse, teile, umriss = true } = bilder.get(g.aussehen) ?? bilder.get('schuss');
-        const f = gedreht(`geschoss/${g.aussehen}/${farbe}/${r}`, groesse, g.richtung, () => teile(farbe, r), umriss);
-        maleSchein(ctx, x, y - h, 9, g.brennen ? 'feuer' : farbe, 0.5);
-        maleFigur(ctx, f, x, y - h, 0);
-        if (h > 0) {                  // der Schatten bleibt am Boden
-          ctx.globalAlpha = 0.4;
-          ctx.fillStyle = '#000';
-          ctx.fillRect(x - 2.5 * PIXEL, y - PIXEL, 5 * PIXEL, 2 * PIXEL);
-          ctx.globalAlpha = 1;
-        }
-      }
-    },
-  }],
+  zeichnen: [
+    { ebene: 50, imZeitstopp: true, male: maleGeschosse((z, g) => !z.zeitstopp || g.team === 'spieler') },
+    { ebene: 36, male: maleGeschosse((z, g) => !!z.zeitstopp && g.team !== 'spieler') },        // im Zeitstopp gehören sie zur Welt
+  ],
 });

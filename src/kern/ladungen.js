@@ -4,7 +4,9 @@
 //   vollAb      ab diesem Schritt sind alle wieder da. Fehlt es, war das Tool noch nie benutzt
 //   benutztAm   letztes Benutzen
 //   bereitAb    ab diesem Schritt ist mindestens eine da
+//   gesperrtBis freiwillig: vorher ist keine bereit, egal wie viele da sind
 import { werteVon } from './gegenstaende.js';
+import { rueckeVor } from './zeitstopp.js';
 
 const hoechstens = (g) => 1 + (werteVon(g).ladungen ?? 0);
 
@@ -28,5 +30,15 @@ export function stimmeAb(z, g) {
   if (!(g.vollAb > z.schritt)) return;
   const alle = hoechstens(g);
   g.vollAb = Math.min(g.vollAb, z.schritt + alle * g.ladezeit);
-  g.bereitAb = g.vollAb - (alle - 1) * g.ladezeit;
+  g.bereitAb = Math.max(g.vollAb - (alle - 1) * g.ladezeit, g.gesperrtBis ?? 0);
+}
+
+// Lädt einen Schritt weiter, obwohl die Zeit steht, siehe zeitstopp.js
+export const ladeImStopp = (g) => rueckeVor(g, 'vollAb', 'bereitAb', 'benutztAm', 'gesperrtBis');
+
+// Lädt so viele Schritte schneller fertig, zum Beispiel für besiegte Gegner
+export function ladeSchneller(z, g, schritte) {
+  if (!(g.vollAb > z.schritt)) return;
+  g.vollAb = Math.max(z.schritt, g.vollAb - schritte);
+  g.bereitAb = Math.max(z.schritt, g.vollAb - (hoechstens(g) - 1) * g.ladezeit, g.gesperrtBis ?? 0);
 }

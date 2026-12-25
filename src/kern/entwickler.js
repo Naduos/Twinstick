@@ -13,7 +13,7 @@
 //                 plaetze gibt es nur bei der Standardwaffe
 import { BASIS, alleBiome } from './biome.js';
 import { bosseIn, endbosse } from './bosse.js';
-import { SELTENHEITEN, SLOTS, alleSorten, neuerGegenstand, passtHinein, passtInSlot, stecktSchon } from './gegenstaende.js';
+import { SELTENHEITEN, SLOTS, alleSorten, einzigartigeSorten, istEinzigartig, neuerGegenstand, passtHinein, passtInSlot, stecktSchon } from './gegenstaende.js';
 import { LEVEL_PRO_ABSCHNITT, STATIONEN, bossStation } from './run.js';
 import { neueId } from './schaden.js';
 import { lies, schreibe } from './speicher.js';
@@ -46,19 +46,21 @@ export function startpunkte(biom) {
 // --- Was eingestellt ist. Gibt es etwas davon nicht mehr, fällt es weg.
 
 const keineHilfen = () => Object.fromEntries(HILFEN.map((h) => [h, false]));
-const stufe = (s) => (SELTENHEITEN[s] ? s : 'haeufig');
+// Einzigartiges gibt es nur in seiner eigenen Stufe, alles andere nie darin.
+const stufe = (sorte, s) => (istEinzigartig(sorte) ? 'einzigartig' : SELTENHEITEN[s] && !SELTENHEITEN[s].eigen ? s : 'haeufig');
+const gibtEs = (art, sorte) => alleSorten(art).includes(sorte) || einzigartigeSorten(art).includes(sorte);
 export const leereAusruestung = () => ({ slots: { standardwaffe: { sorte: 'standardwaffe', seltenheit: 'haeufig', plaetze: WAFFENPLAETZE[0], erweiterungen: [] }, schulterL: null, schulterR: null, ruecken: null }, karten: [] });
 export const plaetzeIn = (g) => g.plaetze ?? SELTENHEITEN[g.seltenheit].slots;
 
 function pruefeSlot(slot, g) {
-  if (!g || !alleSorten(SLOTS[slot].art).includes(g.sorte)) return null;
+  if (!g || !gibtEs(SLOTS[slot].art, g.sorte)) return null;
   const waffe = slot === 'standardwaffe';
-  const sauber = { sorte: g.sorte, seltenheit: waffe ? 'haeufig' : stufe(g.seltenheit) };
+  const sauber = { sorte: g.sorte, seltenheit: waffe ? 'haeufig' : stufe(g.sorte, g.seltenheit) };
   if (waffe) sauber.plaetze = WAFFENPLAETZE.includes(g.plaetze) ? g.plaetze : WAFFENPLAETZE[0];
-  sauber.erweiterungen = (g.erweiterungen ?? []).filter((e) => alleSorten('erweiterung').includes(e?.sorte))
-    .map((e) => ({ sorte: e.sorte, seltenheit: stufe(e.seltenheit) })).slice(0, plaetzeIn(sauber));
+  sauber.erweiterungen = (g.erweiterungen ?? []).filter((e) => gibtEs('erweiterung', e?.sorte))
+    .map((e) => ({ sorte: e.sorte, seltenheit: stufe(e.sorte, e.seltenheit) })).slice(0, plaetzeIn(sauber));
   sauber.erweiterungen = sauber.erweiterungen.filter((e) => passtHinein(e, sauber))       // mit allem, was schon eingebaut ist
-    .filter((e, i, alle) => !stecktSchon(e, { erweiterungen: alle.slice(0, i) }));
+    .filter((e, i, alle) => !stecktSchon(e, { ...sauber, erweiterungen: alle.slice(0, i) }));
   return sauber;
 }
 
@@ -181,6 +183,7 @@ export function beginneAlsEntwickler(z) {
 
 system({
   name: 'entwickler',
+  imZeitstopp: true,
   reihenfolge: 950,                    // nach "waffen": Dort bekommt die Standardwaffe bei jeder neuen Map ihre Plätze
   bei: {
     neueWelt(z) {

@@ -1,7 +1,9 @@
 // Was eine Explosion noch auslösen kann: ein zweiter Knall am selben Ort, Nachbeben und Sog zur Mitte.
 // Kleine Bomben fliegen als Geschosse weiter, siehe geschosse.js.
-import { explodiere } from './einrichtung.js';
+import { explodiere, werImKreis } from './einrichtung.js';
+import { legeFlaeche } from './flaechen.js';
 import { bewegeKreis } from './kollision.js';
+import { neueId } from './schaden.js';
 
 const NOCH_EIN_TREFFER = 0.25;        // so viel Schaden macht jedes weitere Geschoss einer gruppe am selben Ziel
 export const BEBENPAUSE = 30;         // Schritte bis zum ersten Nachbeben und zwischen zweien
@@ -27,8 +29,10 @@ export function raeumeGruppenAuf(z) {
 }
 
 // e: { x, y, radius, schaden, von, nurGegner, brennen, frost, gruppe, teil } und freiwillig dazu, gedraenge, zieht, beben,
+// flaeche,
 // beschrieben in geschosse.js bei explosion. Gibt die ids aller Getroffenen zurück.
 export function sprenge(z, { dazu = null, zieht = 0, beben = [], gruppe = null, teil = '', ...e }, bild = {}) {
+  if (e.flaeche) return [e, ...(dazu ? [{ ...e, ...dazu }] : [])].flatMap((f) => beginneFlaeche(z, { ...f, zieht, folgen: beben }));
   const gemerkt = new Map();          // beide Explosionen zusammen sind ein Treffer der Gruppe
   const mal = (o) => {
     if (!gemerkt.has(o.id)) gemerkt.set(o.id, malGruppe(z, gruppe, `${teil}k`, o));
@@ -46,6 +50,15 @@ export function sprenge(z, { dazu = null, zieht = 0, beben = [], gruppe = null, 
     gruppe, teil: `${teil}b${i}`, seit: z.schritt, ab: z.schritt + (i + 1) * BEBENPAUSE,
   }));
   return getroffen.map((o) => o.id);
+}
+
+// Statt der Explosion eine Fläche. Gruppen zählen hier nicht, jede Fläche macht vollen Schaden.
+// Ein Sog zieht einmal, wenn sie entsteht. Gibt die ids aller zurück, die dann darin stehen.
+export function beginneFlaeche(z, f) {
+  const darin = werImKreis(z, f);
+  legeFlaeche(z, { ...f, id: neueId(z) });
+  if (f.zieht > 0) for (const o of darin) ziehe(o, f, f.zieht);
+  return darin.map((o) => o.id);
 }
 
 // anteil: 0.4 = 40 % des Wegs zur Mitte. Bosse haben kein friert und bleiben stehen.
