@@ -4,7 +4,7 @@ Erster Boss im Biom von Naduos, ein alter Kampfroboter, den der Pilz übernommen
 
 - Er liegt als Wrack auf dem Friedhof der Roboter und erwacht, wenn alle Lebenden auf der Lichtung sind. Bis der Kampf beginnt und während der Verwandlung ist er unverwundbar.
 - **Phase 1, der Roboter:** Raketen (Kreise am Boden), Rammstoß (rote Bahn, walzt die Wracks nieder, die sonst Deckung geben) und Minen.
-- **Phase 2, der Pilz, ab halbem Leben:** Pilzarm (zwei Hiebe im Halbkreis), Pilzfäden (Stacheln aus dem Boden, mit Lücken) und Giftwolken.
+- **Phase 2, der Pilz, ab halbem Leben:** Pilzarm (zwei Hiebe im Halbkreis), Pilzfäden (Stacheln aus dem Boden, dazwischen 30 Grad Platz, auch zu zweit) und Giftwolken.
 - **Giftwolken** bleiben bis zum Kampfende liegen, höchstens 8, und kosten langsam Leben. Sie liegen nie so dicht, dass kein Weg dazwischen bleibt.
 - **Kaum Geschosse:** Fast alles sind Flächen, die vorher rot angezeigt werden. Zwei Schnapper stehen auf ausgelosten Plätzen: fünf gibt es, in der Mitte und in jeder Ecke (`SCHNAPPERPLAETZE` in `arena.js`). Pflanzen und Gift erschweren das Ausweichen, das hat Nadu so gewünscht.
 - **Helfer:** erst verpilzte Bots, dann Pilzlinge, allein höchstens 3, zu zweit 5. Sie lassen nur manchmal Heilung fallen.
