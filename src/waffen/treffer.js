@@ -12,7 +12,8 @@ export const PROJEKTIL = {
   salvenschaden: 1,                   // Schaden aller Schüsse einer Salve zusammen, 1.5 = 50 % mehr
   faecher: 0,                         // so viele Schüsse kommen als Fächer dazu
   durchschlag: 0,                     // durch so viele Gegner geht ein Schuss hindurch
-  brennen: 0,                         // Schaden pro Sekunde
+  brennen: 0,                         // Schaden pro Sekunde und Stapel, jeder Treffer ist ein Stapel
+  feuerkraft: 1,                      // damit wird brennen malgenommen. Was den Schaden erhöht, erhöht auch das hier
   brenndauer: 3,                      // Sekunden
   frost: 0,                           // 0.2 = Getroffene sind 20 % langsamer
   splitter: 0,                        // so viele fliegen beim Treffer weiter
@@ -22,8 +23,11 @@ export const PROJEKTIL = {
   strahlbreite: 12,                   // halbe Breite eines Strahls in Pixeln
 };
 
+// Fertiger Feuerschaden pro Sekunde und Stapel
+export const feuerschaden = (w) => w.brennen * w.feuerkraft;
+
 export const trefferWerte = (w) => ({
-  brennen: w.brennen > 0 ? { schaden: w.brennen, dauer: Math.round(w.brenndauer / TAKT) } : null,
+  brennen: w.brennen > 0 ? { schaden: feuerschaden(w), dauer: Math.round(w.brenndauer / TAKT) } : null,
   frost: w.frost > 0 ? { anteil: w.frost, dauer: Math.round(FROSTDAUER / TAKT) } : null,
   splitter: w.splitter > 0 ? { anzahl: w.splitter, anteil: SPLITTERSCHADEN } : null,
   blitz: w.blitz > 0 ? { anzahl: w.blitz, anteil: BLITZSCHADEN } : null,

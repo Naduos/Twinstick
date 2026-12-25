@@ -14,7 +14,7 @@
 | Schnellfeuer | Cooldown | +40 % | +50 % | +60 % | +70 % |
 | Doppelschuss, zusammen mehr Schaden | Projektil | +50 % | +63 % | +75 % | +88 % |
 | Durchschlag, Gegner | Projektil | 1 | 2 | 3 | 4 |
-| Brennen, pro Sekunde, 3 Sekunden lang | Projektil | 5 | 6,25 | 7,5 | 8,75 |
+| Brennen, pro Sekunde, 3 Sekunden lang | Projektil | 5 | 10 | 15 | 20 |
 | Zielsucher, `verfolgen` | Projektil | 2 | 2,5 | 3 | 3,5 |
 | Streuschuss, Schüsse als Fächer (Breite in Grad) | Projektil | 3 (32) | 5 (40) | 7 (48) | 9 (56) |
 | Splitter, beim Treffer, je 30 % Schaden | Projektil | 2 | 3 | 4 | 5 |
@@ -26,6 +26,7 @@
 | Verstärkung: Panzerung, Reparatur, Schild | Leben | +40 % | +50 % | +60 % | +70 % |
 
 - **Streuschuss** (`faecher.js`): Trifft ein Fächer denselben Gegner mehrmals, macht der erste Treffer vollen Schaden, jeder weitere 25 %, auch bei Explosionen. Mit Doppelschuss kommt der ganze Fächer zweimal, jeder zählt für sich. Von selbst zielt nur der mittlere Schuss leicht mit, mit eingebautem Zielsucher lenken alle.
+- **Brennen** stapelt: Jeder Treffer legt einen eigenen Stapel auf, der einzeln abläuft, auch jeder Schuss eines Fächers, Splitter und Blitz. Mehrere in einer Waffe zählen zusammen. Was den Schaden erhöht, erhöht auch das Feuer: Mehr Schaden und mehrere Strahlen. Ein einzelner Strahl macht es nicht schwächer. Eine neue Erweiterung mit mehr `schaden` braucht denselben Anteil bei `feuerkraft`.
 - **Splitter und Kettenblitz** (`treffer.js`): Bei Raketen und Granaten fliegen die Splitter rundum, und der Blitz springt auf Gegner, die die Explosion nicht getroffen hat.
 - **Strahl** (`strahl.js`, `strahlbild.js`): Aus jedem Schuss wird ein Strahl, der sofort alle Gegner bis zur Wand trifft. Einrichtung stoppt ihn, Durchschlag lässt ihn durch 1 bis 4 Dinge gehen.
   - Raketen- und Granatwerfer: Jeder getroffene Gegner löst eine Explosion aus, dazu eine am Ende. Die erste trifft einen Gegner voll, jede weitere mit 25 %. Der Granatwerfer schießt sofort beim Drücken, ohne Zielkreis.
