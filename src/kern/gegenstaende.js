@@ -10,6 +10,9 @@
 //              Seltene Erweiterungen wirken von selbst stärker
 //   dazu       nur Erweiterungen: feste Zahl, die dazukommt, { geschosse: 1 }.
 //              Oder eine Zahl pro Seltenheit, von häufig bis legendär: { abprallen: [1, 1, 2, 3] }
+//   mal        nur Erweiterungen: Faktor ganz am Ende, { schussrate: 0.3 } = 70 % weniger als mit allen anderen
+//              zusammen. Bei jeder Seltenheit gleich, andere Erweiterungen heben ihn nicht auf
+//   einzeln    nur Erweiterungen: true = steckt höchstens einmal in jedem Gegenstand, siehe stecktSchon()
 //   gibt       nur Erweiterungen: Keywords, die der Gegenstand dazubekommt, solange sie darin steckt
 //   zusammen   nur Erweiterungen: (stufen) => Anteile wie bei mehr, für alle gleichen in einem Gegenstand zusammen.
 //              stufen ist ihre Seltenheit von 0 (häufig) bis 3 (legendär). Der Faktor der Seltenheit zählt hier nicht
@@ -51,7 +54,7 @@ export function gegenstand(sorte, b) {
   if (sorten.has(sorte)) throw new Error(`Gegenstand "${sorte}" gibt es schon`);
   if (!ARTEN.includes(b.art)) throw new Error(`Gegenstand "${sorte}": art "${b.art}" gibt es nicht`);
   for (const k of [...b.keywords, ...(b.gibt ?? [])]) if (!KEYWORDS[k]) throw new Error(`Gegenstand "${sorte}": Keyword "${k}" gibt es nicht`);
-  sorten.set(sorte, { werte: {}, besser: {}, mehr: {}, dazu: {}, gibt: [], ...b });
+  sorten.set(sorte, { werte: {}, besser: {}, mehr: {}, dazu: {}, mal: {}, gibt: [], ...b });
 }
 
 export function beschreibung(g) {
@@ -81,6 +84,11 @@ export function passtHinein(erweiterung, g) {
   return e.art === 'erweiterung' && beschreibung(g).art !== 'erweiterung' && e.keywords.some((k) => da.includes(k));
 }
 
+// Gibt es von einer Erweiterung nur eine pro Gegenstand, und steckt sie schon an einem anderen Platz als diesem?
+// Mit platz ist gefragt, ob sie die Erweiterung dort ersetzen darf, ohne platz, ob sie dazukommen darf.
+export const stecktSchon = (erweiterung, g, platz = -1) =>
+  !!beschreibung(erweiterung).einzeln && g.erweiterungen.some((e, i) => i !== platz && e.sorte === erweiterung.sorte);
+
 // Die Standardwaffe bekommt später Plätze dazu, sie stehen dann in g.plaetze.
 export const plaetzeVon = (g) => (beschreibung(g).art === 'erweiterung' ? 0 : g.plaetze ?? SELTENHEITEN[g.seltenheit].slots);
 export const freiePlaetze = (g) => plaetzeVon(g) - g.erweiterungen.length;
@@ -96,14 +104,16 @@ function gemeinsame(g) {
 export function werteVon(g) {
   const { werte, besser } = beschreibung(g), { faktor } = SELTENHEITEN[g.seltenheit], fertig = {}, zusammen = gemeinsame(g);
   for (const [name, wert] of Object.entries(werte)) {
-    let anteil = zusammen.reduce((summe, a) => summe + (a[name] ?? 0), 1), dazu = 0;
+    let anteil = zusammen.reduce((summe, a) => summe + (a[name] ?? 0), 1), dazu = 0, mal = 1;
     for (const e of g.erweiterungen) {
       const b = beschreibung(e), d = b.dazu[name] ?? 0;
       anteil += (b.mehr[name] ?? 0) * SELTENHEITEN[e.seltenheit].faktor;
       dazu += Array.isArray(d) ? d[STUFEN.indexOf(e.seltenheit)] : d;
+      mal *= b.mal[name] ?? 1;
     }
     const grund = besser[name] === 'mehr' ? wert * faktor : besser[name] === 'weniger' ? wert / faktor : wert;
     fertig[name] = grund * Math.max(KLEINSTER_ANTEIL, anteil) + dazu;
+    if (mal !== 1) fertig[name] *= mal;
   }
   return fertig;
 }

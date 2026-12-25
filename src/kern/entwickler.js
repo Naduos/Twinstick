@@ -13,7 +13,7 @@
 //                 plaetze gibt es nur bei der Standardwaffe
 import { BASIS, alleBiome } from './biome.js';
 import { bosseIn, endbosse } from './bosse.js';
-import { SELTENHEITEN, SLOTS, alleSorten, neuerGegenstand, passtHinein, passtInSlot } from './gegenstaende.js';
+import { SELTENHEITEN, SLOTS, alleSorten, neuerGegenstand, passtHinein, passtInSlot, stecktSchon } from './gegenstaende.js';
 import { LEVEL_PRO_ABSCHNITT, STATIONEN, bossStation } from './run.js';
 import { neueId } from './schaden.js';
 import { lies, schreibe } from './speicher.js';
@@ -57,7 +57,8 @@ function pruefeSlot(slot, g) {
   if (waffe) sauber.plaetze = WAFFENPLAETZE.includes(g.plaetze) ? g.plaetze : WAFFENPLAETZE[0];
   sauber.erweiterungen = (g.erweiterungen ?? []).filter((e) => alleSorten('erweiterung').includes(e?.sorte))
     .map((e) => ({ sorte: e.sorte, seltenheit: stufe(e.seltenheit) })).slice(0, plaetzeIn(sauber));
-  sauber.erweiterungen = sauber.erweiterungen.filter((e) => passtHinein(e, sauber));      // mit allem, was schon eingebaut ist
+  sauber.erweiterungen = sauber.erweiterungen.filter((e) => passtHinein(e, sauber))       // mit allem, was schon eingebaut ist
+    .filter((e, i, alle) => !stecktSchon(e, { erweiterungen: alle.slice(0, i) }));
   return sauber;
 }
 

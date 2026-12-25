@@ -12,7 +12,7 @@ import { eckwand } from '../src/kern/formen.js';
 import { LEER } from '../src/kern/eingabe/format.js';
 import { leseController } from '../src/kern/eingabe/controller.js';
 import {
-  SELTENHEITEN, freiePlaetze, gegenstand, neuerGegenstand, passtHinein, passtInSlot, werteVon,
+  SELTENHEITEN, freiePlaetze, gegenstand, neuerGegenstand, passtHinein, passtInSlot, stecktSchon, werteVon,
 } from '../src/kern/gegenstaende.js';
 
 let pausen = 0;
@@ -34,6 +34,7 @@ gegenstand('platte', { name: 'Platte', art: 'ruecken', keywords: ['dauer'], wert
 gegenstand('doppel', { name: 'Doppel', art: 'erweiterung', keywords: ['projektil'], dazu: { geschosse: 1 } });
 gegenstand('prall', { name: 'Prall', art: 'erweiterung', keywords: ['projektil'], dazu: { prall: [1, 1, 2, 3] } });
 gegenstand('schnell', { name: 'Schnell', art: 'erweiterung', keywords: ['cooldown'], mehr: { pause: -0.2, schaden: 0.2 } });
+gegenstand('bremse', { name: 'Bremse', art: 'erweiterung', keywords: ['projektil'], einzeln: true, mal: { pause: 0.5, geschosse: 2 } });
 
 test('Seltenheit: 2 bis 5 Plätze, 25 % besser pro Stufe', () => {
   const z = spiel();
@@ -53,6 +54,17 @@ test('Erweiterungen addieren sich, seltene wirken stärker, kein Wert wird 0', (
   g.erweiterungen = Array.from({ length: 9 }, () => neuerGegenstand(z, 'schnell'));
   assert.equal(werteVon(g).pause, 10);
   assert.deepEqual(JSON.parse(JSON.stringify(g)), g);
+});
+
+test('Ein Faktor mit mal zählt ganz am Ende, und einzeln passt nur einmal hinein', () => {
+  const z = spiel(), g = neuerGegenstand(z, 'werfer'), bremse = neuerGegenstand(z, 'bremse', 'legendaer');
+  assert.equal(stecktSchon(bremse, g), false);
+  g.erweiterungen = [neuerGegenstand(z, 'schnell'), bremse, neuerGegenstand(z, 'doppel')];
+  const w = werteVon(g);
+  assert.ok(Math.abs(w.pause - 40) < 1e-9 && Math.abs(w.geschosse - 4) < 1e-9, 'erst alles andere, dann der Faktor');
+  const neue = neuerGegenstand(z, 'bremse');
+  assert.deepEqual([stecktSchon(neue, g), stecktSchon(neue, g, 0), stecktSchon(neue, g, 1)], [true, true, false]);
+  assert.equal(stecktSchon(neuerGegenstand(z, 'doppel'), g), false);
 });
 
 test('Was wo hineinpasst, richtet sich nach Art und Keywords', () => {
