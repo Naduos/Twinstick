@@ -1,7 +1,8 @@
 // Geschosse von Spielern und Gegnern.
 // Spieler treffen nur Gegner und Gegner nur Spieler, nie das eigene Team.
-import { SICHT_B, SICHT_H, TAKT } from './werte.js';
+import { SICHT_B, TAKT } from './werte.js';
 import { abprallrichtung, inWand, kreiseTreffen } from './kollision.js';
+import { imBild, imKampfbereich } from './kamera.js';
 import { melde } from './systeme.js';
 import { schussAnEinrichtung, wandDazwischen } from './einrichtung.js';
 import { malGruppe, raeumeGruppenAuf, sprenge } from './folgeknall.js';
@@ -20,7 +21,7 @@ const BOMBENFLUG = 0.35;              // Sekunden, die eine kleine Bombe unterwe
 
 // richtung     {x, y}, Länge 1
 // tempo        Pixel pro Sekunde
-// reichweite   Pixel, null = unbegrenzt (aber nie über den Bildschirmrand hinaus)
+// reichweite   Pixel, null = unbegrenzt (bis zum Bildschirmrand, bei Spielern 25 % weiter, siehe DRAUSSEN)
 // durchWaende  true, wenn ein Modifier das erlaubt. Es fliegt dann auch durch Einrichtung
 // zaehltAls    als wie viele Schüsse es bei Einrichtung zählt, zum Beispiel mehr bei Raketen
 // aussehen     Name des Bildes, siehe geschossbild.js
@@ -79,8 +80,8 @@ function fliegeLos(z, schuss) {
   return g;
 }
 
-const imBild = (z, g) =>
-  Math.abs(g.x - z.kamera.x) <= SICHT_B / 2 && Math.abs(g.y - z.kamera.y) <= SICHT_H / 2;
+// Nur Spieler treffen auch jemanden neben dem Bildschirm. Schützen müssen dafür erst ins Bild kommen.
+const nochDa = (z, g) => (g.team === 'spieler' ? imKampfbereich(z, g) : imBild(z, g));
 
 const zieleVon = (z, g) => (g.team === 'spieler' ? z.gegner : z.spieler);
 
@@ -170,7 +171,7 @@ function trifftZiel(z, g, ziel) {
 }
 
 function pruefe(z, g, vorher) {
-  if (!imBild(z, g)) { g.weg = true; return; }
+  if (!nochDa(z, g)) { g.weg = true; return; }
   if (!g.durchWaende) {
     if (inWand(z, g.x, g.y, g.radius)) { trifftWand(z, g, vorher); return; }
     if (!g.bogen && schussAnEinrichtung(z, g)) { stoppe(z, g, vorher); return; }
@@ -200,7 +201,7 @@ function sucheZiel(z, g) {
 // So löst auch jemand noch seine Explosion aus, den schon die Explosion vor ihm zerstört hat.
 function strahle(z, g) {
   g.weg = true;
-  const weg = verfolgeStrahl(z, g, { ziele: zieleVon(z, g), suche: () => sucheZiel(z, g), imBild: (o) => imBild(z, o) });
+  const weg = verfolgeStrahl(z, g, { ziele: zieleVon(z, g), suche: () => sucheZiel(z, g), nochDa: (o) => nochDa(z, o) });
   merkeStrahl(z, g, weg);
   if (g.explosion) g.gruppe ??= neueId(z);        // mehrere Explosionen am selben Ziel: nur die erste zählt voll
   const staerker = 1 + g.gedraenge * Math.max(0, weg.treffer.length - 1);

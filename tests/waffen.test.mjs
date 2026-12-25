@@ -39,16 +39,16 @@ test('Schießt nicht mit losgelassenem Stick, und schnelles Antippen macht sie n
   assert.ok(schuesse((i) => (i % 4 < 2 ? ziele(0) : LEER)) <= 30);
 });
 
-test('Trifft in allen Richtungen, hinter dem Bildschirmrand nicht, 10 Schaden pro Treffer', () => {
+test('Trifft in allen Richtungen, zu weit draußen nicht, 10 Schaden pro Treffer', () => {
   for (let grad = 0; grad < 360; grad += 15) {
     const w = (grad * Math.PI) / 180;
-    for (const [abstand, trifft] of [[250, true], [820, false]]) {
+    for (const [abstand, trifft] of [[250, true], [1140, false]]) {
       const z = neuesSpiel(grad);
       spielSchritt(z, [LEER, null]);
       const s = z.spieler[0];
       z.geschosse = [];
       const g = neuerGegner(z, { art: 'x', x: s.x + Math.cos(w) * abstand, y: s.y + Math.sin(w) * abstand, radius: 28, leben: 100 });
-      for (let i = 0; i < 60; i++) spielSchritt(z, [ziele(w), null]);
+      for (let i = 0; i < 90; i++) spielSchritt(z, [ziele(w), null]);
       if (trifft) assert.ok(g.leben <= 80 && g.leben % 10 === 0, `${grad} Grad: ${g.leben}`);
       else assert.equal(g.leben, 100, `${grad} Grad`);
     }
@@ -113,7 +113,7 @@ test('Genau diese vierzehn Erweiterungen passen in die Standardwaffe und haben e
   }
 });
 
-test('Schießt bis zum Bildschirmrand', () => {
+test('Schießt bis 25 % außerhalb des Bildschirms', () => {
   const { z, s } = mit();
   setzeWelt(z, leererRaum(4000, 2000));
   spielSchritt(z, [LEER, null]);
@@ -122,7 +122,7 @@ test('Schießt bis zum Bildschirmrand', () => {
     spielSchritt(z, [ziele(0), null]);
     for (const g of z.geschosse) weit = Math.max(weit, g.x - z.kamera.x);
   }
-  assert.ok(s.x < z.kamera.x + 100 && weit > SICHT_B / 2 - 20, `${weit}`);
+  assert.ok(s.x < z.kamera.x + 100 && weit > SICHT_B * 0.75 - 20, `${weit}`);
 });
 
 test('Mehr Schaden: 40 %, legendär 70 %, gleiche addieren sich', () => {

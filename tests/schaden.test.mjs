@@ -6,7 +6,7 @@ import { leererRaum, setzeWelt } from '../src/kern/welt.js';
 import { schiesse } from '../src/kern/geschosse.js';
 import { neuerGegner, verletze } from '../src/kern/schaden.js';
 import { LEER } from '../src/kern/eingabe/format.js';
-import { SICHT_B } from '../src/kern/werte.js';
+import { SICHT_B, SICHT_H } from '../src/kern/werte.js';
 
 const log = [];
 system({ name: 'protokoll', bei: Object.fromEntries(['neueWelt', 'getroffen', 'gestorben', 'geschossAnWand'].map((n) => [n, () => log.push(n)])) });
@@ -21,12 +21,18 @@ function spiel(spieler = 1) {
 const warte = (z, n, e = [LEER, z.spieler.length > 1 ? LEER : null]) => { for (let i = 0; i < n; i++) spielSchritt(z, e); };
 const schuss = (z, mehr) => schiesse(z, { x: 1280, y: 600, richtung: rechts, team: 'spieler', schaden: 30, tempo: 900, ...mehr });
 
-test('Geschosse verschwinden genau am Bildschirmrand', () => {
-  const z = spiel();
-  const g = schuss(z);
-  let weitest = 0;
-  while (z.geschosse.length) { weitest = g.x; warte(z, 1); }
-  assert.ok(weitest <= z.kamera.x + SICHT_B / 2 && weitest > z.kamera.x + SICHT_B / 2 - 20);
+test('Geschosse der Gegner enden am Bildschirmrand, die der Spieler 25 % weiter draußen', () => {
+  for (const [team, anteil] of [['gegner', 0.5], ['spieler', 0.75]]) {
+    for (const [achse, richtung, sicht] of [['x', rechts, SICHT_B], ['y', { x: 0, y: -1 }, SICHT_H]]) {
+      const z = spiel();
+      setzeWelt(z, leererRaum(4000, 3000));
+      warte(z, 1);
+      const { x, y } = z.kamera, g = schuss(z, { x: x + 100, y: y - 100, team, richtung });
+      let weitest = 0;
+      while (z.geschosse.length) { weitest = Math.abs(g[achse] - z.kamera[achse]); warte(z, 1); }
+      assert.ok(weitest <= sicht * anteil && weitest > sicht * anteil - 20, `${team} ${achse} ${weitest}`);
+    }
+  }
 });
 
 test('Wände stoppen, außer durchWaende ist gesetzt, auch bei sehr schnellen Geschossen', () => {

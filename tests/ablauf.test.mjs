@@ -12,6 +12,7 @@ import { NACHHOLEN_AB } from '../src/ablauf/nachholen.js';
 import { neueArena } from '../src/kern/bosse.js';
 import { bossStation } from '../src/kern/run.js';
 import { leererRaum, setzeWelt } from '../src/kern/welt.js';
+import { SICHT_H } from '../src/kern/werte.js';
 import { alleVerbesserungen, gibVerbesserung, karte } from '../src/kern/verbesserungen.js';
 import { kann, textbreite } from '../src/kern/pixel/schrift.js';
 import { PIXEL } from '../src/kern/pixel/bilder.js';
@@ -235,6 +236,17 @@ test('Drohne: alle Erweiterungen der Hauptwaffe zählen, mit halbem Schaden', ()
   assert.ok(strahl.z.strahlen.length === 1 && Math.abs(1e6 - strahl.g.leben - strahl.w.schaden / 2) < 1e-6);
   const sniper = mitDrohne(['sniper', 'haeufig'], ['schnellfeuer', 'haeufig']), einer = neueSchuesse(sniper.z, 3)[0];
   assert.equal(einer.schaden, 20);
+});
+
+test('Drohne: schießt auch auf Gegner bis 25 % außerhalb des Bildschirms', () => {
+  for (const [weit, trifft] of [[1.45, true], [1.55, false]]) {
+    const { z, a, g } = mitDrohne();
+    setzeWelt(z, leererRaum(4000, 3000));
+    warte(z, 1);
+    if (!z.gegner.includes(g)) z.gegner.push(g);
+    Object.assign(g, { x: a.x, y: z.kamera.y - (SICHT_H / 2) * weit });
+    assert.equal(neueSchuesse(z, 60).length > 0, trifft, `${weit}`);
+  }
 });
 
 test('Speed-Boost: genau 25 % schneller als der andere', () => {

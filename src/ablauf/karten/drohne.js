@@ -5,10 +5,11 @@ import { verbesserung } from '../../kern/verbesserungen.js';
 import { wandDazwischen } from '../../kern/einrichtung.js';
 import { gedreht, maleFigur, maleSchein } from '../../kern/pixel/bilder.js';
 import { SPIELERREIHE } from '../../kern/pixel/farben.js';
-import { SICHT_B, SICHT_H } from '../../kern/werte.js';
+import { imKampfbereich } from '../../kern/kamera.js';
+import { DRAUSSEN, SICHT_B } from '../../kern/werte.js';
 
 const SCHADEN = 0.5, SCHUSSRATE = 0.5;      // Anteil von der Hauptwaffe
-const REICHWEITE = SICHT_B / 2;              // so weit sieht sie Gegner
+const REICHWEITE = SICHT_B * (0.5 + DRAUSSEN);   // so weit sieht sie Gegner
 const ABSTAND = 56, ROHR = 16;
 const COS = 0.99966, SIN = 0.02618;          // 1,5 Grad pro Schritt, eine Runde in 4 Sekunden
 
@@ -21,13 +22,11 @@ const drohnenteile = (farbe) => [
   { form: 'kreis', r: 1.8, farbe, ton: 4, flach: true },
 ];
 
-const imBild = (z, g) => Math.abs(g.x - z.kamera.x) <= SICHT_B / 2 && Math.abs(g.y - z.kamera.y) <= SICHT_H / 2;
-
 function naechsterGegner(z, von) {
   const nahe = [];
   for (const g of z.gegner) {
     const d = (g.x - von.x) ** 2 + (g.y - von.y) ** 2;
-    if (!g.tot && d > 0 && d <= REICHWEITE ** 2 && imBild(z, g)) nahe.push({ g, d });
+    if (!g.tot && d > 0 && d <= REICHWEITE ** 2 && imKampfbereich(z, g)) nahe.push({ g, d });
   }
   nahe.sort((a, b) => a.d - b.d || a.g.id - b.g.id);
   return nahe.find(({ g }) => !wandDazwischen(z, von, g))?.g;

@@ -1,6 +1,10 @@
 // Gebiete einer Map: alles aus welt.raeume und welt.gaenge. Ein Gebiet ist ein Rechteck { x, y, b, h } oder besteht aus
 // mehreren, dann stehen sie in stuecke: [{ x, y, b, h }, ...]. So kann es jede Form haben, zum Beispiel krumm.
-const abstand = (r, p) => Math.hypot(Math.max(r.x - p.x, 0, p.x - r.x - r.b), Math.max(r.y - p.y, 0, p.y - r.y - r.h));
+// Ohne Math.hypot, das rundet je nach Browser anders.
+function abstand(r, p) {
+  const x = Math.max(r.x - p.x, 0, p.x - r.x - r.b), y = Math.max(r.y - p.y, 0, p.y - r.y - r.h);
+  return Math.sqrt(x * x + y * y);
+}
 
 export const stueckeVon = (g) => g.stuecke ?? [g];
 export const alleGebiete = (welt) => [...(welt.raeume ?? []), ...(welt.gaenge ?? [])];
