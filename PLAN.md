@@ -45,6 +45,10 @@ Projektil, Schaden, Cooldown, Explosion, Fläche, Dauer und Leben.
   Schaden abfängt. Er hält 5 Sekunden, alle 12 Sekunden.
 - **Sprint:** kurzer Satz in Fahrtrichtung, dabei unverwundbar. Jeder gerammte Gegner bekommt 25
   Schaden, alle 4 Sekunden.
+- **Schockwelle** (später dazugekommen): Ein Ring läuft um den Roboter von innen nach außen und trifft jeden
+  Gegner im Kreis einmal, 40 Schaden, Abstand bis 160, alle 6 Sekunden. Er bleibt dort, wo er ausgelöst wurde.
+  Wände halten ihn auf, Einrichtung geht kaputt wie bei einer Explosion. Ein Kettenblitz pro Welle. Keywords:
+  Schaden, Cooldown und Fläche. Zählt nicht zu den 8 neuen Tools aus Paket 6.13.
 - **Panzerung:** 50 maximale Leben mehr. Beim Einbauen heilt sie um so viel, beim Ausbauen gehen sie
   wieder verloren, mindestens 1 bleibt.
 - **Reparatur:** heilt nach je 5 getöteten Gegnern auf einmal 20 Leben. Es zählen die Gegner beider Spieler.
@@ -77,7 +81,7 @@ Panzerung, Reparatur und Schild wirkt. Weitschuss gibt es nicht mehr. Weitere ko
 - Kettenblitz, Brennen und Frost wirken immer, wenn der Gegenstand, in dem sie stecken, Schaden macht, auch ohne
   Projektil. Beim Sprint fängt jeder Gerammte Feuer, friert und startet einen eigenen Blitz, und man sieht sie in der
   Spur. Brennschaden löst nichts aus. Auf Drohne, Brandspur und Explosivfässer wirken sie nicht.
-- **Größe** (Fläche): macht Explosionen von Raketen und Granaten 30 bis 53 % größer. Zukünftige Waffen mit Fläche
+- **Größe** (Fläche): macht Explosionen von Raketen und Granaten und die Schockwelle 30 bis 53 % größer. Zukünftige Waffen mit Fläche
   bekommen auch das Keyword Fläche.
 - **Langzeit** (Dauer): Der Schild hält 40 bis 70 % länger.
 - **Strahl** (Projektil, fertig): Aus jedem Schuss wird ein kurzer Strahl in der Farbe des Spielers. Er trifft sofort und
