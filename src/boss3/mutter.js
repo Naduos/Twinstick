@@ -8,7 +8,7 @@ import { abstand, drehe, richtung } from './zustand.js';
 
 const { klinge, saeure } = MUTTER;
 
-export const neueMutter = (z) => ({ tut: 'geht', seit: z.schritt, bereitAb: z.schritt + 50, saeureAb: z.schritt + 70 });
+export const neueMutter = (z) => ({ tut: 'geht', seit: z.schritt, bereitAb: z.schritt + 50, saeureAb: z.schritt + 30 });
 
 function tu(z, m, tut) { m.tut = tut; m.seit = z.schritt; }
 
@@ -41,7 +41,7 @@ export function rechneMutter(z, b, g) {
   } else {
     if (weit > 120) bewegeKreis(z, g, b.blick.x * MUTTER.tempo, b.blick.y * MUTTER.tempo);
     if (weit < klinge.weit && z.schritt >= m.bereitAb) tu(z, m, 'schlaegt');
-    else if (weit > 220 && z.schritt >= m.saeureAb) tu(z, m, 'spuckt');
+    else if (weit > 170 && z.schritt >= m.saeureAb) tu(z, m, 'spuckt');
   }
   const p = hinein(g, 70);
   g.x = p.x; g.y = p.y;

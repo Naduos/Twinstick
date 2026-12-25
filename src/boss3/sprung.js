@@ -33,7 +33,7 @@ export function rechneSprung(z, b, g, seit) {
   }
   if (seit < flugAb) {                         // er bäumt sich auf
     b.blick = drehe(b.blick, richtung(b.loch, b.nach, b.blick), 0.08);
-    const ruhe = { x: b.loch.x + b.blick.x * 80, y: b.loch.y + b.blick.y * 80 };
+    const ruhe = { x: b.loch.x + b.blick.x * 165, y: b.loch.y + b.blick.y * 165 };
     setzeKopf(b, g, mische(b.kopf, ruhe, 0.09), b.kopf.hoch + (45 - b.kopf.hoch) * 0.09);
     return;
   }

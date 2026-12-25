@@ -95,11 +95,11 @@ export function rechneZunge(z, b, g, seit) {
       const s = lebt(z, b.ziel) ?? lebende(z.spieler)[0];
       if (s) b.blick = drehe(b.blick, richtung(b.loch, s, b.blick), 0.22);
     }
-    const ort = weiter(b.loch, b.blick, 70 - 40 * sanft((seit - ZUNGE.zielt + ZUNGE.fest) / ZUNGE.fest));
+    const ort = weiter(b.loch, b.blick, 140 - 45 * sanft((seit - ZUNGE.zielt + ZUNGE.fest) / ZUNGE.fest));
     setzeKopf(b, g, mische(b.kopf, ort, 0.3), 20);
     if (seit >= ZUNGE.zielt) { b.zunge = { tut: 'fliegt', seit: z.schritt, lang: 0, r: { ...b.blick }, wen: null, getroffenAm: null }; ton(z, 'zunge', b.kopf); }
   } else if (l) {
-    const ort = weiter(b.loch, b.blick, 80);
+    const ort = weiter(b.loch, b.blick, 140);
     setzeKopf(b, g, mische(b.kopf, ort, 0.2), 14);
     if (l.tut === 'fliegt') fliegt(z, b);
     else if (l.tut === 'haelt') haelt(z, b, g, z.schritt - l.seit);
