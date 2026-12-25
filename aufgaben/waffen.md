@@ -14,3 +14,4 @@
 - [x] Streuschuss: weitere Treffer am selben Gegner machen 25 % statt 50 % Schaden. Baut auf den sechs neuen Erweiterungen auf
 - [x] Streuschuss fächert doppelt so weit auf: 32, 40, 48, 56 Grad. Baut auf den sechs neuen Erweiterungen auf
 - [x] Erweiterung Strahl: Aus Schüssen, Raketen und Granaten wird ein kurzer Strahl durch alle Gegner bis zur Wand. Er gibt das Keyword Fläche dazu. Mit Grafik und Geräusch. Baut auf 3.2, 3.4 und den sechs neuen Erweiterungen auf
+- [ ] (in Arbeit) Brennen macht 5, 10, 15 oder 20 Schaden pro Sekunde je nach Seltenheit, und Erweiterungen mit mehr Schaden erhöhen auch das Feuer. Baut auf „Feuer stapelt“ in `kern` auf
