@@ -46,3 +46,4 @@ export function knoepfe(pad) {
 }
 
 export const startTaste = (pad) => (bitdo(pad) ? 11 : 9);
+export const selectTaste = (pad) => (bitdo(pad) ? 10 : 8);

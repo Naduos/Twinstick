@@ -10,7 +10,7 @@ export function horcheAufTastatur(canvas) {
   flaeche = canvas;
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault();
+    if (e.code === 'Space' || e.code === 'Tab' || e.code.startsWith('Arrow')) e.preventDefault();
     if (tippe(e)) { e.preventDefault(); return; }
     tasten.add(e.code);
   });
@@ -30,6 +30,7 @@ export function horcheAufTastatur(canvas) {
 export const leertaste = () => tasten.has('Space');
 export const eingabetaste = () => tasten.has('Enter') || tasten.has('NumpadEnter');
 export const pausentaste = () => tasten.has('Escape');
+export const kartentaste = () => tasten.has('Tab');
 
 function zeiger() {
   const r = flaeche.getBoundingClientRect();
@@ -53,6 +54,7 @@ export function leseTastatur(roboter) {
     a: leertaste(),
     start: eingabetaste(),
     pause: pausentaste(),
+    karte: kartentaste(),
     fertig: eingabetaste(),
     ablegen: tasten.has('KeyR'),
     geben: tasten.has('KeyG'),

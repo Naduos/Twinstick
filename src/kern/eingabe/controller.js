@@ -1,5 +1,5 @@
 import { LEER, richtungen, stick } from './format.js';
-import { knoepfe, rechterStick, schultertasten, startTaste } from './belegung.js';
+import { knoepfe, rechterStick, schultertasten, selectTaste, startTaste } from './belegung.js';
 
 let gesperrt = false;
 export const controllerGesperrt = () => gesperrt;
@@ -42,6 +42,7 @@ export function leseController(pad) {
     hoch: r.hoch || kreuz(12), runter: r.runter || kreuz(13), links: r.links || kreuz(14), rechts: r.rechts || kreuz(15),
     pause: !!pad.buttons[startTaste(pad)]?.pressed,
     start: !!pad.buttons[startTaste(pad)]?.pressed,
+    karte: gedrueckt(selectTaste(pad)),
   };
 }
 
