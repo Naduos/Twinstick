@@ -72,7 +72,7 @@ test('Explosiv: Standardwaffe knallt bei Gegnern und Wänden und bekommt die Key
   for (const e of ['nachbeben', 'streubombe', 'implosion', 'gedraenge', 'groesse']) assert.ok(passtHinein({ sorte: e }, waffe), e);
   const a = gegner(z, 200), b = gegner(z, 240, 70);
   lauf(z, 1, FEUER); lauf(z, 30);
-  nah(weg(a), 12.5); nah(weg(b), 2.5);
+  nah(weg(a), 11.8); nah(weg(b), 1.8);
   a.tot = b.tot = true;
   s.x = t.x = 2300;
   lauf(z, 120); z.knalle = [];
@@ -80,12 +80,12 @@ test('Explosiv: Standardwaffe knallt bei Gegnern und Wänden und bekommt die Key
   assert.equal(z.knalle.length, 1);
 });
 
-test('Explosiv in der Rakete: zwei Explosionen zugleich, Feuer nur einmal', () => {
+test('Explosiv in der Rakete: zwei Explosionen zugleich, jede mit ihrem Feuer', () => {
   const { z } = spiel({ schulterL: ['raketenwerfer', 'explosiv', 'brennen'] }), a = gegner(z, 200);
   lauf(z, 1, L); while (!z.knalle.length) lauf(z, 1);
   assert.equal(z.knalle.length, 2);
-  nah(weg(a), 75);
-  assert.equal(a.brennt.stapel.length, 1);
+  nah(weg(a), 70.8);
+  nah(a.brennt.stapel.reduce((n, o) => n + o.schaden * 3, 0), 70.8 * 0.6);
 });
 
 test('Nachbeben, Streubombe, Implosion und Gedränge zusammen in der Rakete', () => {
@@ -166,9 +166,9 @@ test('Strahl mit Gedränge und mit Explosiv', () => {
   lauf(eins.z, 1, FEUER); lauf(eins.z, 2);
   for (const g of a) nah(weg(g), 7 * 1.15);
   const zwei = spiel({ standardwaffe: ['standardwaffe', 'strahl', 'explosiv'] }), b = [gegner(zwei.z, 200), gegner(zwei.z, 260)];
-  assert.equal(werteVon(zwei.s.slots.standardwaffe).knallradius, 70);
+  assert.equal(werteVon(zwei.s.slots.standardwaffe).knallradius, 56);
   lauf(zwei.z, 1, FEUER); lauf(zwei.z, 2);
-  for (const g of b) nah(weg(g), 7 + 1.75 * 1.25);
+  for (const g of b) nah(weg(g), 7 + 1.26 * 1.25);
 });
 
 test('Punkte für Ladungen passen immer in ihre Breite', () => {

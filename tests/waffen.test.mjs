@@ -7,7 +7,6 @@ import { neuerGegner } from '../src/kern/schaden.js';
 import { LEER, stick } from '../src/kern/eingabe/format.js';
 import { alleSorten, beschreibung, freiePlaetze, neuerGegenstand, passtHinein, werteVon } from '../src/kern/gegenstaende.js';
 import { baue } from '../src/kern/pixel/figur.js';
-import { feuerschaden } from '../src/waffen/treffer.js';
 import { neuesFeuer } from '../src/waffen/standardwaffe.js';
 import { aussehenVon } from '../src/waffen/schussbild.js';
 import { bossStation } from '../src/kern/run.js';
@@ -134,7 +133,7 @@ test('Mehr Schaden: 40 %, legendär 70 %, gleiche addieren sich', () => {
 test('Sniper: 4- bis 7-facher Schaden, auch beim Feuer, immer 70 % weniger Schüsse', () => {
   for (const [stufe, mal] of [['haeufig', 4], ['selten', 5], ['meisterlich', 6], ['legendaer', 7]]) {
     const w = werteVon(mit(['sniper', stufe], ['brennen', 'haeufig']).waffe);
-    nah(w.schaden, 10 * mal); nah(w.feuerkraft, mal); nah(w.schussrate, 0.9);
+    nah(w.schaden, 10 * mal); nah(w.schussrate, 0.9);
   }
   nah(werteVon(mit(['schnellfeuer', 'haeufig'], ['sniper', 'legendaer']).waffe).schussrate, 3 * 1.4 * 0.3);
   assert.equal(schuesse(mit(['sniper', 'haeufig']).z, 600).length, 9);
@@ -194,32 +193,29 @@ test('Durchschlag trifft je Seltenheit 1 bis 4 Gegner mehr', () => {
   });
 });
 
-test('Brennen macht 5 Schaden pro Sekunde, 3 Sekunden lang', () => {
-  const { z, s } = mit(['brennen', 'haeufig']);
-  const g = neuerGegner(z, { art: 'x', x: s.x + 100, y: s.y, radius: 28, leben: 100 });
-  spielSchritt(z, [ziele(0), null]);
-  s.tot = true;
-  for (let i = 0; i < 300; i++) spielSchritt(z, [LEER, null]);
-  nah(g.leben, 75);
-});
-
-test('Brennen: 5 Schaden pro Sekunde mehr pro Seltenheit, Mehr Schaden erhöht ihn, ein Strahl schwächt ihn nicht', () => {
-  const feuer = (...e) => feuerschaden(werteVon(mit(...e).waffe));
-  STUFEN.forEach((stufe, i) => nah(feuer(['brennen', stufe]), 5 * (i + 1)));
-  nah(feuer(['brennen', 'haeufig'], ['brennen', 'selten']), 15);
-  nah(feuer(['brennen', 'selten'], ['mehrSchaden', 'haeufig']), 14);
-  nah(feuer(['brennen', 'selten'], ['strahl', 'haeufig']), 10);
-  nah(feuer(['brennen', 'selten'], ['strahl', 'legendaer'], ['strahl', 'legendaer']), 12.5);
-});
-
-test('Doppelschuss teilt das Feuer wie den Schaden auf seine Schüsse auf', () => {
-  const feuer = (...e) => feuerschaden(werteVon(mit(...e).waffe));
-  nah(feuer(['brennen', 'selten'], ['doppelschuss', 'haeufig']), 7.5);
-  nah(feuer(['brennen', 'selten'], ['doppelschuss', 'haeufig'], ['doppelschuss', 'haeufig']), 20 / 3);
-  const { z, s } = mit(['brennen', 'selten'], ['doppelschuss', 'haeufig']);
+// Ein Schuss auf einen Gegner, danach nur noch das Feuer
+function einSchuss(...e) {
+  const { z, s } = mit(...e);
   const g = neuerGegner(z, { art: 'x', x: s.x + 100, y: s.y, radius: 28, leben: 1000 });
   for (let i = 0; i < 18; i++) spielSchritt(z, [i ? LEER : ziele(0), null]);
-  assert.deepEqual(g.brennt.stapel.map((t) => t.schaden), [7.5, 7.5]);
+  return { z, s, g, feuer: g.brennt.stapel.map((t) => t.schaden * 3) };
+}
+
+test('Brennen macht in 3 Sekunden 60 bis 105 % vom Schaden des Treffers', () => {
+  STUFEN.forEach((stufe, i) => nah(einSchuss(['brennen', stufe]).feuer[0], [6, 7.5, 9, 10.5][i]));
+  const { z, s, g } = einSchuss(['brennen', 'haeufig']);
+  s.tot = true;
+  for (let i = 0; i < 300; i++) spielSchritt(z, [LEER, null]);
+  nah(g.leben, 1000 - 10 - 6);
+});
+
+test('Brennen: Mehrere zählen zusammen, und was den Schaden ändert, ändert auch das Feuer', () => {
+  nah(einSchuss(['brennen', 'haeufig'], ['brennen', 'selten']).feuer[0], 13.5);
+  nah(einSchuss(['brennen', 'haeufig'], ['mehrSchaden', 'haeufig']).feuer[0], 8.4);
+  nah(einSchuss(['brennen', 'haeufig'], ['strahl', 'haeufig']).feuer[0], 4.2);
+  const doppelt = einSchuss(['brennen', 'haeufig'], ['doppelschuss', 'haeufig']).feuer;
+  assert.equal(doppelt.length, 2);
+  doppelt.forEach((f) => nah(f, 4.5));
 });
 
 test('Brennen: Mehrere Treffer stapeln sich', () => {
@@ -229,7 +225,13 @@ test('Brennen: Mehrere Treffer stapeln sich', () => {
   assert.equal(g.brennt.stapel.length, 3);
   s.tot = true;
   for (let i = 0; i < 300; i++) spielSchritt(z, [LEER, null]);
-  nah(g.leben, 1000 - 3 * 10 - 3 * 30);
+  nah(g.leben, 1000 - 3 * 10 - 3 * 7.5);
+});
+
+test('Streuschuss: Jeder Schuss ist 10 bis 25 % schwächer, bei mehreren zählt der seltenste', () => {
+  const schaden = (...e) => werteVon(mit(...e).waffe).schaden;
+  STUFEN.forEach((stufe, i) => nah(schaden(['streuschuss', stufe]), [9, 8.5, 8, 7.5][i]));
+  nah(schaden(['streuschuss', 'haeufig'], ['streuschuss', 'selten']), 8.5);
 });
 
 test('Zielt von sich aus leicht mit, Zielsucher verstärken das', () => {
@@ -268,9 +270,9 @@ test('Streuschuss: ein Gegner bekommt den ersten Treffer voll, die weiteren zu 2
     for (let i = 0; i < 18; i++) spielSchritt(z, [ziele(0), null]);
     return 1000 - g.leben;
   };
-  nah(schaden(['streuschuss', 'haeufig']), 15);
-  nah(schaden(['streuschuss', 'legendaer']), 30);
-  nah(schaden(['streuschuss', 'haeufig'], ['doppelschuss', 'haeufig']), 22.5);
+  nah(schaden(['streuschuss', 'haeufig']), 13.5);
+  nah(schaden(['streuschuss', 'legendaer']), 22.5);
+  nah(schaden(['streuschuss', 'haeufig'], ['doppelschuss', 'haeufig']), 20.25);
   assert.equal(schuesse(mit(['streuschuss', 'haeufig'], ['doppelschuss', 'haeufig']).z, 18).length, 6);
 });
 
@@ -283,7 +285,7 @@ test('Streuschuss: von selbst zielt nur der mittlere Schuss mit, mit Zielsucher 
 test('Splitter, Kettenblitz und Frost: Werte je Seltenheit', () => {
   const [splitter, blitz, frost] = [['splitter', 'splitter'], ['kettenblitz', 'blitz'], ['frost', 'frost']]
     .map(([sorte, feld]) => STUFEN.map((stufe) => schuesse(mit([sorte, stufe]).z, 1)[0][feld]));
-  assert.deepEqual(splitter, [2, 3, 4, 5].map((anzahl) => ({ anzahl, anteil: 0.3 })));
+  assert.deepEqual(splitter, [2, 3, 4, 5].map((anzahl) => ({ anzahl, anteil: 0.4 })));
   assert.deepEqual(blitz, [1, 2, 3, 4].map((anzahl) => ({ anzahl, anteil: 0.4 })));
   assert.deepEqual(frost, [0.2, 0.25, 0.3, 0.35].map((anteil) => ({ anteil, dauer: 120 })));
 });
