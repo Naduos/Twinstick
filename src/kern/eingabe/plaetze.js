@@ -2,7 +2,7 @@
 import { PLAETZE } from '../werte.js';
 import { LEER, zusammen } from './format.js';
 import { alleController, leseController, mitspielenGedrueckt } from './controller.js';
-import { eingabetaste, leertaste, leseTastatur, pausentaste } from './tastatur.js';
+import { eingabetaste, kartentaste, leertaste, leseTastatur, pausentaste } from './tastatur.js';
 
 const plaetze = Array(PLAETZE).fill(null);       // 'tastatur' oder Controller-Nummer
 
@@ -71,11 +71,11 @@ export function leseEingaben(roboterAufBildschirm, { offen = true, menue = false
     const pad = pads.find((p) => p.index === g);
     return pad ? leseController(pad) : LEER;
   });
-  // Leertaste, Enter und Esc gelten auch, wenn beide mit Controller spielen.
+  // Leertaste, Enter, Esc und Tab gelten auch, wenn beide mit Controller spielen.
   const erster = eingaben.findIndex((e) => e);
   if (erster >= 0 && !plaetze.includes('tastatur')) {
     const e = eingaben[erster];
-    eingaben[erster] = { ...(menue ? zusammen(e, leseTastatur(null)) : e), a: e.a || leertaste(), start: e.start || eingabetaste(), pause: e.pause || pausentaste() };
+    eingaben[erster] = { ...(menue ? zusammen(e, leseTastatur(null)) : e), a: e.a || leertaste(), start: e.start || eingabetaste(), pause: e.pause || pausentaste(), karte: e.karte || kartentaste() };
   }
   return eingaben;
 }

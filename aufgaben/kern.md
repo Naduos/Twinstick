@@ -48,4 +48,4 @@
 - [x] Der Kampf reicht an jeder Seite 200 Pixel über den Bildschirm hinaus statt 25 %. Baut auf „Kampf bis 25 % außerhalb des Bildschirms“ auf
 - [x] Sind viele Explosionen zugleich im Bild, werden sie durchsichtiger: ab der vierten großen, höchstens bis 50 % deckend. Baut auf 2.12 auf
 - [x] Kamera schwenkt in Zielrichtung voraus statt in Laufrichtung. Baut auf „Kamera schwenkt in Laufrichtung voraus“ auf
-- [ ] (in Arbeit) Select oder Tab öffnet und schließt die große Karte: Taste und Stand, online für jeden einzeln. Baut auf 4.0 und 5.0 auf
+- [x] Select oder Tab öffnet und schließt die große Karte: Taste und Stand, online für jeden einzeln. Baut auf 4.0 und 5.0 auf

@@ -9,6 +9,7 @@
 import { neuesSpiel } from '../spiel.js';
 import { erlaubeEinstellungen } from '../einstellungen.js';
 import { setzeAufPlatz, setzeFremdesGeraet } from '../eingabe/plaetze.js';
+import { keineKarte } from '../lauf.js';
 import { neuerGleichlauf } from './gleichlauf.js';
 import { alsText, uebernimm } from './spielstand.js';
 
@@ -48,6 +49,7 @@ export function beendeOnline() {
   erlaubeEinstellungen(null);
   sitzung = null;
   spiel.online = null;
+  spiel.karte = keineKarte();         // sonst ginge hier die Karte des anderen auf
   // Im Startmenü sitzt danach wieder niemand auf einem Platz.
   if (spiel.phase === 'start') Object.assign(spiel, { beitritt: false, spieler: [] });
 }
