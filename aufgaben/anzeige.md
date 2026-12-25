@@ -20,4 +20,4 @@
 - [x] Große Karte über den ganzen Bildschirm, mit Funden, Reparaturen und Legende. Baut auf 2.11, 3.3 und der Taste für die große Karte in `kern` auf
 - [x] Rote Punkte auch für nahe Gegner nebenan, wenn zwei Räume offen ineinander übergehen, etwa Schluchten. Baut auf „Minimap für Gebiete in jeder Form“ auf
 - [x] Einzigartige Gegenstände in Umbau-Menü, Schulterfeldern, Endscreen und Entwicklermenü. Baut auf „Grundlage für die Seltenheit Einzigartig“ in `kern` auf
-- [ ] (in Arbeit) Leistung: Die Karte rechnet nur für Gegner neu, die sich bewegt haben, in welchem Raum sie sind. Baut auf „Gegner auf der Minimap“ auf
+- [x] Leistung: Die Karte rechnet nur für Gegner neu, die sich bewegt haben, in welchem Raum sie sind. Baut auf „Gegner auf der Minimap“ auf

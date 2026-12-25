@@ -6,4 +6,4 @@
   - [x] Teil 2, baut auf Teil 1 auf
   - [x] Teil 3, baut auf Teil 2 auf
 - [x] Was Gegner ohne Frost bremst, zeigt kein Eis mehr. Baut auf Raureif im Kern auf
-- [ ] (in Arbeit) Leistung: Stromkabel außerhalb des Bildes werden nicht mehr gemalt. Baut auf 6.5 auf
+- [x] Leistung: Stromkabel außerhalb des Bildes werden nicht mehr gemalt. Baut auf 6.5 auf

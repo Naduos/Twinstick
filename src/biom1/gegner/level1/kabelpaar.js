@@ -6,6 +6,7 @@ import { artVon } from '../../../kern/gegner/arten.js';
 import { fahre, jage, wechsle } from '../../../kern/gegner/verhalten.js';
 import { abstand, richtung, wegFrei } from '../../../kern/gegner/wegsuche.js';
 import { melde } from '../../../kern/systeme.js';
+import { SICHT_B, SICHT_H } from '../../../kern/werte.js';
 import { FLACH, kasten, kreis, linie, ring, vieleck } from '../../bilder/teile.js';
 import { auge, maleGegner, maleStrom, vieleckig } from '../bild.js';
 import { drehe, trifftLinie } from '../hilfen.js';
@@ -93,11 +94,15 @@ export const kabelpaar = ({ lang, lose, adern = 2, dazu = {}, ...werte }) => eig
 
 kabelpaar({ name: 'biom1-kabelpaar', level: 1, leben: 110, schaden: 15, tempo: 225, lang: 330, lose: 150 });
 
+const UM = 60;                         // so weit zuckt der Strom höchstens zur Seite
+const imBild = (a, b, { links, oben }) => Math.max(a.x, b.x) > links - UM && Math.min(a.x, b.x) < links + SICHT_B + UM && Math.max(a.y, b.y) > oben - UM && Math.min(a.y, b.y) < oben + SICHT_H + UM;
+
 export function maleKabel(ctx, z, bild) {
   for (const g of z.gegner) {
     const kabel = artVon(g)?.kabel;
     if (!kabel || g.tot) continue;
     const a = bild.pos(g), p = partnerVon(z, g);
+    if (p && !imBild(a, bild.pos(p), bild)) continue;
     if (p && g.id < p.id) maleStrom(ctx, z, a, bild.pos(p), g.id, { ...kabel, an: hatStrom(z, g, p) });
     else if (!p && g.wach) maleStrom(ctx, z, a, { x: a.x + g.schwung.x * kabel.lose, y: a.y + g.schwung.y * kabel.lose }, g.id, kabel);
   }
