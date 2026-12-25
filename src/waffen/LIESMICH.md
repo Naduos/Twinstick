@@ -5,6 +5,7 @@
 - Die Waffe schießt automatisch weiter, solange `feuern` in der Eingabe an ist: rechter Stick ausgelenkt oder linke Maustaste gehalten. Sonst schießt sie nicht.
 - Alle Waffen schießen bis zum Bildschirmrand, eine Reichweite als Wert gibt es nicht.
 - Die Waffe zielt von sich aus leicht mit (`verfolgen: 2`), so stark wie ein häufiger Zielsucher. Eingebaute Zielsucher werden dazu addiert. Für Tools gilt das nicht.
+- Die Drohne (Karte in `ablauf`) schießt mit derselben Waffe, aber halbem `schaden` und halber `schussrate`. Alles andere rechnet sich daraus, neue Erweiterungen wirken also von selbst auch auf sie. Die Karte schreibt `s.drohne`, `feuereDrohne` schießt, der Stand steht in `s.drohnenfeuer`.
 - Jede Erweiterung hat eine eigene Datei in `erweiterungen/`, dazu eine Zeile in `erweiterungen/index.js`. `platine([...])` macht das Bild.
 - `schussbild.js`: Aussehen der Schüsse, je nach eingebauten Erweiterungen.
 

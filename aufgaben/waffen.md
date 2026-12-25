@@ -27,4 +27,4 @@
 - [x] Balance: Brennen, Explosiv, Streuschuss und Splitter neu eingestellt. Baut auf „Balance“ im Bereich `kern` auf
 - [x] Schulter-Tools Störimpuls (Ring löscht gegnerische Schüsse) und Flammenwerfer (kurzer, breiter Feuerstoß), mit Grafik. Baut auf Paket 3.4, der Schockwelle und den neun neuen Erweiterungen auf
 - [x] Balance: Flammenwerfer macht über längere Zeit ähnlich viel Schaden wie Raketen- und Granatwerfer. Baut auf „Schulter-Tools Störimpuls und Flammenwerfer“ auf
-- [ ] Die Drohne schießt mit der Standardwaffe ihres Spielers (in Arbeit). Baut auf Paket 4.4 und 3.2 auf
+- [x] Die Drohne schießt mit der Standardwaffe ihres Spielers. Baut auf Paket 4.4 und 3.2 auf

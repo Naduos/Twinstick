@@ -13,4 +13,4 @@
 - [x] Geräusch für die Schockwelle. Baut auf 3.7 auf
 - [x] Kleine Bomben der Streubombe klingen wie Splitter. Baut auf „Grundlage für neun neue Erweiterungen“ in `kern` auf
 - [x] Geräusche für Störimpuls und Flammenwerfer. Baut auf 3.7 auf
-- [ ] Die Drohne klingt wie die Hauptwaffe (in Arbeit). Baut auf Paket 4.4 auf
+- [x] Die Drohne klingt wie die Hauptwaffe. Baut auf Paket 4.4 auf

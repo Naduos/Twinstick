@@ -11,7 +11,7 @@ const GROESSE = { schwach: 1.15, mittel: 1, zaeh: 0.82 };          // zähe Gegn
 const HAELT = { leicht: 1.25, mittel: 1, schwer: 0.75 };
 const AUFTRITT = { teleport: 'teleport', luke: 'luke', decke: 'landung' };
 
-const EIGENER_KLANG = ['rakete', 'granate', 'drohne', 'splitter'];          // alle anderen Geschosse der Spieler klingen wie die Standardwaffe
+const EIGENER_KLANG = ['rakete', 'granate', 'splitter'];          // alle anderen Geschosse der Spieler klingen wie die Standardwaffe
 
 // Strahlen von Raketen- und Granatwerfer klingen schwerer
 const klangVon = (g) => (g.aussehen === 'bombe' ? 'splitter' : g.strahl ? (g.explosion ? 'strahlSchwer' : 'strahl') : EIGENER_KLANG.includes(g.aussehen) ? g.aussehen : 'schuss');

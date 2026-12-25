@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import '../src/roboter/index.js';
 import '../src/ablauf/index.js';
+import '../src/waffen/index.js';
+import { geschossWerte } from '../src/waffen/standardwaffe.js';
+import { neuerGegenstand, werteVon } from '../src/kern/gegenstaende.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
 import { neuerGegner, verletze } from '../src/kern/schaden.js';
 import { melde } from '../src/kern/systeme.js';
@@ -195,17 +198,43 @@ test('Brandspur: Feuer liegt 2 Sekunden, macht 10 Schaden pro Sekunde und verlet
   assert.ok(a.leben === 100);
 });
 
-test('Drohne: schießt zweimal pro Sekunde mit 5 Schaden, aber nicht durch Wände und nicht zu weit', () => {
-  const z = mitKarte('drohne'), [a] = z.spieler;
-  const g = neuerGegner(z, { art: 'puppe', x: a.x, y: a.y - 200, radius: 25, leben: 1000 });
-  warte(z, 150);
-  assert.ok(g.leben <= 980 && g.leben >= 975, `${g.leben}`);
-  z.welt.waende = [...z.welt.waende, { x: a.x - 300, y: a.y - 130, b: 600, h: 20 }];
+// Zählt alle Schüsse, die in n Schritten neu dazukommen
+function neueSchuesse(z, n) {
+  const alle = new Map();
+  for (let i = 0; i < n; i++) { warte(z, 1); for (const g of z.geschosse) alle.set(g.id, { ...g }); }
+  return [...alle.values()];
+}
+const mitDrohne = (...erweiterungen) => {
+  const z = mitKarte('drohne'), [a] = z.spieler, waffe = a.slots.standardwaffe;
+  waffe.erweiterungen = erweiterungen.map(([sorte, stufe]) => neuerGegenstand(z, sorte, stufe));
+  const g = neuerGegner(z, { art: 'puppe', x: a.x, y: a.y - 250, radius: 25, leben: 1e6 });
+  return { z, a, g, w: werteVon(waffe) };
+};
+
+test('Drohne: schießt wie die Hauptwaffe, halb so stark und halb so oft, aber nicht durch Wände', () => {
+  const { z, a, g, w } = mitDrohne();
+  const schuesse = neueSchuesse(z, 400);
+  assert.equal(schuesse.length, 10);                    // 1,5 pro Sekunde
+  assert.ok(schuesse.every((s) => s.schaden === w.schaden / 2 && s.von === a.id && s.aussehen.startsWith('standard/') && s.verfolgen === w.verfolgen));
+  assert.ok(g.leben < 1e6);
+  z.welt.waende = [...z.welt.waende, { x: a.x - 300, y: a.y - 150, b: 600, h: 20 }];
   z.geschosse = [];
-  const { leben } = g;
-  warte(z, 90);
-  assert.equal(g.leben, leben);
-  assert.equal(z.geschosse.length, 0);
+  assert.equal(neueSchuesse(z, 90).length, 0);
+});
+
+test('Drohne: alle Erweiterungen der Hauptwaffe zählen, mit halbem Schaden', () => {
+  const { z, w } = mitDrohne(['streuschuss', 'haeufig'], ['brennen', 'selten'], ['frost', 'haeufig'], ['kettenblitz', 'haeufig'], ['splitter', 'haeufig'], ['explosiv', 'haeufig'], ['durchschlag', 'haeufig']);
+  const voll = geschossWerte(w), schuesse = neueSchuesse(z, 3).filter((s) => s.aussehen.startsWith('standard/'));
+  assert.equal(schuesse.length, 3);
+  for (const s of schuesse) {
+    assert.ok(Math.abs(s.schaden - voll.schaden / 2) < 1e-9 && Math.abs(s.explosion.schaden - voll.explosion.schaden / 2) < 1e-9);
+    for (const feld of ['brennen', 'frost', 'splitter', 'blitz', 'durchschlag']) assert.deepEqual(s[feld], voll[feld], feld);
+  }
+  const strahl = mitDrohne(['strahl', 'haeufig']);
+  warte(strahl.z, 3);
+  assert.ok(strahl.z.strahlen.length === 1 && Math.abs(1e6 - strahl.g.leben - strahl.w.schaden / 2) < 1e-6);
+  const sniper = mitDrohne(['sniper', 'haeufig'], ['schnellfeuer', 'haeufig']), einer = neueSchuesse(sniper.z, 3)[0];
+  assert.equal(einer.schaden, 20);
 });
 
 test('Speed-Boost: genau 25 % schneller als der andere', () => {

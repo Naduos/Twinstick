@@ -99,7 +99,6 @@ export const TOENE = {
   // Verbesserungskarten
   kartenDa: { laut: 0.18, schichten: melodie([[392, 0.08], [587, 0.08], [784, 0.08], [1175, 0.32]]) },
   karteGenommen: { laut: 0.18, schichten: [...melodie([[523, 0.07], [659, 0.07], [1047, 0.3]]), eck(131, 262, 0.35, 1.4, 0.3)] },
-  drohne: { laut: 0.05, schichten: [eck(1320, 520, 0.07, 2.6, 0.5)] },
   notfallkern: { laut: 0.3, schichten: [rausch(1200, 7000, 0.3, 1.4, 0.6, { a: 0.02 }), eck(110, 880, 0.35, 1, 0.5), eck(880, 880, 0.3, 1.6, 0.3, { t: 0.3 })] },
 
   // Level
