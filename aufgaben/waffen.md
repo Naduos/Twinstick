@@ -35,3 +35,4 @@
 - [x] Standardwaffe bekommt ihren neuen Slot direkt nach dem Sieg über den Boss, nicht erst im nächsten Abschnitt. Baut auf „Standardwaffe bekommt mit jedem neuen Abschnitt einen Slot dazu“ und auf Paket 4.0 auf
 - [x] Tankmode statt Turretmode: im Modus halb so schnell fahren, mit eigenem Bild. Baut auf „Fünf einzigartige Gegenstände“ auf
 - [x] Einzigartiges Rückenmodul Infuser: je weniger Leben, desto schneller und stärker, mit Pumpe, Schlauch und Dampf. Baut auf „Grundlage für den Infuser“ in `kern` auf
+- [ ] Schadensstatistik: Waffen, Tools und Verstärker tragen ein, von wem der Schaden kommt. Baut auf „Grundlage für die Schadensstatistik“ in `kern` auf (in Arbeit)
