@@ -3,7 +3,7 @@ export const LEBEN = 6000, LEBEN_ZU_ZWEIT = 1.6;
 export const PHASE_2 = 0.5;                   // ab diesem Anteil der Leben beginnt der Ragemodus
 
 // fest: So lange steht die Bahn vor dem Schuss still, das ist die Zeit zum Ausweichen. Beim Sprung ist es luft.
-export const LASER = { schaden: 70, laden: 75, fest: 21, feuer: 30, halb: 45, drehen: 24, pause: 20, inWut: 3 };      // inWut: so viele Strahlen direkt nacheinander
+export const LASER = { schaden: 60, laden: 75, fest: 21, feuer: 30, halb: 45, drehen: 24, pause: 20, inWut: 3 };      // inWut: so viele Strahlen direkt nacheinander
 export const SPRUNG = { schaden: 40, ducken: 20, duckenWut: 12, luft: 30, umriss: 120, stoss: 190 };
 export const STEHT = 240;                     // so lange bleibt er nach der Landung mindestens stehen
 // brocken: so viele Trümmer fallen mindestens und höchstens
