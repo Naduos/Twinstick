@@ -52,16 +52,25 @@ function malePunkte(s, setze) {
 
 let schicht = null;
 
+// Im Zeitstopp steht z.schritt, die Flammen sollen aber weiterfliegen. Darum zählt hier eine eigene Uhr mit, nur fürs Bild.
+let gestanden = 0, zuletzt = 0;
+function uhr(z) {
+  const seit = z.zeitstopp?.seit ?? 0;
+  gestanden += Math.max(0, seit - zuletzt);
+  zuletzt = seit;
+  return z.schritt + gestanden;
+}
+
 // In jedem Bild aufrufen, auch wenn nichts brennt, damit die letzten Flammen vergehen können.
 export function maleFlammen(ctx, z, bild) {
-  const an = z.spieler.flatMap((s) => (s.tot ? [] : SCHULTERN.filter((slot) => s.flammen?.[slot]).map((slot) => [s, slot, s.flammen[slot]])));
+  const schritt = uhr(z), an = z.spieler.flatMap((s) => (s.tot ? [] : SCHULTERN.filter((slot) => s.flammen?.[slot]).map((slot) => [s, slot, s.flammen[slot]])));
   schicht ??= neueSchicht();
   if (!an.length && !schicht.teile.length && schicht.gemalt.x1 < 0) return;
   for (const [s, , f] of an) {
-    const weit = flammenweite(z, f), flackern = 0.8 + 0.2 * Math.sin(z.schritt * 0.9);
+    const weit = flammenweite(z, f), flackern = 0.8 + 0.2 * Math.sin(schritt * 0.9);
     for (const [k, r, hell] of [[0.25, 16, 0.5], [0.6, 34, 0.45], [0.9, 44, 0.3]]) maleSchein(ctx, s.x + s.ziel.x * weit * k, s.y + s.ziel.y * weit * k, r, 'feuer', hell * flackern);
   }
-  maleSchicht(ctx, z, bild, schicht, (s) => {
+  maleSchicht(ctx, { welt: z.welt, schritt }, bild, schicht, (s) => {
     bewege(s, z);
     for (const [sp, slot, f] of an) speie(s, z, sp, slot, f);
   }, malePunkte);

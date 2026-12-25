@@ -15,7 +15,7 @@ verbesserung('speedboost', {
   text: 'Du fährst dauerhaft 25 Prozent schneller.',
   bild: () => [{ ...winkel(-6), ton: 2 }, { ...winkel(0), ton: 3 }, { ...winkel(6), ton: 4 }],
   schritt(z, s, v, eingabe) {
-    if (!eingabe || s.sprint) return;        // ein Sprint hat sein eigenes Tempo
+    if (!eingabe || s.sprint || s.turm) return;     // ein Sprint hat sein eigenes Tempo, ein Geschützturm steht fest
     const { x, y } = eingabe.bewegen;
     if (x || y) bewegeKreis(z, s, x * TEMPO * MEHR * TAKT, y * TEMPO * MEHR * TAKT);
   },

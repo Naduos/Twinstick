@@ -1,6 +1,7 @@
 // Mündungsfeuer der Standardwaffe
 import { gedreht, maleFigur, maleSchein } from '../kern/pixel/bilder.js';
 import { SPIELERREIHE } from '../kern/pixel/farben.js';
+import { werteVon } from '../kern/gegenstaende.js';
 import { MUENDUNG } from './standardwaffe.js';
 
 const DAUER = 4;                      // Schritte
@@ -21,6 +22,8 @@ export function maleMuendungsfeuer(ctx, z, bild) {
     if (s.tot) continue;
     const { x, y } = bild.pos(s), farbe = SPIELERREIHE[s.platz], d = s.drohne, r = s.drohnenfeuer.richtung;
     maleFeuer(ctx, z, farbe, s.feuer, x + s.ziel.x * MUENDUNG, y + s.ziel.y * MUENDUNG, s.ziel);
+    const waffe = s.slots.standardwaffe, hinten = { x: -s.ziel.x, y: -s.ziel.y };
+    if (waffe && werteVon(waffe).spiegeln) maleFeuer(ctx, z, farbe, s.feuer, x + hinten.x * MUENDUNG, y + hinten.y * MUENDUNG, hinten);
     if (d && r) maleFeuer(ctx, z, farbe, s.drohnenfeuer, x + d.x - s.x + r.x * d.rohr, y + d.y - s.y + r.y * d.rohr, r);
   }
 }

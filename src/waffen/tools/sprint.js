@@ -3,7 +3,9 @@ import { gegenstand } from '../../kern/gegenstaende.js';
 import { bewegeKreis, kreiseTreffen } from '../../kern/kollision.js';
 import { maleSchein } from '../../kern/pixel/bilder.js';
 import { SPIELERREIHE } from '../../kern/pixel/farben.js';
-import { SCHADEN, trefferWerte, triffGegner } from '../treffer.js';
+import { loestSelbstAus } from '../erweiterungen/standardisierung.js';
+import { SCHADEN, trefferWerte } from '../treffer.js';
+import { triff } from './imzeitstopp.js';
 import { bis, schultertool, seit, verbrauche } from './schulter.js';
 import { legeSpur, maleFunken, rechneSpur } from './sprintspur.js';
 
@@ -40,9 +42,10 @@ gegenstand('sprint', {
 
 schultertool('sprint', {
   druecke(z, s, g, w) {
-    if (s.sprint) return;             // der andere Sprint läuft noch
+    if (s.sprint || s.turm) return;   // der andere Sprint läuft noch, und ein Turm steht fest
+    const { x, y } = loestSelbstAus(g) ? s.ziel : s.fahrt;
     verbrauche(z, g, w);
-    s.sprint = { rest: w.strecke, x: s.fahrt.x, y: s.fahrt.y, schaden: w.schaden, wirkung: trefferWerte(w), schon: [] };
+    s.sprint = { rest: w.strecke, x, y, schaden: w.schaden, wirkung: trefferWerte(w), schon: [] };
   },
 });
 
@@ -59,7 +62,7 @@ export function rechneSprint(z, s) {
   for (const g of [...z.gegner]) {
     if (g.tot || p.schon.includes(g.id) || !kreiseTreffen(s, g)) continue;
     p.schon.push(g.id);
-    triffGegner(z, g, p.schaden, p.wirkung, s.id);
+    triff(z, s, g, p.schaden, p.wirkung);
   }
   if (p.rest <= 0) s.sprint = null;
 }

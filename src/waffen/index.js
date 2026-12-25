@@ -3,12 +3,13 @@ import './erweiterungen/index.js';
 import { maleMuendungsfeuer } from './bild.js';
 import { erweiterePlaetze, feuereDrohne, feuereStandardwaffe, neueStandardwaffe, neuesFeuer } from './standardwaffe.js';
 import { maleStrahlen } from './strahlbild.js';
-import { beendeTools, maleFlammen, maleHeilung, maleImpulse, maleSchockwellen, maleSprint, maleSpuren, maleZielkreise, merkePanzertreffer, neueTools, pausiereTools, rechneTools, zaehleTote } from './tools/index.js';
+import { beendeTools, laufeWeiter, maleFlammen, maleHeilung, maleImpulse, maleSchockwellen, maleSprint, maleSpuren, maleZielkreise, merkePanzertreffer, neueTools, pausiereTools, rechneTools, zaehleTote } from './tools/index.js';
 import { schalteWaffentestEin } from './waffentest.js';
 import { schalteTooltestEin } from './tooltest.js';
 
 system({
   name: 'waffen',
+  imZeitstopp: true,
   reihenfolge: 20,                    // nach "roboter", damit die Zielrichtung aktuell ist
   neuerSpieler(z, s) {
     s.slots.standardwaffe = neueStandardwaffe(z);
@@ -25,6 +26,7 @@ system({
   pause(z) { for (const s of z.spieler) pausiereTools(z, s); },
   schritt(z, eingaben) {
     for (const s of z.spieler) {
+      laufeWeiter(z, s);
       if (s.tot) { s.feuer.rest = s.drohnenfeuer.rest = 0; s.drohne = null; }
       else {
         feuereStandardwaffe(z, s, eingaben[s.platz].feuern);

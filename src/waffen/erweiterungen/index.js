@@ -22,3 +22,6 @@ import './implosion.js';
 import './nachladen.js';
 import './notfall.js';
 import './teilen.js';
+import './spiegeln.js';
+import './standardisierung.js';
+import './kernschmelze.js';

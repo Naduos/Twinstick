@@ -1,7 +1,8 @@
 import { gegenstand } from '../../kern/gegenstaende.js';
 import { platine } from './platine.js';
 
-// Jeder besiegte Gegner verlängert die laufende Wirkung um so viele Sekunden, bisher Schild und Flammenwerfer.
+// Jeder besiegte Gegner verlängert die laufende Wirkung um so viele Sekunden, bisher Schild, Flammenwerfer und
+// die Flächen von Kernschmelze. Beim Zeitstopp verkürzt er die Ladezeit.
 gegenstand('nachladen', {
   name: 'Nachladen', art: 'erweiterung', keywords: ['dauer'],
   dazu: { nachladen: [1, 1.25, 1.5, 1.75] },

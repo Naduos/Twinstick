@@ -2,11 +2,11 @@
 // Wände halten es auf, Gegner und Einrichtung nicht. Zerstörbare Einrichtung geht darin kaputt.
 import { TAKT } from '../../kern/werte.js';
 import { gegenstand } from '../../kern/gegenstaende.js';
-import { beschaedige, wandDazwischen } from '../../kern/einrichtung.js';
+import { wandDazwischen } from '../../kern/einrichtung.js';
 import { naechsterPunkt } from '../../kern/kollision.js';
 import { melde } from '../../kern/systeme.js';
-import { springeUeber } from '../../kern/wirkungen.js';
-import { FLAECHE, SCHADEN, trefferWerte, triffGegner } from '../treffer.js';
+import { FLAECHE, SCHADEN, trefferWerte } from '../treffer.js';
+import { blitze, triff, zerstoere } from './imzeitstopp.js';
 import { SCHULTERN, bis, schultertool, seit, verbrauche } from './schulter.js';
 
 const TREFFERTAKT = 10;               // alle so viele Schritte ein Treffer, das sind 12 in 2 Sekunden
@@ -63,23 +63,23 @@ function imKegel(s, weit, { x, y, radius = 0 }) {
   return dx * dx + dy * dy <= (weit + radius) ** 2 && quer * RAND.c - vorn * RAND.s <= radius;
 }
 
-function triff(z, s, f) {
+function treffeAlle(z, s, f) {
   const weit = flammenweite(z, f), { blitz, ...wirkung } = f.wirkung;
   const darin = z.gegner.filter((g) => !g.tot && imKegel(s, weit, g) && !wandDazwischen(z, s, g)), ids = darin.map((g) => g.id);
   const mehr = 1 + f.gedraenge * Math.max(0, darin.length - 1);
   for (const g of darin) {
     if (g.tot) continue;
     const { x, y } = g;
-    triffGegner(z, g, f.schaden * mehr, { ...wirkung, blitz: null }, s.id);
+    triff(z, s, g, f.schaden * mehr, { ...wirkung, blitz: null });
     // Kettenblitz: nur einmal pro Gegner und Flamme, auf andere, die nicht selbst im Feuer stehen
     if (!blitz || f.geblitzt.includes(g.id)) continue;
     f.geblitzt.push(g.id);
-    springeUeber(z, { x, y }, { ziele: z.gegner, anzahl: blitz.anzahl, schaden: f.blitzschaden * mehr * blitz.anteil, von: s.id, ohne: ids, brennen: wirkung.brennen, frost: wirkung.frost });
+    blitze(z, s, { x, y }, { anzahl: blitz.anzahl, schaden: f.blitzschaden * mehr * blitz.anteil, ohne: ids, brennen: wirkung.brennen, frost: wirkung.frost });
   }
   for (const d of [...z.einrichtung]) {
     if (!(d.rest > 0)) continue;
     const p = naechsterPunkt(d, s.x, s.y);
-    if ((imKegel(s, weit, p) || imKegel(s, weit, { x: d.x, y: d.y })) && !wandDazwischen(z, s, p)) beschaedige(z, d, { team: 'spieler', zaehltAls: 1, von: s.id });
+    if ((imKegel(s, weit, p) || imKegel(s, weit, { x: d.x, y: d.y })) && !wandDazwischen(z, s, p)) zerstoere(z, s, d, 1);
   }
 }
 
@@ -90,7 +90,7 @@ export function rechneFlammen(z, s) {
     if (z.schritt >= f.bis || s.slots[slot]?.id !== f.tool) { delete s.flammen[slot]; continue; }
     const alter = z.schritt - f.ab;
     if (alter % KLANGTAKT === 0) melde(z, 'geraeusch', { name: 'flammenwerfer', x: s.x, y: s.y, wer: s.id });
-    if (alter % TREFFERTAKT === TREFFERTAKT - 1) triff(z, s, f);
+    if (alter % TREFFERTAKT === TREFFERTAKT - 1) treffeAlle(z, s, f);
   }
 }
 

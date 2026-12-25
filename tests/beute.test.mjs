@@ -11,7 +11,7 @@ import { LEER } from '../src/kern/eingabe/format.js';
 import { neuerGegner, verletze } from '../src/kern/schaden.js';
 import { imWeg } from '../src/kern/kollision.js';
 import { schiesse } from '../src/kern/geschosse.js';
-import { beschreibung } from '../src/kern/gegenstaende.js';
+import { beschreibung, einzigartigeSorten } from '../src/kern/gegenstaende.js';
 import { STATIONEN, bossStation, stationVon } from '../src/kern/run.js';
 import { melde } from '../src/kern/systeme.js';
 import { BOSS_FUNDE, LEGENDAER_AB, NORMAL_VIELE, SELTEN, STEIGT_BIS, VOM_GEGNER, anteile, neueBeute, wenigerBeiVielen } from '../src/funde/beute.js';
@@ -180,8 +180,11 @@ test('Mehr Gegner bringen etwas mehr Funde: bei doppelt so vielen 20 statt 15', 
   assert.ok(Math.abs(zaehle(2) - VOM_GEGNER.zaeh * 2 / 3) < 0.025);
 });
 
+// Einzigartige Funde kommen beim Boss dazu, siehe einzigartigefunde.test.mjs. Hier sind schon alle gefunden.
+const ohneEinzigartige = (z) => { z.einzigartige.gefunden = einzigartigeSorten(); return z; };
+
 test('Der erste Boss lässt zwei Erweiterungen fallen, 70 % selten und 30 % meisterlich, der letzte nichts', () => {
-  const z = neuesSpiel(2), zahl = {}, N = 3000;
+  const z = ohneEinzigartige(neuesSpiel(2)), zahl = {}, N = 3000;
   for (let i = 0; i < N; i++) {
     z.funde = [];
     melde(z, 'bossBesiegt', { sorte: 'x', x: 300, y: 300, von: null, letzter: false });
@@ -200,7 +203,7 @@ test('Der erste Boss lässt zwei Erweiterungen fallen, 70 % selten und 30 % meis
 
 test('Der zweite und dritte Boss lassen Besseres fallen, auch Legendäres', () => {
   for (const [abschnitt, soll] of [[2, { selten: 0.4, meisterlich: 0.5, legendaer: 0.1 }], [3, { selten: 0.1, meisterlich: 0.6, legendaer: 0.3 }]]) {
-    const z = neuesSpiel(2), zahl = {}, N = 3000;
+    const z = ohneEinzigartige(neuesSpiel(2)), zahl = {}, N = 3000;
     z.run.nummer = bossStation(abschnitt);
     for (let i = 0; i < N; i++) {
       z.funde = [];

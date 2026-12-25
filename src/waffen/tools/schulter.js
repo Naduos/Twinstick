@@ -4,10 +4,12 @@
 //   schuss(z, s, w, slot, weite)   ein einzelner Schuss, nur für Tools mit Projektil
 // Der Cooldown steht im Gegenstand, so wandert er beim Umstecken mit. Mit Ladung gibt es mehrere, siehe kern/ladungen.js.
 import { TAKT } from '../../kern/werte.js';
-import { SLOTS, werteVon } from '../../kern/gegenstaende.js';
+import { SLOTS, keywordsVon, werteVon } from '../../kern/gegenstaende.js';
 import { PIXEL } from '../../kern/pixel/bilder.js';
 import { stimmeAb, verbraucheLadung } from '../../kern/ladungen.js';
+import { loestSelbstAus } from '../erweiterungen/standardisierung.js';
 import { explosionVon, trefferWerte } from '../treffer.js';
+import { imUmbau, mitTurm } from './turretmode.js';
 
 export const SCHULTERN = Object.keys(SLOTS).filter((slot) => SLOTS[slot].art === 'schulter');
 const SALVENABSTAND = 8;              // Schritte zwischen den Schüssen eines Doppelschusses
@@ -54,12 +56,21 @@ export const knallWerte = (w) => ({
   ...trefferWerte(w),
 });
 
-// Pro Drücken nur einmal. Wer zu früh drückt, löst nichts aus.
-export function rechneSchultern(z, s) {
+const IMMER = ['schockwelle'];         // wirkt rundum, darum löst Standardisierung sie auch ohne Zielen aus
+
+// Mit Standardisierung macht die Taste nichts mehr, dafür löst es beim Zielen aus, sobald es bereit ist.
+function ausgeloest(z, s, g, slot, eingabe) {
+  if (!loestSelbstAus(g)) return z.neu[s.platz][slot];
+  return (eingabe?.feuern || IMMER.includes(g.sorte)) && seit(z, g) >= SALVENABSTAND;     // mehrere Ladungen kommen nacheinander
+}
+
+// Pro Drücken nur einmal. Wer zu früh drückt, löst nichts aus. Beim Umbau zum Turm schießt auch die Schulter nicht.
+export function rechneSchultern(z, s, eingabe) {
   for (const slot of SCHULTERN) {
     const g = s.slots[slot], tool = g && tools.get(g.sorte);
     if (tool) stimmeAb(z, g);
-    if (tool && z.neu[s.platz][slot] && bereit(z, g)) tool.druecke(z, s, g, werteVon(g), slot);
+    if (!tool || !bereit(z, g) || !ausgeloest(z, s, g, slot, eingabe) || (imUmbau(s) && keywordsVon(g).includes('schaden'))) continue;
+    tool.druecke(z, s, g, mitTurm(s, werteVon(g)), slot);
   }
 }
 

@@ -3,8 +3,8 @@
 import { gegenstand } from '../../kern/gegenstaende.js';
 import { stimmeAb } from '../../kern/ladungen.js';
 import { wandDazwischen } from '../../kern/einrichtung.js';
-import { melde } from '../../kern/systeme.js';
 import { FLAECHE } from '../treffer.js';
+import { klinge } from './imzeitstopp.js';
 import { SCHULTERN, bis, schultertool, seit, verbrauche } from './schulter.js';
 
 export const IMPULSDAUER = 24;         // Schritte, bis der Ring ganz außen ist (0,4 s)
@@ -43,7 +43,7 @@ schultertool('stoerimpuls', {
   druecke(z, s, g, w) {
     verbrauche(z, g, w);
     s.impulse.push({ ab: z.schritt, x: s.x, y: s.y, radius: w.wellenradius, tool: g.id, spart: w.gedraenge * PRO_SCHUSS, gespart: 0 });
-    melde(z, 'geraeusch', { name: 'stoerimpuls', x: s.x, y: s.y, wer: s.id });
+    klinge(z, s, 'stoerimpuls');
   },
 });
 

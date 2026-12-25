@@ -48,6 +48,6 @@ schultertool('raketenwerfer', {
     schiesseFaecher(z, w, {
       ...geradeaus(s, slot), ...knallWerte(w), radius: 7,
       team: 'spieler', farbe: FARBEN[s.platz], von: s.id, aussehen: 'rakete',
-    });
+    }, { um: s });
   },
 });

@@ -3,9 +3,9 @@
 import { gegenstand } from '../../kern/gegenstaende.js';
 import { beschaedige, wandDazwischen } from '../../kern/einrichtung.js';
 import { naechsterPunkt } from '../../kern/kollision.js';
-import { melde } from '../../kern/systeme.js';
 import { BLITZWEITE, springeUeber } from '../../kern/wirkungen.js';
 import { FLAECHE, SCHADEN, trefferWerte, triffGegner } from '../treffer.js';
+import { klinge } from './imzeitstopp.js';
 import { bis, schultertool, seit, verbrauche } from './schulter.js';
 
 export const DAUER = 24;              // Schritte, bis der Ring ganz außen ist (0,4 s)
@@ -43,7 +43,7 @@ schultertool('schockwelle', {
     const imKreis = z.gegner.filter((o) => !o.tot && (o.x - s.x) ** 2 + (o.y - s.y) ** 2 <= (w.wellenradius + o.radius) ** 2 && !wandDazwischen(z, s, o)).length;
     const mehr = 1 + w.gedraenge * Math.max(0, imKreis - 1), wirkung = trefferWerte(w);
     s.wellen.push({ ab: z.schritt, x: s.x, y: s.y, radius: w.wellenradius, schaden: w.schaden * mehr, wirkung, schon: [] });
-    melde(z, 'geraeusch', { name: 'schockwelle', x: s.x, y: s.y, wer: s.id });
+    klinge(z, s, 'schockwelle');
   },
 });
 

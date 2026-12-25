@@ -34,3 +34,7 @@ Erweiterungen stecken noch darin. `funde` muss es dann auf den Boden legen, sons
 wird für jede Richtung einmal gerechnet und gemerkt, darum nur wenige Bilder und keine Dauerbewegung in Ruhe.
 `teile()` ohne Nummer ist das ruhende Bild, so liegt das Tool auch am Boden. Bei der Standardwaffe ist die Nummer der
 Rückstoß in Bildpunkten.
+
+## Geschützturm
+
+Solange `s.turm` gesetzt ist, fährt der Roboter nicht, und `turm.js` malt Stützen statt Ketten. Was darin steht, erklärt `src/waffen/tools/turretmode.js`.

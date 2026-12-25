@@ -66,6 +66,12 @@ export const TOENE = {
   schockwelle: { laut: 0.32, schichten: [eck(210, 38, 0.5, 1.5, 0.7), rausch(900, 5200, 0.4, 1.3, 0.55, { a: 0.03 }), eck(620, 180, 0.22, 1.8, 0.25)] },
   stoerimpuls: { laut: 0.26, schichten: [eck(1500, 190, 0.42, 1.2, 0.45), eck(1590, 170, 0.42, 1.2, 0.3), rausch(11000, 3500, 0.4, 1.4, 0.4), eck(90, 260, 0.2, 1.4, 0.4)] },
   flammenwerfer: { laut: 0.2, schichten: [rausch(1500, 3000, 0.62, 0.7, 0.8, { a: 0.1 }), rausch(420, 260, 0.62, 0.8, 0.6, { a: 0.08 }), eck(70, 48, 0.5, 1, 0.2, { a: 0.05 })] },
+  zeitSteht: { laut: 0.34, schichten: [eck(880, 55, 0.7, 1.1, 0.5), eck(440, 40, 0.8, 1.1, 0.45), rausch(9000, 300, 0.7, 1.3, 0.45), ...[0.75, 1, 1.25].map((t) => eck(1760, 1700, 0.03, 2, 0.22, { t }))] },   // danach tickt eine Uhr
+  zeitLaeuft: { laut: 0.3, schichten: [eck(60, 880, 0.38, 0.9, 0.5, { a: 0.05 }), rausch(400, 9000, 0.36, 0.9, 0.45, { a: 0.1 })] },
+  kernschmelze: { laut: 0.26, schichten: [rausch(1800, 500, 0.9, 1, 0.7, { a: 0.04 }), eck(130, 62, 0.8, 1, 0.5), eck(520, 260, 0.35, 1.6, 0.2)] },
+  turmAuf: { laut: 0.24, schichten: [eck(70, 190, 1.3, 0.5, 0.4, { a: 0.1 }), rausch(700, 2200, 1.3, 0.5, 0.25, { a: 0.2 }), rausch(3500, 500, 0.12, 2.4, 0.8, { t: 1.38 }), eck(120, 45, 0.22, 1.8, 0.8, { t: 1.38 })] },
+  turmZu: { laut: 0.2, schichten: [rausch(3500, 700, 0.1, 2.4, 0.6), eck(190, 70, 0.6, 0.7, 0.45), rausch(2200, 700, 0.55, 0.7, 0.25)] },
+  turmAnlauf: { laut: 0.16, schichten: [eck(90, 620, 0.6, 0.4, 0.4, { a: 0.1 }), rausch(1200, 6000, 0.6, 0.4, 0.2, { a: 0.3 })] },
   reparatur: { laut: 0.15, schichten: melodie([[392, 0.06], [494, 0.06], [587, 0.06], [784, 0.2]]) },
 
   // Funde

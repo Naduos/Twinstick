@@ -46,6 +46,8 @@ export function neuerBeobachter(ton) {
   function explosionen(z) {
     const knalle = [...z.knalle, ...(z.explosionen ?? []).filter((e) => e.knall)];
     for (const k of neu('knalle', knalle, (o) => `${o.id ?? o.von}/${o.ab}`)) ton(knallName(k.radius), k);
+    for (const f of neu('flaechen', z.flaechen, (o) => o.id)) ton('kernschmelze', f);
+    if (z.zeitstopp) return;                                 // das Blinken steht
     for (const d of z.einrichtung) if (d.knalltAb != null && piept(d.knalltAb - z.schritt)) ton('piepen', d);
     for (const g of z.gegner) if (g.art === 'explodierer' && g.zustand === 'zuenden' && piept(g.bis - z.schritt)) ton('piepen', g);
   }
@@ -195,6 +197,8 @@ export function neuerBeobachter(ton) {
       },
       geschossAnWand(z, { geschoss: g }) { if (!g.explosion) ton('wand', g); },
       einrichtungZerstoert(z, { ding: d }) { if (!d.explosiv) ton('bruch', { x: d.x, y: d.y, hoehe: HAELT[d.haelt] ?? 1 }); },
+      zeitSteht() { ton('zeitSteht'); },
+      zeitLaeuft() { ton('zeitLaeuft'); },
       geraeusch(z, { name, ...wie }) { ton(name, wie); },
       blitz(z, ort) { ton('blitz', ort); },
       schildGetroffen(z, { ziel }) { ton('schildGetroffen', ziel); },
