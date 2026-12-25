@@ -28,3 +28,4 @@
 - [x] Schulter-Tools Störimpuls (Ring löscht gegnerische Schüsse) und Flammenwerfer (kurzer, breiter Feuerstoß), mit Grafik. Baut auf Paket 3.4, der Schockwelle und den neun neuen Erweiterungen auf
 - [x] Balance: Flammenwerfer macht über längere Zeit ähnlich viel Schaden wie Raketen- und Granatwerfer. Baut auf „Schulter-Tools Störimpuls und Flammenwerfer“ auf
 - [x] Die Drohne schießt mit der Standardwaffe ihres Spielers. Baut auf Paket 4.4 und 3.2 auf
+- [ ] (in Arbeit) Flammenwerfer: 50 % mehr Reichweite und 25 % mehr Schaden. Baut auf „Balance: Flammenwerfer“ auf
