@@ -53,9 +53,9 @@ Projektil, Schaden, Cooldown, Explosion, Fläche, Dauer und Leben.
   und Bossen, Abstand bis 240, alle 10 Sekunden. Schaden macht er nicht. Laser, Explosionen, Angriffe am Boden und was im
   Bogen geworfen wird, bleiben. Wände halten ihn auf. Mit höherer Seltenheit wird der Ring größer. Keywords: Cooldown und
   Fläche. Zählt nicht zu den 8 neuen Tools aus Paket 6.13.
-- **Flammenwerfer** (später dazugekommen): Einmal drücken, dann kommt 2 Sekunden lang Feuer nach vorn, 200 weit, und folgt
-  dem Zielen. 56 Schaden an jedem, der die ganze Zeit darin steht, dazu 34 durch Nachbrennen, alle 6 Sekunden. Über
-  längere Zeit macht er so ähnlich viel Schaden wie Raketen- und Granatwerfer. Er zündet
+- **Flammenwerfer** (später dazugekommen): Einmal drücken, dann kommt 2 Sekunden lang Feuer nach vorn, 300 weit, und folgt
+  dem Zielen. 70 Schaden an jedem, der die ganze Zeit darin steht, dazu 42 durch Nachbrennen, alle 6 Sekunden. Über
+  längere Zeit macht er etwas mehr Schaden als der Raketenwerfer, wenn man gut trifft. Er zündet
   von selbst an, die Erweiterung Brennen verstärkt das. Keywords: Schaden, Cooldown, Fläche und Dauer, kein Projektil.
   Zählt nicht zu den 8 neuen Tools aus Paket 6.13.
 - **Panzerung:** 50 maximale Leben mehr. Beim Einbauen heilt sie um so viel, beim Ausbauen gehen sie
