@@ -5,7 +5,7 @@ import { maleExplosion } from '../kern/pixel/explosion.js';
 import { geschuetzt } from './leben.js';
 import { animationen, slotname } from './slotteile.js';
 import { fahrwerk, oberkoerperbild } from './teile.js';
-import { maleTurmfuss, maleTurmkopf } from './turm.js';
+import { maleTankkopf, maleTankwanne } from './tank.js';
 
 const DREHUNG = Math.PI / 32;          // Winkel zwischen zwei Bildern: 64 pro Umdrehung
 const BLINKEN = 5;                    // Schritte zwischen hell und blass
@@ -18,11 +18,11 @@ function maleEinen(ctx, z, s, bild) {
   const takt = z.schritt + (z.zeitstopp?.seit ?? 0), blass = z.phase !== 'start' && geschuetzt(z, s) && Math.floor(takt / BLINKEN) % 2 === 1;
   const bilder = s.tot ? {} : animationen(z, s);
   if (blass) ctx.globalAlpha = 0.3;
-  if (s.turm) maleTurmfuss(ctx, s, x, y, farbe);
+  if (s.tank) maleTankwanne(ctx, s, x, y, farbe, lauf);
   else maleFigur(ctx, gedreht(`fahrwerk/${wie}/${lauf}`, 30, s.fahrt, () => fahrwerk(farbe, lauf, s.tot)), x, y, 3);
   if (!s.tot && !blass) maleSchein(ctx, x, y, 22, farbe, 0.16);
   maleFigur(ctx, figurAus(`oberkoerper/${wie}/${slotname(s.slots, bilder)}/${n}`, () => oberkoerperbild(farbe, s.tot, s.slots, n * DREHUNG, bilder)), x, y, 1);
-  if (s.turm) maleTurmkopf(ctx, takt, s, x, y, farbe);
+  if (s.tank) maleTankkopf(ctx, takt, s, x, y, farbe);
   ctx.globalAlpha = 1;
 }
 

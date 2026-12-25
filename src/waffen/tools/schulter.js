@@ -9,7 +9,7 @@ import { PIXEL } from '../../kern/pixel/bilder.js';
 import { stimmeAb, verbraucheLadung } from '../../kern/ladungen.js';
 import { loestSelbstAus } from '../erweiterungen/standardisierung.js';
 import { explosionVon, trefferWerte } from '../treffer.js';
-import { imUmbau, mitTurm } from './turretmode.js';
+import { imUmbau, mitTank } from './tankmode.js';
 
 export const SCHULTERN = Object.keys(SLOTS).filter((slot) => SLOTS[slot].art === 'schulter');
 const SALVENABSTAND = 8;              // Schritte zwischen den Schüssen eines Doppelschusses
@@ -64,13 +64,13 @@ function ausgeloest(z, s, g, slot, eingabe) {
   return (eingabe?.feuern || IMMER.includes(g.sorte)) && seit(z, g) >= SALVENABSTAND;     // mehrere Ladungen kommen nacheinander
 }
 
-// Pro Drücken nur einmal. Wer zu früh drückt, löst nichts aus. Beim Umbau zum Turm schießt auch die Schulter nicht.
+// Pro Drücken nur einmal. Wer zu früh drückt, löst nichts aus. Beim Umbau zum Panzer schießt auch die Schulter nicht.
 export function rechneSchultern(z, s, eingabe) {
   for (const slot of SCHULTERN) {
     const g = s.slots[slot], tool = g && tools.get(g.sorte);
     if (tool) stimmeAb(z, g);
     if (!tool || !bereit(z, g) || !ausgeloest(z, s, g, slot, eingabe) || (imUmbau(s) && keywordsVon(g).includes('schaden'))) continue;
-    tool.druecke(z, s, g, mitTurm(s, werteVon(g)), slot);
+    tool.druecke(z, s, g, mitTank(s, werteVon(g)), slot);
   }
 }
 

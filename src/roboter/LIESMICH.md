@@ -35,6 +35,6 @@ wird für jede Richtung einmal gerechnet und gemerkt, darum nur wenige Bilder un
 `teile()` ohne Nummer ist das ruhende Bild, so liegt das Tool auch am Boden. Bei der Standardwaffe ist die Nummer der
 Rückstoß in Bildpunkten.
 
-## Geschützturm
+## Tankmode
 
-Solange `s.turm` gesetzt ist, fährt der Roboter nicht, und `turm.js` malt Stützen statt Ketten. Was darin steht, erklärt `src/waffen/tools/turretmode.js`.
+Solange `s.tank` gesetzt ist, malt `tank.js` einen Panzer, und `s.tank.tempo` bremst das Fahren: 0.5 im Modus, 0 beim Umbau. Alles andere darin erklärt `src/waffen/tools/tankmode.js`.

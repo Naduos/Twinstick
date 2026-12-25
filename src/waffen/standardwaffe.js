@@ -5,7 +5,7 @@ import { naechsteStation, station } from '../kern/run.js';
 import { zufall } from '../kern/zufall.js';
 import { schiesseFaecher } from './faecher.js';
 import { aussehenVon } from './schussbild.js';
-import { laeuftAn, mitTurm } from './tools/turretmode.js';
+import { laeuftAn, mitTank } from './tools/tankmode.js';
 import { PROJEKTIL, SCHADEN, explosionVon, trefferWerte } from './treffer.js';
 
 export const MUENDUNG = 38;           // Abstand vom Mittelpunkt des Roboters bis zum Rohrende
@@ -131,7 +131,7 @@ function feuere(z, s, schuetze, feuern) {
 export function feuereStandardwaffe(z, s, feuern) {
   const f = s.feuer, waffe = s.slots.standardwaffe;
   if (!waffe) { f.rest = 0; return; }
-  feuere(z, s, { f, waffe, w: mitTurm(s, werteVon(waffe), { rate: true }), x: s.x, y: s.y, ziel: s.ziel, rohr: MUENDUNG }, laeuftAn(z, s, feuern));
+  feuere(z, s, { f, waffe, w: mitTank(s, werteVon(waffe), { rate: true }), x: s.x, y: s.y, ziel: s.ziel, rohr: MUENDUNG }, laeuftAn(z, s, feuern));
 }
 
 // Die Drohne schießt mit der Standardwaffe ihres Spielers, samt allen Erweiterungen. s.drohne schreibt die Karte in ablauf:

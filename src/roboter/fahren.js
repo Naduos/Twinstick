@@ -13,7 +13,8 @@ export function fahre(z, s, eingabe) {
   if (!eingabe) return;
   const { bewegen, zielen } = eingabe;
   s.ziel = richtung(zielen, s.ziel);  // Stick losgelassen: Blickrichtung bleibt
-  if (s.turm) return;                 // als Geschützturm steht er fest, siehe waffen/tools/turretmode.js
+  const tempo = TEMPO * (s.tank?.tempo ?? 1);       // im Tankmode langsamer, siehe waffen/tools/tankmode.js
+  if (!tempo) return;
   s.fahrt = richtung(bewegen, s.fahrt);
-  bewegeKreis(z, s, bewegen.x * TEMPO * TAKT, bewegen.y * TEMPO * TAKT);
+  bewegeKreis(z, s, bewegen.x * tempo * TAKT, bewegen.y * tempo * TAKT);
 }

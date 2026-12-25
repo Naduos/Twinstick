@@ -33,3 +33,4 @@
 - [x] Fünf einzigartige Gegenstände: Zeitstopp, Spiegeln, Standardisierung, Turretmode und Kernschmelze, mit Bildern. Baut auf „Grundlage für die Seltenheit Einzigartig“ in `kern` auf
 - [x] Turretmode: Umbau dauert je 0,4 s auf und ab. Baut auf „Fünf einzigartige Gegenstände“ auf
 - [x] Standardwaffe bekommt ihren neuen Slot direkt nach dem Sieg über den Boss, nicht erst im nächsten Abschnitt. Baut auf „Standardwaffe bekommt mit jedem neuen Abschnitt einen Slot dazu“ und auf Paket 4.0 auf
+- [x] Tankmode statt Turretmode: im Modus halb so schnell fahren, mit eigenem Bild. Baut auf „Fünf einzigartige Gegenstände“ auf

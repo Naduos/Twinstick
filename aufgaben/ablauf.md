@@ -7,3 +7,4 @@
 - [x] Drohne schießt auch auf Gegner bis 25 % außerhalb des Bildschirms. Baut auf „Kampf bis 25 % außerhalb des Bildschirms“ im Kern auf
 - [x] Drohne schießt auf Gegner bis 200 Pixel außerhalb des Bildschirms. Baut auf „200 Pixel“ im Kern auf
 - [x] Einzigartige Gegenstände: Drohne und Fahrtwind bleiben im Zeitstopp bunt. Baut auf „Grundlage für die Seltenheit Einzigartig“ in `kern` auf
+- [x] Tankmode statt Turretmode: im Modus halb so schnell fahren, mit eigenem Bild. Baut auf „Fünf einzigartige Gegenstände“ auf
