@@ -14,12 +14,13 @@
 | Schnellfeuer | Cooldown | +40 % | +50 % | +60 % | +70 % |
 | Doppelschuss, zusammen mehr Schaden | Projektil | +50 % | +63 % | +75 % | +88 % |
 | Durchschlag, Gegner | Projektil | 1 | 2 | 3 | 4 |
-| Brennen, pro Sekunde, 3 Sekunden lang | Schaden | 5 | 10 | 15 | 20 |
+| Brennen, Anteil vom Schaden des Treffers, auf 3 Sekunden verteilt | Schaden | 60 % | 75 % | 90 % | 105 % |
 | Zielsucher, `verfolgen` | Projektil | 2 | 2,5 | 3 | 3,5 |
 | Streuschuss, Schüsse als Fächer (Breite in Grad) | Projektil | 3 (32) | 5 (40) | 7 (48) | 9 (56) |
 | Sniper, Schaden (immer 70 % weniger Schüsse) | Projektil | 4-fach | 5-fach | 6-fach | 7-fach |
 | Sniper, `verfolgen` | Projektil | 2 | 2,1 | 2,2 | 2,3 |
-| Splitter, beim Treffer, je 30 % Schaden | Projektil | 2 | 3 | 4 | 5 |
+| Streuschuss, jeder Schuss schwächer | Projektil | -10 % | -15 % | -20 % | -25 % |
+| Splitter, beim Treffer, je 40 % Schaden | Projektil | 2 | 3 | 4 | 5 |
 | Kettenblitz, Sprünge, je 40 % Schaden | Schaden | 1 | 2 | 3 | 4 |
 | Frost, 2 Sekunden lang langsamer | Schaden | 20 % | 25 % | 30 % | 35 % |
 | Strahl, Schaden und Fläche | Projektil | -30 % | -22 % | -13 % | -5 % |
@@ -29,7 +30,7 @@
 | Ladung, zusätzliche Ladungen für Schulter-Tools | Cooldown | 1 | 2 | 3 | 4 |
 | Ladung, angesparte Schüsse der Standardwaffe | Cooldown | 2 | 4 | 6 | 8 |
 | Gedränge, mehr Schaden pro weiterem Getroffenen | Fläche | 15 % | 19 % | 23 % | 26 % |
-| Explosiv, Explosion mit Kreis 100, Schaden | Projektil | 25 % | 31 % | 38 % | 44 % |
+| Explosiv, Explosion mit Kreis 80, Schaden | Projektil | 18 % | 23 % | 28 % | 33 % |
 | Nachbeben, Schaden | Explosion | 40 % | 50 % | 60 % | 70 % |
 | Streubombe, kleine Bomben, je 25 % Schaden | Explosion | 3 | 4 | 5 | 6 |
 | Implosion, Teil des Wegs zur Mitte | Explosion | 40 % | 50 % | 60 % | 70 % |
@@ -38,8 +39,8 @@
 | Notfall: Panzerung, weniger Schaden | Leben | 25 % | 31 % | 38 % | 44 % |
 | Teilen, Anteil für den Mitspieler | Leben | 15 % | 25 % | 35 % | 45 % |
 
-- **Streuschuss** (`faecher.js`): Trifft ein Fächer denselben Gegner mehrmals, macht der erste Treffer vollen Schaden, jeder weitere 25 %, auch bei Explosionen. Mit Doppelschuss kommt der ganze Fächer zweimal, jeder zählt für sich. Von selbst zielt nur der mittlere Schuss leicht mit, mit eingebautem Zielsucher oder Sniper lenken alle.
-- **Brennen** stapelt: Jeder Treffer legt einen eigenen Stapel auf, der einzeln abläuft, auch Splitter und Blitz. Trifft ein Fächer denselben Gegner mehrmals, ist der erste Stapel voll, jeder weitere 25 %. Mehrere in einer Waffe zählen zusammen. Was den Schaden erhöht, erhöht auch das Feuer: Mehr Schaden, Sniper und mehrere Strahlen. Ein einzelner Strahl macht es nicht schwächer. Doppelschuss teilt es wie den Schaden auf: Jeder Schuss legt mit häufigem Doppelschuss 75 % auf, beide zusammen 150 %. Eine neue Erweiterung mit mehr `schaden` braucht denselben Anteil bei `feuerkraft`.
+- **Streuschuss** (`faecher.js`): Trifft ein Fächer denselben Gegner mehrmals, macht der erste Treffer vollen Schaden, jeder weitere 25 %, auch bei Explosionen. Jeder Schuss ist schwächer, bei mehreren Streuschüssen zählt nur der Abzug des seltensten. Mit Doppelschuss kommt der ganze Fächer zweimal, jeder zählt für sich. Von selbst zielt nur der mittlere Schuss leicht mit, mit eingebautem Zielsucher oder Sniper lenken alle.
+- **Brennen** stapelt: Jeder Treffer legt einen eigenen Stapel auf, der einzeln abläuft, auch Splitter und Blitz. Trifft ein Fächer denselben Gegner mehrmals, ist der erste Stapel voll, jeder weitere 25 %. Mehrere in einer Waffe zählen zusammen. Das Feuer richtet sich immer nach dem Schaden des Treffers, der es gelegt hat. Was den Schaden ändert, ändert also von selbst auch das Feuer, und Splitter, Blitze, Nachbeben und kleine Bomben zünden nur mit ihrem eigenen kleineren Schaden an.
 - **Sniper**: höchstens einer pro Waffe oder Tool (`einzeln`). Die Bremse gilt zuletzt (`mal`): Schnellfeuer wirkt nur auf die schon gebremste Schussrate. Bei Tools verlängert sie die Ladezeit, Rakete 4 auf 13,3 s. Pro Sekunde macht er allein 20, 50, 80 oder 110 % mehr Schaden. Er zielt wie ein Zielsucher mit und wird mit Zielsuchern zusammengezählt.
 - **Splitter und Kettenblitz** (`treffer.js`): Bei Raketen und Granaten fliegen die Splitter rundum, und der Blitz springt auf Gegner, die die Explosion nicht getroffen hat.
 - **Strahl** (`faecher.js`, `strahlbild.js`): Aus jedem Schuss wird ein Strahl, der sofort alle Gegner bis zur Wand trifft. Einrichtung stoppt ihn, Durchschlag lässt ihn durch 1 bis 4 Dinge gehen.

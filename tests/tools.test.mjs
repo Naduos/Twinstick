@@ -94,7 +94,8 @@ test('Doppelschuss, Schnellfeuer, Durchschlag und Brennen wirken in der Rakete',
   assert.ok(Math.abs(werteVon(s.slots.schulterL).schussrate - 0.35) < 1e-9);
   lauf(z, 60, L);
   assert.ok(a.brennt && b.brennt && !c.brennt);
-  assert.ok(Math.abs(200 - 60 * 1.75 * 1.5 - b.leben) < 6, `${b.leben}`);
+  const raketen = 60 * 1.75 * 1.5;                            // dazu bis hier einmal Feuer, ein Sechstel von 60 %
+  assert.ok(Math.abs(200 - raketen * 1.1 - b.leben) < 1e-6, `${b.leben}`);
   const n = spiel(), d = gegner(n.z, 200), e = gegner(n.z, 500);
   gib(n.z, n.s, 'schulterL', 'raketenwerfer', 'haeufig', 'durchschlag');
   lauf(n.z, 90, L);
@@ -367,7 +368,7 @@ test('Neue Erweiterungen in Tools: Größe, Langzeit und Streuschuss', () => {
   nah(werteVon(neu('granatwerfer', 'groesse')).explosionsradius, 202.8);
   nah(werteVon(neu('schildgenerator', 'langzeit')).dauer, 7);
   assert.deepEqual(alleSorten().filter((sorte) => beschreibung({ sorte }).art !== 'erweiterung' && passtHinein({ sorte: 'langzeit' }, { sorte })), ['schildgenerator']);
-  for (const [sorte, schaden] of [['raketenwerfer', 90], ['granatwerfer', 67.5]]) {
+  for (const [sorte, schaden] of [['raketenwerfer', 81], ['granatwerfer', 60.75]]) {
     s.slots.schulterL = neu(sorte, 'streuschuss');
     z.gegner = [];
     const g = gegner(z, 125, 0, 1000);

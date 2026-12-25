@@ -12,7 +12,7 @@ gegenstand('strahl', {
   dazu: { strahl: 1 },
   zusammen(stufen) {
     const weniger = WENIGER[Math.max(...stufen)], mehr = weniger + (stufen.length - 1) * JEDER_WEITERE;
-    return { schaden: mehr, feuerkraft: Math.max(0, mehr), strahlbreite: mehr, explosionsradius: weniger, knallradius: weniger };
+    return { schaden: mehr, strahlbreite: mehr, explosionsradius: weniger, knallradius: weniger };
   },
   teile: platine([
     { form: 'kasten', x: -4.2, b: 2.6, h: 5, farbe: 'metall', ton: 4 },

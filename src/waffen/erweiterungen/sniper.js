@@ -10,7 +10,7 @@ gegenstand('sniper', {
   einzeln: true,
   dazu: { verfolgen: [2, 2.1, 2.2, 2.3] },
   mal: { schussrate: 0.3 },
-  zusammen: ([stufe]) => ({ schaden: SCHADEN[stufe], feuerkraft: SCHADEN[stufe] }),
+  zusammen: ([stufe]) => ({ schaden: SCHADEN[stufe] }),
   // Eine lange Patrone, schräg
   teile: platine([
     { form: 'linie', x: -4, y: 4, x2: 0.6, y2: -0.6, dick: 3.6, farbe: 'gelb', ton: 3 },

@@ -24,3 +24,4 @@
 - [x] Neun neue Erweiterungen: Ladung, Gedränge, Explosiv, Nachbeben, Streubombe, Implosion, Nachladen, Notfall und Teilen, mit Grafik. Baut auf „Grundlage für neun neue Erweiterungen“ in `kern` auf
 - [x] Reparatur heilt höchstens bis 66 % des maximalen Lebens, auch den Mitspieler über Teilen. Baut auf Paket 3.4 und den neun neuen Erweiterungen auf
 - [x] Doppelschuss teilt auch das Feuer von Brennen auf seine Schüsse auf, genau wie den Schaden. Baut auf „Brennen macht 5, 10, 15 oder 20 Schaden“ auf
+- [x] Balance: Brennen, Explosiv, Streuschuss und Splitter neu eingestellt. Baut auf „Balance“ im Bereich `kern` auf

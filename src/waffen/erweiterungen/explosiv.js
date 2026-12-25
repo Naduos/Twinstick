@@ -5,7 +5,7 @@ import { platine } from './platine.js';
 gegenstand('explosiv', {
   name: 'Explosiv', art: 'erweiterung', keywords: ['projektil'],
   gibt: ['explosion', 'flaeche'],
-  dazu: { knall: [0.25, 0.31, 0.38, 0.44] },
+  dazu: { knall: [0.18, 0.23, 0.28, 0.33] },
   teile: platine([
     { form: 'kasten', x: -4, b: 4, h: 3, farbe: 'metall', ton: 4 },
     { form: 'vieleck', punkte: [[1.6, -5.4], [2.8, -2.2], [6, -3.4], [4.4, 0], [6, 3.4], [2.8, 2.2], [1.6, 5.4], [0.4, 2.2], [-2.8, 3.4], [-1.2, 0], [-2.8, -3.4], [0.4, -2.2]], farbe: 'rot', ton: 4 },
