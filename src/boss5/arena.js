@@ -1,9 +1,10 @@
 // Der Friedhof der Roboter: eine Lichtung von genau einem Bildschirm, ringsum Dickicht. Vier Wracks dienen als Deckung,
-// zwei Sporenpilze und fünf Schnapper stören beim Ausweichen. Wie die Pflanzen sich verhalten, rechnet "biom2",
+// zwei Sporenpilze und zwei Schnapper stören beim Ausweichen. Wie die Pflanzen sich verhalten, rechnet "biom2",
 // denn die Arena gehört mit biom: 'biom2' zu seinem Biom.
 import { SICHT_B, SICHT_H } from '../kern/werte.js';
 import { eckwand, ellipse } from '../kern/formen.js';
 import { inWand } from '../kern/kollision.js';
+import { zufallGanz } from '../kern/zufall.js';
 import { WRACK } from './zustand.js';
 
 export const WAND = 40;
@@ -26,12 +27,18 @@ export const RUNDE = [{ x: 250, y: 170 }, { x: 1010, y: 180 }, { x: 1010, y: 560
 const wrack = (nr, x, y) => ({ art: `${WRACK}${nr}`, x, y, radius: WRACKRADIUS, hoch: true });
 const EINRICHTUNG = [
   wrack(1, 335, 235), wrack(2, 935, 215), wrack(3, 330, 520), wrack(4, 865, 545),
-  { art: 'schnapper', x: 600, y: 375, radius: 29, hoch: false },
-  // einer in jeder Ecke, unten etwas höher, damit die Anzeige der Spieler sie nicht verdeckt
-  ...[[122, 122], [1158, 122], [108, 555], [1172, 555]].map(([x, y]) => ({ art: 'schnapper', x, y, radius: 29, hoch: false })),
   { art: 'sporenpilz', x: 175, y: 375, radius: 35, hoch: true, takt: 0 },
   { art: 'sporenpilz', x: 1075, y: 420, radius: 35, hoch: true, takt: 240 },
 ];
+
+// Hier kann ein Schnapper stehen: in der Mitte und in jeder Ecke, unten etwas höher, damit die Anzeige der Spieler ihn nicht verdeckt.
+// Vor jedem Kampf lost der Zufall aus, welche Plätze besetzt sind.
+export const SCHNAPPERPLAETZE = [[600, 375], [122, 122], [1158, 122], [108, 555], [1172, 555]], SCHNAPPER = 2;
+function schnapper(q) {
+  const frei = [...SCHNAPPERPLAETZE];
+  return Array.from({ length: SCHNAPPER }, () => frei.splice(zufallGanz(q, 0, frei.length - 1), 1)[0])
+    .map(([x, y]) => ({ art: 'schnapper', x, y, radius: 29, hoch: false }));
+}
 
 // Runde Ecken aus schmalen Dreiecken
 function ecken() {
@@ -46,7 +53,7 @@ function ecken() {
   return liste;
 }
 
-export const arena = () => ({
+export const arena = (z) => ({
   biom: 'biom2',
   breite: SICHT_B, hoehe: SICHT_H,
   start: { x: MITTE.x, y: UNTEN - 80 },       // mit Übergang gilt dessen Fläche
@@ -54,7 +61,7 @@ export const arena = () => ({
     { x: 0, y: 0, b: SICHT_B, h: WAND }, { x: 0, y: UNTEN, b: SICHT_B, h: WAND },
     { x: 0, y: WAND, b: WAND, h: UNTEN - WAND }, { x: RECHTS, y: WAND, b: WAND, h: UNTEN - WAND }, ...ecken(),
   ],
-  einrichtung: EINRICHTUNG.map((d) => ({ ...d })),
+  einrichtung: [...EINRICHTUNG.map((d) => ({ ...d })), ...schnapper(z.zufall)],
   bildrand: BILD.ankunft,
   gelaende: {
     wege: [{ halb: 80, punkte: [{ x: MITTE.x, y: SICHT_H + 60 }, { x: 660, y: 520 }, { x: 760, y: 380 }, { x: SICHT_B + 60, y: MITTE.y }] }],
