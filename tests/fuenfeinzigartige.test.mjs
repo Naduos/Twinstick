@@ -40,7 +40,7 @@ const passtIn = (e) => [...alleSorten(), ...einzigartigeSorten()].filter((sorte)
 
 test('Fünf einzigartige Gegenstände, jeder mit Bild und kurzer Zeile, die Tools mit 3 Plätzen', () => {
   const { z } = spiel();
-  assert.deepEqual(einzigartigeSorten().sort(), ['kernschmelze', 'spiegeln', 'standardisierung', 'turretmode', 'zeitstopp']);
+  assert.deepEqual(einzigartigeSorten().sort(), ['kernschmelze', 'spiegeln', 'standardisierung', 'tankmode', 'zeitstopp']);
   for (const sorte of einzigartigeSorten()) {
     const b = beschreibung({ sorte }), g = neuerGegenstand(z, sorte), zahl = (h, v) => baue(h, v, b.teile()).farben.filter(Boolean).length;
     assert.ok(b.kurz.length <= 35 && !b.kurz.includes('ß'), sorte);
@@ -55,7 +55,7 @@ test('Sie passen nur dort hinein, wo es abgesprochen ist', () => {
   assert.deepEqual(passtIn('kernschmelze'), ['granatwerfer', 'raketenwerfer']);
   const in_ = (sorte) => alleSorten('erweiterung').filter((e) => passtHinein({ sorte: e }, { sorte })).sort();
   assert.deepEqual(in_('zeitstopp'), ['ladung', 'langzeit', 'nachladen', 'schnellfeuer']);
-  assert.deepEqual(in_('turretmode'), ['ladung', 'schnellfeuer']);
+  assert.deepEqual(in_('tankmode'), ['ladung', 'schnellfeuer']);
 });
 
 test('Zeitstopp: 3 Sekunden steht alles, der Spieler fährt, Schüsse hängen und fliegen danach', () => {
@@ -192,38 +192,39 @@ test('Standardisierung: Die Granate fliegt auf den nächsten Gegner auf der Ziel
   nah(weit(), 300, 9);
 });
 
-test('Turretmode: 0,4 Sekunden Umbau, dann fest, 0,4 zurück und 5 Sekunden Cooldown', () => {
-  const { z, s, l } = spiel({ schulterL: ['turretmode'], schulterR: ['sprint'], standardwaffe: ['standardwaffe'] });
-  gibVerbesserung(z, s, 'speedboost');
+test('Tankmode: 0,4 Sekunden Umbau im Stehen, dann halb so schnell, 0,4 zurück und 5 Sekunden Cooldown', () => {
+  const { z, s, l } = spiel({ schulterL: ['tankmode'], schulterR: ['sprint'], standardwaffe: ['standardwaffe'] });
   lauf(z, 1, L);
   const e = { ...FAHRT, zielen: VOR, feuern: true };
   lauf(z, 24, e);
   assert.equal(z.geschosse.length, 0);
-  assert.equal(s.turm.weit, 24);
+  assert.equal(s.tank.weit, 24);
   lauf(z, 35, e); assert.equal(z.geschosse.length, 0);
   lauf(z, 1, e); assert.equal(z.geschosse.length, 1);     // 0,6 Sekunden Anlauf
   nah(z.geschosse[0].schaden, 12.5);
   nah(s.feuer.bereitAb - z.schritt, 60 / 4.5, 1);
   lauf(z, 1, R);
   assert.equal(s.sprint, null);
-  assert.deepEqual([s.x, s.y], [X, Y]);
+  nah(s.x, X + 36 * 380 * 0.5 / 60, 0.01);              // beim Umbau stand er, der letzte Schritt war ohne Stick
   lauf(z, 1, L);
   const ab = z.schritt;
   z.geschosse = [];
-  while (s.turm) { lauf(z, 1, e); assert.equal(z.geschosse.length, 0); }
+  const stelle = s.x + 380 * 0.5 / 60;
+  while (s.tank) { lauf(z, 1, e); assert.equal(z.geschosse.length, 0); }
   assert.ok(z.schritt - ab >= 23 && z.schritt - ab <= 25, `${z.schritt - ab}`);
   assert.equal(l.bereitAb - z.schritt, 300);
+  assert.ok(s.x <= stelle + 0.01);
   lauf(z, 10, e);
-  assert.ok(s.x > X + 50 && z.geschosse.length > 0);
-  lauf(z, 1, L); assert.equal(s.turm, null);
-  lauf(z, 300); lauf(z, 1, L); assert.ok(s.turm);
+  assert.ok(s.x > stelle + 50 && z.geschosse.length > 0);
+  lauf(z, 1, L); assert.equal(s.tank, null);
+  lauf(z, 300); lauf(z, 1, L); assert.ok(s.tank);
   melde(z, 'ausbauen', { spieler: s, slot: 'schulterL' });
   lauf(z, 50);
-  assert.equal(s.turm, null);
+  assert.equal(s.tank, null);
 });
 
-test('Turretmode: Das andere Tool macht 25 % mehr Schaden, lädt schneller und schießt nicht beim Umbau', () => {
-  const { z, r } = spiel({ schulterL: ['turretmode'], schulterR: ['raketenwerfer'] });
+test('Tankmode: Das andere Tool macht 25 % mehr Schaden, lädt schneller und schießt nicht beim Umbau', () => {
+  const { z, r } = spiel({ schulterL: ['tankmode'], schulterR: ['raketenwerfer'] });
   lauf(z, 1, L); lauf(z, 1, R); lauf(z, 1);
   assert.equal(z.geschosse.length, 0);
   lauf(z, 100); lauf(z, 1, R);
@@ -257,4 +258,12 @@ test('Kernschmelze mit Nachladen: Jeder besiegte Gegner lässt sie eine Sekunde 
   const { bis } = z.flaechen[0];
   verletze(z, gegner(z, 500, 300, { leben: 1 }), 1, 1);
   assert.equal(z.flaechen[0].bis, bis + 60);
+});
+
+test('Tankmode: Mit Speed-Boost fährt er auch nur halb so schnell', () => {
+  const { z, s } = spiel({ schulterL: ['tankmode'] });
+  gibVerbesserung(z, s, 'speedboost');
+  lauf(z, 1, L); lauf(z, 25);
+  lauf(z, 60, FAHRT);
+  nah(s.x - X, 380 * 1.25 * 0.5, 0.01);
 });

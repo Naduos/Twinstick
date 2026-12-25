@@ -10,7 +10,7 @@ import { REIHEN, SPIELERREIHE } from '../../kern/pixel/farben.js';
 import { schiesseFaecher, spiegle } from '../faecher.js';
 import { loestSelbstAus } from '../erweiterungen/standardisierung.js';
 import { PROJEKTIL, SCHADEN } from '../treffer.js';
-import { imUmbau, mitTurm } from './turretmode.js';
+import { imUmbau, mitTank } from './tankmode.js';
 import { SCHULTERN, bis, feuere, geradeaus, knallWerte, schultermuendung, schultertool, seit } from './schulter.js';
 
 const ANFANG = 120;                   // so weit vorn erscheint der Zielkreis
@@ -104,7 +104,7 @@ export function rechneZielen(z, s, eingabe) {
     const ziel = s.zielt[slot], g = s.slots[slot];
     if (!ziel) continue;
     if (g?.id !== ziel.id || imUmbau(s)) { s.zielt[slot] = null; continue; }     // inzwischen ausgebaut oder umgesteckt
-    const w = mitTurm(s, werteVon(g));
+    const w = mitTank(s, werteVon(g));
     if (eingabe?.[slot]) { ziel.weite = Math.min(SICHT_B, ziel.weite + TEMPO); continue; }
     s.zielt[slot] = null;
     feuere(z, s, g, w, slot, ziel.weite);

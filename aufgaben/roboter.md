@@ -12,4 +12,4 @@
 - [x] Erweiterungen, die nur einmal passen, lassen sich kein zweites Mal einbauen, nur ersetzen. Baut auf „Grundlage für den Sniper“ in `kern` auf
 - [x] Einzigartige Gegenstände: Roboter wird zum Turm, bleibt im Zeitstopp beweglich. Baut auf „Grundlage für die Seltenheit Einzigartig“ in `kern` auf
 - [x] Turretmode: Umbau dauert je 0,4 s auf und ab. Baut auf „Fünf einzigartige Gegenstände“ auf
-- [ ] Tankmode statt Turretmode: im Modus halb so schnell fahren, mit eigenem Bild. Baut auf „Fünf einzigartige Gegenstände“ auf (in Arbeit)
+- [x] Tankmode statt Turretmode: im Modus halb so schnell fahren, mit eigenem Bild. Baut auf „Fünf einzigartige Gegenstände“ auf

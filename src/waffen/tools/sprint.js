@@ -42,7 +42,7 @@ gegenstand('sprint', {
 
 schultertool('sprint', {
   druecke(z, s, g, w) {
-    if (s.sprint || s.turm) return;   // der andere Sprint läuft noch, und ein Turm steht fest
+    if (s.sprint || s.tank) return;   // der andere Sprint läuft noch, und ein Panzer sprintet nicht
     const { x, y } = loestSelbstAus(g) ? s.ziel : s.fahrt;
     verbrauche(z, g, w);
     s.sprint = { rest: w.strecke, x, y, schaden: w.schaden, wirkung: trefferWerte(w), schon: [] };
