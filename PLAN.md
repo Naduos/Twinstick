@@ -49,6 +49,14 @@ Projektil, Schaden, Cooldown, Explosion, Fläche, Dauer und Leben.
   Gegner im Kreis einmal, 40 Schaden, Abstand bis 160, alle 6 Sekunden. Er bleibt dort, wo er ausgelöst wurde.
   Wände halten ihn auf, Einrichtung geht kaputt wie bei einer Explosion. Ein Kettenblitz pro Welle. Keywords:
   Schaden, Cooldown und Fläche. Zählt nicht zu den 8 neuen Tools aus Paket 6.13.
+- **Störimpuls** (später dazugekommen): Ein Ring läuft einmal nach außen und löscht alle normalen Schüsse von Gegnern
+  und Bossen, Abstand bis 240, alle 10 Sekunden. Schaden macht er nicht. Laser, Explosionen, Angriffe am Boden und was im
+  Bogen geworfen wird, bleiben. Wände halten ihn auf. Mit höherer Seltenheit wird der Ring größer. Keywords: Cooldown und
+  Fläche. Zählt nicht zu den 8 neuen Tools aus Paket 6.13.
+- **Flammenwerfer** (später dazugekommen): Einmal drücken, dann kommt 2 Sekunden lang Feuer nach vorn, 200 weit, und folgt
+  dem Zielen. 40 Schaden an jedem, der die ganze Zeit darin steht, dazu 24 durch Nachbrennen, alle 6 Sekunden. Er zündet
+  von selbst an, die Erweiterung Brennen verstärkt das. Keywords: Schaden, Cooldown, Fläche und Dauer, kein Projektil.
+  Zählt nicht zu den 8 neuen Tools aus Paket 6.13.
 - **Panzerung:** 50 maximale Leben mehr. Beim Einbauen heilt sie um so viel, beim Ausbauen gehen sie
   wieder verloren, mindestens 1 bleibt.
 - **Reparatur:** heilt nach je 5 getöteten Gegnern auf einmal 20 Leben. Es zählen die Gegner beider Spieler.
@@ -87,7 +95,7 @@ Panzerung, Reparatur und Schild wirkt. Weitschuss gibt es nicht mehr. Weitere ko
   Spur. Brennschaden löst nichts aus. Auf Drohne, Brandspur und Explosivfässer wirken sie nicht.
 - **Größe** (Fläche): macht Explosionen von Raketen und Granaten und die Schockwelle 30 bis 53 % größer. Zukünftige Waffen mit Fläche
   bekommen auch das Keyword Fläche.
-- **Langzeit** (Dauer): Der Schild hält 40 bis 70 % länger.
+- **Langzeit** (Dauer): Der Schild und die Flamme des Flammenwerfers halten 40 bis 70 % länger.
 - **Strahl** (Projektil, fertig): Aus jedem Schuss wird ein kurzer Strahl in der Farbe des Spielers. Er trifft sofort und
   geht durch alle Gegner bis zur Wand. Dafür macht er 30 bis 5 % weniger Schaden und hat 30 bis 5 % weniger Fläche.
   Einrichtung stoppt ihn, mit Durchschlag geht er durch 1 bis 4 Dinge. Mit Zielsucher biegt er sich zum Gegner.
@@ -105,7 +113,8 @@ stehen in `src/waffen/LIESMICH.md`.
 - **Ladung** (Cooldown): Schulter-Tools haben 1 bis 4 Ladungen mehr, sie laden nacheinander auf. Die Standardwaffe spart in
   Feuerpausen 2 bis 8 Schüsse an und feuert sie dreimal so schnell ab. Kleine Punkte am Slot zeigen, was bereit ist.
 - **Gedränge** (Fläche): 15 bis 26 % mehr Schaden pro weiterem Gegner, der gleichzeitig getroffen wird, ohne Grenze.
-  Bei der Schockwelle zählen beim Auslösen alle im Kreis.
+  Bei der Schockwelle zählen beim Auslösen alle im Kreis. Beim Störimpuls verkürzt jeder gelöschte Schuss die Ladezeit
+  um 3 bis 5 %, höchstens auf die Hälfte.
 - **Explosiv** (Projektil): Jeder Aufprall löst zusätzlich eine Explosion mit 18 bis 33 % Schaden aus und zerstört
   Einrichtung im Kreis. Gibt die Keywords Explosion und Fläche dazu. Raketen und Granaten explodieren zweimal zugleich.
   Mit Durchschlag knallt es bei jedem Getroffenen, am selben Gegner zählt nur die erste Explosion voll, jede weitere 25 %.
@@ -116,7 +125,7 @@ stehen in `src/waffen/LIESMICH.md`.
 - **Implosion** (Explosion): zieht Getroffene 40 bis 70 % des Wegs zur Mitte, zähe Gegner halb so weit, Bosse nicht.
   Angriffe unterbricht sie nicht. Auch Nachbeben und kleine Bomben ziehen.
 - **Nachladen** (Dauer): Jeder besiegte Gegner verlängert den Schild um 1 bis 1,75 Sekunden, ohne Grenze. Es zählen die
-  Gegner beider Spieler.
+  Gegner beider Spieler. Der Flammenwerfer brennt genauso länger, aber höchstens doppelt so lang.
 - **Notfall** (Leben): Unter 35 % Leben sind Schild und Reparatur 80 bis 140 % stärker. Mit Panzerung bekommt man dann 25
   bis 44 % weniger Schaden. Beim Schild zählt das Leben jedes Spielers für sich.
 - **Teilen** (Leben): Der Mitspieler bekommt 15 bis 45 % von Reparatur und Panzerung dazu, und sein Schild hält so viel
