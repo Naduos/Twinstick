@@ -104,17 +104,29 @@ test('Der Granatwerfer zielt mit dem Strahl nicht mehr mit dem Kreis, sondern sc
   assert.equal(z.strahlen.length, 1);
 });
 
-test('Doppelschuss: zwei Strahlen nebeneinander, Streuschuss: ein Fächer, beides zusammen zwei Fächer', () => {
-  for (const [dazu, zahl] of [[['doppelschuss'], 2], [['streuschuss'], 3], [['doppelschuss', 'streuschuss'], 6]]) {
-    const { z, schiesse } = spiel('standardwaffe', ['strahl', ...dazu]);
-    schiesse();
-    assert.equal(z.strahlen.length, zahl, dazu.join());
-  }
-  const { z, schiesse } = spiel('standardwaffe', ['strahl', 'doppelschuss']), g = puppe(z, 60);
+test('Streuschuss: ein Fächer aus Strahlen', () => {
+  const { z, schiesse } = spiel('standardwaffe', ['strahl', 'streuschuss']);
   schiesse();
-  nah(weg(g), 7 * 1.5);
-  const [a, b] = z.strahlen.map((o) => o.punkte[0]);
-  assert.ok(Math.abs(a.y - b.y) > 10 && Math.abs(a.x - b.x) < 2);
+  assert.equal(z.strahlen.length, 3);
+});
+
+test('Doppelschuss: zwei Strahlen kurz nacheinander auf derselben Linie, mit Streuschuss zwei Fächer', () => {
+  for (const [sorte, abstand, schaden] of [['standardwaffe', 7, 7], ['raketenwerfer', 8, 42], ['granatwerfer', 8, 31.5]]) {
+    const { z, schiesse, warte } = spiel(sorte, ['strahl', 'doppelschuss']), g = puppe(z, 200);
+    schiesse();
+    const [erster] = z.strahlen;
+    assert.equal(z.strahlen.length, 1, sorte);
+    nah(weg(g), schaden * 0.75, sorte);
+    warte(abstand - 1);
+    assert.equal(z.strahlen.length, 1, sorte);
+    warte(1);
+    assert.equal(z.strahlen.length, 2, sorte);
+    assert.deepEqual(z.strahlen[1].punkte[0], erster.punkte[0], sorte);
+    nah(weg(g), schaden * 1.5, sorte);
+  }
+  const { z, schiesse, warte } = spiel('standardwaffe', ['strahl', 'doppelschuss', 'streuschuss']);
+  schiesse(); warte(7);
+  assert.equal(z.strahlen.length, 6);
 });
 
 test('Er biegt sich leicht zum Gegner, mit Zielsucher stark', () => {
