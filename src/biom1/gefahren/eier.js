@@ -28,7 +28,7 @@ export function zerschossen(z, { ding }) {
 
 function verschleime(z, o) {
   o.verschleimt = { bis: z.schritt + DAUER, schaden: (o.leben * ANTEIL) / MALE, offen: MALE, naechster: z.schritt + TAKT };
-  if (o.team === 'gegner') friereEin(z, o, { anteil: LANGSAMER, dauer: DAUER });
+  if (o.team === 'gegner') friereEin(z, o, { anteil: LANGSAMER, dauer: DAUER, eis: false });
 }
 
 export function rechneEier(z) {
