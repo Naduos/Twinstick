@@ -15,3 +15,4 @@
 - [x] Umbau-Menü zeigt den Umkreis der Schockwelle unter „Fläche“. Baut auf der Schockwelle in `waffen` auf
 - [x] Erweiterungen, die nur einmal passen, lassen sich kein zweites Mal einbauen, nur ersetzen. Baut auf „Grundlage für den Sniper“ in `kern` auf
 - [x] Punkte für die Ladungen über den Schulterfeldern, neue Werte im Umbau-Menü. Baut auf „Grundlage für neun neue Erweiterungen“ in `kern` auf
+- [ ] Balance: Umbau-Menü zeigt Brennen in Prozent vom Treffer (in Arbeit). Baut auf „Balance“ im Bereich `kern` auf
