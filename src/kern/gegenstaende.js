@@ -19,6 +19,7 @@
 //   nurFuer    nur Erweiterungen: Liste von Arten, sonst passt sie nirgends, zum Beispiel ['schulter']
 //   einzigartig true = gibt es nur in der Stufe einzigartig, kommt nur aus Truhen und von Bossen und passt nur einmal hinein.
 //              Der Faktor dieser Stufe ist 1, die Werte gelten also genau so, wie sie dastehen
+//   plaetze    freiwillig: so viele Plätze für Erweiterungen hat er in jeder Stufe, 0 = keine
 //   nurZuZweit nur Erweiterungen: true = kommt allein gespielt nicht als Fund vor, siehe findbareSorten()
 //   gibt       nur Erweiterungen: Keywords, die der Gegenstand dazubekommt, solange sie darin steckt
 //   zusammen   nur Erweiterungen: (stufen) => Anteile wie bei mehr, für alle gleichen in einem Gegenstand zusammen.
@@ -111,7 +112,7 @@ export function stecktSchon(erweiterung, g, platz = -1) {
 }
 
 // Die Standardwaffe bekommt später Plätze dazu, sie stehen dann in g.plaetze.
-export const plaetzeVon = (g) => (beschreibung(g).art === 'erweiterung' ? 0 : g.plaetze ?? SELTENHEITEN[g.seltenheit].slots);
+export const plaetzeVon = (g) => (beschreibung(g).art === 'erweiterung' ? 0 : g.plaetze ?? beschreibung(g).plaetze ?? SELTENHEITEN[g.seltenheit].slots);
 export const freiePlaetze = (g) => plaetzeVon(g) - g.erweiterungen.length;
 
 // Anteile aller Erweiterungen, die zusammen gerechnet werden: eine Liste mit { wert: anteil } pro Sorte

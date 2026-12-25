@@ -4,7 +4,8 @@ import '../src/roboter/index.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
 import { leererRaum, setzeWelt } from '../src/kern/welt.js';
 import { schiesse } from '../src/kern/geschosse.js';
-import { neuerGegner } from '../src/kern/schaden.js';
+import { neuerGegner, verletze } from '../src/kern/schaden.js';
+import { zuendeAn } from '../src/kern/wirkungen.js';
 import { system } from '../src/kern/systeme.js';
 import { LEER } from '../src/kern/eingabe/format.js';
 import { TAKTE, verlaengereFlaechen } from '../src/kern/flaechen.js';
@@ -45,6 +46,26 @@ test('Einzigartige gibt es nur in ihrer eigenen Stufe, und sie tauchen nirgends 
   assert.ok(!alleSorten().includes('uhr') && !findbareSorten(z, 'schulter').includes('uhr'));
   assert.deepEqual([einzigartigeSorten(), einzigartigeSorten('erweiterung')], [['uhr', 'norm'], ['norm']]);
   assert.deepEqual(Object.keys(SELTENHEITEN), ['haeufig', 'selten', 'meisterlich', 'legendaer']);
+});
+
+test('plaetze: 0 heißt keine Plätze, auch in der Stufe einzigartig', () => {
+  gegenstand('kessel', { name: 'K', art: 'ruecken', keywords: [], plaetze: 0, einzigartig: true, teile });
+  assert.equal(freiePlaetze(neuerGegenstand(spiel().z, 'kessel')), 0);
+});
+
+test('mehrSchaden: Alles von diesem Spieler trifft Gegner stärker, sonst ändert sich nichts', () => {
+  const { z, s, ziele: [a, b, c] } = spiel([[300, 0], [300, 200], [300, 400]]);
+  s.mehrSchaden = 0.5;
+  verletze(z, a, 10, s.id);
+  verletze(z, b, 10, 9999);
+  zuendeAn(z, c, { schaden: 60, dauer: 61 }, s.id);
+  warte(z, 62);
+  assert.deepEqual([verloren(a), verloren(b)], [15, 10]);
+  nah(verloren(c), 90);
+  const vorher = s.leben;
+  s.schonBis = 0;
+  verletze(z, s, 10, s.id);
+  assert.equal(vorher - s.leben, 10);
 });
 
 test('alleKeywords und nurFuer schränken ein, wo eine Erweiterung passt', () => {
