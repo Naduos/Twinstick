@@ -335,7 +335,7 @@ Boss automatisch einen dazu, sofort nach dem Sieg. So passen die Erweiterungen, 
   kein Spieler mehr Schaden.
 - **Pause:** Start am Controller oder Esc auf der Tastatur hält das Spiel an. Jeder der beiden
   kann es mit derselben Taste fortsetzen.
-  Im Pausemenü gibt es Weiter, Einstellungen, Neuer Run und Ins Menü. Bevor ein Run abgebrochen
+  Im Pausemenü gibt es Weiter, Statistik, Einstellungen, Neuer Run und Ins Menü. Bevor ein Run abgebrochen
   wird, fragt das Spiel nach. Ein abgebrochener Run zählt für keinen Rekord.
 - Ein Einzellevel ist geschafft, wenn beide Spieler im Aufzug am Ausgang stehen und
   im letzten Raum kein Gegner mehr lebt. Ist einer tot, reicht der andere.
@@ -491,6 +491,15 @@ Run, auch allein. Mitten im Run kann niemand neu einsteigen.
 **Einstellungen:** Lautstärke, Vibration und Vollbild, im Startmenü und im Pausemenü.
 
 **Alle Menüs** bedienen beide gemeinsam, mit Controller, Tastatur oder Maus.
+
+**Statistik:** Im Pausemenü und auf dem Endscreen sieht man pro Spieler, wie viel Schaden jede Waffe im
+Run gemacht hat, eine Zeile pro Waffenart. Drohne und Brandspur haben eigene Zeilen. Jede Waffe lässt sich
+nach Grundschaden und Erweiterungen aufschlüsseln. Es wird gemessen, nicht geschätzt:
+
+- Zusätzliche Treffer durch Streuschuss, Durchschlag oder Strahl gehören der Erweiterung. Was sie abschwächt,
+  wird bei ihr abgezogen, auch die selteneren Schüsse beim Sniper. Sie kann also im Minus stehen.
+- Verstärker bekommen auch das Plus an Feuer und Blitzen. Wirken mehrere zugleich, teilen sie es sich nach Stärke.
+- Zielsucher, Frost und Implosion machen keinen Schaden und tauchen nicht auf.
 
 **Endscreen:** Nach Sieg oder Niederlage steht alles still. Man sieht Zeit, wie weit man gekommen
 ist, besiegte Gegner und neue Rekorde. Dazu für jeden Spieler besiegte Gegner, Schaden gemacht,
