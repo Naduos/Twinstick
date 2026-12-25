@@ -280,10 +280,10 @@ Run, für beide Spieler zusammen.
   Sekunden und lädt erst nach dem Stopp. Schüsse hängen in der Luft und fliegen danach los. Auch Strahl, Sprint, Flammenwerfer und
   Schockwelle wirken erst danach. Andere Tools laden weiter. Mit Nachladen verkürzt jeder Gegner, der in den 3 Sekunden
   danach stirbt, die Ladezeit, höchstens auf die Hälfte. Mit Ladung geht der nächste erst nach 3 Sekunden normaler Zeit.
-- **Turretmode** (Schulter; Cooldown): Der Roboter baut sich in 0,4 Sekunden zum festen Geschützturm um und genauso schnell
+- **Tankmode** (Schulter; Cooldown): Der Roboter baut sich in 0,4 Sekunden zum Panzer mit breiten Ketten um und genauso schnell
   wieder zurück. Beim Umbau steht er still und schießt nicht. Raus kommt man jederzeit, wieder hinein erst nach 5 Sekunden.
-  Als Turm hat er 50 % mehr Feuerrate und 25 % mehr Schaden, auch mit dem anderen Schulter-Tool. Die Standardwaffe läuft bei
-  jedem Zielen erst 0,6 Sekunden an. Sprint geht als Turm nicht.
+  Als Panzer fährt er halb so schnell, hat aber 50 % mehr Feuerrate und 25 % mehr Schaden, auch mit dem anderen
+  Schulter-Tool. Die Standardwaffe läuft bei jedem Zielen erst 0,6 Sekunden an. Sprint geht im Tankmode nicht.
 - **Spiegeln** (Erweiterung; Projektil): Alles, was nach vorn fliegt, fliegt auch nach hinten, mit 60 % Schaden und allen
   anderen Erweiterungen. Es kommt hinten aus demselben Rohr, auf derselben Seite. Granaten fliegen genauso weit nach hinten.
 - **Standardisierung** (Erweiterung; braucht Cooldown und Schaden, nur Schulter): Die Ladezeit ist ein Drittel kürzer, und das
