@@ -46,3 +46,4 @@
 - [x] Balance: Brennen kann ein Anteil vom Schaden des Treffers sein, und bei Durchschlag mit Explosion zählt am selben Gegner nur die erste voll. Schüsse mit starkem Zielsucher kreisen nicht mehr endlos um einen Gegner. Baut auf „Feuer stapelt“ und „Grundlage für neun neue Erweiterungen“ auf
 - [x] Kampf bis 25 % außerhalb des Bildschirms: Schüsse der Spieler fliegen so weit hinaus, und Gegner kommen von dort, sobald jemand in ihrem Gebiet ist. Baut auf 2.0, 6.1 und „Gebiete einer Map dürfen jede Form haben“ auf
 - [x] Der Kampf reicht an jeder Seite 200 Pixel über den Bildschirm hinaus statt 25 %. Baut auf „Kampf bis 25 % außerhalb des Bildschirms“ auf
+- [ ] (in Arbeit) Sind viele Explosionen zugleich im Bild, werden sie durchsichtiger: ab der vierten großen, höchstens bis 50 % deckend. Baut auf 2.12 auf
