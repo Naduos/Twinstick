@@ -42,3 +42,8 @@ Rückstoß in Bildpunkten.
 ## Tankmode
 
 Solange `s.tank` gesetzt ist, malt `tank.js` einen Panzer, und `s.tank.tempo` bremst das Fahren: 0.5 im Modus, 0 beim Umbau. Alles andere darin erklärt `src/waffen/tools/tankmode.js`.
+
+## Umriss in Spielerfarbe
+
+Im Koop malt `spielerrand.js` den äußeren Umriss lebender Roboter in der Farbe des Spielers. Er entsteht aus den fertigen
+Bildern von Ketten, Oberkörper und Panzer. Kommt am Roboter ein weiteres Teil dazu, gehört sein Bild in `bild.js` mit in die Liste.
