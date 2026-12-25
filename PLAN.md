@@ -295,8 +295,8 @@ Run, für beide Spieler zusammen.
 
 Die Standardwaffe schießt 3 Mal pro Sekunde mit je 10 Schaden, bis 200 Pixel
 außerhalb des Bildschirms und mit ganz leichter Streuung. Sie zielt von sich aus leicht mit,
-so stark wie ein häufiger (grauer) Zielsucher. Eingebaute Zielsucher verstärken das. Sie beginnt mit 3 Slots und erhält pro Spielabschnitt automatisch
-einen dazu.
+so stark wie ein häufiger (grauer) Zielsucher. Eingebaute Zielsucher verstärken das. Sie beginnt mit 3 Slots und erhält nach jedem
+Boss automatisch einen dazu, sofort nach dem Sieg. So passen die Erweiterungen, die er fallen lässt, gleich hinein.
 
 **Ablauf eines Runs:**
 
