@@ -192,14 +192,14 @@ test('Standardisierung: Die Granate fliegt auf den nächsten Gegner auf der Ziel
   nah(weit(), 300, 9);
 });
 
-test('Turretmode: 1,5 Sekunden Umbau, dann fest, 0,7 zurück und 5 Sekunden Cooldown', () => {
+test('Turretmode: 0,4 Sekunden Umbau, dann fest, 0,4 zurück und 5 Sekunden Cooldown', () => {
   const { z, s, l } = spiel({ schulterL: ['turretmode'], schulterR: ['sprint'], standardwaffe: ['standardwaffe'] });
   gibVerbesserung(z, s, 'speedboost');
   lauf(z, 1, L);
   const e = { ...FAHRT, zielen: VOR, feuern: true };
-  lauf(z, 90, e);
+  lauf(z, 24, e);
   assert.equal(z.geschosse.length, 0);
-  assert.equal(s.turm.weit, 630);
+  assert.equal(s.turm.weit, 24);
   lauf(z, 35, e); assert.equal(z.geschosse.length, 0);
   lauf(z, 1, e); assert.equal(z.geschosse.length, 1);     // 0,6 Sekunden Anlauf
   nah(z.geschosse[0].schaden, 12.5);
@@ -211,7 +211,7 @@ test('Turretmode: 1,5 Sekunden Umbau, dann fest, 0,7 zurück und 5 Sekunden Cool
   const ab = z.schritt;
   z.geschosse = [];
   while (s.turm) { lauf(z, 1, e); assert.equal(z.geschosse.length, 0); }
-  assert.ok(z.schritt - ab >= 41 && z.schritt - ab <= 43, `${z.schritt - ab}`);
+  assert.ok(z.schritt - ab >= 23 && z.schritt - ab <= 25, `${z.schritt - ab}`);
   assert.equal(l.bereitAb - z.schritt, 300);
   lauf(z, 10, e);
   assert.ok(s.x > X + 50 && z.geschosse.length > 0);
