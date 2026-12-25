@@ -21,3 +21,4 @@
 - [x] Doppelschuss macht mit dem Strahl zwei Strahlen kurz nacheinander statt nebeneinander. Baut auf dem Strahl auf
 - [x] Erweiterung Sniper: viel mehr Schaden, dafür 70 % weniger Schüsse, mit Grafik. Baut auf „Grundlage für den Sniper“ in `kern` auf
 - [x] Der Sniper zielt zusätzlich mit, häufig so stark wie ein häufiger Zielsucher, jede Stufe minimal mehr. Baut auf der Erweiterung Sniper auf
+- [x] Neun neue Erweiterungen: Ladung, Gedränge, Explosiv, Nachbeben, Streubombe, Implosion, Nachladen, Notfall und Teilen, mit Grafik. Baut auf „Grundlage für neun neue Erweiterungen“ in `kern` auf

@@ -1,24 +1,37 @@
 // Werte vorher und nachher, aus den fertig gerechneten Werten der Gegenstände.
 import { beschreibung, werteVon } from '../../kern/gegenstaende.js';
 
+const prozent = (name) => (w) => (w[name] === undefined ? undefined : w[name] * 100);
+
 // Was angezeigt wird, das Wichtigste zuerst. besser: 1 = mehr ist besser, -1 = weniger ist besser
 const ZEILEN = [
   { text: 'Schaden', wert: (w) => w.schaden === undefined ? undefined : w.schaden * (w.salvenschaden ?? 1) },
   { text: 'Fläche', wert: (w) => (w.strahl ? w.strahlbreite * 2 : w.wellenradius) },        // Breite des Strahls oder Umkreis der Schockwelle
-  { text: 'Explosion', wert: (w) => w.explosionsradius },
+  { text: 'Explosion', wert: (w) => w.explosionsradius ?? (w.knall ? w.knallradius : undefined) },
+  { text: 'Explosiv', einheit: ' %', wert: prozent('knall') },
   { text: 'Leben', wert: (w) => w.leben },
   { text: 'Schild', wert: (w) => w.schild },
   { text: 'Heilung', wert: (w) => w.heilung },
   { text: 'Schüsse pro Sekunde', nur: 'standardwaffe', wert: (w) => w.schussrate },
   { text: 'Ladezeit', nicht: 'standardwaffe', einheit: ' s', besser: -1, wert: (w) => (w.schussrate ? 1 / w.schussrate : undefined) },
+  { text: 'Ladungen', nicht: 'standardwaffe', wert: (w) => (w.ladungen === undefined ? undefined : 1 + w.ladungen) },
+  { text: 'Vorrat', wert: (w) => w.vorrat },
   { text: 'Schüsse', wert: (w) => (w.schuesse ? w.schuesse * (1 + (w.faecher ?? 0)) : undefined) },
   { text: 'Brennen', wert: (w) => (w.brennen === undefined ? undefined : w.brennen * w.feuerkraft) },
   { text: 'Frost', einheit: ' %', wert: (w) => (w.frost === undefined ? undefined : w.frost * 100) },
   { text: 'Splitter', wert: (w) => w.splitter },
   { text: 'Kettenblitz', wert: (w) => w.blitz },
+  { text: 'Gedränge', einheit: ' %', wert: prozent('gedraenge') },
+  { text: 'Nachbeben', einheit: ' %', wert: (w) => (w.beben ? w.beben.reduce((a, b) => a + b, 0) * 100 : undefined) },       // alle zusammen
+  { text: 'Kleine Bomben', wert: (w) => w.bomben },
+  { text: 'Sog', einheit: ' %', wert: (w) => (w.implosion === undefined ? undefined : Math.min(1, w.implosion) * 100) },
   { text: 'Durchschlag', wert: (w) => w.durchschlag },
   { text: 'Zielsuche', wert: (w) => w.verfolgen },
   { text: 'Dauer', einheit: ' s', wert: (w) => w.dauer },
+  { text: 'Pro Gegner', einheit: ' s', wert: (w) => w.nachladen },
+  { text: 'Im Notfall', einheit: ' %', wert: prozent('notfall') },
+  { text: 'Schutz im Notfall', einheit: ' %', wert: prozent('notschutz') },
+  { text: 'Für Mitspieler', einheit: ' %', wert: prozent('teilen') },
   { text: 'Reichweite', wert: (w) => w.reichweite },
 ];
 

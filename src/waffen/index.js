@@ -20,7 +20,7 @@ system({
     getroffen: merkePanzertreffer,
     gestorben: zaehleTote,
   },
-  pause(z) { z.spieler.forEach(pausiereTools); },
+  pause(z) { for (const s of z.spieler) pausiereTools(z, s); },
   schritt(z, eingaben) {
     for (const s of z.spieler) {
       if (s.tot) s.feuer.rest = 0;

@@ -1,12 +1,14 @@
 // Mehr maximale Leben. Beim Einbauen kommen sie sofort dazu, beim Ausbauen gehen sie wieder verloren.
 import { gegenstand, werteVon } from '../../kern/gegenstaende.js';
+import { imNotfall } from './leben.js';
 
+const HOECHSTSCHUTZ = 0.75;           // mehr Schaden fängt sie im Notfall nie ab
 const BLITZ = 9;                      // Schritte, die die Platten nach einem Treffer aufleuchten
 
 gegenstand('panzerung', {
   name: 'Panzerung', art: 'ruecken',
   keywords: ['leben'],
-  werte: { leben: 50 },
+  werte: { leben: 50, notschutz: 0, teilen: 0 },
   besser: { leben: 'mehr' },
   animation: (z, s) => (z.schritt - s.panzer.getroffenAm < BLITZ && s.panzer.getroffenAm !== null ? 1 : 0),
   teile(nr = 0) {
@@ -25,11 +27,21 @@ export const neuerPanzer = () => ({ dazu: 0, schuld: 0, getroffenAm: null });
 
 // schuld: Leben, die beim Ausbauen nicht mehr abgezogen werden konnten, weil mindestens 1 übrig bleibt.
 // Beim nächsten Einbauen fehlen sie, sonst könnte man sich durch Ein- und Ausbauen heilen.
-export function rechnePanzerung(s) {
-  const g = s.slots.ruecken, soll = g?.sorte === 'panzerung' ? Math.round(werteVon(g).leben) : 0, d = soll - s.panzer.dazu;
+// Mit Teilen bekommt auch der Mitspieler etwas ab, egal wie weit er weg ist.
+export function rechnePanzerung(z, s) {
+  let leben = 0, schutz = 0;
+  for (const p of z.spieler) {
+    const g = p.slots.ruecken;
+    if (g?.sorte !== 'panzerung') continue;
+    const w = werteVon(g), anteil = p === s ? 1 : w.teilen;
+    leben += Math.round(w.leben * anteil);
+    schutz += w.notschutz * anteil;
+  }
+  s.schutz = imNotfall(s) ? Math.min(HOECHSTSCHUTZ, schutz) : 0;
+  const d = leben - s.panzer.dazu;
   if (s.tot) s.panzer.schuld = 0;
   if (d === 0) return;
-  s.panzer.dazu = soll;
+  s.panzer.dazu = leben;
   s.maxLeben += d;
   if (s.tot) return;
   const neu = s.leben + d - (d > 0 ? s.panzer.schuld : 0);

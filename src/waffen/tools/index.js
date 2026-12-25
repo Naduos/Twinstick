@@ -29,7 +29,7 @@ export function neueTools(s) {
 }
 
 export function rechneTools(z, s, eingabe) {
-  rechnePanzerung(s);
+  rechnePanzerung(z, s);
   if (s.tot) { beendeTools(s); return; }
   rechneZielen(z, s, eingabe);
   rechneSchultern(z, s);
@@ -39,8 +39,8 @@ export function rechneTools(z, s, eingabe) {
 }
 
 // Auch während man umbaut, sollen die Leben schon stimmen. Ein angefangener Wurf ist danach abgebrochen.
-export function pausiereTools(s) {
-  rechnePanzerung(s);
+export function pausiereTools(z, s) {
+  rechnePanzerung(z, s);
   s.zielt = {};
 }
 

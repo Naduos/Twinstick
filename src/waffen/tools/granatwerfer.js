@@ -19,7 +19,7 @@ gegenstand('granatwerfer', {
   keywords: ['projektil', 'schaden', 'cooldown', 'explosion', 'flaeche'],
   werte: {
     schaden: 45, schussrate: 1 / 5, tempo: 620, explosionsradius: 156,
-    ...SCHADEN, ...PROJEKTIL, strahlbreite: 21,
+    ...SCHADEN, ...PROJEKTIL, ladungen: 0, strahlbreite: 21,
   },
   besser: { schaden: 'mehr' },
   // 1 und 2: Rückstoß, 3 und 4: die Trommel dreht sich weiter

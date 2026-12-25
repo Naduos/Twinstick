@@ -16,8 +16,8 @@ const STUFEN = Object.keys(SELTENHEITEN);
 // Drei hintereinander für den Durchschlag, eine weit weg, eine fährt für den Zielsucher.
 const PUPPEN = [[320, 0], [400, 0], [480, 0], [-560, 0], [-250, -150], [0, 260], [0, -270, true]];
 
-// Mit einem Strahl, denn der bringt das Keyword Fläche mit.
-const PROBE = { sorte: 'standardwaffe', erweiterungen: [{ sorte: 'strahl' }] };
+// Mit Explosiv, denn das bringt die Keywords Explosion und Fläche mit.
+const PROBE = { sorte: 'standardwaffe', erweiterungen: [{ sorte: 'explosiv' }] };
 const erweiterungen = () => alleSorten('erweiterung').filter((sorte) => passtHinein({ sorte }, PROBE));
 
 function bediene(z, s) {

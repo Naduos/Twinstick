@@ -5,7 +5,7 @@ import { beschaedige, wandDazwischen } from '../../kern/einrichtung.js';
 import { naechsterPunkt } from '../../kern/kollision.js';
 import { melde } from '../../kern/systeme.js';
 import { BLITZWEITE, springeUeber } from '../../kern/wirkungen.js';
-import { SCHADEN, trefferWerte, triffGegner } from '../treffer.js';
+import { FLAECHE, SCHADEN, trefferWerte, triffGegner } from '../treffer.js';
 import { bis, schultertool, seit, verbrauche } from './schulter.js';
 
 export const DAUER = 24;              // Schritte, bis der Ring ganz außen ist (0,4 s)
@@ -13,7 +13,7 @@ export const DAUER = 24;              // Schritte, bis der Ring ganz außen ist 
 gegenstand('schockwelle', {
   name: 'Schockwelle', art: 'schulter',
   keywords: ['schaden', 'cooldown', 'flaeche'],
-  werte: { schaden: 40, schussrate: 1 / 6, wellenradius: 160, ...SCHADEN },
+  werte: { schaden: 40, schussrate: 1 / 6, wellenradius: 160, ladungen: 0, ...SCHADEN, ...FLAECHE },
   besser: { schaden: 'mehr' },
   // 1 und 2: entlädt sich, 3 bis 5: lädt sich wieder auf
   animation(z, s, g) {
@@ -39,7 +39,10 @@ gegenstand('schockwelle', {
 schultertool('schockwelle', {
   druecke(z, s, g, w) {
     verbrauche(z, g, w);
-    s.wellen.push({ ab: z.schritt, x: s.x, y: s.y, radius: w.wellenradius, schaden: w.schaden, wirkung: trefferWerte(w), schon: [] });
+    // Gedränge zählt gleich beim Auslösen alle im Kreis, damit jeder denselben Schaden bekommt.
+    const imKreis = z.gegner.filter((o) => !o.tot && (o.x - s.x) ** 2 + (o.y - s.y) ** 2 <= (w.wellenradius + o.radius) ** 2 && !wandDazwischen(z, s, o)).length;
+    const mehr = 1 + w.gedraenge * Math.max(0, imKreis - 1), wirkung = trefferWerte({ ...w, feuerkraft: w.feuerkraft * mehr });
+    s.wellen.push({ ab: z.schritt, x: s.x, y: s.y, radius: w.wellenradius, schaden: w.schaden * mehr, wirkung, schon: [] });
     melde(z, 'geraeusch', { name: 'schockwelle', x: s.x, y: s.y, wer: s.id });
   },
 });
