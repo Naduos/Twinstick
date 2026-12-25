@@ -3,7 +3,7 @@
 // Mit verfolgen biegt er sich genauso zum Gegner wie ein Geschoss mit demselben tempo.
 // Fertige Strahlen stehen in z.strahlen, nur fürs Bild:
 //   { id, ab, farbe, breite, aussehen, brennen, frost, splitter, blitz,
-//     punkte: Ecken des Wegs, treffer: wo er jemanden trifft, ende: wo er aufhört, am Bildschirmrand null }
+//     punkte: Ecken des Wegs, treffer: wo er jemanden trifft, ende: wo er aufhört, außerhalb des Kampfbereichs null }
 import { abprallrichtung, haeltSchuss, inWand } from './kollision.js';
 import { beschaedige } from './einrichtung.js';
 import { neueId } from './schaden.js';
@@ -24,12 +24,12 @@ export function dreheZu(g, o, f) {
 }
 
 // Schiebt g bis ans Ende und beschädigt unterwegs Einrichtung. Wer getroffen wird, bekommt noch keinen Schaden.
-// ziele: wen er treffen kann, suche(): zu wem er sich biegt, imBild(g): ist er noch auf dem Bildschirm?
+// ziele: wen er treffen kann, suche(): zu wem er sich biegt, nochDa(g): ist er noch im Kampfbereich?
 // Gibt { punkte, treffer: [{ ziel, x, y, richtung }], ende } zurück
-export function verfolgeStrahl(z, g, { ziele, suche, imBild }) {
+export function verfolgeStrahl(z, g, { ziele, suche, nochDa }) {
   const punkte = [{ x: g.x, y: g.y }], treffer = [], durch = [];
   let ziel = null, sucheAb = 0, ende = null, vorher = { x: g.x, y: g.y };
-  for (let i = 0; i < HOECHSTENS && imBild(g); i++) {
+  for (let i = 0; i < HOECHSTENS && nochDa(g); i++) {
     if (!g.durchWaende) {
       if (inWand(z, g.x, g.y, MITTE)) {
         if (g.abprallen <= 0) { ende = vorher; break; }

@@ -1,6 +1,11 @@
-import { RAND, SICHT_B, SICHT_H, TAKT } from './werte.js';
+import { DRAUSSEN, RAND, SICHT_B, SICHT_H, TAKT } from './werte.js';
 import { inWand } from './kollision.js';
 import { lebende } from './schaden.js';
+
+// Liegt o auf dem Bildschirm? Mit draussen = DRAUSSEN zählt auch der Streifen rundherum, in dem noch gekämpft wird.
+export const imBild = (z, o, draussen = 0) =>
+  Math.abs(o.x - z.kamera.x) <= SICHT_B * (0.5 + draussen) && Math.abs(o.y - z.kamera.y) <= SICHT_H * (0.5 + draussen);
+export const imKampfbereich = (z, o) => imBild(z, o, DRAUSSEN);
 
 // Niemand kann den Bildschirm verlassen: Wer sich zu weit vom anderen entfernt, wird gestoppt.
 // Ist einer tot, kann sich der andere frei bewegen.
