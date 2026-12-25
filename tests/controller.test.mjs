@@ -53,3 +53,12 @@ test('A, B, X und Y: Standard, 8BitDo über Bluetooth, PlayStation und unbekannt
   assert.deepEqual(alle('Sony DualSense (Vendor: 054c)', ''), ['ablegen', 'aufheben', 'fertig', 'geben', '']);
   assert.deepEqual(alle('Gamepad', ''), ['aufheben', 'aufheben', 'fertig', 'ablegen', '']);
 });
+
+test('Select: Standard auf 8, 8BitDo über Bluetooth auf 10', () => {
+  const lies = (id, mapping) => Array.from({ length: 18 }, (_, taste) => taste).filter((taste) => {
+    const buttons = Array.from({ length: 18 }, (_, i) => ({ pressed: i === taste }));
+    return leseController({ index: 7, id, mapping, axes: [0, 0, 0, -1, -1, 0], buttons }).karte;
+  });
+  assert.deepEqual(lies('Xbox 360 Controller', 'standard'), [8]);
+  assert.deepEqual(lies('8BitDo Ultimate 2 Wireless (Vendor: 2dc8)', ''), [10]);
+});

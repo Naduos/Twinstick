@@ -28,7 +28,7 @@ export const ENDE_AB = 60;            // Schritte bis zur Schrift nach Sieg oder
 const PAUSE_AB = 30;                  // so lange nach dem Start zählt die Taste nicht, weil oft beide auf Start drücken
 
 const TASTEN = ['a', 'start', 'aufheben', 'schulterL', 'schulterR', 'fertig', 'ablegen', 'geben', 'klick', 'rechtsklick', 'pause',
-  'hoch', 'runter', 'links', 'rechts', 'waehlen', 'zurueck'];
+  'hoch', 'runter', 'links', 'rechts', 'waehlen', 'zurueck', 'karte'];
 export const keineTasten = () => Object.fromEntries(TASTEN.map((t) => [t, false]));
 
 export function merkeTasten(neu, gehalten, eingabe) {
@@ -69,6 +69,17 @@ export function pausiere(z) {
   if (z.pause) weiter(z);
   else z.pause = { platz, still: 0, taste: true };
   return true;
+}
+
+// Große Karte: z.karte sagt für jeden Platz, ob sie offen ist. Select oder Tab öffnet und schließt sie, das Spiel läuft weiter.
+// An einem gemeinsamen Bildschirm gilt sie für beide, online nur für den, der drückt. Was zu sehen ist, sagt karteOffen(z)
+// aus grossekarte.js. Testräume und Boss-Arenen haben keine Karte.
+export const keineKarte = () => Array(PLAETZE).fill(false);
+export const hatKarte = (z) => (z.phase === 'laeuft' || z.phase === 'offen') && !!z.welt.raeume;
+export function schalteKarte(z) {
+  const gedrueckt = z.neu.map((n) => n.karte);
+  if (!hatKarte(z) || !gedrueckt.some(Boolean)) return;
+  z.karte = z.online ? z.karte.map((offen, i) => offen !== gedrueckt[i]) : z.karte.map(() => !z.karte.some(Boolean));
 }
 
 // Für die Menüs. Ein neuer Run und das Startmenü bauen alles neu auf, das passiert am Ende des Schritts.

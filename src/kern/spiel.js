@@ -12,7 +12,7 @@ import { PLAETZE, SPIELER_LEBEN } from './werte.js';
 import { halteZusammen, richteKamera } from './kamera.js';
 import { leereSlots } from './gegenstaende.js';
 import { rechneBlitze, rechneBrennen, rechneFrost, rechneSchilde } from './wirkungen.js';
-import { ENDE_AB, alleTot, beginneRun, einZeiger, keineTasten, neuGedrueckt, pausiere } from './lauf.js';
+import { ENDE_AB, alleTot, beginneRun, einZeiger, keineKarte, keineTasten, neuGedrueckt, pausiere, schalteKarte } from './lauf.js';
 import { holeZurueck } from './abwesend.js';
 import { LEER } from './eingabe/format.js';
 import { wuerfleRun } from './auswahl.js';
@@ -30,6 +30,7 @@ export function neuesSpiel(startwert, phase = 'offen') {
     neu: Array.from({ length: PLAETZE }, keineTasten),
     maus: { platz: 0, orte: Array(PLAETZE).fill(null) },
     pause: null,
+    karte: keineKarte(),
     beitritt: false,
     online: null,
     abwesend: null,
@@ -149,6 +150,7 @@ export function spielSchritt(z, eingaben) {
     return;
   }
   z.schritt++;
+  schalteKarte(z);
   if (z.naechsteWelt && holeZurueck(z)) eingaben = eingaben.map((e) => e ?? LEER);
   wechsleWelt(z);
   merkePositionen(z);

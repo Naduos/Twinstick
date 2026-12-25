@@ -88,11 +88,12 @@ Alles dazu steht in `gegenstaende.js`, die Felder stehen oben in der Datei.
 
 ## Tasten und Pause
 
-- `z.neu[s.platz].aufheben` ist nur in dem Schritt `true`, in dem die Taste neu gedrückt wird. Das gibt es auch für `schulterL`, `schulterR`, `a`, `start`, `fertig`, `ablegen`, `geben`, `klick`, `rechtsklick` und `pause`. Gehaltene Tasten stehen in `eingaben`.
+- `z.neu[s.platz].aufheben` ist nur in dem Schritt `true`, in dem die Taste neu gedrückt wird. Das gibt es auch für `schulterL`, `schulterR`, `a`, `start`, `fertig`, `ablegen`, `geben`, `klick`, `rechtsklick`, `pause` und `karte` (Select oder Tab). Gehaltene Tasten stehen in `eingaben`.
 - `maleTaste(ctx, 'aufheben', s.platz, x, y)` aus `pixel/tasten.js` malt die Taste klein, passend zu Controller oder Tastatur.
 - `haltAn(z, s.platz)` aus `lauf.js` hält das Spiel für beide an, `weiter(z)` lässt es weiterlaufen. Solange läuft `pause(z, eingaben)` statt `schritt`, und `z.pause.platz` sagt, wer angehalten hat.
 
 - Start oder Esc hält das Spiel an, dieselbe Taste lässt es weiterlaufen, egal wer sie drückt. Dann ist `z.pause.taste` `true`. Auch hier läuft `pause(z, eingaben)`, dort gehört das Pausemenü hin, und `weiter(z)` beendet es. Ist schon ein anderes Menü offen, passiert nichts.
+- Select oder Tab öffnet und schließt die große Karte. `karteOffen(z)` aus `grossekarte.js` sagt, ob sie an diesem Bildschirm zu sehen ist. Das Spiel läuft dabei weiter.
 - `eingaben[platz].zeiger` ist der Mauszeiger auf dem Bildschirm, mit Controller `null`.
 
 ## Einrichtung

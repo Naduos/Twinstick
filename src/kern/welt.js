@@ -14,6 +14,7 @@ import { melde } from './systeme.js';
 import { stelleBossAuf } from './bosse.js';
 import { geheWeiter } from './run.js';
 import { richteKamera } from './kamera.js';
+import { keineKarte } from './lauf.js';
 
 const DICKE = 40;
 
@@ -49,6 +50,7 @@ export function wechsleWelt(z) {
   if (!z.naechsteWelt) return;
   z.welt = z.naechsteWelt;
   z.naechsteWelt = null;
+  z.karte = keineKarte();
   geheWeiter(z);
   z.gegner = [];
   z.geschosse = [];
