@@ -21,8 +21,8 @@ function spiel(spieler = 1) {
 const warte = (z, n, e = [LEER, z.spieler.length > 1 ? LEER : null]) => { for (let i = 0; i < n; i++) spielSchritt(z, e); };
 const schuss = (z, mehr) => schiesse(z, { x: 1280, y: 600, richtung: rechts, team: 'spieler', schaden: 30, tempo: 900, ...mehr });
 
-test('Geschosse der Gegner enden am Bildschirmrand, die der Spieler 25 % weiter draußen', () => {
-  for (const [team, anteil] of [['gegner', 0.5], ['spieler', 0.75]]) {
+test('Geschosse der Gegner enden am Bildschirmrand, die der Spieler 200 Pixel weiter draußen', () => {
+  for (const [team, draussen] of [['gegner', 0], ['spieler', 200]]) {
     for (const [achse, richtung, sicht] of [['x', rechts, SICHT_B], ['y', { x: 0, y: -1 }, SICHT_H]]) {
       const z = spiel();
       setzeWelt(z, leererRaum(4000, 3000));
@@ -30,7 +30,7 @@ test('Geschosse der Gegner enden am Bildschirmrand, die der Spieler 25 % weiter 
       const { x, y } = z.kamera, g = schuss(z, { x: x + 100, y: y - 100, team, richtung });
       let weitest = 0;
       while (z.geschosse.length) { weitest = Math.abs(g[achse] - z.kamera[achse]); warte(z, 1); }
-      assert.ok(weitest <= sicht * anteil && weitest > sicht * anteil - 20, `${team} ${achse} ${weitest}`);
+      assert.ok(weitest <= sicht / 2 + draussen && weitest > sicht / 2 + draussen - 20, `${team} ${achse} ${weitest}`);
     }
   }
 });

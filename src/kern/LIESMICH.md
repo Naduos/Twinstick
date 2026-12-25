@@ -21,7 +21,7 @@
 ## Schaden und Geschosse
 
 - `neuerGegner(z, { art, x, y, radius, leben })` aus `schaden.js` stellt einen Gegner in `z.gegner`. Jeder Bereich steuert und malt nur seine eigenen `art`-Namen. Tote Gegner verschwinden von selbst.
-- `schiesse(z, {...})` aus `geschosse.js` feuert ein Geschoss ab. Wände stoppen es. Schüsse der Gegner enden am Bildschirmrand, die der Spieler 25 % weiter draußen (`DRAUSSEN` in `werte.js`). `reichweite` ist freiwillig, `durchWaende: true` ist für Modifier. Was noch weiter draußen abgefeuert wird, verschwindet sofort.
+- `schiesse(z, {...})` aus `geschosse.js` feuert ein Geschoss ab. Wände stoppen es. Schüsse der Gegner enden am Bildschirmrand, die der Spieler 200 Pixel weiter draußen (`DRAUSSEN` in `werte.js`). `reichweite` ist freiwillig, `durchWaende: true` ist für Modifier. Was noch weiter draußen abgefeuert wird, verschwindet sofort.
 - `verletze(z, ziel, menge, von)` aus `schaden.js` zieht Leben ab, auch bei Nahkampf und Explosionen. Spieler sind danach 0,5 Sekunden geschützt.
 - `von` ist immer eine `id`, nie das Objekt selbst, sonst ist der Spielstand kein sauberes JSON.
 - Ein toter Spieler bleibt mit `tot: true` in `z.spieler`. Die Kamera folgt dann dem Lebenden.
@@ -145,7 +145,7 @@ Menüs meldet ein Bereich mit `menue(z, eingaben)` an. Das läuft im Startmenü 
 `gegnerArt({ name, biom: 'biom1', auftritt, staerken, neu, handle, malePixel })` aus `gegner/arten.js`, die Felder stehen oben in der Datei. Vorlage: `src/gegner/schlaeger.js`.
 
 - Aufstellen, Aufwachen, Abstand halten, Lebensbalken und die Steigerung im Lauf des Runs macht `gegner` für alle Arten.
-- Gegner wachen auf, sobald sie im Bild sind, bis 25 % außerhalb nur, wenn ein Spieler in ihrem Gebiet ist. Ein Treffer weckt sie immer. Wer schießt, prüft vorher mit `aufBildschirm`, dass er im Bild ist.
+- Gegner wachen auf, sobald sie im Bild sind, bis 200 Pixel außerhalb nur, wenn ein Spieler in ihrem Gebiet ist. Ein Treffer weckt sie immer. Wer schießt, prüft vorher mit `aufBildschirm`, dass er im Bild ist.
 - `gegner/verhalten.js`: `jage` fährt zum Spieler, auch um Wände herum, `fahre` bewegt mit Frost, `wechsle` setzt den Zustand. `gegner/wegsuche.js`: `richtung`, `abstand`, `wegFrei` und `schussFrei`.
 - Ohne `art` stellt `stelleGegnerAuf` eine zufällige Art des jetzigen Bioms auf. `artenIn(biom)` nennt alle. Hat ein Biom noch keine, sind es die der Basis.
 - `artVon({ art }).auftritt` sagt, wie eine Art in Türräumen auftauchen kann. Ein Biom kann auch eigene Arten dafür anmelden.

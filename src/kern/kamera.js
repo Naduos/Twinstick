@@ -4,7 +4,7 @@ import { lebende } from './schaden.js';
 
 // Liegt o auf dem Bildschirm? Mit draussen = DRAUSSEN zählt auch der Streifen rundherum, in dem noch gekämpft wird.
 export const imBild = (z, o, draussen = 0) =>
-  Math.abs(o.x - z.kamera.x) <= SICHT_B * (0.5 + draussen) && Math.abs(o.y - z.kamera.y) <= SICHT_H * (0.5 + draussen);
+  Math.abs(o.x - z.kamera.x) <= SICHT_B / 2 + draussen && Math.abs(o.y - z.kamera.y) <= SICHT_H / 2 + draussen;
 export const imKampfbereich = (z, o) => imBild(z, o, DRAUSSEN);
 
 // Niemand kann den Bildschirm verlassen: Wer sich zu weit vom anderen entfernt, wird gestoppt.

@@ -238,8 +238,8 @@ test('Drohne: alle Erweiterungen der Hauptwaffe zählen, mit halbem Schaden', ()
   assert.equal(einer.schaden, 20);
 });
 
-test('Drohne: schießt auch auf Gegner bis 25 % außerhalb des Bildschirms', () => {
-  for (const [weit, trifft] of [[1.45, true], [1.55, false]]) {
+test('Drohne: schießt auch auf Gegner bis 200 Pixel außerhalb des Bildschirms', () => {
+  for (const [weit, trifft] of [[1.45, true], [1.65, false]]) {
     const { z, a, g } = mitDrohne();
     setzeWelt(z, leererRaum(4000, 3000));
     warte(z, 1);
