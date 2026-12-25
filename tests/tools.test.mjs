@@ -280,28 +280,38 @@ test('Panzerung: wer stirbt, kommt mit der Hälfte der erhöhten Leben wieder', 
 
 test('Reparatur: nach je 5 getöteten Gegnern beider Spieler 20 Leben, Selbstsprengung zählt nicht', () => {
   const { z, s, t } = spiel({ ruecken: 'reparatur' });
-  s.leben = 50;
+  s.leben = 40;
   const toete = (von) => { const g = gegner(z, 300, 0, 10); verletze(z, g, 10, von === 'selbst' ? g.id : von); };
   for (const von of [s.id, t.id, s.id, t.id, 'selbst']) toete(von);
-  assert.equal(s.leben, 50);
+  assert.equal(s.leben, 40);
   toete(t.id);
-  assert.deepEqual([s.leben, t.leben], [70, 100]);
+  assert.deepEqual([s.leben, t.leben], [60, 100]);
   assert.equal(s.geheilt ?? null, null);            // gehört zu den Heilgegenständen aus funde
-  s.leben = 95;
-  for (let i = 0; i < 5; i++) toete(s.id);
-  assert.equal(s.leben, 100);
+});
+
+test('Reparatur: heilt nur bis 66 % des maximalen Lebens, wer mehr hat, behält es', () => {
+  const { z, s } = spiel({ ruecken: 'reparatur' });
+  const fuenf = () => { for (let i = 0; i < 5; i++) verletze(z, gegner(z, 300, 0, 10), 10, s.id); };
+  s.leben = 60; fuenf();
+  assert.deepEqual([s.leben, s.repariert.menge], [66, 6]);
+  s.repariert = null; fuenf();
+  assert.deepEqual([s.leben, s.repariert], [66, null]);
+  s.leben = 95; fuenf();
+  assert.deepEqual([s.leben, s.repariert], [95, null]);
+  s.maxLeben = 150; fuenf();
+  assert.equal(s.leben, 99);
 });
 
 test('Reparatur: Kleine Gegner mit anteil 0.2 zählen zu fünft wie einer', () => {
   const { z, s } = spiel({ ruecken: 'reparatur' });
-  s.leben = 50;
+  s.leben = 20;
   const toete = (n, anteil) => { for (let i = 0; i < n; i++) { const g = gegner(z, 300, 0, 10); if (anteil) g.anteil = anteil; verletze(z, g, 10, s.id); } };
   toete(24, 0.2);
-  assert.equal(s.leben, 50);
+  assert.equal(s.leben, 20);
   toete(1, 0.2);
-  assert.equal(s.leben, 70);
+  assert.equal(s.leben, 40);
   toete(4); toete(5, 0.2);
-  assert.equal(s.leben, 90);
+  assert.equal(s.leben, 60);
 });
 
 test('Seltenheit macht Schaden, Schild, Leben und Heilung besser, aber nicht den Cooldown', () => {

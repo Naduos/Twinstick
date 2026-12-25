@@ -116,11 +116,11 @@ test('Nachladen: Jeder besiegte Gegner verlängert beide Schilde um 1 Sekunde, v
 
 test('Notfall: unter 35 % Leben heilt die Reparatur mehr und der Schild ist stärker, jeder für sich', () => {
   const r = spiel({ ruecken: ['reparatur', 'notfall'] });
-  r.s.leben = 34;
+  r.s.leben = 5;
   for (let i = 0; i < 5; i++) toete(r.z, r.s.id);
-  assert.equal(r.s.leben, 70);
+  assert.equal(r.s.leben, 41);
   for (let i = 0; i < 5; i++) toete(r.z, r.s.id);
-  assert.equal(r.s.leben, 90);
+  assert.equal(r.s.leben, 61);
   const { z, s, t } = spiel({ schulterL: ['schildgenerator', 'notfall'] });
   t.leben = 20;
   lauf(z, 1, L);
@@ -143,9 +143,12 @@ test('Teilen: Mitspieler bekommt 15 % von Panzerung und Reparatur dazu und einen
   p.s.slots.ruecken = null; lauf(p.z, 1);
   assert.deepEqual([p.s.maxLeben, p.t.maxLeben], [100, 100]);
   const r = spiel({ ruecken: ['reparatur', 'teilen'] });
-  r.s.leben = r.t.leben = 50;
+  r.s.leben = r.t.leben = 40;
   for (let i = 0; i < 5; i++) toete(r.z, r.t.id);
-  assert.deepEqual([r.s.leben, r.t.leben], [70, 53]);
+  assert.deepEqual([r.s.leben, r.t.leben], [60, 43]);
+  r.t.leben = 65;
+  for (let i = 0; i < 5; i++) toete(r.z, r.t.id);
+  assert.deepEqual([r.s.leben, r.t.leben], [66, 66]);
   const { z, s, t } = spiel({ schulterL: ['schildgenerator', 'teilen:legendaer'] });
   lauf(z, 1, L);
   nah(s.schild.rest, 35); nah(t.schild.rest, 50.75);
