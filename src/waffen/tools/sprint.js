@@ -5,7 +5,7 @@ import { maleSchein } from '../../kern/pixel/bilder.js';
 import { SPIELERREIHE } from '../../kern/pixel/farben.js';
 import { SCHADEN, trefferWerte, triffGegner } from '../treffer.js';
 import { bis, schultertool, seit, verbrauche } from './schulter.js';
-import { maleSpur } from './sprintspur.js';
+import { legeSpur, maleFunken, rechneSpur } from './sprintspur.js';
 
 const TEMPO = 21;                     // Pixel pro Schritt, gut dreimal so schnell wie Fahren
 
@@ -48,7 +48,9 @@ schultertool('sprint', {
 
 export function rechneSprint(z, s) {
   const p = s.sprint;
+  rechneSpur(z, s);
   if (!p) return;
+  legeSpur(z, s, p.wirkung);
   const weg = Math.min(TEMPO, p.rest);
   s.x = s.altX; s.y = s.altY;         // der Sprint ersetzt das normale Fahren
   bewegeKreis(z, s, p.x * weg, p.y * weg);
@@ -67,6 +69,6 @@ export function maleSprint(ctx, z, bild) {
     if (s.tot || !s.sprint) continue;
     const { x, y } = bild.pos(s), farbe = SPIELERREIHE[s.platz];
     for (let i = 1; i <= 4; i++) maleSchein(ctx, x - s.sprint.x * i * 18, y - s.sprint.y * i * 18, 18 - i * 2, i < 3 ? farbe : 'feuer', 0.6 - i * 0.1);
-    maleSpur(ctx, z, s, { x, y });
+    maleFunken(ctx, z, s, { x, y });
   }
 }
