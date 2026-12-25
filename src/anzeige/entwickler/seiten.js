@@ -9,7 +9,7 @@ import {
   HILFEN, ORTE, WAFFENPLAETZE, ausruestungVon, beginneAlsEntwickler, einstellung, hilfen, kannSpringen, plaetzeIn, schalteHilfe,
   setzeAusruestung, setzeOrt, springe, startpunkte,
 } from '../../kern/entwickler.js';
-import { SELTENHEITEN, SLOTS, alleSorten, beschreibung, passtHinein } from '../../kern/gegenstaende.js';
+import { SELTENHEITEN, SLOTS, alleSorten, beschreibung, passtHinein, stecktSchon } from '../../kern/gegenstaende.js';
 import { beginneRun, oeffneBeitritt, weiter } from '../../kern/lauf.js';
 import { alleVerbesserungen, karte } from '../../kern/verbesserungen.js';
 import { SETS, gleich, setVon, welchesSet } from './sets.js';
@@ -143,7 +143,7 @@ function ausruestungspunkte(z) {
 
 // --- Eine Erweiterung aussuchen
 
-const passendeZu = (g) => alleSorten('erweiterung').filter((sorte) => g && passtHinein({ sorte }, g));
+const passendeZu = (g, platz) => alleSorten('erweiterung').filter((sorte) => g && passtHinein({ sorte }, g) && !stecktSchon({ sorte }, g, platz));
 export const offenerSlot = (z) => ausruestung(z).slots[z.menue?.slot ?? 'standardwaffe'];
 const zurAusruestung = (z, m) => Object.assign(m, { seite: 'ausruestung', wahl: m.zurWahl });
 
@@ -158,7 +158,7 @@ const leere = (z, m) => {
 const stelleSeltenheit = (z, r) => { z.menue.stufe = naechster(STUFEN, z.menue.stufe, r); };
 
 function erweiterungspunkte(z) {
-  const sorten = passendeZu(offenerSlot(z)), jetzt = z.menue?.stufe ?? 'haeufig';
+  const sorten = passendeZu(offenerSlot(z), z.menue?.stelle), jetzt = z.menue?.stufe ?? 'haeufig';
   const [spalten, abstand, gross] = sorten.length > 16 ? [10, 28, 24] : [8, 35, 28];
   return [
     ...sorten.map((sorte, i) => ({

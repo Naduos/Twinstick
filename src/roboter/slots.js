@@ -1,6 +1,6 @@
 // Einbauen, Ausbauen, Tauschen und Umstecken. Andere Bereiche lösen das über Ereignisse aus, siehe LIESMICH.md.
 // Ob etwas passt, prüft der Aufrufer vorher. Passt es trotzdem nicht, gibt es einen Fehler, damit nichts still verloren geht.
-import { SLOTS, beschreibung, freiePlaetze, passtHinein, passtInSlot } from '../kern/gegenstaende.js';
+import { SLOTS, beschreibung, freiePlaetze, passtHinein, passtInSlot, stecktSchon } from '../kern/gegenstaende.js';
 import { melde } from '../kern/systeme.js';
 
 const FEST = 'standardwaffe';         // bleibt immer am Roboter
@@ -28,6 +28,7 @@ function baueToolEin(z, s, slot, g) {
 function baueErweiterungEin(s, slot, e, platz) {
   const g = s.slots[slot];
   if (!g || !passtHinein(e, g)) throw new Error(`"${e.sorte}" passt nicht zu dem, was im Slot "${slot}" steckt`);
+  if (stecktSchon(e, g, platz)) throw new Error(`"${e.sorte}" steckt schon im Slot "${slot}" und passt nur einmal hinein`);
   if (platz !== undefined) {
     if (!g.erweiterungen[platz]) throw new Error(`Im Slot "${slot}" steckt an Platz ${platz} keine Erweiterung`);
     g.erweiterungen[platz] = e;       // die alte ist verloren

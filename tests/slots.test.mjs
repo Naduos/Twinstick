@@ -19,6 +19,7 @@ const bild = () => [{ form: 'kasten', x: 1, y: -1, b: 12, h: 6, farbe: 'oliv', t
 gegenstand('kanone', { name: 'Kanone', art: 'standardwaffe', keywords: ['projektil'], werte: {} });
 gegenstand('werfer', { name: 'Werfer', art: 'schulter', keywords: ['projektil'], werte: {}, teile: bild });
 gegenstand('platte', { name: 'Platte', art: 'ruecken', keywords: ['dauer'], werte: {}, teile: () => [{ form: 'kasten', b: 6, h: 10, farbe: 'oliv', ton: 3 }] });
+gegenstand('einmal', { name: 'Einmal', art: 'erweiterung', keywords: ['projektil'], einzeln: true });
 gegenstand('doppel', { name: 'Doppel', art: 'erweiterung', keywords: ['projektil'] });
 
 function spiel() {
@@ -58,6 +59,18 @@ test('Erweiterungen: einbauen, tauschen und ausbauen, alte sind verloren', () =>
   assert.deepEqual(s.slots.schulterL.erweiterungen, [c, b]);
   aus('schulterL', 1);
   assert.deepEqual([s.slots.schulterL.erweiterungen, boden.length], [[c], 0]);
+});
+
+test('Was nur einmal passt, geht kein zweites Mal hinein, nur als Ersatz', () => {
+  const { s, neu, ein } = spiel(), [a, b, c] = [neu('einmal'), neu('doppel'), neu('einmal', 'selten')];
+  ein('schulterL', neu('werfer', 'selten')); ein('schulterL', a); ein('schulterL', b);
+  assert.throws(() => ein('schulterL', c), /nur einmal/);
+  assert.throws(() => ein('schulterL', c, 1), /nur einmal/);
+  assert.deepEqual(s.slots.schulterL.erweiterungen, [a, b]);
+  ein('schulterL', c, 0);
+  assert.deepEqual(s.slots.schulterL.erweiterungen, [c, b]);
+  ein('schulterR', neu('werfer')); ein('schulterR', a);
+  assert.deepEqual(s.slots.schulterR.erweiterungen, [a], 'im anderen Tool geht noch einer');
 });
 
 test('Was nicht passt, gibt einen Fehler und ändert nichts', () => {

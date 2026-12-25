@@ -14,7 +14,7 @@ Andere Bereiche importieren hier nichts, sondern lösen Ereignisse aus. `spieler
 Kommt ein Tool heraus, meldet `roboter` das Ereignis `toolAusgebaut` mit `spieler, slot, gegenstand`. Die
 Erweiterungen stecken noch darin. `funde` muss es dann auf den Boden legen, sonst ist es weg.
 
-- Vorher mit `passtInSlot`, `passtHinein` und `freiePlaetze` aus `src/kern/gegenstaende.js` prüfen. Was nicht passt, gibt einen Fehler.
+- Vorher mit `passtInSlot`, `passtHinein` und `freiePlaetze`, bei Erweiterungen auch mit `stecktSchon`, aus `src/kern/gegenstaende.js` prüfen. Was nicht passt, gibt einen Fehler.
 - Dasselbe Tool darf in beiden Schultern stecken. Beim Tod bleibt alles eingebaut.
 - Die Standardwaffe lässt sich weder tauschen noch ausbauen, nur ihre Erweiterungen.
 - Cooldowns am besten im Gegenstand selbst merken, dann wandern sie beim Umstecken mit.

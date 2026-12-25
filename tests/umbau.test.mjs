@@ -105,6 +105,33 @@ test('Erweiterung: freier Platz sofort, ersetzen nur mit Halten', () => {
   assert.equal(z.umbau.fund, null);
 });
 
+test('Zweiter Sniper: trotz freiem Platz nur gegen den ersten tauschbar', () => {
+  const { z, s, neu, schritt, druecke, finde, auswahl } = spiel(), waffe = s.slots.standardwaffe;
+  const [schnell, alt] = waffe.erweiterungen = [neu('schnellfeuer'), neu('sniper')], e = finde(neu('sniper', 'selten'));
+  assert.deepEqual(auswahl(), ['standardwaffe', 1], 'gleich beim alten');
+  for (const [dahin, stelle] of [[-1, 0], [-1, -1]]) {
+    druecke(fahr(dahin, 0));
+    assert.deepEqual(auswahl(), ['standardwaffe', stelle]);
+    const { titel, text } = beschreibe(z, z.umbau.seiten[0]);
+    for (const t of [titel, ...text]) assert.ok(kann(t) && textbreite(t) <= WERTE.b - 10, t);
+    assert.equal(text[0], 'Sniper steckt schon');
+    schritt(A, LEER, HALTEDAUER + 1); schritt();
+    assert.deepEqual(waffe.erweiterungen, [schnell, alt]);
+  }
+  for (let i = 0; i < 4; i++) druecke(fahr(1, 0));
+  assert.deepEqual(auswahl(), ['standardwaffe', 1], 'der freie Platz ist nicht wählbar');
+  schritt(A, LEER, HALTEDAUER + 1);
+  assert.deepEqual(waffe.erweiterungen, [schnell, e]);
+});
+
+test('Zweiter Sniper: Vorschlag ist ein Tool, in dem noch keiner steckt', () => {
+  const { s, neu, finde, auswahl } = spiel();
+  s.slots.standardwaffe.erweiterungen = [neu('sniper')];
+  s.slots.schulterL = neu('raketenwerfer');
+  finde(neu('sniper'));
+  assert.deepEqual(auswahl(), ['schulterL', 0]);
+});
+
 test('Ausbauen mit Halten, dann rückt die Auswahl zurecht. Weiter halten baut nicht noch eine aus', () => {
   const { z, s, neu, schritt, druecke, finde, auswahl } = spiel(), waffe = s.slots.standardwaffe;
   waffe.erweiterungen = [neu('schnellfeuer'), neu('durchschlag')];
