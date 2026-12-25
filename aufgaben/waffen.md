@@ -17,3 +17,4 @@
 - [x] Brennen macht 5, 10, 15 oder 20 Schaden pro Sekunde je nach Seltenheit, und Erweiterungen mit mehr Schaden erhöhen auch das Feuer. Baut auf „Feuer stapelt“ in `kern` auf
 - [x] Kettenblitz, Frost und Brennen haben das Keyword Schaden statt Projektil und wirken auch beim Sprint, mit Spur. Baut auf 3.4 und den sechs neuen Erweiterungen auf
 - [x] Schulter-Tool Schockwelle: ein Ring um den Roboter, der von innen nach außen läuft und jeden Gegner einmal trifft. Mit Grafik. Baut auf 3.4 und „Kettenblitz, Frost und Brennen auf Schaden“ auf
+- [x] Spur beim Sprint mit loderndem Feuer und Raureif aus `kern`. Baut auf „Kettenblitz, Frost und Brennen auf Schaden“ und „Feuer und Eis als Pixeleffekte“ in `kern` auf

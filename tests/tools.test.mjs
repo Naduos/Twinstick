@@ -182,6 +182,22 @@ test('Sprint mit Brennen, Frost und Kettenblitz: jeder Gerammte brennt, friert u
   assert.deepEqual(JSON.parse(JSON.stringify(s)), s);
 });
 
+test('Sprint lässt Feuer und Eis auf seinem Weg liegen, nur mit Brennen oder Frost, und es vergeht', () => {
+  const spur = (...erweiterungen) => {
+    const { z, s } = spiel();
+    gib(z, s, 'schulterL', 'sprint', 'legendaer', ...erweiterungen);
+    lauf(z, 12, L);
+    return { z, s };
+  };
+  assert.equal(spur('kettenblitz').s.sprintspur.length, 0);
+  const { z, s } = spur('frost');
+  assert.equal(s.sprintspur.length, 10);
+  assert.ok(s.sprintspur.every((f) => f.eis && !f.feuer && f.x >= X && f.x < X + 208));
+  const drauf = gegner(z, 100);
+  lauf(z, 45);
+  assert.deepEqual([s.sprintspur, drauf.leben, !!drauf.frost], [[], 200, false]);
+});
+
 test('Sprint ohne Erweiterung zündet nicht an, friert nicht ein und blitzt nicht', () => {
   const { z } = spiel({ schulterL: 'sprint' }), a = gegner(z, 70);
   a.friert = true;
