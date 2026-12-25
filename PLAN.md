@@ -70,7 +70,8 @@ Panzerung, Reparatur und Schild wirkt. Weitschuss gibt es nicht mehr. Weitere ko
   Splitter und Kettenblitz geben Brennen und Frost voll weiter, lösen aber selbst keine neuen Splitter oder Blitze aus.
 - **Brennen** (Projektil): 5, 10, 15 oder 20 Schaden pro Sekunde je nach Seltenheit, 3 Sekunden lang. Feuer stapelt:
   Jeder Treffer legt einen eigenen Stapel auf, der einzeln abläuft. Erweiterungen, die den Schaden erhöhen, erhöhen
-  auch das Feuer. Die Brandspur bleibt ein einziger Stapel, egal wie lange ein Gegner darin steht.
+  auch das Feuer. Trifft ein Fächer vom Streuschuss denselben Gegner mehrmals, legt der erste Treffer volles Feuer
+  auf, jeder weitere 25 %. Die Brandspur bleibt ein einziger Stapel, egal wie lange ein Gegner darin steht.
 - **Frost** (Projektil): Getroffene Gegner fahren 2 Sekunden lang 20 bis 35 % langsamer. Ihre Geschosse bleiben gleich
   schnell, und auf Bosse wirkt er nicht.
 - **Größe** (Fläche): macht Explosionen von Raketen und Granaten 30 bis 53 % größer. Zukünftige Waffen mit Fläche
