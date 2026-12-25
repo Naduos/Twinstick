@@ -52,6 +52,7 @@ Projektil, Schaden, Cooldown, Explosion, Fläche, Dauer und Leben.
 - **Panzerung:** 50 maximale Leben mehr. Beim Einbauen heilt sie um so viel, beim Ausbauen gehen sie
   wieder verloren, mindestens 1 bleibt.
 - **Reparatur:** heilt nach je 5 getöteten Gegnern auf einmal 20 Leben. Es zählen die Gegner beider Spieler.
+  Sie heilt höchstens bis 66 % des maximalen Lebens, auch den Mitspieler über Teilen. Wer mehr hat, behält es.
 
 Explosionen zünden Gegner nur mit der Erweiterung Brennen an, dann aber alle im Kreis. Jedes Tool hat
 ein eigenes Bild mit Animation am Roboter, dasselbe Bild liegt am Boden.

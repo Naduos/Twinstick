@@ -22,3 +22,4 @@
 - [x] Erweiterung Sniper: viel mehr Schaden, dafür 70 % weniger Schüsse, mit Grafik. Baut auf „Grundlage für den Sniper“ in `kern` auf
 - [x] Der Sniper zielt zusätzlich mit, häufig so stark wie ein häufiger Zielsucher, jede Stufe minimal mehr. Baut auf der Erweiterung Sniper auf
 - [x] Neun neue Erweiterungen: Ladung, Gedränge, Explosiv, Nachbeben, Streubombe, Implosion, Nachladen, Notfall und Teilen, mit Grafik. Baut auf „Grundlage für neun neue Erweiterungen“ in `kern` auf
+- [x] Reparatur heilt höchstens bis 66 % des maximalen Lebens, auch den Mitspieler über Teilen. Baut auf Paket 3.4 und den neun neuen Erweiterungen auf
