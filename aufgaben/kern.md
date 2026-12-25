@@ -39,3 +39,4 @@
 - [x] Grundlage für den Strahl: Ein Schuss trifft sofort alles auf seinem Weg bis zur Wand. Erweiterungen können Keywords mitbringen und zusammen gerechnet werden. Baut auf 3.0 auf
 - [x] Pixelbilder werden viel schneller gerechnet und sehen genau gleich aus, gegen kurzes Ruckeln bei großen Bildern
 - [x] Feuer stapelt: Jeder Treffer legt einen eigenen Stapel auf, der einzeln abläuft. Die Brandspur bleibt ein einziger Stapel. Baut auf der Vorarbeit für Paket 3.4 auf
+- [ ] (in Arbeit) Weitere Treffer eines Fächers am selben Gegner legen nur 25 % Feuer auf, wie beim Schaden. Baut auf „Feuer stapelt“ auf
