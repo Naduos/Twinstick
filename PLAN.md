@@ -397,7 +397,16 @@ echte Form und erscheinen, sobald ein Spieler darin war. Gänge sieht man dunkel
 zum nächsten Raum und hell, wenn man hindurchgefahren ist. Markiert sind beide
 Spieler und der Ausgang, sobald man in seinem Raum war. Gegner sind kleine rote Punkte: Man
 sieht alle in dem Raum oder Gang, in dem gerade ein Spieler ist. In anderen Biomen gilt
-dasselbe für jedes Gebiet, egal welche Form es hat.
+dasselbe für jedes Gebiet, egal welche Form es hat. Gehen zwei Räume offen ineinander über, etwa
+Schluchten, sieht man auch die Gegner von nebenan, sobald sie im Bild oder knapp daneben sind.
+
+**Große Karte:** Select am Controller oder Tab öffnet sie, noch einmal drücken schließt sie. Das Spiel
+läuft dabei weiter. Sie liegt halb durchsichtig über dem ganzen Bildschirm, ist so groß, wie es passt,
+und die Mitte von allem, was man schon kennt, liegt in der Bildschirmmitte. Die Minimap ist solange
+ausgeblendet. Zusätzlich zur Minimap zeigt sie Funde und Reparaturen, die dort liegen, wo schon jemand
+war: Raute für eine Erweiterung, Dreieck für ein Tool oder eine Waffe, beide in der Farbe der
+Seltenheit, und Schraubenschlüssel für eine Reparatur. Eine kleine Legende erklärt nur diese drei. An
+einem Bildschirm gilt sie für beide, online sieht sie nur, wer sie öffnet. Beim Boss gibt es keine.
 
 **Erste Gegner:** Zum Testen drei Typen, in der Basis sind alle drei Roboter:
 Nahkampf, Fernkampf und einer, der nahe kommt und dann explodiert. Die Explosion
