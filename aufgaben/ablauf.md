@@ -8,4 +8,4 @@
 - [x] Drohne schießt auf Gegner bis 200 Pixel außerhalb des Bildschirms. Baut auf „200 Pixel“ im Kern auf
 - [x] Einzigartige Gegenstände: Drohne und Fahrtwind bleiben im Zeitstopp bunt. Baut auf „Grundlage für die Seltenheit Einzigartig“ in `kern` auf
 - [x] Tankmode statt Turretmode: im Modus halb so schnell fahren, mit eigenem Bild. Baut auf „Fünf einzigartige Gegenstände“ auf
-- [ ] Schadensstatistik: Die Brandspur zählt als eigene Waffe. Baut auf „Grundlage für die Schadensstatistik“ in `kern` auf (in Arbeit)
+- [x] Schadensstatistik: Die Brandspur zählt als eigene Waffe. Baut auf „Grundlage für die Schadensstatistik“ in `kern` auf

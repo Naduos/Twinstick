@@ -1,5 +1,6 @@
 // Der Streuschuss: Aus einem Schuss wird ein Fächer. Für die Standardwaffe und alle Tools mit Projektil.
 import { schiesse } from '../kern/geschosse.js';
+import { durch } from '../kern/herkunft.js';
 import { neueId } from '../kern/schaden.js';
 
 const GRAD = 0.017453;                // ein Grad als Bogenmaß
@@ -19,9 +20,9 @@ const seitlich = (w) => w * (1 + w * w * (1 / 3 + w * w * (2 / 15 + (w * w * 17)
 // um: { x, y, ziel }, wer schießt und wohin er zielt. Darum spiegelt die Erweiterung Spiegeln.
 // hinten: Angaben, die nur für den gespiegelten Schuss gelten, freiwillig.
 export function schiesseFaecher(z, w, angaben, wie) {
-  const a = w.strahl ? { ...angaben, strahl: w.strahlbreite } : angaben;
+  const a = w.strahl ? { ...angaben, strahl: w.strahlbreite, grundbreite: w.ohne?.strahlbreite ?? w.strahlbreite } : angaben;
   faechereAuf(z, w, a, wie);
-  if (w.spiegeln > 0) faechereAuf(z, w, { ...schwaecher(a, w.spiegeln), ...spiegle(a, wie.um), ...wie.hinten }, wie);
+  if (w.spiegeln > 0) faechereAuf(z, w, { ...schwaecher(a, w.spiegeln), ...spiegle(a, wie.um), ...wie.hinten, woher: durch(a.woher, 'spiegeln') }, wie);
 }
 
 // Vorn und hinten getauscht, die Seite bleibt: Ein Schuss aus der linken Schulter kommt auch hinten links heraus.
@@ -39,13 +40,14 @@ const schwaecher = (a, anteil) => ({
 function faechereAuf(z, w, angaben, { vonSelbst = 0, aussen = () => ({}) }) {
   const jeSeite = Math.round(w.faecher / 2);
   if (!jeSeite) { schiesse(z, angaben); return; }
+  const woher = durch(angaben.woher, 'streuschuss');
   const gruppe = neueId(z), anzahl = 2 * jeSeite + 1, schritt = faecherbreite(anzahl) / (anzahl - 1), { x, y } = angaben.richtung;
   schiesse(z, { ...angaben, gruppe });
   for (let i = 1; i <= jeSeite; i++) {
     const seite = seitlich(i * schritt);
     for (const ab of [seite, -seite]) {
       const a = x - y * ab, b = y + x * ab, l = Math.sqrt(a * a + b * b), richtung = { x: a / l, y: b / l };
-      schiesse(z, { ...angaben, gruppe, richtung, verfolgen: Math.max(0, angaben.verfolgen - vonSelbst), ...aussen(richtung, angaben) });
+      schiesse(z, { ...angaben, woher, gruppe, richtung, verfolgen: Math.max(0, angaben.verfolgen - vonSelbst), ...aussen(richtung, angaben) });
     }
   }
 }

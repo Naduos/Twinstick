@@ -57,21 +57,27 @@ export const trefferWerte = (w) => ({
   blitz: w.blitz > 0 ? { anzahl: w.blitz, anteil: BLITZSCHADEN } : null,
 });
 
+const grundradius = (r) => (r ? { grundradius: r } : {});
+
 // Die Explosion eines Geschosses, oder null. schaden: was der Schuss macht, radius: nur wenn er schon ohne Explosiv explodiert
+// durch, grundradius und ohne sind nur für die Statistik, siehe kern/herkunft.js.
 export function explosionVon(w, schaden, radius = null) {
-  const knall = w.knall > 0 ? { radius: w.knallradius, schaden: schaden * w.knall } : null, erste = radius ? { radius, schaden } : knall;
+  const knall = w.knall > 0 ? { radius: w.knallradius, schaden: schaden * w.knall, durch: 'explosiv', ...grundradius(w.ohne?.knallradius) } : null;
+  const erste = radius ? { radius, schaden, ...grundradius(w.ohne?.explosionsradius) } : knall;
   return erste && {
     ...erste, dazu: radius ? knall : null, gedraenge: w.gedraenge, zieht: w.implosion, beben: w.beben,
     bomben: w.bomben > 0 ? { anzahl: w.bomben, anteil: BOMBENSCHADEN } : null,
-    ...(w.schmelze > 0 && { flaeche: { dauer: Math.round(w.schmelzdauer / TAKT), nachladen: Math.round(w.nachladen / TAKT) } }),
+    ...(w.schmelze > 0 && { flaeche: {
+      dauer: Math.round(w.schmelzdauer / TAKT), nachladen: Math.round(w.nachladen / TAKT), ohne: Math.round((w.ohne?.schmelzdauer ?? w.schmelzdauer) / TAKT),
+    } }),
   };
 }
 
 // Ein Treffer ohne Geschoss, zum Beispiel beim Rammen: Schaden, Feuer, Frost und Kettenblitz an einem Gegner.
-// wirkung: trefferWerte(...). Für Geschosse und Explosionen macht das der Kern.
-export function triffGegner(z, ziel, schaden, { brennen, frost, blitz }, von) {
-  verletze(z, ziel, schaden, von);
+// woher: Herkunft für die Statistik, w.woher nach verbrauche(...). wirkung: trefferWerte(...). Für Geschosse und Explosionen macht das der Kern.
+export function triffGegner(z, ziel, schaden, { brennen, frost, blitz }, von, woher) {
+  verletze(z, ziel, schaden, von, woher);
   if (frost) friereEin(z, ziel, frost);
-  if (brennen) zuendeAn(z, ziel, brennen, von, 1, schaden);
-  if (blitz) springeUeber(z, { x: ziel.x, y: ziel.y }, { ziele: z.gegner, anzahl: blitz.anzahl, schaden: schaden * blitz.anteil, von, ohne: [ziel.id], brennen, frost });
+  if (brennen) zuendeAn(z, ziel, brennen, von, 1, schaden, woher);
+  if (blitz) springeUeber(z, { x: ziel.x, y: ziel.y }, { ziele: z.gegner, anzahl: blitz.anzahl, schaden: schaden * blitz.anteil, von, ohne: [ziel.id], brennen, frost, woher });
 }

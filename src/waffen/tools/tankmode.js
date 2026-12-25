@@ -87,7 +87,7 @@ export function laeuftAn(z, s, feuern) {
 // Fertige Werte, wie sie der Panzer gerade benutzt. Schulter-Tools laden schneller, das macht rechneTank.
 export function mitTank(s, w, { rate = false } = {}) {
   if (!imTank(s)) return w;
-  const neu = { ...w };
+  const neu = { ...w, tank: { rate: s.tank.rate, schaden: s.tank.schaden } };       // tank: für die Statistik
   if (w.schaden) neu.schaden = w.schaden * (1 + s.tank.schaden);
   if (rate) neu.schussrate = w.schussrate * (1 + s.tank.rate);
   return neu;

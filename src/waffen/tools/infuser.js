@@ -77,6 +77,7 @@ export const druckVon = (s) => Math.max(0, Math.min(1, (1 - s.leben / s.maxLeben
 export function beendeInfuser(s) {
   s.infuser = null;
   s.mehrTempo = s.mehrSchaden = 0;
+  s.mehrSchadenDurch = null;
 }
 
 // Einmal pro Schritt
@@ -89,6 +90,7 @@ export function rechneInfuser(z, s) {
   const { drucktempo, druckschaden } = werteVon(g), druck = druckVon(s), takt = (s.infuser?.takt ?? 0) + LANGSAM + SCHNELL * druck;
   s.mehrTempo = drucktempo * druck;
   s.mehrSchaden = druckschaden * druck;
+  s.mehrSchadenDurch = 'infuser';
   s.infuser = { druck, takt: takt % BILDER };
   if (takt >= BILDER) melde(z, 'geraeusch', { name: 'pumpe', x: s.x, y: s.y, hoehe: 0.8 + 0.5 * druck, wer: s.id });
 }

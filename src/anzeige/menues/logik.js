@@ -7,6 +7,7 @@
 //   was      nur bei der Nachfrage: 'neuerRun' oder 'menue'
 //   code, seit, bereit   nur für online: eingegebener Code, Schritt beim Öffnen der Seite, wer bereit ist
 //   wer, slot, stelle, stufe, zurWahl, entwickler   nur im Entwicklermenü, siehe ../entwickler/seiten.js
+//   werSt, waffe, zurZeile   nur in der Aufschlüsselung, siehe statistik.js
 //   zeiger   wo die Maus zuletzt war. Nur eine bewegte Maus ändert die Auswahl
 import { ENDE_AB } from '../../kern/lauf.js';
 import { PIXEL } from '../../kern/pixel/bilder.js';
@@ -46,6 +47,7 @@ export function nachbar(punkte, wahl, dx, dy) {
 
 function bewegeMitTasten(z, m, seite, punkte, taste) {
   if (seite.flaeche) {
+    if (!punkte.length) return;
     const dx = (taste('rechts') ? 1 : 0) - (taste('links') ? 1 : 0), dy = (taste('runter') ? 1 : 0) - (taste('hoch') ? 1 : 0);
     if (dx) m.wahl = nachbar(punkte, m.wahl, dx, 0);
     if (dy) m.wahl = nachbar(punkte, m.wahl, 0, dy);
@@ -90,7 +92,7 @@ function bediene(z, m, eingaben) {
   const punkte = seite.punkte(z);
   m.wahl = Math.max(0, Math.min(m.wahl, punkte.length - 1));        // ein Punkt kann wegfallen, während das Menü offen ist
   bewegeMitTasten(z, m, seite, punkte, taste);
-  const stelle = seite.flaeche ? (taste('schulterR') ? 1 : 0) - (taste('schulterL') ? 1 : 0) : 0;
+  const stelle = seite.flaeche || seite.schultern ? (taste('schulterR') ? 1 : 0) - (taste('schulterL') ? 1 : 0) : 0;
   if (stelle && punkte[m.wahl]?.seitlich) { punkte[m.wahl].seitlich(z, stelle); return; }
   if (bedieneMitMaus(z, m, punkte, eingaben)) return;
   if (taste('waehlen') || taste('start')) { const p = punkte[m.wahl]; if (p && (taste('waehlen') || p.nurStart)) waehle(z, m, p, taste('start')); }

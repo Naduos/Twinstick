@@ -5,7 +5,7 @@ import { textbreite } from '../../kern/pixel/schrift.js';
 
 export const B = 480, H = 270, MITTE = 240;
 export const GELB = REIHEN.gelb, DUNKEL = '#080c10';
-const GEWAEHLT = '#1b1408', KNOPFFARBE = { A: 'gruen', B: 'rot' };
+export const GEWAEHLT = '#1b1408', KNOPFFARBE = { A: 'gruen', B: 'rot' };
 
 export const dunkel = (m, wieviel) => m.kasten(0, 0, B, H, UMRISS, wieviel);
 export const titel = (m) => m.text('Twinstick', MITTE, 28, 'mint', 5);

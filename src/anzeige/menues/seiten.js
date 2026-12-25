@@ -5,6 +5,7 @@
 //   zurueck     was B, Esc und die rechte Maustaste tun
 //   quer        die Punkte stehen nebeneinander
 //   flaeche     die Punkte stehen in Zeilen und Spalten
+//   schultern   auch L1 und R1 (Q und E) rufen seitlich auf
 //   klein       nur bei einem Punkt: kleine Schrift
 // Auf Seiten mit flaeche rufen L1 und R1 seitlich auf. Die Seiten für online stehen in onlineseiten.js, die des
 // Entwicklermenüs in ../entwickler/seiten.js.
@@ -14,6 +15,7 @@ import { abbruchStand } from '../../kern/netz/abbruch.js';
 import { onlineStand } from '../../kern/netz/sitzung.js';
 import { mitVerbinder } from '../../kern/netz/raum.js';
 import { ENTWICKLERSEITEN, starteRun } from '../entwickler/seiten.js';
+import { STATISTIKSEITEN } from './statistik.js';
 import { kopiereCode } from './raum.js';
 import { ONLINESEITEN, zuOnline } from './onlineseiten.js';
 
@@ -44,6 +46,7 @@ const zeile = (text, y, mehr) => ({ text, x: 90, y: y - 14, b: 300, h: 28, ...me
 export const SEITEN = {
   ...ONLINESEITEN,
   ...ENTWICKLERSEITEN,
+  ...STATISTIKSEITEN,
   haupt: {
     punkte: () => [
       ['Spielen', (z, m) => { oeffneBeitritt(z); m.seite = 'beitritt'; }],
@@ -69,12 +72,13 @@ export const SEITEN = {
   pause: {
     punkte: (z) => [
       ['Weiter', weiter],
+      ['Statistik', zu('statistik')],
       ['Einstellungen', zu('einstellungen')],
       ['Neuer Run', zu('nachfrage', 'neuerRun')],
       ['Ins Menü', zu('nachfrage', 'menue')],
       ...(fehltMitspieler() ? [['Code kopieren', kopiereCode]] : []),
       ...(online(z) ? [] : [['Entwickler', zu('entwickler')]]),
-    ].map(([text, tun], i, alle) => (alle.length > 4 ? punkt(text, 240, (online(z) ? 86 : 92) + i * 25, 170, tun) : punkt(text, 240, 100 + i * 29, 170, tun))),
+    ].map(([text, tun], i, alle) => punkt(text, 240, alle.length > 5 && online(z) ? 82 + i * 21 : 92 + i * 25, 170, tun)),
     zurueck: weiter,
   },
   nachfrage: {
@@ -87,6 +91,6 @@ export const SEITEN = {
   },
   ende: {
     quer: true,
-    punkte: () => [punkt('Neuer Run', 170, 217, 130, neuerRunBitte), punkt('Ins Menü', 310, 217, 130, insMenueBitte)],
+    punkte: () => [punkt('Neuer Run', 100, 217, 130, neuerRunBitte), punkt('Statistik', 240, 217, 130, zu('statistik')), punkt('Ins Menü', 380, 217, 130, insMenueBitte)],
   },
 };

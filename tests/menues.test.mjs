@@ -125,7 +125,7 @@ test('Pausemenü: beide bedienen es, Weiter, Start und Zurück beenden die Pause
 
 test('In den Einstellungen und der Nachfrage führt auch Start nur eine Seite zurück', () => {
   const { z, druecke, seite } = imRun();
-  druecke(START); druecke(RUNTER); druecke(A);
+  druecke(START); druecke(RUNTER); druecke(RUNTER); druecke(A);
   assert.equal(seite(), 'einstellungen');
   druecke(START);
   assert.equal(seite(), 'pause');
@@ -136,10 +136,10 @@ test('In den Einstellungen und der Nachfrage führt auch Start nur eine Seite zu
 
 test('Run abbrechen fragt nach, Nein ist ausgewählt', () => {
   const m = imRun(true), { z, druecke, seite, wahl } = m, { welt } = z;
-  druecke(ESC); druecke(RUNTER); druecke(RUNTER); druecke(A);
+  druecke(ESC); druecke(RUNTER); druecke(RUNTER); druecke(RUNTER); druecke(A);
   assert.equal(seite(), 'nachfrage');
   druecke(A);
-  assert.deepEqual([seite(), wahl()], ['pause', 2]);
+  assert.deepEqual([seite(), wahl()], ['pause', 3]);
   assert.equal(z.welt, welt);
   druecke(A); druecke(RECHTS); druecke(A);
   assert.equal(z.phase, 'laeuft');
@@ -165,7 +165,7 @@ test('Endscreen: erst nach kurzer Zeit, Neuer Run mit denselben Spielern oder in
     assert.equal(z.phase, 'laeuft');
     assert.equal(z.spieler.length, 2);
     z.phase = ende; z.still = 60;
-    schritt(); druecke(RECHTS); druecke(A);
+    schritt(); druecke(RECHTS); druecke(RECHTS); druecke(A);
     assert.equal(z.phase, 'start');
   }
 });
