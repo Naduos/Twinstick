@@ -106,13 +106,13 @@ Jedes Tool hat eine eigene Datei in `tools/`, dazu eine Zeile in `tools/index.js
 | Sprint | Schaden, Cooldown | 208 weit in Fahrtrichtung, unverwundbar, **25 Schaden** beim Rammen. Jeder Gerammte startet einen eigenen Kettenblitz | 4 s |
 | Schockwelle | Schaden, Cooldown, Fläche | Ring bis 160 Abstand, läuft in 0,4 s nach außen und trifft jeden einmal, **40 Schaden**. Bleibt am Startort. Wände und Einrichtung wie bei einer Explosion, ein Kettenblitz pro Welle | 6 s |
 | Störimpuls | Cooldown, Fläche | Ring bis **240 Abstand**, läuft in 0,4 s nach außen und löscht gegnerische Geschosse. Kein Schaden. Bleibt am Startort, Wände halten ihn auf | 10 s |
-| Flammenwerfer | Schaden, Cooldown, Fläche, Dauer | 2 s Feuer nach vorn, 200 weit und 50 Grad breit, folgt dem Zielen. **56 Schaden** an jedem, der die ganze Zeit darin steht, dazu Brennen mit 60 % schon eingebaut. Wände halten es auf, zerstörbare Einrichtung geht kaputt | 6 s |
+| Flammenwerfer | Schaden, Cooldown, Fläche, Dauer | 2 s Feuer nach vorn, 300 weit und 50 Grad breit, folgt dem Zielen. **70 Schaden** an jedem, der die ganze Zeit darin steht, dazu Brennen mit 60 % schon eingebaut. Wände halten es auf, zerstörbare Einrichtung geht kaputt | 6 s |
 | Panzerung | Leben | **+50 maximale Leben**, heilt beim Einbauen um so viel | |
 | Reparatur | Leben | nach je 5 getöteten Gegnern **20 Leben**, höchstens bis 66 % des maximalen Lebens, auch beim Mitspieler über Teilen | |
 
 - Schulter-Tools lösen pro Drücken einmal aus und melden sich mit `schultertool(...)` aus `tools/schulter.js` an. Schaden von Rakete und Granate steckt ganz in der Explosion.
 - **Störimpuls** löscht alles, was mit `team: 'gegner'` in `z.geschosse` steht. Was Gegner im Bogen werfen, steht in eigenen Listen und bleibt. Gedränge verkürzt hier die Ladezeit: 3 bis 5 % pro gelöschtem Schuss, zusammen höchstens die Hälfte.
-- **Flammenwerfer** trifft alle 10 Schritte, jeder Treffer ist ein kleiner Stapel Feuer. Langzeit macht ihn länger und damit auch stärker. Nachladen verlängert ihn, höchstens auf das Doppelte. Der Kettenblitz springt pro Gegner nur einmal je Einsatz, mit 40 % von 56 Schaden. Über längere Zeit macht er wie die Rakete 15 Schaden pro Sekunde, wenn der Gegner immer im Feuer steht, bei drei Vierteln der Zeit 11, die Granate macht 9. Gedränge zählt bei jedem Treffer, wie viele gerade im Feuer stehen.
+- **Flammenwerfer** trifft alle 10 Schritte, jeder Treffer ist ein kleiner Stapel Feuer. Langzeit macht ihn länger und damit auch stärker. Nachladen verlängert ihn, höchstens auf das Doppelte. Der Kettenblitz springt pro Gegner nur einmal je Einsatz, mit 40 % von 70 Schaden. Über längere Zeit macht er 19 Schaden pro Sekunde, wenn der Gegner immer im Feuer steht, bei drei Vierteln der Zeit 14. Die Rakete macht 15, die Granate 9. Gedränge zählt bei jedem Treffer, wie viele gerade im Feuer stehen.
 - Der Cooldown heißt `schussrate`, also Benutzungen pro Sekunde, damit Schnellfeuer darauf wirkt.
 
 ### Für die Anzeige: was im Gegenstand steht

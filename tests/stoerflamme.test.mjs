@@ -64,8 +64,8 @@ test('Störimpuls mit Gedränge: jeder gelöschte Schuss spart 3 % Ladezeit, hö
   assert.deepEqual([ladezeit(4, []), ladezeit(4, ['gedraenge']), ladezeit(40, ['gedraenge'])], [600, 528, 300]);
 });
 
-test('Flammenwerfer: 56 Schaden in 2 Sekunden und 34 durch Nachbrennen, nur vorn, nicht hinter Wänden', () => {
-  const { z, s, t, g } = spiel('flammenwerfer'), vorn = gegner(z, 150), daneben = gegner(z, 60, 120), hinten = gegner(z, -60), fern = gegner(z, 240);
+test('Flammenwerfer: 70 Schaden in 2 Sekunden und 42 durch Nachbrennen, nur vorn, nicht hinter Wänden', () => {
+  const { z, s, t, g } = spiel('flammenwerfer'), vorn = gegner(z, 150), daneben = gegner(z, 60, 120), hinten = gegner(z, -60), fern = gegner(z, 340);
   t.x = X + 80; t.y = Y;
   lauf(z, 1, L);
   assert.deepEqual(JSON.parse(JSON.stringify(z)), z);
@@ -73,7 +73,7 @@ test('Flammenwerfer: 56 Schaden in 2 Sekunden und 34 durch Nachbrennen, nur vorn
   assert.deepEqual(s.flammen, {});
   assert.equal(g.bereitAb - g.benutztAm, 360);
   lauf(z, 200);
-  nah(weg(vorn), 56 * 1.6, 1.5);
+  nah(weg(vorn), 70 * 1.6, 1.5);
   assert.deepEqual([weg(daneben), weg(hinten), weg(fern), t.leben, s.leben], [0, 0, 0, 100, 100]);
   const w = spiel('flammenwerfer', 'haeufig', [], mitWand()), dahinter = gegner(w.z, 120);
   lauf(w.z, 130, L);
@@ -92,16 +92,16 @@ test('Flammenwerfer: Langzeit, Größe und Gedränge wirken, Kettenblitz nur ein
   const lang = spiel('flammenwerfer', 'haeufig', ['langzeit']);
   lauf(lang.z, 1, L);
   assert.equal(lang.s.flammen.schulterL.bis - lang.s.flammen.schulterL.ab, 168);
-  const gross = spiel('flammenwerfer', 'haeufig', ['groesse']), fern = gegner(gross.z, 250);
+  const gross = spiel('flammenwerfer', 'haeufig', ['groesse']), fern = gegner(gross.z, 370);
   lauf(gross.z, 60, L);
   assert.ok(weg(fern) > 0);
   const voll = spiel('flammenwerfer', 'haeufig', ['gedraenge']), a = gegner(voll.z, 100), b = gegner(voll.z, 160);
   lauf(voll.z, 20, L);
-  nah(weg(a), (56 / 12) * 2 * 1.15); nah(weg(b), weg(a));
+  nah(weg(a), (70 / 12) * 2 * 1.15); nah(weg(b), weg(a));
   const { z } = spiel('flammenwerfer', 'haeufig', ['kettenblitz']), c = gegner(z, 150), aussen = gegner(z, 150, 200);
   lauf(z, 330, L);
   assert.ok(weg(c) > 85);
-  nah(weg(aussen), 22.4 * 1.6, 0.5);
+  nah(weg(aussen), 28 * 1.6, 0.5);
 });
 
 test('Flammenwerfer mit Nachladen: jeder besiegte Gegner 1 Sekunde länger, höchstens doppelt so lang', () => {

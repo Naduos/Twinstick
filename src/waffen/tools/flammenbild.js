@@ -7,7 +7,7 @@ import { maleSchicht, neuesTeil, neueSchicht, zahlen, zwischen, zz } from '../..
 import { flammenweite } from './flammenwerfer.js';
 import { SCHULTERN, schultermuendung } from './schulter.js';
 
-const PRO_SCHRITT = 7, BREMSE = 0.92;
+const PRO_SCHRITT = 11, BREMSE = 0.92;
 const HALB = 0.4;                     // halbe Breite des Kegels in Bogenmaß, etwas schmaler als die Treffer, weil die Flammen dick sind
 const LAENGE = 0.86;                  // die Mitte der letzten Flamme, danach kommt noch ihre Dicke
 const F = { feuer: zahlen('feuer'), blau: zahlen('blau'), violett: zahlen('violett'), rauch: zahlen('rauch') };
@@ -19,7 +19,7 @@ function speie(s, z, sp, slot, f) {
     const x = sp.ziel.x * c - sp.ziel.y * si, y = sp.ziel.x * si + sp.ziel.y * c;
     const tempo = (weit * zwischen(0.75, 1) * (1 - BREMSE)) / (1 - BREMSE ** dauer), bunt = zz();
     neuesTeil(s, {
-      x: m.x / PIXEL, y: m.y / PIXEL, vx: x * tempo, vy: y * tempo, dauer, dick: zwischen(3.6, 6),
+      x: m.x / PIXEL, y: m.y / PIXEL, vx: x * tempo, vy: y * tempo, dauer, dick: zwischen(4, 7.5),
       farbe: f.wirkung.frost && bunt < 0.22 ? 'blau' : f.wirkung.blitz && bunt > 0.9 ? 'violett' : 'feuer',
     });
   }
@@ -59,7 +59,7 @@ export function maleFlammen(ctx, z, bild) {
   if (!an.length && !schicht.teile.length && schicht.gemalt.x1 < 0) return;
   for (const [s, , f] of an) {
     const weit = flammenweite(z, f), flackern = 0.8 + 0.2 * Math.sin(z.schritt * 0.9);
-    for (const [k, r, hell] of [[0.25, 16, 0.5], [0.6, 28, 0.45], [0.9, 34, 0.3]]) maleSchein(ctx, s.x + s.ziel.x * weit * k, s.y + s.ziel.y * weit * k, r, 'feuer', hell * flackern);
+    for (const [k, r, hell] of [[0.25, 16, 0.5], [0.6, 34, 0.45], [0.9, 44, 0.3]]) maleSchein(ctx, s.x + s.ziel.x * weit * k, s.y + s.ziel.y * weit * k, r, 'feuer', hell * flackern);
   }
   maleSchicht(ctx, z, bild, schicht, (s) => {
     bewege(s, z);
