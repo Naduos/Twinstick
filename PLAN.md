@@ -59,7 +59,7 @@ ein eigenes Bild mit Animation am Roboter, dasselbe Bild liegt am Boden.
 **Erweiterungen:** Sie werden in Waffen und Tools installiert und wirken auf deren
 Keywords. Beispiel: Bei Projektil entsteht ein Doppelschuss. Einbauen kann man sie
 nur, wo das Keyword passt. Dieselbe Erweiterung darf mehrfach in einer Waffe stecken,
-die Wirkung addiert sich. Alle Erweiterungen gelten für die Standardwaffe
+die Wirkung addiert sich. Nur den Sniper gibt es höchstens einmal pro Waffe oder Tool. Alle Erweiterungen gelten für die Standardwaffe
 und für Tools. Am Anfang gibt es 8: die sieben aus 3.2 und Verstärkung, die mit dem Keyword Leben auf
 Panzerung, Reparatur und Schild wirkt. Weitschuss gibt es nicht mehr. Weitere kommen später.
 
@@ -90,6 +90,9 @@ Panzerung, Reparatur und Schild wirkt. Weitschuss gibt es nicht mehr. Weitere ko
   Raketen- und Granatwerfer lösen damit an jedem getroffenen Gegner eine Explosion aus, der Zielkreis fällt weg.
   Er gibt der Waffe das Keyword Fläche dazu: Größe und künftige Effekte mit Fläche wirken dann auch auf ihn.
   Er soll mit allen künftigen Projektilen funktionieren.
+- **Sniper** (Projektil, fertig): 4-, 5-, 6- oder 7-facher Schaden je nach Seltenheit, dafür auf jeder Stufe 70 % weniger
+  Schüsse, Tools laden entsprechend länger. Schnellfeuer wirkt nur auf die gebremste Schussrate und hebt die Bremse nicht
+  auf. In jede Waffe und jedes Tool passt nur einer, ein zweiter kann den ersten nur ersetzen.
 
 Erweiterungen kann man wieder aus einem Slot entfernen, aber dann sind sie
 verloren.
