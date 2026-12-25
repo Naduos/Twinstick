@@ -72,6 +72,7 @@ export const TOENE = {
   tankAuf: { laut: 0.24, schichten: [eck(70, 190, 0.36, 0.5, 0.4, { a: 0.03 }), rausch(700, 2200, 0.36, 0.5, 0.25, { a: 0.05 }), rausch(3500, 500, 0.12, 2.4, 0.8, { t: 0.36 }), eck(120, 45, 0.22, 1.8, 0.8, { t: 0.36 })] },
   tankZu: { laut: 0.2, schichten: [rausch(3500, 700, 0.1, 2.4, 0.6), eck(190, 70, 0.36, 0.7, 0.45), rausch(2200, 700, 0.34, 0.7, 0.25)] },
   tankAnlauf: { laut: 0.16, schichten: [eck(90, 620, 0.6, 0.4, 0.4, { a: 0.1 }), rausch(1200, 6000, 0.6, 0.4, 0.2, { a: 0.3 })] },
+  pumpe: { laut: 0.05, schichten: [eck(120, 60, 0.09, 1.8, 0.5), rausch(1800, 5200, 0.16, 1.6, 0.5, { t: 0.05, a: 0.02 })] },
   reparatur: { laut: 0.15, schichten: melodie([[392, 0.06], [494, 0.06], [587, 0.06], [784, 0.2]]) },
 
   // Funde

@@ -11,6 +11,7 @@ import { rechneSprint } from './sprint.js';
 import { rechneSchockwellen } from './schockwelle.js';
 import { rechneImpulse } from './stoerimpuls.js';
 import { rechneFlammen } from './flammenwerfer.js';
+import { beendeInfuser, rechneInfuser } from './infuser.js';
 import { neuerPanzer, rechnePanzerung } from './panzerung.js';
 
 export { maleZielkreise } from './granatwerfer.js';
@@ -19,6 +20,7 @@ export { maleSpuren } from './sprintspur.js';
 export { maleSchockwellen } from './schockwellenbild.js';
 export { maleImpulse } from './stoerimpulsbild.js';
 export { maleFlammen } from './flammenbild.js';
+export { maleDampf } from './dampf.js';
 export { maleHeilung, zaehleTote } from './reparatur.js';
 
 // Was die Tools gerade tun, steht beim Spieler. Nur Cooldown und Zähler stehen im Gegenstand.
@@ -33,6 +35,7 @@ export function beendeTools(s) {
   s.tank = null;                      // Umbau zum Panzer, siehe tankmode.js
   s.nachher = [];                     // Treffer aus dem Zeitstopp, die erst danach zählen
   s.flammen = {};                     // Schulter: Feuer des Flammenwerfers, das gerade brennt
+  beendeInfuser(s);
 }
 
 export function neueTools(s) {
@@ -44,6 +47,7 @@ export function neueTools(s) {
 export function rechneTools(z, s, eingabe) {
   rechnePanzerung(z, s);
   if (s.tot) { beendeTools(s); return; }
+  rechneInfuser(z, s);
   holeNach(z, s);
   rechneTank(z, s);
   rechneZielen(z, s, eingabe);

@@ -72,12 +72,14 @@ Es gibt sie nur in der Stufe Einzigartig, jeden höchstens einmal pro Run. Was `
 |---|---|---|
 | Zeitstopp, Schulter | Cooldown, Dauer | Alles steht 3 s, auch Bosse, nur die Spieler nicht. Alle 25 s, lädt erst danach |
 | Tankmode, Schulter | Cooldown | Umbau zum Panzer in 0,4 s, zurück genauso schnell, danach 5 s Cooldown. Als Panzer halb so schnell, dafür 50 % mehr Feuerrate und 25 % mehr Schaden, auch für das andere Schulter-Tool |
+| Infuser, Rücken | keine, auch keine Plätze | Je weniger Leben, desto schneller und stärker, ab 20 % Leben 30 % mehr Tempo und 75 % mehr Schaden |
 | Spiegeln, Erweiterung | Projektil | Alles fliegt auch nach hinten, mit 60 % Schaden |
 | Standardisierung, Erweiterung | Cooldown und Schaden, nur Schulter | Ladezeit ein Drittel kürzer, löst beim Zielen von selbst aus, die Taste macht nichts |
 | Kernschmelze, Erweiterung | Explosion, gibt Dauer | Statt der Explosion eine Fläche: 3 s, zusammen doppelter Schaden |
 
 - **Zeitstopp** (`tools/zeitstopp.js`, `tools/imzeitstopp.js`): Schüsse hängen in der Luft. Treffer ohne Geschoss (Sprint, Flamme) stehen in `s.nachher` und zählen danach auf einmal, die Ringe von Schockwelle und Störimpuls laufen erst dann los. Ein neues Tool ohne Geschoss trifft darum mit `triff(...)` aus `imzeitstopp.js`, und seine Zeitpunkte gehören in `rueckeAllesVor(...)`. Nachladen: Wer in den 3 s danach besiegt wird, verkürzt die Ladezeit, höchstens auf die Hälfte. Mit Ladung geht der nächste erst nach 3 s normaler Zeit.
 - **Tankmode** (`tools/tankmode.js`): Die Standardwaffe läuft bei jedem Zielen 0,6 s an. Sprint geht im Tankmode nicht, und der Speed-Boost zählt nur halb, die Drohne wird nicht stärker. Werte eines Schulter-Tools immer mit `mitTank(s, werteVon(g))` holen. Beim Umbau lösen nur Tools ohne Schaden aus.
+- **Infuser** (`tools/infuser.js`, `tools/dampf.js`): Der Bonus steigt gleichmäßig von vollem Leben bis 20 %. Er zählt im Moment des Treffers für alles, was der Spieler macht, auch für Drohne, Feuer und Explosionen (`s.mehrSchaden`, rechnet `kern/schaden.js`). `s.mehrTempo` gilt nur beim Fahren, nicht beim Sprint. Den Dampf gibt es nur im Bild, er steht nicht im Spielstand.
 - **Spiegeln** (`faecher.js`): Vorn und hinten sind getauscht, die Seite bleibt. Es kommt also hinten aus demselben Rohr. `schiesseFaecher` braucht dafür `um`. Die Granate fliegt genauso weit nach hinten, mit zweitem Zielkreis.
 - **Standardisierung** (`tools/schulter.js`): Die Schockwelle löst immer aus, der Sprint fährt in Zielrichtung. Die Granate fliegt auf den nächsten Gegner auf der Ziellinie, sonst 300 weit.
 - **Kernschmelze** (`explosionVon` in `treffer.js`, sonst `kern/flaechen.js`): Überlappende Flächen zählen voll. Langzeit und Nachladen passen dann auch, Nachladen höchstens bis zum Doppelten. Nachbeben legt danach am selben Ort weitere Flächen.

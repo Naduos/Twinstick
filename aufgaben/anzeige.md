@@ -23,4 +23,4 @@
 - [x] Leistung: Die Karte rechnet nur für Gegner neu, die sich bewegt haben, in welchem Raum sie sind. Baut auf „Gegner auf der Minimap“ auf
 - [x] Große Karte immer gleich groß, sie fährt mit dem Spieler mit, wenn nicht alles auf den Bildschirm passt. Baut auf „Große Karte über den ganzen Bildschirm“ auf
 - [x] Tankmode statt Turretmode: im Modus halb so schnell fahren, mit eigenem Bild. Baut auf „Fünf einzigartige Gegenstände“ auf
-- [ ] Infuser: Werte im Umbau-Menü (in Arbeit). Baut auf „Grundlage für den Infuser“ in `kern` auf
+- [x] Infuser: Werte im Umbau-Menü. Baut auf „Grundlage für den Infuser“ in `kern` auf

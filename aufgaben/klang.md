@@ -17,4 +17,4 @@
 - [x] Einzigartige Gegenstände: Geräusche für Zeitstopp, Turm und Kernschmelze. Baut auf „Grundlage für die Seltenheit Einzigartig“ in `kern` auf
 - [x] Turretmode: Umbau dauert je 0,4 s auf und ab. Baut auf „Fünf einzigartige Gegenstände“ auf
 - [x] Tankmode statt Turretmode: im Modus halb so schnell fahren, mit eigenem Bild. Baut auf „Fünf einzigartige Gegenstände“ auf
-- [ ] Infuser: die Pumpe ist zu hören (in Arbeit). Baut auf „Grundlage für den Infuser“ in `kern` auf
+- [x] Infuser: die Pumpe ist zu hören. Baut auf „Grundlage für den Infuser“ in `kern` auf
