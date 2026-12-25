@@ -9,6 +9,7 @@ import { neuerPanzer, rechnePanzerung } from './panzerung.js';
 
 export { maleZielkreise } from './granatwerfer.js';
 export { maleSprint } from './sprint.js';
+export { maleSpuren } from './sprintspur.js';
 export { maleSchockwellen } from './schockwellenbild.js';
 export { maleHeilung, zaehleTote } from './reparatur.js';
 
@@ -17,6 +18,7 @@ export function beendeTools(s) {
   s.nachschub = [];                   // Schüsse, die noch kommen
   s.zielt = {};                       // Schulter: Zielkreis des Granatwerfers
   s.sprint = null;
+  s.sprintspur = [];                  // Feuer und Eis, das er liegen lässt
   s.wellen = [];                      // laufende Schockwellen
 }
 
