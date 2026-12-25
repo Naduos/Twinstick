@@ -3,7 +3,7 @@
 import { PIXEL, gedreht, maleFigur, maleSchein } from '../kern/pixel/bilder.js';
 import { REIHEN } from '../kern/pixel/farben.js';
 
-const GANZ = 630, ANLAUF = 36, STUFEN = 16;    // wie in turretmode.js. In so vielen Bildern baut er sich um
+const GANZ = 24, ANLAUF = 36, STUFEN = 12;    // wie in turretmode.js. In so vielen Bildern baut er sich um
 const PUNKTE = 7, MUENDUNG = 50, BOGEN = 72;
 
 function fuss(farbe, p) {

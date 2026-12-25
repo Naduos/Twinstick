@@ -71,7 +71,7 @@ Es gibt sie nur in der Stufe Einzigartig, jeden höchstens einmal pro Run. Was `
 | Gegenstand | Keywords | Wirkung |
 |---|---|---|
 | Zeitstopp, Schulter | Cooldown, Dauer | Alles steht 3 s, auch Bosse, nur die Spieler nicht. Alle 25 s, lädt erst danach |
-| Turretmode, Schulter | Cooldown | Umbau zum Geschützturm in 1,5 s, zurück in 0,7 s, danach 5 s Cooldown. Als Turm 50 % mehr Feuerrate und 25 % mehr Schaden, auch für das andere Schulter-Tool |
+| Turretmode, Schulter | Cooldown | Umbau zum Geschützturm in 0,4 s, zurück genauso schnell, danach 5 s Cooldown. Als Turm 50 % mehr Feuerrate und 25 % mehr Schaden, auch für das andere Schulter-Tool |
 | Spiegeln, Erweiterung | Projektil | Alles fliegt auch nach hinten, mit 60 % Schaden |
 | Standardisierung, Erweiterung | Cooldown und Schaden, nur Schulter | Ladezeit ein Drittel kürzer, löst beim Zielen von selbst aus, die Taste macht nichts |
 | Kernschmelze, Erweiterung | Explosion, gibt Dauer | Statt der Explosion eine Fläche: 3 s, zusammen doppelter Schaden |

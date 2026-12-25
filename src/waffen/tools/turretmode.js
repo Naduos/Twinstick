@@ -13,7 +13,7 @@ import { melde } from '../../kern/systeme.js';
 import { zeitSteht } from '../../kern/zeitstopp.js';
 import { SCHULTERN, bis, schultertool, verbrauche } from './schulter.js';
 
-const GANZ = 630, HIN = 7, ZURUECK = 15;      // 90 Schritte hin (1,5 s), 42 zurück (0,7 s)
+const GANZ = 24;                              // Schritte hin und genauso viele zurück (0,4 s)
 export const ANLAUF = 36;                     // Schritte, bis die Standardwaffe beim Zielen losfeuert (0,6 s)
 
 gegenstand('turretmode', {
@@ -59,7 +59,7 @@ export function rechneTurm(z, s) {
   if (!t) return;
   const an = SCHULTERN.map((slot) => s.slots[slot]).filter(Boolean), g = an.find((o) => o.id === t.tool);
   if (!g) t.raus = true;                      // ausgebaut
-  t.weit = t.raus ? Math.max(0, t.weit - ZURUECK) : Math.min(GANZ, t.weit + HIN);
+  t.weit = t.raus ? Math.max(0, t.weit - 1) : Math.min(GANZ, t.weit + 1);
   if (t.weit === 0) {
     s.turm = null;
     if (g) verbrauche(z, g, werteVon(g));

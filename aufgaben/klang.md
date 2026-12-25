@@ -15,4 +15,4 @@
 - [x] Geräusche für Störimpuls und Flammenwerfer. Baut auf 3.7 auf
 - [x] Die Drohne klingt wie die Hauptwaffe. Baut auf Paket 4.4 auf
 - [x] Einzigartige Gegenstände: Geräusche für Zeitstopp, Turm und Kernschmelze. Baut auf „Grundlage für die Seltenheit Einzigartig“ in `kern` auf
-- [ ] Turretmode: Umbau dauert je 0,4 s auf und ab. Baut auf „Fünf einzigartige Gegenstände“ auf (in Arbeit)
+- [x] Turretmode: Umbau dauert je 0,4 s auf und ab. Baut auf „Fünf einzigartige Gegenstände“ auf
