@@ -55,3 +55,4 @@
 - [x] Explosionen werden früher durchsichtiger: schon ab der dritten großen statt ab der vierten, und sie zählen länger voll. Baut auf „Sind viele Explosionen zugleich im Bild“ auf
 - [x] Grundlage für den Infuser: Gegenstände ohne Plätze und mehr Schaden für alle Angriffe eines Spielers. Baut auf „Grundlage für die Seltenheit Einzigartig“ auf
 - [x] Grundlage für die Schadensstatistik: Jeder Schaden weiß, von welcher Waffe und welchen Erweiterungen er kommt, und wird pro Spieler gezählt. Baut auf „Balance“ und „Grundlage für den Infuser“ auf
+- [ ] (in Arbeit) Liegen Explosionen übereinander, sind sie zusammen so durchsichtig wie eine einzelne. Baut auf „Explosionen werden früher durchsichtiger“ auf
