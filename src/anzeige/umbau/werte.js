@@ -31,6 +31,8 @@ const ZEILEN = [
   { text: 'Dauer', einheit: ' s', wert: (w) => w.dauer ?? (w.schmelze ? w.schmelzdauer : undefined) },
   { text: 'Tank: Feuerrate', einheit: ' %', wert: prozent('tankrate') },
   { text: 'Tank: Schaden', einheit: ' %', wert: prozent('tankschaden') },
+  { text: 'Schaden höchstens', einheit: ' %', wert: prozent('druckschaden') },
+  { text: 'Tempo höchstens', einheit: ' %', wert: prozent('drucktempo') },
   { text: 'Pro Gegner', einheit: ' s', wert: (w) => w.nachladen },
   { text: 'Im Notfall', einheit: ' %', wert: prozent('notfall') },
   { text: 'Schutz im Notfall', einheit: ' %', wert: prozent('notschutz') },

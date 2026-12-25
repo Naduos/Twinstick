@@ -35,6 +35,10 @@ wird für jede Richtung einmal gerechnet und gemerkt, darum nur wenige Bilder un
 `teile()` ohne Nummer ist das ruhende Bild, so liegt das Tool auch am Boden. Bei der Standardwaffe ist die Nummer der
 Rückstoß in Bildpunkten.
 
+## Infuser
+
+`s.mehrTempo` macht das Fahren schneller, 0.3 = 30 %. Gesetzt wird es in `src/waffen/tools/infuser.js`.
+
 ## Tankmode
 
 Solange `s.tank` gesetzt ist, malt `tank.js` einen Panzer, und `s.tank.tempo` bremst das Fahren: 0.5 im Modus, 0 beim Umbau. Alles andere darin erklärt `src/waffen/tools/tankmode.js`.

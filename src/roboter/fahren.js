@@ -13,7 +13,7 @@ export function fahre(z, s, eingabe) {
   if (!eingabe) return;
   const { bewegen, zielen } = eingabe;
   s.ziel = richtung(zielen, s.ziel);  // Stick losgelassen: Blickrichtung bleibt
-  const tempo = TEMPO * (s.tank?.tempo ?? 1);       // im Tankmode langsamer, siehe waffen/tools/tankmode.js
+  const tempo = TEMPO * (s.tank?.tempo ?? 1) * (1 + (s.mehrTempo ?? 0));       // im Tankmode langsamer, mit dem Infuser schneller, siehe waffen/tools/
   if (!tempo) return;
   s.fahrt = richtung(bewegen, s.fahrt);
   bewegeKreis(z, s, bewegen.x * tempo * TAKT, bewegen.y * tempo * TAKT);

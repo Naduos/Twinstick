@@ -38,14 +38,14 @@ const gegner = (z, dx, dy = 0, mehr = {}) => neuerGegner(z, { art: 'x', x: X + d
 const weg = (g) => 10000 - g.leben;
 const passtIn = (e) => [...alleSorten(), ...einzigartigeSorten()].filter((sorte) => beschreibung({ sorte }).art !== 'erweiterung' && passtHinein({ sorte: e }, { sorte })).sort();
 
-test('Fünf einzigartige Gegenstände, jeder mit Bild und kurzer Zeile, die Tools mit 3 Plätzen', () => {
+test('Sechs einzigartige Gegenstände, jeder mit Bild und kurzer Zeile, Schulter-Tools mit 3 Plätzen, der Infuser ohne', () => {
   const { z } = spiel();
-  assert.deepEqual(einzigartigeSorten().sort(), ['kernschmelze', 'spiegeln', 'standardisierung', 'tankmode', 'zeitstopp']);
+  assert.deepEqual(einzigartigeSorten().sort(), ['infuser', 'kernschmelze', 'spiegeln', 'standardisierung', 'tankmode', 'zeitstopp']);
   for (const sorte of einzigartigeSorten()) {
     const b = beschreibung({ sorte }), g = neuerGegenstand(z, sorte), zahl = (h, v) => baue(h, v, b.teile()).farben.filter(Boolean).length;
     assert.ok(b.kurz.length <= 35 && !b.kurz.includes('ß'), sorte);
     assert.ok(zahl(28, 18) > 40);
-    if (b.art === 'schulter') { assert.equal(freiePlaetze(g), 3); assert.equal(zahl(28, 18), zahl(40, 40), sorte); }
+    if (b.art !== 'erweiterung') { assert.equal(freiePlaetze(g), b.art === 'schulter' ? 3 : 0); assert.equal(zahl(28, 18), zahl(40, 40), sorte); }
   }
 });
 
