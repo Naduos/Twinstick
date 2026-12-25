@@ -71,11 +71,12 @@
 
 Alles dazu steht in `gegenstaende.js`, die Felder stehen oben in der Datei.
 
-- `gegenstand('raketenwerfer', { name, art, keywords, werte, besser, teile })` meldet eine Sorte an, Erweiterungen haben `mehr`, `dazu` und `zusammen` statt `werte`. Mit `gibt` bringen sie dem Gegenstand Keywords mit.
+- `gegenstand('raketenwerfer', { name, art, keywords, werte, besser, teile })` meldet eine Sorte an, Erweiterungen haben `mehr`, `dazu` und `zusammen` statt `werte`. Mit `gibt` bringen sie dem Gegenstand Keywords mit, `mal` rechnet einen Faktor ganz am Ende, und mit `einzeln: true` passen sie nur einmal in jeden Gegenstand.
 - `neuerGegenstand(z, sorte, seltenheit)` macht ein Stück davon. Es ist reines JSON, eingebaute Erweiterungen stehen in `erweiterungen`.
 - `werteVon(g)` rechnet die fertigen Werte mit Seltenheit und Erweiterungen aus. Waffen immer damit rechnen, nie mit den Grundwerten.
 - `s.slots` hat pro Spieler `standardwaffe`, `schulterL`, `schulterR` und `ruecken`, am Anfang alle `null`. Der Kern füllt sie nicht selbst.
 - `keywordsVon(g)` nennt alle Keywords, auch die von eingebauten Erweiterungen. `passtHinein(e, g)` braucht darum den ganzen Gegenstand, nicht nur die Sorte.
+- `stecktSchon(e, g, platz)` sagt, ob von einer Erweiterung mit `einzeln` schon eine an einem anderen Platz steckt. Vor dem Einbauen zusätzlich zu `passtHinein` prüfen.
 - `passtInSlot`, `passtHinein` und `freiePlaetze` prüfen nur. Ein- und Ausbauen gehört zu `roboter`.
 - `SELTENHEITEN` hat Name, Slots, Stärke und Farbe jeder Stufe.
 
