@@ -488,9 +488,9 @@ und im Pausemenü von 0 bis 10 ein.
 **Kamera:** Ansicht von oben (Top-Down). Die Kamera scrollt mit, ihr Mittelpunkt
 liegt zwischen beiden Spielern. Man kann den Bildschirm nicht verlassen. Um
 weiterzukommen, müssen also beide in dieselbe Richtung gehen. Ist ein Spieler tot,
-folgt die Kamera dem lebenden. Laufen beide in eine ähnliche Richtung (bis 45 Grad
+folgt die Kamera dem lebenden. Zielen beide in eine ähnliche Richtung (bis 45 Grad
 Unterschied), schwenkt die Kamera weich um 17,5 % der Bildschirmgröße dorthin voraus,
-bei nur einem Spieler in seine Laufrichtung. Im Stehen geht sie zurück zur Mitte.
+bei nur einem Spieler in seine Zielrichtung. Ohne Zielen geht sie zurück zur Mitte.
 Sind beide weit auseinander, schwenkt sie nur so weit, dass beide im Bild bleiben.
 
 **Technik:** Das Spiel läuft in einer HTML-Datei. Der Code wird in vielen kleinen
