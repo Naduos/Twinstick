@@ -6,7 +6,6 @@
 import { TAKT } from '../../kern/werte.js';
 import { SLOTS, werteVon } from '../../kern/gegenstaende.js';
 import { PIXEL } from '../../kern/pixel/bilder.js';
-import { nacheinander } from '../strahl.js';
 import { trefferWerte } from '../treffer.js';
 
 export const SCHULTERN = Object.keys(SLOTS).filter((slot) => SLOTS[slot].art === 'schulter');
@@ -45,7 +44,7 @@ export function geradeaus(s, slot) {
 // Alle Schüsse einer Salve, der erste sofort. weite: nur beim Granatwerfer
 export function feuere(z, s, g, w, slot, weite = null) {
   verbrauche(z, g, w);
-  for (let i = 0; i < nacheinander(w); i++) s.nachschub.push({ ab: z.schritt + i * SALVENABSTAND, sorte: g.sorte, w, slot, weite });
+  for (let i = 0; i < w.schuesse; i++) s.nachschub.push({ ab: z.schritt + i * SALVENABSTAND, sorte: g.sorte, w, slot, weite });
 }
 
 // Fertige Werte in dem Format, das schiesse() im Kern braucht. Der ganze Schaden steckt in der Explosion.

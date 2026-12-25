@@ -5,7 +5,7 @@ import { platine } from './platine.js';
 const WENIGER = [-0.3, -0.22, -0.13, -0.05];
 const JEDER_WEITERE = 0.3;
 
-// Aus jedem Schuss wird ein Strahl, siehe ../strahl.js. Bei mehreren zählt der Abzug des seltensten.
+// Aus jedem Schuss wird ein Strahl, siehe ../faecher.js. Bei mehreren zählt der Abzug des seltensten.
 gegenstand('strahl', {
   name: 'Strahl', art: 'erweiterung', keywords: ['projektil'],
   gibt: ['flaeche'],

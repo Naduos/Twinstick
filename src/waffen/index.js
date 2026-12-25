@@ -3,7 +3,7 @@ import './erweiterungen/index.js';
 import { maleMuendungsfeuer } from './bild.js';
 import { erweiterePlaetze, feuereStandardwaffe, neueStandardwaffe, neuesFeuer } from './standardwaffe.js';
 import { maleStrahlen } from './strahlbild.js';
-import { beendeTools, maleHeilung, maleSchockwellen, maleSprint, maleZielkreise, merkePanzertreffer, neueTools, pausiereTools, rechneTools, zaehleTote } from './tools/index.js';
+import { beendeTools, maleHeilung, maleSchockwellen, maleSprint, maleSpuren, maleZielkreise, merkePanzertreffer, neueTools, pausiereTools, rechneTools, zaehleTote } from './tools/index.js';
 import { schalteWaffentestEin } from './waffentest.js';
 import { schalteTooltestEin } from './tooltest.js';
 
@@ -29,6 +29,7 @@ system({
     }
   },
   zeichnen: [
+    { ebene: 17, male: maleSpuren },
     { ebene: 18, male: maleZielkreise },
     { ebene: 19, male: maleSchockwellen },
     { ebene: 39, male: maleSprint },

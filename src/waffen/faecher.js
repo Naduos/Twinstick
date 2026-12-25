@@ -1,7 +1,6 @@
 // Der Streuschuss: Aus einem Schuss wird ein Fächer. Für die Standardwaffe und alle Tools mit Projektil.
 import { schiesse } from '../kern/geschosse.js';
 import { neueId } from '../kern/schaden.js';
-import { strahlen } from './strahl.js';
 
 const GRAD = 0.017453;                // ein Grad als Bogenmaß
 const HOECHSTENS = 90 * GRAD;
@@ -18,7 +17,7 @@ const seitlich = (w) => w * (1 + w * w * (1 / 3 + w * w * (2 / 15 + (w * w * 17)
 // vonSelbst: so viel zielt die Waffe ohne Zielsucher mit, das gilt nur für den mittleren Schuss.
 // aussen(richtung) => Angaben, die für diesen äußeren Schuss anders sind, freiwillig.
 export function schiesseFaecher(z, w, angaben, wie = {}) {
-  for (const a of w.strahl ? strahlen(w, angaben) : [angaben]) faechereAuf(z, w, a, wie);
+  faechereAuf(z, w, w.strahl ? { ...angaben, strahl: w.strahlbreite } : angaben, wie);
 }
 
 function faechereAuf(z, w, angaben, { vonSelbst = 0, aussen = () => ({}) }) {
