@@ -19,4 +19,4 @@
 - [x] Schulter-Tool Schockwelle: ein Ring um den Roboter, der von innen nach außen läuft und jeden Gegner einmal trifft. Mit Grafik. Baut auf 3.4 und „Kettenblitz, Frost und Brennen auf Schaden“ auf
 - [x] Spur beim Sprint mit loderndem Feuer und Raureif aus `kern`. Baut auf „Kettenblitz, Frost und Brennen auf Schaden“ und „Feuer und Eis als Pixeleffekte“ in `kern` auf
 - [x] Doppelschuss macht mit dem Strahl zwei Strahlen kurz nacheinander statt nebeneinander. Baut auf dem Strahl auf
-- [ ] Erweiterung Sniper: viel mehr Schaden, dafür 70 % weniger Schüsse, mit Grafik. Baut auf „Grundlage für den Sniper“ in `kern` auf (in Arbeit)
+- [x] Erweiterung Sniper: viel mehr Schaden, dafür 70 % weniger Schüsse, mit Grafik. Baut auf „Grundlage für den Sniper“ in `kern` auf

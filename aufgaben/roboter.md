@@ -9,4 +9,4 @@
 - [x] Animationen der Tools und Rückstoß der Standardwaffe am Roboter. Baut auf 3.1 auf
 - [x] Großes Bild des Roboters für das Umbau-Menü. Baut auf 3.1 auf
 - [x] Paket 4.2: Wrack als großes Bild für den Endscreen. Baut auf 4.0 auf
-- [ ] Erweiterungen, die nur einmal passen, lassen sich kein zweites Mal einbauen, nur ersetzen. Baut auf „Grundlage für den Sniper“ in `kern` auf (in Arbeit)
+- [x] Erweiterungen, die nur einmal passen, lassen sich kein zweites Mal einbauen, nur ersetzen. Baut auf „Grundlage für den Sniper“ in `kern` auf
