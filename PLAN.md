@@ -266,8 +266,8 @@ Waffe oder des Tools ab:
 Seltenere Waffen und Tools haben außerdem bessere Werte. Auch Erweiterungen haben
 diese Seltenheitsstufen, seltene wirken stärker.
 
-Die Standardwaffe schießt 3 Mal pro Sekunde mit je 10 Schaden, bis zum
-Bildschirmrand und mit ganz leichter Streuung. Sie zielt von sich aus leicht mit,
+Die Standardwaffe schießt 3 Mal pro Sekunde mit je 10 Schaden, bis 25 %
+außerhalb des Bildschirms und mit ganz leichter Streuung. Sie zielt von sich aus leicht mit,
 so stark wie ein häufiger (grauer) Zielsucher. Eingebaute Zielsucher verstärken das. Sie beginnt mit 3 Slots und erhält pro Spielabschnitt automatisch
 einen dazu.
 
@@ -406,7 +406,9 @@ verletzt auch andere Gegner.
 **Nahkämpfer:** Es gibt zwei Arten, jede in drei Stärken. Der Schläger holt sichtbar
 aus und schlägt dann zu. Der Springer stürmt aus kurzer Entfernung schnell nach vorn
 und macht danach eine kurze Pause. Gegner greifen an, sobald sie auf dem Bildschirm
-sind, vorher stehen sie still.
+sind. Ist ein Spieler in ihrem Raum oder Gang, kommen sie schon von bis zu 25 % außerhalb:
+320 Pixel links und rechts, 180 oben und unten. Vorher stehen sie still. Wird ein
+wartender Gegner getroffen, wacht nur er auf. Schützen schießen erst, wenn sie im Bild sind.
 
 | Stärke | Leben | Schaden | Tempo |
 |---|---|---|---|
@@ -416,9 +418,10 @@ sind, vorher stehen sie still.
 
 **Eigenbeschuss:** Die Spieler können sich nicht gegenseitig treffen.
 
-**Geschosse:** Kein Geschoss fliegt weiter als bis zum Bildschirmrand. Wände stoppen
-Geschosse, außer ein Modifier sagt etwas anderes. Alle Waffen
-schießen bis zum Bildschirmrand, Reichweite ist kein Wert und kein Keyword.
+**Geschosse:** Schüsse der Gegner fliegen höchstens bis zum Bildschirmrand, die der Spieler
+an jeder Seite 25 % weiter. Wände stoppen Geschosse, außer ein Modifier sagt etwas
+anderes. Alle Waffen mit Geschossen und die Drohne reichen so weit, nur der Zielkreis des
+Granatwerfers bleibt im Bild. Reichweite ist kein Wert und kein Keyword.
 
 **Leben:** Jeder Spieler hat 100 Leben. Die großen Lebensbalken stehen mit Zahl am
 unteren Bildschirmrand, Spieler 1 links und Spieler 2 rechts. Ihre Farbe geht von
