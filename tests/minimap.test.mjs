@@ -10,8 +10,7 @@ import { setzeWelt } from '../src/kern/welt.js';
 import { neuerZufall } from '../src/kern/zufall.js';
 import { LEER } from '../src/kern/eingabe/format.js';
 import { gangZustand, gegnerInSicht } from '../src/anzeige/erkundung.js';
-import { bekannteDinge, kartenlage } from '../src/anzeige/grossekarte.js';
-import { bekannterTeil } from '../src/anzeige/kartenbild.js';
+import { bekannteDinge, kartenlage, kartenmitte } from '../src/anzeige/grossekarte.js';
 import { MASS, kartenfarben, neueKarte } from '../src/anzeige/karte.js';
 
 const maps = [1, 2, 3, 4, 5, 6].map((n) => neueBasis(neuerZufall(n)));
@@ -115,16 +114,29 @@ test('Eine neue Map beginnt wieder leer', () => {
   assert.deepEqual(z.minimap, { raeume: [], gaenge: {} });
 });
 
-test('Große Karte: Die Mitte des Bekannten liegt in der Bildschirmmitte, und alles passt hinein', () => {
-  for (const welt of maps) {
-    const karte = neueKarte(welt);
-    for (const anzahl of [1, 4, welt.raeume.length]) {
-      const minimap = { raeume: welt.raeume.slice(0, anzahl).map((r) => r.id), gaenge: {} };
-      const teil = bekannterTeil(kartenfarben(karte, minimap), karte.b), { feld, x, y } = kartenlage(teil);
-      assert.ok(feld >= 1 && ((teil.b * feld <= 560 && teil.h * feld <= 472) || (teil.b * feld <= 900 && teil.h * feld <= 320)), `${teil.b} x ${teil.h}`);
-      assert.ok(Math.abs(x + (teil.x + teil.b / 2) * feld - 480) <= 0.5 && Math.abs(y + (teil.y + teil.h / 2) * feld - 270) <= 0.5);
-    }
+test('Große Karte: immer gleich groß, passt alles hinein, liegt es in der Mitte', () => {
+  const teil = { x: 30, y: 50, b: 100, h: 80 }, { feld, x, y } = kartenlage(teil, { x: 35, y: 55 });
+  assert.equal(feld, 2);
+  assert.deepEqual([x + 80 * feld, y + 90 * feld], [480, 270]);
+  for (const b of [1, 400, 900]) assert.equal(kartenlage({ ...teil, b }, { x: 1, y: 1 }).feld, 2);
+});
+
+test('Große Karte: passt nicht alles hinein, steht der Spieler in der Mitte', () => {
+  for (const teil of [{ x: 0, y: 0, b: 460, h: 50 }, { x: 0, y: 0, b: 50, h: 240 }]) {
+    const { feld, x, y } = kartenlage(teil, { x: 40, y: 30 });
+    assert.deepEqual([x + 40 * feld, y + 30 * feld], [480, 270]);
   }
+});
+
+test('Große Karte: Mitte zwischen beiden, online der eigene, Tote zählen nicht', () => {
+  const z = { spieler: [{ platz: 0, x: 400, y: 800, tot: false }, { platz: 1, x: 800, y: 800, tot: false }] }, pos = (o) => o;
+  assert.deepEqual(kartenmitte(z, pos), { x: 15, y: 20 });
+  assert.deepEqual(kartenmitte(z, pos, 1), { x: 20, y: 20 });
+  z.spieler[1].tot = true;
+  assert.deepEqual(kartenmitte(z, pos), { x: 10, y: 20 });
+  assert.deepEqual(kartenmitte(z, pos, 1), { x: 10, y: 20 });
+  z.spieler[0].tot = true;
+  assert.equal(kartenmitte(z, pos), null);
 });
 
 test('Große Karte: Funde sieht man nur, wo schon jemand war', () => {

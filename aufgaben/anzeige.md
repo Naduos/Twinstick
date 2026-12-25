@@ -21,3 +21,4 @@
 - [x] Rote Punkte auch für nahe Gegner nebenan, wenn zwei Räume offen ineinander übergehen, etwa Schluchten. Baut auf „Minimap für Gebiete in jeder Form“ auf
 - [x] Einzigartige Gegenstände in Umbau-Menü, Schulterfeldern, Endscreen und Entwicklermenü. Baut auf „Grundlage für die Seltenheit Einzigartig“ in `kern` auf
 - [x] Leistung: Die Karte rechnet nur für Gegner neu, die sich bewegt haben, in welchem Raum sie sind. Baut auf „Gegner auf der Minimap“ auf
+- [x] Große Karte immer gleich groß, sie fährt mit dem Spieler mit, wenn nicht alles auf den Bildschirm passt. Baut auf „Große Karte über den ganzen Bildschirm“ auf
