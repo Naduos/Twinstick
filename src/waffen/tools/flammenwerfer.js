@@ -20,7 +20,7 @@ gegenstand('flammenwerfer', {
   name: 'Flammenwerfer', art: 'schulter',
   keywords: ['schaden', 'cooldown', 'flaeche', 'dauer'],
   // schaden: an jemandem, der die 2 Sekunden lang darin steht. Brennen ist schon eingebaut.
-  werte: { schaden: 56, schussrate: 1 / 6, flammenweite: 200, dauer: DAUER, ladungen: 0, nachladen: 0, ...SCHADEN, ...FLAECHE, brennen: 0.6 },
+  werte: { schaden: 70, schussrate: 1 / 6, flammenweite: 300, dauer: DAUER, ladungen: 0, nachladen: 0, ...SCHADEN, ...FLAECHE, brennen: 0.6 },
   besser: { schaden: 'mehr' },
   // 1 und 2: es brennt, 3: Tank leer, 4: Tank halb voll
   animation(z, s, g) {
