@@ -2,17 +2,19 @@
 import { entferneSchild, neueId, verletze } from './schaden.js';
 import { wandDazwischen } from './einrichtung.js';
 import { melde } from './systeme.js';
+import { TAKT } from './werte.js';
 
 export const BRENNTAKT = 30;          // alle halbe Sekunde ein kleiner Schaden
 
-// Zündet ein Ziel an. schaden: pro Sekunde, dauer: in Schritten.
+// Zündet ein Ziel an. dauer: in Schritten. Wie stark, sagt entweder schaden (pro Sekunde) oder anteil:
+// 0.6 = über die ganze Dauer zusammen 60 % von treffer, dem Schaden des Treffers, der das Feuer gelegt hat.
 // Jedes Mal kommt ein eigener Stapel dazu, der einzeln abläuft. Der Schaden aller Stapel zählt zusammen.
 // quelle: Name für Feuer, in dem man steht. Davon gibt es nur einen Stapel, er wird verlängert statt verdoppelt.
-// mal: damit wird der Schaden dieses Stapels malgenommen, zum Beispiel 0.25.
+// mal: damit wird schaden malgenommen, zum Beispiel 0.25. Bei anteil steckt das schon in treffer.
 // ziel.brennt = { naechster, stapel: [{ schaden, ab, bis, von, quelle }] }, oder null
-export function zuendeAn(z, ziel, { schaden: voll, dauer, quelle = null }, von = null, mal = 1) {
-  if (ziel.tot) return;
-  const schaden = voll * mal;
+export function zuendeAn(z, ziel, { schaden: fest = 0, anteil = 0, dauer, quelle = null }, von = null, mal = 1, treffer = 0) {
+  const schaden = anteil > 0 ? (anteil * treffer) / (dauer * TAKT) : fest * mal;
+  if (ziel.tot || schaden <= 0) return;
   const b = ziel.brennt ??= { naechster: z.schritt + BRENNTAKT, stapel: [] }, bis = z.schritt + dauer;
   const alt = quelle && b.stapel.find((s) => s.quelle === quelle);
   if (alt) Object.assign(alt, { schaden: Math.max(schaden, alt.schaden), bis: Math.max(bis, alt.bis), von });
@@ -80,7 +82,7 @@ export function springeUeber(z, start, { ziele, anzahl, schaden, von = null, ohn
     ort = { x: best.x, y: best.y };
     reicht = BLITZWEITE;
     const zaehlt = verletze(z, best, schaden, von) || best.team === 'gegner';   // ein geschützter Spieler fängt kein Feuer
-    if (brennen && zaehlt) zuendeAn(z, best, brennen, von);
+    if (brennen && zaehlt) zuendeAn(z, best, brennen, von, 1, schaden);
     if (frost && zaehlt) friereEin(z, best, frost);
   }
 }
