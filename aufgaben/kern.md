@@ -52,3 +52,4 @@
 - [x] Grundlage für die Seltenheit Einzigartig: eigene Stufe mit türkisem Schimmer, die Zeit anhalten und Flächen, die eine Weile Schaden machen. Baut auf „Grundlage für neun neue Erweiterungen“ auf
 - [x] Das Spiel hängt nicht mehr, wenn Implosion ein Kabelpaar beim Ziehen trifft. Baut auf „Grundlage für neun neue Erweiterungen“ auf
 - [x] Leistung: Wegsuche, Wände, Geschosse, Gebiete und das Malen rechnen dasselbe Ergebnis schneller. Dazu meldet der Online-Vergleich keine falschen Unterschiede mehr, wenn Türen auf- und zugehen. Baut auf 2.0 und 5.0 auf
+- [ ] (in Arbeit) Explosionen werden früher durchsichtiger: schon ab der dritten großen statt ab der vierten. Baut auf „Sind viele Explosionen zugleich im Bild“ auf
