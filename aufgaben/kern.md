@@ -47,4 +47,4 @@
 - [x] Kampf bis 25 % außerhalb des Bildschirms: Schüsse der Spieler fliegen so weit hinaus, und Gegner kommen von dort, sobald jemand in ihrem Gebiet ist. Baut auf 2.0, 6.1 und „Gebiete einer Map dürfen jede Form haben“ auf
 - [x] Der Kampf reicht an jeder Seite 200 Pixel über den Bildschirm hinaus statt 25 %. Baut auf „Kampf bis 25 % außerhalb des Bildschirms“ auf
 - [x] Sind viele Explosionen zugleich im Bild, werden sie durchsichtiger: ab der vierten großen, höchstens bis 50 % deckend. Baut auf 2.12 auf
-- [ ] Kamera schwenkt in Zielrichtung voraus statt in Laufrichtung. Baut auf „Kamera schwenkt in Laufrichtung voraus“ auf (in Arbeit)
+- [x] Kamera schwenkt in Zielrichtung voraus statt in Laufrichtung. Baut auf „Kamera schwenkt in Laufrichtung voraus“ auf

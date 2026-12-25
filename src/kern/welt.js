@@ -64,7 +64,7 @@ export function wechsleWelt(z) {
   z.boss = null;
   melde(z, 'neueWelt', {});
   stelleBossAuf(z);
-  richteKamera(z, true);
+  richteKamera(z, [], true);
 }
 
 // Neue Spieler erscheinen beim lebenden Mitspieler, sonst am Start.
