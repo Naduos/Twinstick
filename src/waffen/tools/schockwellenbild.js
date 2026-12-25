@@ -5,14 +5,14 @@ import { PIXEL, maleSchein } from '../../kern/pixel/bilder.js';
 import { REIHEN, SPIELERREIHE, raster, streu } from '../../kern/pixel/farben.js';
 import { ringweite } from './schockwelle.js';
 
-const STRAHLEN = 180;                 // in so vielen Richtungen wird nach Wänden gesehen
+export const STRAHLEN = 180;          // in so vielen Richtungen wird nach Wänden gesehen
 const DICK = 15;                      // so dick ist der Ring mit seinem Schweif, in Bildpunkten
 const TON = [5, 5, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 1, 1];     // von der Vorderkante nach innen
 const DICHT = [1, 1, 1, 1, 0.9, 0.85, 0.75, 0.65, 0.55, 0.5, 0.4, 0.35, 0.25, 0.2, 0.12];
 
 // Wie weit die Welle in jeder Richtung kommt. Pro Welle nur einmal gerechnet.
 const freiBis = new WeakMap();
-function freieWeiten(z, welle) {
+export function freieWeiten(z, welle) {
   let weiten = freiBis.get(welle);
   if (!weiten) {
     weiten = Array.from({ length: STRAHLEN }, (_, i) => {

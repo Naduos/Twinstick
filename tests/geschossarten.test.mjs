@@ -125,3 +125,43 @@ test('Frost macht langsamer, der stärkere zählt, höchstens 70 %, und er wirkt
   warte(s.z, 130);
   assert.equal(tempofaktor(s.z, s.ziele[0]), 1);
 });
+
+test('Feuer als Anteil: zusammen so viel vom Schaden des Treffers, auch bei Splittern, Blitzen und Explosionen', () => {
+  const brennen = { anteil: 0.6, dauer: 180 }, feuer = (g) => (g.brennt?.stapel ?? []).reduce((n, s) => n + s.schaden * 3, 0);
+  const s = spiel([[100, 0]]);
+  schuss(s, { brennen });
+  warte(s.z, 240);
+  nah(verloren(s)[0], 16);
+
+  const splitter = spiel([[100, 0], [220, 0]]);
+  schuss(splitter, { brennen, splitter: { anzahl: 1, anteil: 0.4 } });
+  warte(splitter.z, 25);
+  splitter.ziele.forEach((g, i) => nah(feuer(g), [6, 2.4][i]));
+
+  const blitz = spiel([[100, 0], [100, 150]]);
+  schuss(blitz, { brennen, blitz: { anzahl: 1, anteil: 0.5 } });
+  warte(blitz.z, 10);
+  blitz.ziele.forEach((g, i) => nah(feuer(g), [6, 3][i]));
+
+  // Direkter Treffer 10, erste Explosion 20 und zweite 5: Das Feuer gehört zu allen dreien.
+  const knall = spiel([[100, 0], [100, 60]]);
+  schuss(knall, { brennen, explosion: { radius: 100, schaden: 20, dazu: { radius: 100, schaden: 5 } } });
+  warte(knall.z, 10);
+  knall.ziele.forEach((g, i) => nah(feuer(g), [21, 15][i]));
+});
+
+test('Durchschlag mit Explosion: Am selben Gegner zählt nur die erste voll, jede weitere 25 %', () => {
+  const s = spiel([[100, 0], [160, 0], [220, 0]]);
+  schuss(s, { schaden: 0, durchschlag: 2, explosion: { radius: 100, schaden: 40 } });
+  warte(s.z, 30);
+  assert.deepEqual(verloren(s), [60, 60, 50]);         // die ersten beiden liegen in allen drei Kreisen, der letzte in zweien
+});
+
+test('Ein verfolgendes Geschoss kreist nicht endlos zwischen verteilten Gegnern', () => {
+  const s = spiel([[330, 0], [300, 200], [500, 110]]);
+  // Genau diese Lage kam im Spiel vor: Ohne die Grenze kreist der Schuss für immer.
+  const g = schuss({ ...s, x: s.x + 550.39, y: s.y + 73 }, { richtung: { x: 0.28281, y: 0.95917 }, verfolgen: 6 });
+  warte(s.z, 300);
+  assert.ok(g.gedreht > 6);
+  assert.deepEqual(s.z.geschosse, []);
+});

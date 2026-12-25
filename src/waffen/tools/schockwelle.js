@@ -41,7 +41,7 @@ schultertool('schockwelle', {
     verbrauche(z, g, w);
     // Gedränge zählt gleich beim Auslösen alle im Kreis, damit jeder denselben Schaden bekommt.
     const imKreis = z.gegner.filter((o) => !o.tot && (o.x - s.x) ** 2 + (o.y - s.y) ** 2 <= (w.wellenradius + o.radius) ** 2 && !wandDazwischen(z, s, o)).length;
-    const mehr = 1 + w.gedraenge * Math.max(0, imKreis - 1), wirkung = trefferWerte({ ...w, feuerkraft: w.feuerkraft * mehr });
+    const mehr = 1 + w.gedraenge * Math.max(0, imKreis - 1), wirkung = trefferWerte(w);
     s.wellen.push({ ab: z.schritt, x: s.x, y: s.y, radius: w.wellenradius, schaden: w.schaden * mehr, wirkung, schon: [] });
     melde(z, 'geraeusch', { name: 'schockwelle', x: s.x, y: s.y, wer: s.id });
   },

@@ -177,6 +177,25 @@ test('Pilzfäden verletzen erst, wenn die Stacheln kommen, und lassen Lücken', 
   assert.ok(vomBoss(z, 25).length >= 1);
 });
 
+test('Zwischen den Pilzfäden ist Platz, auch zu zweit. Gezielt wird trotzdem auf jeden', () => {
+  for (const zwei of [false, true]) {
+    const z = imPilz(zwei), b = z.verpilzter;
+    let wellen = 0, letzte = 0;
+    for (let i = 0; i < 4000 && wellen < 9; i++) {
+      laufe(z, 1);
+      const neue = b.faeden.filter((f) => f.ab >= z.schritt - 1);
+      if (!neue.length || neue[0].ab === letzte) continue;
+      letzte = neue[0].ab;
+      wellen++;
+      const [g] = neue, r = neue.map((f) => { const l = abstand(f, { x: f.x2, y: f.y2 }); return { x: (f.x2 - f.x) / l, y: (f.y2 - f.y) / l }; });
+      const zielt = neue.map((f) => z.spieler.some((s) => zurStrecke(s, f) < 8));
+      if (wellen % 3 !== 2) for (const s of z.spieler) assert.ok(neue.some((f) => zurStrecke(s, f) < 8), 'zielt auf jeden');
+      r.forEach((p, i) => r.forEach((q, j) => { if (i < j && !(zielt[i] && zielt[j])) assert.ok(p.x * q.x + p.y * q.y < 0.89, `zu eng bei ${g.x}/${g.y}`); }));
+    }
+    assert.equal(wellen, 9);
+  }
+});
+
 test('Giftwolken bleiben bis zum Ende liegen, höchstens 8, und schützen nicht vor anderem Schaden', () => {
   const z = imPilz(), b = z.verpilzter;
   bis(z, () => b.wolken.length >= 6, 9000);

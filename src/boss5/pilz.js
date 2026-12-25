@@ -45,8 +45,9 @@ export function arm(z, b, g, n) {
   return false;
 }
 
-// Um 11, 22 und 33 Grad gedreht, als feste Zahlen statt mit sin und cos
-const WINKEL = [[1, 0], [0.9816, 0.1908], [0.9272, 0.3746], [0.8387, 0.5446]];
+// Um 15, 30 und 45 Grad gedreht, als feste Zahlen statt mit sin und cos. Zwischen zwei Fäden liegen also 30 Grad.
+const WINKEL = [[1, 0], [0.9659, 0.2588], [0.866, 0.5], [0.7071, 0.7071]];
+const ZU_ENG = 0.88;                                 // Kosinus von 28 Grad
 const gedreht = (r, w) => { const [c, s] = WINKEL[Math.abs(w)], v = w < 0 ? -s : s; return { x: r.x * c - r.y * v, y: r.x * v + r.y * c }; };
 
 // Drei Wellen. Die erste und dritte zielen auf die Spieler, die zweite links und rechts daran vorbei.
@@ -55,11 +56,14 @@ export function faeden(z, b, g, n) {
   if (ziel) b.blick = drehe(b.blick, richtung(g, ziel, b.blick), 0.08);
   const welle = Math.floor(n / FAEDEN.takt);
   if (n % FAEDEN.takt === 0 && welle < FAEDEN.wellen) {
-    for (const s of lebende(z.spieler)) {
-      for (const w of welle % 2 ? [-3, -1, 1, 3] : [-2, 0, 2]) {
-        const p = bisZurWand(z, g, gedreht(richtung(g, s), w), 8);
-        b.faeden.push({ x: g.x, y: g.y, x2: p.x, y2: p.y, ab: z.schritt });
-      }
+    // Zu zweit kämen sich die Fäden beider Spieler zu nahe. Dann fällt einer weg, nur die gezielten kommen immer.
+    const hin = lebende(z.spieler).map((s) => richtung(g, s)), linien = welle % 2 ? [] : [...hin];
+    for (const w of welle % 2 ? [-1, 1, -3, 3] : [-2, 2]) {
+      for (const r of hin.map((h) => gedreht(h, w))) if (linien.every((l) => l.x * r.x + l.y * r.y < ZU_ENG)) linien.push(r);
+    }
+    for (const r of linien) {
+      const p = bisZurWand(z, g, r, 8);
+      b.faeden.push({ x: g.x, y: g.y, x2: p.x, y2: p.y, ab: z.schritt });
     }
     melde(z, 'geraeusch', { name: 'verpilzterFaeden', x: g.x, y: g.y });
   }

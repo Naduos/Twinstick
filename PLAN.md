@@ -49,6 +49,15 @@ Projektil, Schaden, Cooldown, Explosion, Fläche, Dauer und Leben.
   Gegner im Kreis einmal, 40 Schaden, Abstand bis 160, alle 6 Sekunden. Er bleibt dort, wo er ausgelöst wurde.
   Wände halten ihn auf, Einrichtung geht kaputt wie bei einer Explosion. Ein Kettenblitz pro Welle. Keywords:
   Schaden, Cooldown und Fläche. Zählt nicht zu den 8 neuen Tools aus Paket 6.13.
+- **Störimpuls** (später dazugekommen): Ein Ring läuft einmal nach außen und löscht alle normalen Schüsse von Gegnern
+  und Bossen, Abstand bis 240, alle 10 Sekunden. Schaden macht er nicht. Laser, Explosionen, Angriffe am Boden und was im
+  Bogen geworfen wird, bleiben. Wände halten ihn auf. Mit höherer Seltenheit wird der Ring größer. Keywords: Cooldown und
+  Fläche. Zählt nicht zu den 8 neuen Tools aus Paket 6.13.
+- **Flammenwerfer** (später dazugekommen): Einmal drücken, dann kommt 2 Sekunden lang Feuer nach vorn, 300 weit, und folgt
+  dem Zielen. 70 Schaden an jedem, der die ganze Zeit darin steht, dazu 42 durch Nachbrennen, alle 6 Sekunden. Über
+  längere Zeit macht er etwas mehr Schaden als der Raketenwerfer, wenn man gut trifft. Er zündet
+  von selbst an, die Erweiterung Brennen verstärkt das. Keywords: Schaden, Cooldown, Fläche und Dauer, kein Projektil.
+  Zählt nicht zu den 8 neuen Tools aus Paket 6.13.
 - **Panzerung:** 50 maximale Leben mehr. Beim Einbauen heilt sie um so viel, beim Ausbauen gehen sie
   wieder verloren, mindestens 1 bleibt.
 - **Reparatur:** heilt nach je 5 getöteten Gegnern auf einmal 20 Leben. Es zählen die Gegner beider Spieler.
@@ -69,22 +78,25 @@ Panzerung, Reparatur und Schild wirkt. Weitschuss gibt es nicht mehr. Weitere ko
 - **Streuschuss** (Projektil): schießt einen Fächer aus 3, 5, 7 oder 9 Schüssen, je nach Seltenheit. Mit höherer Stufe
   wird er etwas breiter, die Schüsse liegen trotzdem enger. Trifft ein Fächer denselben Gegner mehrmals, macht der
   erste Treffer vollen Schaden, jeder weitere 25 %. Mit Doppelschuss kommt der ganze Fächer zweimal hintereinander.
+  Dafür ist jeder Schuss 10, 15, 20 oder 25 % schwächer.
   Von selbst zielt nur der mittlere Schuss leicht mit, mit eingebautem Zielsucher oder Sniper lenken alle.
-- **Splitter** (Projektil): Beim Treffer fliegen 2 bis 5 Splitter mit je 30 % Schaden weiter.
+- **Splitter** (Projektil): Beim Treffer fliegen 2 bis 5 Splitter mit je 40 % Schaden weiter.
 - **Kettenblitz** (Schaden): springt auf 1 bis 4 Gegner daneben über, mit 40 % Schaden.
-  Splitter und Kettenblitz geben Brennen und Frost voll weiter, lösen aber selbst keine neuen Splitter oder Blitze aus.
-- **Brennen** (Schaden): 5, 10, 15 oder 20 Schaden pro Sekunde je nach Seltenheit, 3 Sekunden lang. Feuer stapelt:
-  Jeder Treffer legt einen eigenen Stapel auf, der einzeln abläuft. Erweiterungen, die den Schaden erhöhen, erhöhen
+  Splitter und Kettenblitz geben Brennen und Frost weiter, das Feuer gemessen an ihrem eigenen Schaden. Sie lösen aber selbst keine neuen Splitter oder Blitze aus.
+- **Brennen** (Schaden): Das Feuer macht über 3 Sekunden zusammen 60, 75, 90 oder 105 % vom Schaden des Treffers, je nach
+  Seltenheit. Feuer stapelt:
+  Jeder Treffer legt einen eigenen Stapel auf, der einzeln abläuft. Was den Schaden ändert, ändert
   auch das Feuer. Trifft ein Fächer vom Streuschuss denselben Gegner mehrmals, legt der erste Treffer volles Feuer
-  auf, jeder weitere 25 %. Die Brandspur bleibt ein einziger Stapel, egal wie lange ein Gegner darin steht.
+  auf, jeder weitere 25 %. Ein Doppelschuss teilt das Feuer genauso auf seine Schüsse auf wie den Schaden.
+  Die Brandspur bleibt ein einziger Stapel, egal wie lange ein Gegner darin steht.
 - **Frost** (Schaden): Getroffene Gegner fahren 2 Sekunden lang 20 bis 35 % langsamer. Ihre Geschosse bleiben gleich
   schnell, und auf Bosse wirkt er nicht.
 - Kettenblitz, Brennen und Frost wirken immer, wenn der Gegenstand, in dem sie stecken, Schaden macht, auch ohne
   Projektil. Beim Sprint fängt jeder Gerammte Feuer, friert und startet einen eigenen Blitz, und man sieht sie in der
-  Spur. Brennschaden löst nichts aus. Auf Drohne, Brandspur und Explosivfässer wirken sie nicht.
+  Spur. Brennschaden löst nichts aus. Auf Brandspur und Explosivfässer wirken sie nicht, auf die Drohne schon.
 - **Größe** (Fläche): macht Explosionen von Raketen und Granaten und die Schockwelle 30 bis 53 % größer. Zukünftige Waffen mit Fläche
   bekommen auch das Keyword Fläche.
-- **Langzeit** (Dauer): Der Schild hält 40 bis 70 % länger.
+- **Langzeit** (Dauer): Der Schild und die Flamme des Flammenwerfers halten 40 bis 70 % länger.
 - **Strahl** (Projektil, fertig): Aus jedem Schuss wird ein kurzer Strahl in der Farbe des Spielers. Er trifft sofort und
   geht durch alle Gegner bis zur Wand. Dafür macht er 30 bis 5 % weniger Schaden und hat 30 bis 5 % weniger Fläche.
   Einrichtung stoppt ihn, mit Durchschlag geht er durch 1 bis 4 Dinge. Mit Zielsucher biegt er sich zum Gegner.
@@ -102,9 +114,11 @@ stehen in `src/waffen/LIESMICH.md`.
 - **Ladung** (Cooldown): Schulter-Tools haben 1 bis 4 Ladungen mehr, sie laden nacheinander auf. Die Standardwaffe spart in
   Feuerpausen 2 bis 8 Schüsse an und feuert sie dreimal so schnell ab. Kleine Punkte am Slot zeigen, was bereit ist.
 - **Gedränge** (Fläche): 15 bis 26 % mehr Schaden pro weiterem Gegner, der gleichzeitig getroffen wird, ohne Grenze.
-  Bei der Schockwelle zählen beim Auslösen alle im Kreis.
-- **Explosiv** (Projektil): Jeder Aufprall löst zusätzlich eine Explosion mit 25 bis 44 % Schaden aus und zerstört
+  Bei der Schockwelle zählen beim Auslösen alle im Kreis. Beim Störimpuls verkürzt jeder gelöschte Schuss die Ladezeit
+  um 3 bis 5 %, höchstens auf die Hälfte.
+- **Explosiv** (Projektil): Jeder Aufprall löst zusätzlich eine Explosion mit 18 bis 33 % Schaden aus und zerstört
   Einrichtung im Kreis. Gibt die Keywords Explosion und Fläche dazu. Raketen und Granaten explodieren zweimal zugleich.
+  Mit Durchschlag knallt es bei jedem Getroffenen, am selben Gegner zählt nur die erste Explosion voll, jede weitere 25 %.
 - **Nachbeben** (Explosion): Eine halbe Sekunde später folgt am selben Ort eine Explosion mit 40 bis 70 % Schaden.
   Mehrere beben nacheinander.
 - **Streubombe** (Explosion): 3 bis 6 kleine Bomben fliegen gleichmäßig rundum, jede macht 25 % Schaden im halben Kreis.
@@ -112,7 +126,7 @@ stehen in `src/waffen/LIESMICH.md`.
 - **Implosion** (Explosion): zieht Getroffene 40 bis 70 % des Wegs zur Mitte, zähe Gegner halb so weit, Bosse nicht.
   Angriffe unterbricht sie nicht. Auch Nachbeben und kleine Bomben ziehen.
 - **Nachladen** (Dauer): Jeder besiegte Gegner verlängert den Schild um 1 bis 1,75 Sekunden, ohne Grenze. Es zählen die
-  Gegner beider Spieler.
+  Gegner beider Spieler. Der Flammenwerfer brennt genauso länger, aber höchstens doppelt so lang.
 - **Notfall** (Leben): Unter 35 % Leben sind Schild und Reparatur 80 bis 140 % stärker. Mit Panzerung bekommt man dann 25
   bis 44 % weniger Schaden. Beim Schild zählt das Leben jedes Spielers für sich.
 - **Teilen** (Leben): Der Mitspieler bekommt 15 bis 45 % von Reparatur und Panzerung dazu, und sein Schild hält so viel
@@ -252,8 +266,8 @@ Waffe oder des Tools ab:
 Seltenere Waffen und Tools haben außerdem bessere Werte. Auch Erweiterungen haben
 diese Seltenheitsstufen, seltene wirken stärker.
 
-Die Standardwaffe schießt 3 Mal pro Sekunde mit je 10 Schaden, bis zum
-Bildschirmrand und mit ganz leichter Streuung. Sie zielt von sich aus leicht mit,
+Die Standardwaffe schießt 3 Mal pro Sekunde mit je 10 Schaden, bis 200 Pixel
+außerhalb des Bildschirms und mit ganz leichter Streuung. Sie zielt von sich aus leicht mit,
 so stark wie ein häufiger (grauer) Zielsucher. Eingebaute Zielsucher verstärken das. Sie beginnt mit 3 Slots und erhält pro Spielabschnitt automatisch
 einen dazu.
 
@@ -276,7 +290,8 @@ einen dazu.
 - **Erste Karten:** Vorerst sind es nur vier, weitere kommen in Phase 6.
   - Notfallkern: überlebt einmal pro Level einen tödlichen Treffer, mit 25 Leben und 2 Sekunden Schutz.
   - Brandspur: Feuer hinter dem Roboter, liegt 2 Sekunden, 10 Schaden pro Sekunde, nur an Gegnern.
-  - Drohne: kreist um den Roboter und schießt 2 Mal pro Sekunde mit 5 Schaden.
+  - Drohne: kreist um den Roboter und zielt selbst. Sie schießt dieselben Schüsse wie die Hauptwaffe ihres Spielers,
+    mit 50 % weniger Schaden und 50 % weniger Schussfrequenz. Alle Erweiterungen der Hauptwaffe zählen mit.
   - Speed-Boost: fährt dauerhaft 25 % schneller.
 - Boss-Arenen sind fest gebaut, jeder Boss hat seine eigene. Man kommt in einem Aufzug an. Ist
   der Boss besiegt, öffnet sich ein zweiter Aufzug, der ins nächste Level fährt, sobald alle
@@ -391,7 +406,9 @@ verletzt auch andere Gegner.
 **Nahkämpfer:** Es gibt zwei Arten, jede in drei Stärken. Der Schläger holt sichtbar
 aus und schlägt dann zu. Der Springer stürmt aus kurzer Entfernung schnell nach vorn
 und macht danach eine kurze Pause. Gegner greifen an, sobald sie auf dem Bildschirm
-sind, vorher stehen sie still.
+sind. Ist ein Spieler in ihrem Raum oder Gang, kommen sie schon von
+bis zu 200 Pixel außerhalb, an jeder Seite gleich weit. Vorher stehen sie still. Wird ein
+wartender Gegner getroffen, wacht nur er auf. Schützen schießen erst, wenn sie im Bild sind.
 
 | Stärke | Leben | Schaden | Tempo |
 |---|---|---|---|
@@ -401,9 +418,10 @@ sind, vorher stehen sie still.
 
 **Eigenbeschuss:** Die Spieler können sich nicht gegenseitig treffen.
 
-**Geschosse:** Kein Geschoss fliegt weiter als bis zum Bildschirmrand. Wände stoppen
-Geschosse, außer ein Modifier sagt etwas anderes. Alle Waffen
-schießen bis zum Bildschirmrand, Reichweite ist kein Wert und kein Keyword.
+**Geschosse:** Schüsse der Gegner fliegen höchstens bis zum Bildschirmrand, die der Spieler
+an jeder Seite 200 Pixel weiter. Wände stoppen Geschosse, außer ein Modifier sagt etwas
+anderes. Alle Waffen mit Geschossen und die Drohne reichen so weit, nur der Zielkreis des
+Granatwerfers bleibt im Bild. Reichweite ist kein Wert und kein Keyword.
 
 **Leben:** Jeder Spieler hat 100 Leben. Die großen Lebensbalken stehen mit Zahl am
 unteren Bildschirmrand, Spieler 1 links und Spieler 2 rechts. Ihre Farbe geht von

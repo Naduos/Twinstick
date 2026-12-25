@@ -5,6 +5,7 @@ import '../src/gegner/index.js';
 import { melde } from '../src/kern/systeme.js';
 import { neuesSpiel, spielSchritt } from '../src/kern/spiel.js';
 import { leererRaum, setzeWelt } from '../src/kern/welt.js';
+import { schiesse } from '../src/kern/geschosse.js';
 import { inWand } from '../src/kern/kollision.js';
 import { LEER, stick } from '../src/kern/eingabe/format.js';
 import { neuerZufall, zufall } from '../src/kern/zufall.js';
@@ -53,6 +54,34 @@ test('Gegner stehen still, bis sie auf dem Bildschirm sind', () => {
   assert.ok(Math.abs(g.x - z.kamera.x) <= 640);
   warte(z, 30);
   assert.ok(g.x < 2300);
+});
+
+// Zwei Räume nebeneinander, die Grenze liegt bei x = grenze. Der Spieler steht links.
+function zweiRaeume(grenze, g) {
+  const z = spiel(), welt = leererRaum(4000, 1440);
+  welt.start = { x: 1280, y: 720 };
+  welt.raeume = [{ id: 0, x: 40, y: 40, b: grenze - 40, h: 1360 }, { id: 1, x: grenze, y: 40, b: 3960 - grenze, h: 1360 }];
+  setzeWelt(z, welt);
+  spielSchritt(z, [LEER, null]);
+  return { z, g: auf(z, { ...varianten[0], y: 720, ...g }) };
+}
+
+test('Im selben Gebiet kommen Gegner von bis zu 200 Pixel außerhalb, aus anderen Gebieten nicht', () => {
+  const nah = zweiRaeume(3000, { x: 2060 }), fern = zweiRaeume(3000, { x: 2090 }), nebenan = zweiRaeume(2000, { x: 2060 });
+  for (const { z } of [nah, fern, nebenan]) warte(z, 20);
+  assert.ok(nah.g.wach && nah.g.x < 2060);
+  assert.deepEqual([fern.g.wach, fern.g.x, nebenan.g.wach, nebenan.g.x], [false, 2090, false, 2060]);
+  const oben = zweiRaeume(3000, { x: 1280, y: 170 }), zuHoch = zweiRaeume(3000, { x: 1280, y: 150 });
+  for (const { z } of [oben, zuHoch]) warte(z, 5);
+  assert.deepEqual([oben.g.wach, zuHoch.g.wach], [true, false]);
+});
+
+test('Ein Treffer weckt nur den Getroffenen', () => {
+  const { z, g } = zweiRaeume(2000, { x: 2050, staerke: 'zaeh' }), anderer = auf(z, { ...varianten[0], x: 2050, y: 900 });
+  schiesse(z, { x: 1400, y: 720, richtung: { x: 1, y: 0 }, team: 'spieler', schaden: 5, tempo: 900 });
+  warte(z, 70);
+  assert.ok(g.leben < g.maxLeben && g.wach && g.x < 2050);
+  assert.deepEqual([anderer.wach, anderer.x], [false, 2050]);
 });
 
 test('Gegner finden um eine U-förmige Wand herum, auch durch einen engen Gang', () => {

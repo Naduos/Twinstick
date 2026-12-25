@@ -1,5 +1,7 @@
 // Was alle Gegner gemeinsam haben: aufwachen, Ziel suchen, hinfahren, Abstand halten.
 import { SICHT_B, SICHT_H, TAKT } from '../werte.js';
+import { gebieteBei } from '../gebiete.js';
+import { imKampfbereich } from '../kamera.js';
 import { bewegeKreis } from '../kollision.js';
 import { lebende } from '../schaden.js';
 import { tempofaktor } from '../wirkungen.js';
@@ -44,10 +46,24 @@ function halteAbstand(z, liste) {
   }
 }
 
+const DANEBEN = 60;       // so knapp neben einem Gebiet gehört ein Spieler noch dazu, etwa in einer Tür
+
+// Wer im Bild ist, wacht auf. Knapp daneben nur, wenn ein Spieler in seinem Gebiet ist. Ein Treffer weckt immer.
+function weckeAuf(z, meine, spieler) {
+  let hier = null;
+  for (const g of meine) {
+    if (g.wach) continue;
+    if (aufBildschirm(z, g) || g.leben < g.maxLeben) { g.wach = true; continue; }
+    if (!imKampfbereich(z, g)) continue;
+    hier ??= new Set(spieler.flatMap((s) => gebieteBei(z.welt, s, DANEBEN)));
+    if (gebieteBei(z.welt, g).some((r) => hier.has(r))) g.wach = true;
+  }
+}
+
 export function bewegeGegner(z) {
   const spieler = lebende(z.spieler);
   const meine = z.gegner.filter((g) => artVon(g) && !g.tot);
-  for (const g of meine) if (!g.wach && spieler.length && aufBildschirm(z, g)) g.wach = true;
+  if (spieler.length) weckeAuf(z, meine, spieler);
   const wach = meine.filter((g) => g.wach);
   if (!spieler.length || !wach.length) return;
   merkeZiele(z, spieler);

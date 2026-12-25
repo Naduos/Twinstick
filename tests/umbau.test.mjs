@@ -216,7 +216,7 @@ test('Werte vorher und nachher: besser, schlechter und leerer Slot', () => {
   const { s, neu } = spiel(), waffe = s.slots.standardwaffe, rakete = neu('raketenwerfer');
   assert.deepEqual(vergleiche(waffe, mitErweiterung(waffe, neu('mehrSchaden'))), [{ text: 'Schaden', vorher: '10', nachher: '14', gut: 1 }]);
   const feuer = neu('raketenwerfer', 'haeufig', neu('brennen'));
-  assert.deepEqual(vergleiche(feuer, mitErweiterung(feuer, neu('mehrSchaden')))[1], { text: 'Brennen', vorher: '5', nachher: '7', gut: 1 });
+  assert.deepEqual(vergleiche(feuer, mitErweiterung(feuer, neu('brennen'))), [{ text: 'Brennen', vorher: '60 %', nachher: '120 %', gut: 1 }]);
   const schnell = neu('raketenwerfer', 'haeufig', neu('schnellfeuer'));
   assert.deepEqual(vergleiche(schnell, ohneErweiterung(schnell, 0)), [{ text: 'Ladezeit', vorher: '2,9 s', nachher: '4 s', gut: -1 }]);
   assert.equal(vergleiche(null, rakete)[0].vorher, '-');

@@ -23,3 +23,9 @@
 - [x] Der Sniper zielt zusätzlich mit, häufig so stark wie ein häufiger Zielsucher, jede Stufe minimal mehr. Baut auf der Erweiterung Sniper auf
 - [x] Neun neue Erweiterungen: Ladung, Gedränge, Explosiv, Nachbeben, Streubombe, Implosion, Nachladen, Notfall und Teilen, mit Grafik. Baut auf „Grundlage für neun neue Erweiterungen“ in `kern` auf
 - [x] Reparatur heilt höchstens bis 66 % des maximalen Lebens, auch den Mitspieler über Teilen. Baut auf Paket 3.4 und den neun neuen Erweiterungen auf
+- [x] Doppelschuss teilt auch das Feuer von Brennen auf seine Schüsse auf, genau wie den Schaden. Baut auf „Brennen macht 5, 10, 15 oder 20 Schaden“ auf
+- [x] Balance: Brennen, Explosiv, Streuschuss und Splitter neu eingestellt. Baut auf „Balance“ im Bereich `kern` auf
+- [x] Schulter-Tools Störimpuls (Ring löscht gegnerische Schüsse) und Flammenwerfer (kurzer, breiter Feuerstoß), mit Grafik. Baut auf Paket 3.4, der Schockwelle und den neun neuen Erweiterungen auf
+- [x] Balance: Flammenwerfer macht über längere Zeit ähnlich viel Schaden wie Raketen- und Granatwerfer. Baut auf „Schulter-Tools Störimpuls und Flammenwerfer“ auf
+- [x] Die Drohne schießt mit der Standardwaffe ihres Spielers. Baut auf Paket 4.4 und 3.2 auf
+- [x] Flammenwerfer: 50 % mehr Reichweite und 25 % mehr Schaden. Baut auf „Balance: Flammenwerfer“ auf

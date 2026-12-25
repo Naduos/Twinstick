@@ -39,15 +39,17 @@ function gib(z, s, slot, sorte, stufe = 'haeufig', ...erweiterungen) {
 const lauf = (z, n, e = LEER) => { for (let i = 0; i < n; i++) spielSchritt(z, [e, LEER]); };
 const gegner = (z, dx, dy = 0, leben = 200) => neuerGegner(z, { art: 'x', x: X + dx, y: Y + dy, radius: 20, leben });
 
-test('Alle sieben Tools mit den abgesprochenen Keywords', () => {
+test('Alle neun Tools mit den abgesprochenen Keywords', () => {
   const k = (sorte) => beschreibung({ sorte }).keywords.toSorted().join(' ');
-  assert.deepEqual(alleSorten('schulter').toSorted(), ['granatwerfer', 'raketenwerfer', 'schildgenerator', 'schockwelle', 'sprint']);
+  assert.deepEqual(alleSorten('schulter').toSorted(), ['flammenwerfer', 'granatwerfer', 'raketenwerfer', 'schildgenerator', 'schockwelle', 'sprint', 'stoerimpuls']);
   assert.deepEqual(alleSorten('ruecken').toSorted(), ['panzerung', 'reparatur']);
   assert.equal(k('raketenwerfer'), 'cooldown explosion flaeche projektil schaden');
   assert.equal(k('granatwerfer'), 'cooldown explosion flaeche projektil schaden');
   assert.equal(k('schildgenerator'), 'cooldown dauer leben');
   assert.equal(k('sprint'), 'cooldown schaden');
   assert.equal(k('schockwelle'), 'cooldown flaeche schaden');
+  assert.equal(k('stoerimpuls'), 'cooldown flaeche');
+  assert.equal(k('flammenwerfer'), 'cooldown dauer flaeche schaden');
   assert.deepEqual([k('panzerung'), k('reparatur')], ['leben', 'leben']);
   const passt = alleSorten().filter((sorte) => beschreibung({ sorte }).art !== 'erweiterung' && passtHinein({ sorte: 'verstaerkung' }, { sorte }));
   assert.deepEqual(passt.toSorted(), ['panzerung', 'reparatur', 'schildgenerator']);
@@ -94,7 +96,8 @@ test('Doppelschuss, Schnellfeuer, Durchschlag und Brennen wirken in der Rakete',
   assert.ok(Math.abs(werteVon(s.slots.schulterL).schussrate - 0.35) < 1e-9);
   lauf(z, 60, L);
   assert.ok(a.brennt && b.brennt && !c.brennt);
-  assert.ok(Math.abs(200 - 60 * 1.75 * 1.5 - b.leben) < 6, `${b.leben}`);
+  const raketen = 60 * 1.75 * 1.5;                            // dazu bis hier einmal Feuer, ein Sechstel von 60 %
+  assert.ok(Math.abs(200 - raketen * 1.1 - b.leben) < 1e-6, `${b.leben}`);
   const n = spiel(), d = gegner(n.z, 200), e = gegner(n.z, 500);
   gib(n.z, n.s, 'schulterL', 'raketenwerfer', 'haeufig', 'durchschlag');
   lauf(n.z, 90, L);
@@ -332,7 +335,7 @@ test('Tote benutzen keine Tools, und alles bleibt reines JSON', () => {
 
 test('Jedes Bild jeder Animation lässt sich malen und sieht anders aus', () => {
   const { z } = spiel();
-  for (const [sorte, anzahl] of Object.entries({ raketenwerfer: 5, granatwerfer: 5, schildgenerator: 5, sprint: 4, schockwelle: 6, panzerung: 2, reparatur: 3 })) {
+  for (const [sorte, anzahl] of Object.entries({ raketenwerfer: 5, granatwerfer: 5, schildgenerator: 5, sprint: 4, schockwelle: 6, stoerimpuls: 5, flammenwerfer: 5, panzerung: 2, reparatur: 3 })) {
     const bilder = Array.from({ length: anzahl }, (_, nr) => JSON.stringify(baue(28, 18, beschreibung({ sorte }).teile(nr)).farben));
     assert.equal(new Set(bilder).size, anzahl, sorte);
     assert.equal(JSON.stringify(baue(28, 18, beschreibung({ sorte }).teile()).farben), bilder[0]);
@@ -366,8 +369,8 @@ test('Neue Erweiterungen in Tools: Größe, Langzeit und Streuschuss', () => {
   nah(werteVon(neu('raketenwerfer', 'groesse')).explosionsradius, 135.2);
   nah(werteVon(neu('granatwerfer', 'groesse')).explosionsradius, 202.8);
   nah(werteVon(neu('schildgenerator', 'langzeit')).dauer, 7);
-  assert.deepEqual(alleSorten().filter((sorte) => beschreibung({ sorte }).art !== 'erweiterung' && passtHinein({ sorte: 'langzeit' }, { sorte })), ['schildgenerator']);
-  for (const [sorte, schaden] of [['raketenwerfer', 90], ['granatwerfer', 67.5]]) {
+  assert.deepEqual(alleSorten().filter((sorte) => beschreibung({ sorte }).art !== 'erweiterung' && passtHinein({ sorte: 'langzeit' }, { sorte })), ['schildgenerator', 'flammenwerfer']);
+  for (const [sorte, schaden] of [['raketenwerfer', 81], ['granatwerfer', 60.75]]) {
     s.slots.schulterL = neu(sorte, 'streuschuss');
     z.gegner = [];
     const g = gegner(z, 125, 0, 1000);

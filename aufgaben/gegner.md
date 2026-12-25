@@ -13,3 +13,4 @@
 - [x] Vorarbeit für Paket 6.0: Gegner in Level 1 bis 6 bleiben mit drei Abschnitten gleich stark. Baut auf 4.3 auf
 - [x] Paket 6.2, Teil gegner: Jedes Biom kann eigene Gegnerarten anmelden, ohne Dateien von `gegner` zu ändern. Baut auf 6.0 auf
 - [x] Absturz behoben: Zerstört eine Explosion einen Explodierer, bleibt das Spiel nicht mehr stehen. Baut auf 2.4 auf
+- [x] Explosionen der Explodierer werden auch durchsichtiger, wenn viele zugleich im Bild sind. Baut auf der gleichen Aufgabe in `kern` auf

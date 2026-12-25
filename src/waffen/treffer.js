@@ -3,7 +3,7 @@ import { TAKT } from '../kern/werte.js';
 import { verletze } from '../kern/schaden.js';
 import { friereEin, springeUeber, zuendeAn } from '../kern/wirkungen.js';
 
-const SPLITTERSCHADEN = 0.3;          // Anteil vom Schaden des Schusses, pro Splitter
+const SPLITTERSCHADEN = 0.4;          // Anteil vom Schaden des Schusses, pro Splitter
 const BLITZSCHADEN = 0.4;             // Anteil vom Schaden des Treffers, pro Sprung
 const FROSTDAUER = 2;                 // Sekunden
 const BOMBENSCHADEN = 0.25;           // Anteil vom Schaden der Explosion, pro kleiner Bombe
@@ -11,9 +11,8 @@ const BOMBENSCHADEN = 0.25;           // Anteil vom Schaden der Explosion, pro k
 // Werte, an denen die Erweiterungen für das Keyword Schaden etwas ändern, dazu der Wert schaden selbst.
 // Jede Waffe und jedes Tool mit Schaden nimmt sie mit ...SCHADEN in ihre werte auf, sonst wirken sie dort nicht.
 export const SCHADEN = {
-  brennen: 0,                         // Schaden pro Sekunde und Stapel, jeder Treffer ist ein Stapel
-  feuerkraft: 1,                      // damit wird brennen malgenommen. Was den Schaden erhöht, erhöht auch das hier
-  brenndauer: 3,                      // Sekunden
+  brennen: 0,                         // 0.6 = das Feuer macht zusammen 60 % vom Schaden des Treffers, jeder Treffer ist ein Stapel
+  brenndauer: 3,                      // Sekunden, auf die sich das verteilt
   frost: 0,                           // 0.2 = Getroffene sind 20 % langsamer
   blitz: 0,                           // auf so viele Gegner springt ein Blitz über
 };
@@ -43,15 +42,12 @@ export const PROJEKTIL = {
   strahl: 0,                          // ab 1 werden aus den Schüssen Strahlen
   strahlbreite: 12,                   // halbe Breite eines Strahls in Pixeln
   knall: 0,                           // Explosiv: Anteil vom Schaden, den jeder Aufprall als Explosion macht
-  knallradius: 100,
+  knallradius: 80,
   ...FLAECHE, ...EXPLOSION,
 };
 
-// Fertiger Feuerschaden pro Sekunde und Stapel
-export const feuerschaden = (w) => w.brennen * w.feuerkraft;
-
 export const trefferWerte = (w) => ({
-  brennen: w.brennen > 0 ? { schaden: feuerschaden(w), dauer: Math.round(w.brenndauer / TAKT) } : null,
+  brennen: w.brennen > 0 ? { anteil: w.brennen, dauer: Math.round(w.brenndauer / TAKT) } : null,
   frost: w.frost > 0 ? { anteil: w.frost, dauer: Math.round(FROSTDAUER / TAKT) } : null,
   splitter: w.splitter > 0 ? { anzahl: w.splitter, anteil: SPLITTERSCHADEN } : null,
   blitz: w.blitz > 0 ? { anzahl: w.blitz, anteil: BLITZSCHADEN } : null,
@@ -71,6 +67,6 @@ export function explosionVon(w, schaden, radius = null) {
 export function triffGegner(z, ziel, schaden, { brennen, frost, blitz }, von) {
   verletze(z, ziel, schaden, von);
   if (frost) friereEin(z, ziel, frost);
-  if (brennen) zuendeAn(z, ziel, brennen, von);
+  if (brennen) zuendeAn(z, ziel, brennen, von, 1, schaden);
   if (blitz) springeUeber(z, { x: ziel.x, y: ziel.y }, { ziele: z.gegner, anzahl: blitz.anzahl, schaden: schaden * blitz.anteil, von, ohne: [ziel.id], brennen, frost });
 }

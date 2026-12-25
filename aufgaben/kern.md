@@ -43,3 +43,7 @@
 - [x] Feuer und Eis als Pixeleffekte statt fester Bilder: Lodernd und Raureif, auch für Spuren am Boden. Baut auf „Feuer stapelt“ auf
 - [x] Grundlage für den Sniper: Eine Erweiterung kann festlegen, dass sie nur einmal in einen Gegenstand passt, und einen Wert ganz am Ende malnehmen. Baut auf 3.0 auf
 - [x] Grundlage für neun neue Erweiterungen: Explosionen können nachbeben, kleine Bomben streuen, Gegner zur Mitte ziehen und mit jedem weiteren Getroffenen stärker werden, dazu Ladungen für Tools und weniger Schaden für Spieler. Baut auf der Vorbereitung für neue Erweiterungen und der Grundlage für den Strahl auf
+- [x] Balance: Brennen kann ein Anteil vom Schaden des Treffers sein, und bei Durchschlag mit Explosion zählt am selben Gegner nur die erste voll. Schüsse mit starkem Zielsucher kreisen nicht mehr endlos um einen Gegner. Baut auf „Feuer stapelt“ und „Grundlage für neun neue Erweiterungen“ auf
+- [x] Kampf bis 25 % außerhalb des Bildschirms: Schüsse der Spieler fliegen so weit hinaus, und Gegner kommen von dort, sobald jemand in ihrem Gebiet ist. Baut auf 2.0, 6.1 und „Gebiete einer Map dürfen jede Form haben“ auf
+- [x] Der Kampf reicht an jeder Seite 200 Pixel über den Bildschirm hinaus statt 25 %. Baut auf „Kampf bis 25 % außerhalb des Bildschirms“ auf
+- [x] Sind viele Explosionen zugleich im Bild, werden sie durchsichtiger: ab der vierten großen, höchstens bis 50 % deckend. Baut auf 2.12 auf

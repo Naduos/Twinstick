@@ -5,6 +5,7 @@
 - Die Waffe schießt automatisch weiter, solange `feuern` in der Eingabe an ist: rechter Stick ausgelenkt oder linke Maustaste gehalten. Sonst schießt sie nicht.
 - Alle Waffen schießen bis zum Bildschirmrand, eine Reichweite als Wert gibt es nicht.
 - Die Waffe zielt von sich aus leicht mit (`verfolgen: 2`), so stark wie ein häufiger Zielsucher. Eingebaute Zielsucher werden dazu addiert. Für Tools gilt das nicht.
+- Die Drohne (Karte in `ablauf`) schießt mit derselben Waffe, aber halbem `schaden` und halber `schussrate`. Alles andere rechnet sich daraus, neue Erweiterungen wirken also von selbst auch auf sie. Die Karte schreibt `s.drohne`, `feuereDrohne` schießt, der Stand steht in `s.drohnenfeuer`.
 - Jede Erweiterung hat eine eigene Datei in `erweiterungen/`, dazu eine Zeile in `erweiterungen/index.js`. `platine([...])` macht das Bild.
 - `schussbild.js`: Aussehen der Schüsse, je nach eingebauten Erweiterungen.
 
@@ -14,22 +15,23 @@
 | Schnellfeuer | Cooldown | +40 % | +50 % | +60 % | +70 % |
 | Doppelschuss, zusammen mehr Schaden | Projektil | +50 % | +63 % | +75 % | +88 % |
 | Durchschlag, Gegner | Projektil | 1 | 2 | 3 | 4 |
-| Brennen, pro Sekunde, 3 Sekunden lang | Schaden | 5 | 10 | 15 | 20 |
+| Brennen, Anteil vom Schaden des Treffers, auf 3 Sekunden verteilt | Schaden | 60 % | 75 % | 90 % | 105 % |
 | Zielsucher, `verfolgen` | Projektil | 2 | 2,5 | 3 | 3,5 |
 | Streuschuss, Schüsse als Fächer (Breite in Grad) | Projektil | 3 (32) | 5 (40) | 7 (48) | 9 (56) |
 | Sniper, Schaden (immer 70 % weniger Schüsse) | Projektil | 4-fach | 5-fach | 6-fach | 7-fach |
 | Sniper, `verfolgen` | Projektil | 2 | 2,1 | 2,2 | 2,3 |
-| Splitter, beim Treffer, je 30 % Schaden | Projektil | 2 | 3 | 4 | 5 |
+| Streuschuss, jeder Schuss schwächer | Projektil | -10 % | -15 % | -20 % | -25 % |
+| Splitter, beim Treffer, je 40 % Schaden | Projektil | 2 | 3 | 4 | 5 |
 | Kettenblitz, Sprünge, je 40 % Schaden | Schaden | 1 | 2 | 3 | 4 |
 | Frost, 2 Sekunden lang langsamer | Schaden | 20 % | 25 % | 30 % | 35 % |
 | Strahl, Schaden und Fläche | Projektil | -30 % | -22 % | -13 % | -5 % |
 | Größe: Kreis von Explosionen, Breite des Strahls | Fläche | +30 % | +38 % | +45 % | +53 % |
-| Langzeit: Dauer des Schilds | Dauer | +40 % | +50 % | +60 % | +70 % |
+| Langzeit: Dauer von Schild und Flamme | Dauer | +40 % | +50 % | +60 % | +70 % |
 | Verstärkung: Panzerung, Reparatur, Schild | Leben | +40 % | +50 % | +60 % | +70 % |
 | Ladung, zusätzliche Ladungen für Schulter-Tools | Cooldown | 1 | 2 | 3 | 4 |
 | Ladung, angesparte Schüsse der Standardwaffe | Cooldown | 2 | 4 | 6 | 8 |
 | Gedränge, mehr Schaden pro weiterem Getroffenen | Fläche | 15 % | 19 % | 23 % | 26 % |
-| Explosiv, Explosion mit Kreis 100, Schaden | Projektil | 25 % | 31 % | 38 % | 44 % |
+| Explosiv, Explosion mit Kreis 80, Schaden | Projektil | 18 % | 23 % | 28 % | 33 % |
 | Nachbeben, Schaden | Explosion | 40 % | 50 % | 60 % | 70 % |
 | Streubombe, kleine Bomben, je 25 % Schaden | Explosion | 3 | 4 | 5 | 6 |
 | Implosion, Teil des Wegs zur Mitte | Explosion | 40 % | 50 % | 60 % | 70 % |
@@ -38,8 +40,8 @@
 | Notfall: Panzerung, weniger Schaden | Leben | 25 % | 31 % | 38 % | 44 % |
 | Teilen, Anteil für den Mitspieler | Leben | 15 % | 25 % | 35 % | 45 % |
 
-- **Streuschuss** (`faecher.js`): Trifft ein Fächer denselben Gegner mehrmals, macht der erste Treffer vollen Schaden, jeder weitere 25 %, auch bei Explosionen. Mit Doppelschuss kommt der ganze Fächer zweimal, jeder zählt für sich. Von selbst zielt nur der mittlere Schuss leicht mit, mit eingebautem Zielsucher oder Sniper lenken alle.
-- **Brennen** stapelt: Jeder Treffer legt einen eigenen Stapel auf, der einzeln abläuft, auch Splitter und Blitz. Trifft ein Fächer denselben Gegner mehrmals, ist der erste Stapel voll, jeder weitere 25 %. Mehrere in einer Waffe zählen zusammen. Was den Schaden erhöht, erhöht auch das Feuer: Mehr Schaden, Sniper und mehrere Strahlen. Ein einzelner Strahl macht es nicht schwächer. Eine neue Erweiterung mit mehr `schaden` braucht denselben Anteil bei `feuerkraft`.
+- **Streuschuss** (`faecher.js`): Trifft ein Fächer denselben Gegner mehrmals, macht der erste Treffer vollen Schaden, jeder weitere 25 %, auch bei Explosionen. Jeder Schuss ist schwächer, bei mehreren Streuschüssen zählt nur der Abzug des seltensten. Mit Doppelschuss kommt der ganze Fächer zweimal, jeder zählt für sich. Von selbst zielt nur der mittlere Schuss leicht mit, mit eingebautem Zielsucher oder Sniper lenken alle.
+- **Brennen** stapelt: Jeder Treffer legt einen eigenen Stapel auf, der einzeln abläuft, auch Splitter und Blitz. Trifft ein Fächer denselben Gegner mehrmals, ist der erste Stapel voll, jeder weitere 25 %. Mehrere in einer Waffe zählen zusammen. Das Feuer richtet sich immer nach dem Schaden des Treffers, der es gelegt hat. Was den Schaden ändert, ändert also von selbst auch das Feuer, und Splitter, Blitze, Nachbeben und kleine Bomben zünden nur mit ihrem eigenen kleineren Schaden an.
 - **Sniper**: höchstens einer pro Waffe oder Tool (`einzeln`). Die Bremse gilt zuletzt (`mal`): Schnellfeuer wirkt nur auf die schon gebremste Schussrate. Bei Tools verlängert sie die Ladezeit, Rakete 4 auf 13,3 s. Pro Sekunde macht er allein 20, 50, 80 oder 110 % mehr Schaden. Er zielt wie ein Zielsucher mit und wird mit Zielsuchern zusammengezählt.
 - **Splitter und Kettenblitz** (`treffer.js`): Bei Raketen und Granaten fliegen die Splitter rundum, und der Blitz springt auf Gegner, die die Explosion nicht getroffen hat.
 - **Strahl** (`faecher.js`, `strahlbild.js`): Aus jedem Schuss wird ein Strahl, der sofort alle Gegner bis zur Wand trifft. Einrichtung stoppt ihn, Durchschlag lässt ihn durch 1 bis 4 Dinge gehen.
@@ -58,7 +60,7 @@
 - **Implosion**: Zähe Gegner werden halb so weit gezogen, Bosse gar nicht, Angriffe laufen weiter. Mehrere addieren sich, höchstens bis zur Mitte.
 - Nachbeben und kleine Bomben ziehen auch, kleine Bomben beben auch nach. Beide geben Feuer und Frost weiter, lösen aber keine Splitter, Blitze oder neuen Bomben aus.
 - Bei Streuschuss und Strahl gilt auch für Explosionen, Beben und Bomben: Am selben Gegner zählt die erste voll, jede weitere 25 %.
-- **Nachladen**: verlängert beide Schilde ohne Grenze, Gegner beider Spieler zählen. Voller wird der Schild nicht. Kleine Gegner mit `anteil` zählen entsprechend weniger, Selbstsprengung zählt nicht.
+- **Nachladen**: verlängert beide Schilde ohne Grenze, den Flammenwerfer höchstens auf das Doppelte, Gegner beider Spieler zählen. Voller wird der Schild nicht. Kleine Gegner mit `anteil` zählen entsprechend weniger, Selbstsprengung zählt nicht.
 - **Notfall** (`tools/leben.js`): unter 35 % Leben, jeder Empfänger für sich. In der Panzerung höchstens 75 % weniger Schaden.
 - **Teilen**: Der Träger behält alles. Bei Panzerung und Reparatur egal wie weit weg, der Schild des Mitspielers wird stärker und reicht weiter nur bis 320. Allein gespielt kommt Teilen nicht als Fund vor.
 
@@ -67,7 +69,7 @@
 - Cooldown: `ladungen: 0` in `werte`. Den Rest macht `schulter.js`.
 - Fläche: `...FLAECHE` aus `treffer.js`, bei Geschossen macht der Kern den Rest. Sonst `gedraenge` selbst rechnen, siehe `tools/schockwelle.js`.
 - Explosion: `...EXPLOSION` aus `treffer.js` und die Explosion mit `explosionVon(...)` bauen. In `...PROJEKTIL` ist beides schon dabei.
-- Dauer: `nachladen: 0` und in `verlaengereSchilde(...)` mit verlängern, siehe `tools/schildgenerator.js`.
+- Dauer: `nachladen: 0` und in `verlaengereSchilde(...)` mit verlängern, siehe `tools/schildgenerator.js` und `tools/flammenwerfer.js`.
 - Leben: `...LEBEN` aus `tools/leben.js` und jede Wirkung mit `anteilFuer(...)` malnehmen.
 
 `tests/erweiterungen.test.mjs` prüft, dass die Werte für Cooldown, Fläche und Explosion da sind.
@@ -103,10 +105,14 @@ Jedes Tool hat eine eigene Datei in `tools/`, dazu eine Zeile in `tools/index.js
 | Schildgenerator | Cooldown, Dauer, Leben | **Schild 35** für 5 s, auch für den Mitspieler bis 320 Abstand | 12 s |
 | Sprint | Schaden, Cooldown | 208 weit in Fahrtrichtung, unverwundbar, **25 Schaden** beim Rammen. Jeder Gerammte startet einen eigenen Kettenblitz | 4 s |
 | Schockwelle | Schaden, Cooldown, Fläche | Ring bis 160 Abstand, läuft in 0,4 s nach außen und trifft jeden einmal, **40 Schaden**. Bleibt am Startort. Wände und Einrichtung wie bei einer Explosion, ein Kettenblitz pro Welle | 6 s |
+| Störimpuls | Cooldown, Fläche | Ring bis **240 Abstand**, läuft in 0,4 s nach außen und löscht gegnerische Geschosse. Kein Schaden. Bleibt am Startort, Wände halten ihn auf | 10 s |
+| Flammenwerfer | Schaden, Cooldown, Fläche, Dauer | 2 s Feuer nach vorn, 300 weit und 50 Grad breit, folgt dem Zielen. **70 Schaden** an jedem, der die ganze Zeit darin steht, dazu Brennen mit 60 % schon eingebaut. Wände halten es auf, zerstörbare Einrichtung geht kaputt | 6 s |
 | Panzerung | Leben | **+50 maximale Leben**, heilt beim Einbauen um so viel | |
 | Reparatur | Leben | nach je 5 getöteten Gegnern **20 Leben**, höchstens bis 66 % des maximalen Lebens, auch beim Mitspieler über Teilen | |
 
 - Schulter-Tools lösen pro Drücken einmal aus und melden sich mit `schultertool(...)` aus `tools/schulter.js` an. Schaden von Rakete und Granate steckt ganz in der Explosion.
+- **Störimpuls** löscht alles, was mit `team: 'gegner'` in `z.geschosse` steht. Was Gegner im Bogen werfen, steht in eigenen Listen und bleibt. Gedränge verkürzt hier die Ladezeit: 3 bis 5 % pro gelöschtem Schuss, zusammen höchstens die Hälfte.
+- **Flammenwerfer** trifft alle 10 Schritte, jeder Treffer ist ein kleiner Stapel Feuer. Langzeit macht ihn länger und damit auch stärker. Nachladen verlängert ihn, höchstens auf das Doppelte. Der Kettenblitz springt pro Gegner nur einmal je Einsatz, mit 40 % von 70 Schaden. Über längere Zeit macht er 19 Schaden pro Sekunde, wenn der Gegner immer im Feuer steht, bei drei Vierteln der Zeit 14. Die Rakete macht 15, die Granate 9. Gedränge zählt bei jedem Treffer, wie viele gerade im Feuer stehen.
 - Der Cooldown heißt `schussrate`, also Benutzungen pro Sekunde, damit Schnellfeuer darauf wirkt.
 
 ### Für die Anzeige: was im Gegenstand steht
