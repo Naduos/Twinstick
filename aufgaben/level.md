@@ -16,3 +16,4 @@
 - [x] Name des Bioms steht am Abschnittsanfang statt "Abschnitt 1" aus Paket 6.2. Baut auf 6.1 und 6.2 auf
 - [x] Gebiete in jeder Form am Ausgang, in Türräumen und beim Prüfen der Map eines Bioms. Vorarbeit für 6.3 und 6.4, baut auf 6.1 auf
 - [x] Entwicklermenü springt in jedes Level und zu jedem Boss. Baut auf 6.1 und dem Teil in `kern` auf
+- [ ] (in Arbeit) Der Levelname rückt nach oben, solange die große Karte offen ist. Baut auf der Taste für die große Karte in `kern` auf
