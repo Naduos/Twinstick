@@ -6,7 +6,7 @@ Ein Boss in zwei Teilen: Erst kämpft die Insektenmutter, dann frisst sie der Sa
 - **Insektenmutter:** nah mit Klingen, fern mit Säure, die kurz bremst. Bei 80 % ihrer Leben kommt der Wurm. Während des Auftritts ist niemand verwundbar.
 - **Name:** `name.js` lässt den Boss erst "Insektenmutter" und dann "Sandwurm" heißen, überall, wo der Kern den Namen zeigt.
 - **Zahlen zum Anpassen:** alle in `zahlen.js`.
-- `LEBEN` 13500 (zu zweit 21600) ist das Ergebnis simulierter Kämpfe mit der Ausrüstung aus `testausruestung.js`: der ganze Kampf dauert allein etwa 3 Minuten, zu zweit 2,5 bis 3,5.
+- `LEBEN` 17550 (zu zweit 28080): Robert wollte 30 % mehr als die ersten 13500. In simulierten Kämpfen dauert der ganze Kampf mit der Ausrüstung aus `testausruestung.js` etwa 3,5 Minuten, mit sehr starker Ausrüstung nur 35 bis 90 Sekunden.
 - **Treffbar ist nur der Kopf.** Der Körper schluckt Schüsse ohne Schaden. Dafür setzt `koerper.js` in jedem Schritt unsichtbare, unzerstörbare Dinge in `z.einrichtung`, auch für Löcher. Wer im Weg steht, wird zur Seite geschoben.
 - **Reihenfolge:** In Phase 1 wechseln Sprung mit Hälften und Kopfschläge mit Schwanz. Ab 66 % kommen vor jedem Sprung 1 bis 4 Angriffe, Schläge und Zunge abwechselnd (`plane` in `kampf.js`). Ab 33 % platzen dabei alle 8 Sekunden Parasiten heraus.
 - **Unverwundbar** ist er, während er durch die Hälften schnellt. Der Lebensbalken bleibt stehen, weil `schonBis` jeden Schritt nur um 2 verlängert wird.

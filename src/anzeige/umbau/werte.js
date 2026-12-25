@@ -17,7 +17,7 @@ const ZEILEN = [
   { text: 'Ladungen', nicht: 'standardwaffe', wert: (w) => (w.ladungen === undefined ? undefined : 1 + w.ladungen) },
   { text: 'Vorrat', wert: (w) => w.vorrat },
   { text: 'Schüsse', wert: (w) => (w.schuesse ? w.schuesse * (1 + (w.faecher ?? 0)) : undefined) },
-  { text: 'Brennen', wert: (w) => (w.brennen === undefined ? undefined : w.brennen * w.feuerkraft) },
+  { text: 'Brennen', wert: (w) => (w.brennen === undefined ? undefined : w.brennen * w.feuerkraft * (w.salvenschaden ?? 1)) },
   { text: 'Frost', einheit: ' %', wert: (w) => (w.frost === undefined ? undefined : w.frost * 100) },
   { text: 'Splitter', wert: (w) => w.splitter },
   { text: 'Kettenblitz', wert: (w) => w.blitz },

@@ -1,5 +1,5 @@
 // Alle Zahlen zum Anpassen. Zeiten in Schritten, 60 sind eine Sekunde. Längen in Pixeln der Welt.
-export const LEBEN = 13500, LEBEN_ZU_ZWEIT = 1.6;
+export const LEBEN = 17550, LEBEN_ZU_ZWEIT = 1.6;
 export const PHASE_2 = 0.66, PHASE_3 = 0.33;
 
 // Die Insektenmutter ist nur der Anfang: Bei frisstBei ihrer Leben kommt der Wurm. Ihre Leben zählen nicht zu seinen.
