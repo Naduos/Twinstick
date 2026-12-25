@@ -7,7 +7,8 @@ import { AUFTRITT } from '../zahlen.js';
 import { kampf } from '../zustand.js';
 import { R } from './grundlage.js';
 
-const MUTTER = 'Insektenmutter', WURM = 'Sandwurm', Y = 246, GROSS = 4, HOCH = 40, ANFANG = 130, SPLITTER = 60, WEG = 20;
+// LEVELNAME: So lange steht der Name schon oben groß im Bild wie bei jedem Level, erst danach kommt er hier.
+const MUTTER = 'Insektenmutter', WURM = 'Sandwurm', Y = 200, GROSS = 4, HOCH = 40, ANFANG = 130, LEVELNAME = 120, SPLITTER = 60, WEG = 20;
 
 // Jeder Bildpunkt des Schriftzugs mit dem Brocken, zu dem er gehört. Krümel fliegen einzeln.
 let punkte = null;
@@ -41,7 +42,7 @@ export function maleSchrift(ctx, z) {
   const b = kampf(z);
   if (!b || b.ab === null || z.phase === 'verloren') return;
   const text = (t, reihe, sichtbar) => { if (sichtbar <= 0) return; ctx.globalAlpha = Math.min(1, sichtbar); maleText(ctx, t, SICHT_B / 2, Y * PIXEL, reihe, GROSS); ctx.globalAlpha = 1; };
-  if (b.gefressenAm === null) { text(MUTTER, 'violett', (ANFANG - (z.schritt - b.ab)) / WEG); return; }
+  if (b.gefressenAm === null) { const seit = z.schritt - Math.max(b.ab, z.level.seit + LEVELNAME); text(MUTTER, 'violett', Math.min(seit / 8, (ANFANG - seit) / WEG)); return; }
   const seit = z.schritt - b.gefressenAm, bricht = AUFTRITT.frisst;
   if (seit < bricht) { text(MUTTER, 'violett', seit / 8); return; }
   const wurm = seit - bricht - 16, ende = AUFTRITT.bricht + AUFTRITT.liegt;

@@ -92,7 +92,7 @@ function maleWurm(ctx, z, oben) {
   const b = kampf(z);
   if (!b?.wurm || (!b.koerper.length && !b.kopf) || inDerLuft(b) !== oben) return;
   const liste = b.koerper.length ? ringe(b.koerper) : [], imBoden = !b.kopf, zittert = b.zustand === 'stirbt' && z.schritt % 4 < 2 ? 3 : 0;
-  const tiefe = (p) => { const weit = Math.min(p.bisLoch, imBoden ? p.s : Infinity) / PIXEL; return weit > 42 ? 0 : Math.min(DUNKEL, Math.floor((1 - weit / 42) * 6)); };
+  const tiefe = (p) => { const weit = Math.min(p.bisLoch, imBoden ? p.s : Infinity) / PIXEL; return weit > 34 ? 0 : Math.min(DUNKEL, Math.floor((1 - weit / 34) * 6)); };
   const stuecke = liste.map((p, i) => ({ p, f: ring(winkelNr(p.r, DREHUNGEN), breite(b, p.hoch), tiefe(p), i % 3) }));
   let kopf = null;
   if (b.kopf) {
@@ -106,10 +106,10 @@ function maleWurm(ctx, z, oben) {
   ctx.globalAlpha = 0.45; lege(ctx, s); ctx.globalAlpha = 1;
   const blitzt = kopf && z.schritt - (b.getroffenAm ?? -9) < 3 && b.zustand !== 'stirbt';
   for (const { p, f } of stuecke) maleFigur(ctx, f, p.x + zittert, p.y);
-  if (b.wunde !== null && kopf) maleWunde(ctx, z, b);
   if (b.zustand === 'stirbt') maleBeulen(ctx, z, b, stuecke);
   if (!kopf) return;
   maleFigur(ctx, kopf.f, kopf.x + zittert, kopf.y);
+  if (b.wunde !== null) maleWunde(ctx, z, b);
   if (blitzt) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.28; maleFigur(ctx, kopf.f, kopf.x, kopf.y); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
 }
 export const maleUnten = (ctx, z) => maleWurm(ctx, z, false);

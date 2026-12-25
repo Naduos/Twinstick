@@ -1,6 +1,6 @@
 // Farben, Rauschen und eine kleine Zeichenfläche für alle Bilder dieses Bosses. Maße in Bildpunkten.
 import { REIHEN, raster, streu } from '../../kern/pixel/farben.js';
-import { PIXEL, figurAus, leinwand } from '../../kern/pixel/bilder.js';
+import { PIXEL, leinwand } from '../../kern/pixel/bilder.js';
 import { baue } from '../../kern/pixel/figur.js';
 import { SICHT_B, SICHT_H } from '../../kern/werte.js';
 
@@ -54,7 +54,35 @@ export class Flaeche {
     t.farben.forEach((c, n) => c && this.setze(x + (n % g) - g / 2 + 0.5, y + Math.floor(n / g) - g / 2 + 0.5, c));
   }
 }
-export const bild = (name, b, h, male) => figurAus(`boss3/${name}`, () => { const f = new Flaeche(b, h); male(f); return f; });
+
+// Wie figurAus aus dem Kern, nur in einem Rutsch gefüllt: Der Wurm braucht große Bilder in vielen Drehungen.
+const zahlen = new Map();
+function rgba(f) {
+  let n = zahlen.get(f);
+  if (!n) zahlen.set(f, (n = [1, 3, 5, 7].map((i) => (i < f.length ? parseInt(f.slice(i, i + 2), 16) : 255))));
+  return n;
+}
+export function alsLeinwand({ b, h, farben }, schwarz = false) {
+  const c = leinwand(b, h), ctx = c.getContext('2d'), d = ctx.createImageData(b, h);
+  for (let i = 0; i < farben.length; i++) {
+    if (!farben[i]) continue;
+    if (schwarz) { d.data[i * 4 + 3] = 255; continue; }
+    const f = rgba(farben[i]);
+    for (let k = 0; k < 4; k++) d.data[i * 4 + k] = f[k];
+  }
+  ctx.putImageData(d, 0, 0);
+  return c;
+}
+const fertig = new Map();
+export function bild(name, b, h, male) {
+  let f = fertig.get(name);
+  if (!f) {
+    const flaeche = new Flaeche(b, h);
+    male(flaeche);
+    fertig.set(name, (f = { b, h, bild: alsLeinwand(flaeche), schatten: alsLeinwand(flaeche, true) }));
+  }
+  return f;
+}
 
 // Alles, was sich in jedem Bild ändert und trotzdem im Raster der Bildpunkte bleiben soll, entsteht auf einer Leinwand
 // von der Größe des Bildschirms in Bildpunkten und wird dann vergrößert.

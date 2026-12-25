@@ -8,7 +8,7 @@ import { PARASIT, abstand, drehe, mische, richtung } from './zustand.js';
 
 const SICHTBAR = ['schlaege', 'schwanz', 'zunge'];
 export const parasiten = (z) => z.gegner.filter((g) => g.art === PARASIT && !g.tot);
-export const wundstelle = (b) => mische(b.loch, b.kopf, 0.45);
+export const wundstelle = (b) => mische(b.loch, b.kopf, 0.36);
 
 function platze(z, b) {
   const ort = wundstelle(b);

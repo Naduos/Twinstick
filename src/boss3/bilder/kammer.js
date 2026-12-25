@@ -2,10 +2,10 @@
 import { BASIS, biomVon } from '../../kern/biome.js';
 import { naechsteStation } from '../../kern/run.js';
 import { raster, streu, stufe } from '../../kern/pixel/farben.js';
-import { PIXEL, leinwand, maleFigur, maleSchein } from '../../kern/pixel/bilder.js';
+import { maleFigur, maleSchein } from '../../kern/pixel/bilder.js';
 import { ECKE, HALB, HAUT, MITTE, TUNNEL } from '../arena.js';
 import { kampf } from '../zustand.js';
-import { F, FLACH, Flaeche, R, RUND, TAU, bild, bp, kreis, lege, rauschen, vieleck, zit } from './grundlage.js';
+import { F, FLACH, Flaeche, R, RUND, TAU, alsLeinwand, bild, bp, kreis, lege, rauschen, vieleck, zit } from './grundlage.js';
 
 const B = 480, H = 345, S = 8, BB = B + 2 * S, HH = H + 2 * S;
 const M = { x: bp(MITTE.x), y: bp(MITTE.y) }, RX = bp(HALB.x), RY = bp(HALB.y);
@@ -84,19 +84,8 @@ function baueKammer() {
     }
   }
   for (const p of pilze) f.teil(Math.ceil(p.g) * 2 + 4, pilz(p.g), p.x - B / 2, p.y - H / 2);
-  return { boden: alsLeinwand(f), pulse: pulse.map(alsLeinwand) };
+  return { boden: alsLeinwand(f), pulse: pulse.map((p) => alsLeinwand(p)) };
 }
-function alsLeinwand({ b, h, farben }) {
-  const c = leinwand(b, h), ctx = c.getContext('2d'), daten = ctx.createImageData(b, h);
-  farben.forEach((f, i) => {
-    if (!f) return;
-    const n = parseInt(f.slice(1), 16);
-    daten.data.set([n >> 16, (n >> 8) & 255, n & 255, 255], i * 4);
-  });
-  ctx.putImageData(daten, 0, 0);
-  return c;
-}
-
 export function maleKammer(ctx, z) {
   if (!kampf(z)) return;
   fertig ??= baueKammer();

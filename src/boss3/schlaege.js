@@ -8,7 +8,8 @@ import { brichAuf } from './koerper.js';
 import { SCHLAG, SCHWANZ } from './zahlen.js';
 import { abstand, drehe, mische, richtung, sanft, wechsle, weiter } from './zustand.js';
 
-const RUHE = 78, HINTEN = -34;
+export const RUHE = 190;
+const HINTEN = -34;
 
 export function beginneSchlaege(z, b) {
   b.schlag = { nr: 0, von: zufallGanz(z.zufall, SCHLAG.von, SCHLAG.bis) };
@@ -60,7 +61,7 @@ function stelleFuerSchwanz(z, b) {
   if (b.nochSchwaenze % 2 === 0) { const s = abwechselnd(z, b); if (s) return hinein(s, 45); }
   for (let i = 0; i < 60; i++) {
     const p = { x: 80 + zufall(z.zufall) * 1120, y: 80 + zufall(z.zufall) * 570 };
-    if (abstand(hinein(p, 60), p) < 1 && abstand(p, b.loch) > 230 && !b.schwaenze.some((q) => abstand(p, q) < 130)) return p;
+    if (abstand(hinein(p, 60), p) < 1 && abstand(p, b.loch) > 230 && abstand(p, b.kopf) > 200 && !b.schwaenze.some((q) => abstand(p, q) < 130)) return p;
   }
   return { x: MITTE.x, y: 610 };
 }

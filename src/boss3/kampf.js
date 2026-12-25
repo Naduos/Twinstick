@@ -3,13 +3,13 @@ import { UNVERWUNDBAR, boss } from '../kern/bosse.js';
 import { bebe } from '../kern/kamera.js';
 import { lebende, neueId, neuerGegner, verletze } from '../kern/schaden.js';
 import { zufall, zufallGanz } from '../kern/zufall.js';
-import { BILD, MITTE, TUNNEL, arena, hinein, oeffneEcke, schliesseHaut } from './arena.js';
+import { BILD, MITTE, TUNNEL, arena, hinein, oeffneEcke, platzBis, schliesseHaut } from './arena.js';
 import { krach, lebt, mitteDerSpieler, abwechselnd, setzeKopf, staub, ton, verstecke } from './hilfen.js';
 import { brichAuf, raeumeKoerperWeg, rechneKoerper, verlasseLoecher } from './koerper.js';
 import { neueMutter, rechneMutter, rechneSaeure } from './mutter.js';
 import { wechselnderName } from './name.js';
 import { raeumeParasiten, rechneParasiten } from './parasiten.js';
-import { beginneSchlaege, rechneSchlaege, rechneSchwaenze, rechneSchwanz } from './schlaege.js';
+import { RUHE, beginneSchlaege, rechneSchlaege, rechneSchwaenze, rechneSchwanz } from './schlaege.js';
 import { beginneSprung, rechneHaelfte, rechneSprung, rechneZieht } from './sprung.js';
 import { gibTestausruestung } from './testausruestung.js';
 import { AUFTRITT, KOMMT, KOPF, LEBEN, LEBEN_ZU_ZWEIT, MUTTER, PHASE_2, PHASE_3, SCHLAG, STERBEN, TAUCHT, ZUNGE } from './zahlen.js';
@@ -99,7 +99,7 @@ const ZUSTAENDE = {
     schuetzeAlle(z);
     const t = sanft((seit - 14) / (AUFTRITT.bricht - 14));
     if (seit === 14) { ton(z, 'bruellt', b.loch); bebe(z, 8, 50); }
-    if (seit >= 14) setzeKopf(b, g, weiter(b.loch, b.blick, 20 + t * 180), 60 * (1 - t), 45);
+    if (seit >= 14) setzeKopf(b, g, weiter(b.loch, b.blick, 20 + t * (platzBis(b.loch, b.blick, 70, 310) - 20)), 60 * (1 - t), 45);
     if (seit < AUFTRITT.bricht) return;
     krach(z, b, b.kopf, 'schlag', 10);
     g.schonBis = 0;
@@ -131,7 +131,7 @@ const ZUSTAENDE = {
     wechsle(z, b, 'kommt');
   },
   kommt(z, b, g, seit) {
-    setzeKopf(b, g, weiter(b.loch, b.blick, 10 + 65 * sanft(seit / KOMMT)), 60 - 35 * (seit / KOMMT));
+    setzeKopf(b, g, weiter(b.loch, b.blick, 10 + (RUHE - 10) * sanft(seit / KOMMT)), 60 - 35 * (seit / KOMMT));
     if (seit < KOMMT) return;
     if (b.zuletzt === 'zunge') beginneZunge(z, b); else beginneSchlaege(z, b);
   },
@@ -197,9 +197,10 @@ function weiterImPlan(z, b) {
 
 export function rechneKampf(z) {
   const b = z.sandwurm, g = b && bossVonHier(z);
-  if (!g) return;
+  if (!b) return;
   b.staub = b.staub.filter((s) => z.schritt < s.ab + 50);
   b.spritzer = b.spritzer.filter((s) => z.schritt < s.ab + 40);
+  if (!g) return;
   if (b.wurm && b.zustand !== 'stirbt') {
     const teil = g.leben / g.maxLeben, phase = teil <= PHASE_3 ? 3 : teil <= PHASE_2 ? 2 : 1;
     if (phase > b.phase) { b.phase = phase; ton(z, 'bruellt', b.kopf); if (phase === 3) b.parasitenAb = z.schritt + 60; }
