@@ -8,7 +8,7 @@ import '../src/ablauf/index.js';
 import '../src/level/index.js';
 import '../src/boss1/index.js';
 import '../src/anzeige/index.js';
-import { ORTE, ausruestungVon, einstellung, pruefeAusruestung, setzeAusruestung, setzeOrt, startpunkte } from '../src/kern/entwickler.js';
+import { ORTE, ausruestungVon, einstellung, leereAusruestung, pruefeAusruestung, setzeAusruestung, setzeOrt, startpunkte } from '../src/kern/entwickler.js';
 import { BASIS, biom } from '../src/kern/biome.js';
 import { boss, bosseIn } from '../src/kern/bosse.js';
 import { neuerGegner, verletze } from '../src/kern/schaden.js';
@@ -132,6 +132,19 @@ test('Tool, Seltenheit und Erweiterungen einzeln wählen, für beide übernehmen
   assert.equal(a().slots.standardwaffe.erweiterungen.length, 0);
   druecke(B); assert.equal(seite(), 'entwickler');
   assert.equal(z.phase, 'start');
+});
+
+test('Ein zweiter Sniper steht nicht zur Wahl und fällt beim Prüfen weg', () => {
+  const { waehle, punkte } = spiel();
+  waehle('Entwickler'); waehle('Spieler 1');
+  const platz = (n) => (p) => p.art === 'platz' && p.y === 60 && p.x === 296 + n * 24, sniper = (p) => p.e?.sorte === 'sniper';
+  waehle(platz(0)); waehle(sniper);
+  assert.equal(einstellung().spieler[0].slots.standardwaffe.erweiterungen[0].sorte, 'sniper');
+  waehle(platz(1)); assert.ok(!punkte().some(sniper));
+  waehle('Platz leeren'); waehle(platz(0)); assert.ok(punkte().some(sniper), 'der eigene Platz darf ihn behalten');
+  const zwei = leereAusruestung();
+  zwei.slots.standardwaffe.erweiterungen = [{ sorte: 'sniper', seltenheit: 'selten' }, { sorte: 'frost', seltenheit: 'selten' }, { sorte: 'sniper', seltenheit: 'legendaer' }];
+  assert.deepEqual(pruefeAusruestung(zwei).slots.standardwaffe.erweiterungen.map((e) => e.sorte), ['sniper', 'frost']);
 });
 
 test('Im Pausemenü gilt alles sofort, online gibt es den Punkt nicht', () => {

@@ -104,10 +104,10 @@ test('Die Standardwaffe steckt mit 3 freien Plätzen im Slot, alles ist reines J
   assert.deepEqual(JSON.parse(JSON.stringify(z)), z);
 });
 
-test('Genau diese elf Erweiterungen passen in die Standardwaffe und haben ein Bild', () => {
+test('Genau diese zwölf Erweiterungen passen in die Standardwaffe und haben ein Bild', () => {
   const { z, waffe } = mit();
   const passende = alleSorten('erweiterung').filter((sorte) => passtHinein({ sorte }, waffe));
-  assert.deepEqual(passende.sort(), ['brennen', 'doppelschuss', 'durchschlag', 'frost', 'kettenblitz', 'mehrSchaden', 'schnellfeuer', 'splitter', 'strahl', 'streuschuss', 'zielsucher']);
+  assert.deepEqual(passende.sort(), ['brennen', 'doppelschuss', 'durchschlag', 'frost', 'kettenblitz', 'mehrSchaden', 'schnellfeuer', 'sniper', 'splitter', 'strahl', 'streuschuss', 'zielsucher']);
   for (const sorte of alleSorten('erweiterung')) {
     const e = neuerGegenstand(z, sorte);
     assert.ok(baue(18, 18, beschreibung(e).teile()).farben.some(Boolean), sorte);
@@ -129,6 +129,15 @@ test('Schießt bis zum Bildschirmrand', () => {
 test('Mehr Schaden: 40 %, legendär 70 %, gleiche addieren sich', () => {
   const { waffe } = mit(['mehrSchaden', 'haeufig'], ['mehrSchaden', 'legendaer']);
   nah(werteVon(waffe).schaden, 21);
+});
+
+test('Sniper: 4- bis 7-facher Schaden, auch beim Feuer, immer 70 % weniger Schüsse', () => {
+  for (const [stufe, mal] of [['haeufig', 4], ['selten', 5], ['meisterlich', 6], ['legendaer', 7]]) {
+    const w = werteVon(mit(['sniper', stufe], ['brennen', 'haeufig']).waffe);
+    nah(w.schaden, 10 * mal); nah(w.feuerkraft, mal); nah(w.schussrate, 0.9);
+  }
+  nah(werteVon(mit(['schnellfeuer', 'haeufig'], ['sniper', 'legendaer']).waffe).schussrate, 3 * 1.4 * 0.3);
+  assert.equal(schuesse(mit(['sniper', 'haeufig']).z, 600).length, 9);
 });
 
 test('Schnellfeuer schießt genau 40 % öfter', () => {
