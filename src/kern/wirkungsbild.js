@@ -3,7 +3,7 @@ import { system } from './systeme.js';
 import { PIXEL, figurAus, maleFigur, maleSchein } from './pixel/bilder.js';
 import { maleFeuer } from './pixel/feuer.js';
 import { maleRaureif } from './pixel/raureif.js';
-import { kreisrand, umrissVon } from './pixel/umriss.js';
+import { kreisumriss, umrissVon } from './pixel/umriss.js';
 import { artVon } from './gegner/arten.js';
 import { REIHEN, raster, streu } from './pixel/farben.js';
 import { BLITZDAUER } from './wirkungen.js';
@@ -29,6 +29,7 @@ const balken = (g, { x, y }) => ({ x: x - g.radius - PIXEL, y: y - g.radius - 20
 // Den Umriss auszurechnen kostet Zeit, deshalb gilt er 2 Schritte lang und wird für Feuer und Eis gemeinsam benutzt.
 const umrisse = new WeakMap();
 function umriss(z, g, { x, y }) {
+  if (g.team !== 'gegner' || !artVon(g)) return kreisumriss(g.radius);
   const alt = umrisse.get(g), alter = alt ? z.schritt - alt.ab : -1;
   if (alter >= 0 && alter < 2) return alt.umriss;
   const neu = umrissVon((ctx) => artVon(g).malePixel(ctx, z, g, x, y), x, y, g.radius);
@@ -41,8 +42,7 @@ function maleBrennende(ctx, z, bild) {
   const stellen = [];
   for (const o of alle(z)) {
     if (!o.brennt) continue;
-    // Bosse malen sich selbst, dort brennt ein Kreis.
-    const ort = bild.pos(o), rand = o.team === 'gegner' && artVon(o) ? umriss(z, o, ort)?.rand : kreisrand(o.radius);
+    const ort = bild.pos(o), rand = umriss(z, o, ort)?.rand;
     if (rand) stellen.push({ ...ort, radius: o.radius, staerke: feuerstaerke(o.brennt), umriss: rand, nr: o.id, frei: o.leben < o.maxLeben && artVon(o) ? balken(o, ort) : null });
   }
   maleFeuer(ctx, z, bild, 'brennen', stellen);
@@ -51,7 +51,7 @@ function maleBrennende(ctx, z, bild) {
 function maleVereiste(ctx, z, bild) {
   const stellen = [];
   for (const g of z.gegner) {
-    if (g.tot || !g.frost || !artVon(g)) continue;
+    if (g.tot || !g.frost) continue;
     const voll = eismenge(z, g.frost), ort = bild.pos(g), maske = voll > 0 ? umriss(z, g, ort) : null;
     if (maske) stellen.push({ ...ort, radius: g.radius, voll, maske, nr: g.id, weg: Math.hypot(g.x - g.altX, g.y - g.altY) });
   }

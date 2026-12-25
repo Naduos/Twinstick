@@ -79,7 +79,7 @@ function eisboden(setze, o, schritt) {
 
 const schichten = new Map();                         // name => { s, krusten: nr => Bild }
 
-// Bleibt die Maske dieselbe, bleibt es auch das Bild.
+// Bleibt die Maske dieselbe, gilt das Bild 2 Schritte lang.
 function krustenbild(krusten, o, schritt) {
   const { maske } = o, { n } = maske, nr = o.nr ?? 0;
   let k = krusten.get(nr);
@@ -87,8 +87,8 @@ function krustenbild(krusten, o, schritt) {
     const bild = leinwand(n, n), x = bild.getContext('2d'), daten = x.createImageData(n, n);
     krusten.set(nr, (k = { b: n, h: n, bild, x, daten, farben: new Uint32Array(daten.data.buffer), maske: null }));
   }
-  if (k.maske === maske) return k;
-  k.maske = maske;
+  if (k.maske === maske && schritt >= k.ab && schritt < k.ab + 2) return k;
+  k.maske = maske; k.ab = schritt;
   k.farben.fill(0);
   kruste((a, b, f) => { if (a >= 0 && b >= 0 && a < n && b < n) k.farben[b * n + a] = f; }, maske, o.radius, o.voll, nr, schritt);
   k.x.putImageData(k.daten, 0, 0);

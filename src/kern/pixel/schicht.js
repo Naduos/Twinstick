@@ -49,13 +49,14 @@ export function richteAus(s, links, oben) {
 }
 
 // Bringt die Schicht auf den Stand von z und malt sie.
-//   rechne(s, schritt)   ein Schritt weiter. Läuft nur, wenn auch das Spiel läuft, in Menüs steht alles still
+//   rechne(s, schritt)   ein Schritt weiter. Läuft nur, wenn auch das Spiel läuft, in Menüs steht alles still.
+//                        Gibt false zurück, wenn sich am Bild nichts ändert
 //   punkte(s, setze)     setze(x, y, farbe) in Bildpunkten der Welt, farbe aus alsZahl(...)
 export function maleSchicht(ctx, z, bild, s, rechne, punkte) {
   if (s.welt !== z.welt) { leere(s); s.welt = z.welt; s.schritt = null; }
   let neu = richteAus(s, bild.links, bild.oben) || s.schritt === null;
   const ab = Math.max(z.schritt - HOECHSTENS, Math.min(s.schritt ?? z.schritt - 1, z.schritt));
-  for (let n = ab + 1; n <= z.schritt; n++) { rechne(s, n); neu = true; }
+  for (let n = ab + 1; n <= z.schritt; n++) if (rechne(s, n) !== false) neu = true;
   s.schritt = z.schritt;
   s.malt ??= (() => {
     const c = leinwand(BREIT, HOCH), x = c.getContext('2d'), daten = x.createImageData(BREIT, HOCH);

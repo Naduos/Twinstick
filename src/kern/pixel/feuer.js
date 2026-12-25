@@ -86,9 +86,10 @@ export function maleFeuer(ctx, z, bild, name, stellen) {
   }
   maleSchicht(ctx, z, bild, s, (_, n) => {
     bewegeTeile(s);
-    if (n % 2) return;                               // 30 Mal pro Sekunde, sonst steigt es zu schnell
+    if (n % 2) return false;                         // 30 Mal pro Sekunde, sonst steigt es zu schnell
     lodere(s, n);
     speise(s, stellen, n);
+    return true;
   }, (_, male) => {
     const frei = stellen.filter((o) => o.frei).map(({ frei: f }) => [f.x / PIXEL, f.y / PIXEL, (f.x + f.b) / PIXEL, (f.y + f.h) / PIXEL].map(Math.round));
     const setze = (x, y, f) => { if (!frei.some((k) => x >= k[0] && y >= k[1] && x < k[2] && y < k[3])) male(x, y, f); };

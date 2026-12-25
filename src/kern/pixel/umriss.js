@@ -32,8 +32,10 @@ export function umrissVon(male, x, y, radius) {
   return umrissAus(n, deckt);
 }
 
-// Kreis als Ersatz für alles, was sich nicht einzeln malen lässt, zum Beispiel Bosse
-export function kreisrand(radius) {
-  const r = radius / PIXEL, n = Math.ceil(2 * Math.PI * r);
-  return Array.from({ length: n }, (_, i) => [Math.cos((i / n) * 2 * Math.PI) * r, Math.sin((i / n) * 2 * Math.PI) * r]);
+// Kreis als Ersatz für alles, was sich nicht einzeln malen lässt, zum Beispiel Spieler, Bosse und Zielpuppen
+const kreise = new Map();
+export function kreisumriss(radius) {
+  const r = Math.round(radius / PIXEL), n = 2 * (r + LUFT);
+  if (!kreise.has(r)) kreise.set(r, umrissAus(n, Uint8Array.from({ length: n * n }, (_, i) => (Math.hypot((i % n) - n / 2, Math.floor(i / n) - n / 2) <= r ? 1 : 0))));
+  return kreise.get(r);
 }
