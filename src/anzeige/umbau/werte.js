@@ -4,7 +4,7 @@ import { beschreibung, werteVon } from '../../kern/gegenstaende.js';
 // Was angezeigt wird, das Wichtigste zuerst. besser: 1 = mehr ist besser, -1 = weniger ist besser
 const ZEILEN = [
   { text: 'Schaden', wert: (w) => w.schaden === undefined ? undefined : w.schaden * (w.salvenschaden ?? 1) },
-  { text: 'Fläche', wert: (w) => (w.strahl ? w.strahlbreite * 2 : undefined) },        // so breit ist der Strahl
+  { text: 'Fläche', wert: (w) => (w.strahl ? w.strahlbreite * 2 : w.wellenradius) },        // Breite des Strahls oder Umkreis der Schockwelle
   { text: 'Explosion', wert: (w) => w.explosionsradius },
   { text: 'Leben', wert: (w) => w.leben },
   { text: 'Schild', wert: (w) => w.schild },

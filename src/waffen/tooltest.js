@@ -13,7 +13,7 @@ import { maleText } from '../kern/pixel/schrift.js';
 import { BESCHRIFTUNG } from '../kern/pixel/tasten.js';
 import { malePuppen, merkePuppe, rechnePuppen, stelleAuf } from './puppen.js';
 
-const AUSRUESTUNG = [['raketenwerfer', 'granatwerfer', 'panzerung'], ['schildgenerator', 'sprint', 'reparatur']];
+const AUSRUESTUNG = [['raketenwerfer', 'granatwerfer', 'panzerung'], ['schildgenerator', 'sprint', 'reparatur'], ['schockwelle', 'schockwelle', 'reparatur']];
 const PUPPEN = [[320, 0], [400, 60], [330, 130], [-420, 0], [-250, -200], [0, 280], [0, -270, true]];
 const SCHUETZE = 3, SCHUSSPAUSE = 90;
 
