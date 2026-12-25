@@ -4,10 +4,12 @@ import './schildgenerator.js';
 import { rechneNachschub, rechneSchultern } from './schulter.js';
 import { rechneZielen } from './granatwerfer.js';
 import { rechneSprint } from './sprint.js';
+import { rechneSchockwellen } from './schockwelle.js';
 import { neuerPanzer, rechnePanzerung } from './panzerung.js';
 
 export { maleZielkreise } from './granatwerfer.js';
 export { maleSprint } from './sprint.js';
+export { maleSchockwellen } from './schockwellenbild.js';
 export { maleHeilung, zaehleTote } from './reparatur.js';
 
 // Was die Tools gerade tun, steht beim Spieler. Nur Cooldown und Zähler stehen im Gegenstand.
@@ -15,6 +17,7 @@ export function beendeTools(s) {
   s.nachschub = [];                   // Schüsse, die noch kommen
   s.zielt = {};                       // Schulter: Zielkreis des Granatwerfers
   s.sprint = null;
+  s.wellen = [];                      // laufende Schockwellen
 }
 
 export function neueTools(s) {
@@ -29,6 +32,7 @@ export function rechneTools(z, s, eingabe) {
   rechneZielen(z, s, eingabe);
   rechneSchultern(z, s);
   rechneSprint(z, s);
+  rechneSchockwellen(z, s);
   rechneNachschub(z, s);
 }
 
