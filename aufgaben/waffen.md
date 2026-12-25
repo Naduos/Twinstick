@@ -20,4 +20,4 @@
 - [x] Spur beim Sprint mit loderndem Feuer und Raureif aus `kern`. Baut auf „Kettenblitz, Frost und Brennen auf Schaden“ und „Feuer und Eis als Pixeleffekte“ in `kern` auf
 - [x] Doppelschuss macht mit dem Strahl zwei Strahlen kurz nacheinander statt nebeneinander. Baut auf dem Strahl auf
 - [x] Erweiterung Sniper: viel mehr Schaden, dafür 70 % weniger Schüsse, mit Grafik. Baut auf „Grundlage für den Sniper“ in `kern` auf
-- [ ] Der Sniper zielt zusätzlich mit, häufig so stark wie ein häufiger Zielsucher, jede Stufe minimal mehr. Baut auf der Erweiterung Sniper auf (in Arbeit)
+- [x] Der Sniper zielt zusätzlich mit, häufig so stark wie ein häufiger Zielsucher, jede Stufe minimal mehr. Baut auf der Erweiterung Sniper auf
