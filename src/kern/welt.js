@@ -57,6 +57,7 @@ export function wechsleWelt(z) {
   z.treffgruppen = [];
   z.blitze = [];
   z.folgeknalle = [];
+  z.flaechen = [];
   z.strahlen = [];
   stelleEinrichtungAuf(z);
   for (const s of z.spieler) {

@@ -53,6 +53,7 @@ export function steckeEin(z, s, menge, von) {
 
 system({
   name: 'verbesserungen',
+  imZeitstopp: true,                   // sie gehören zum Roboter
   bei,
   schritt(z, eingaben) {
     for (const s of z.spieler) for (const [v, k] of kartenVon(s)) if (!s.tot) k.schritt?.(z, s, v, eingaben[s.platz]);

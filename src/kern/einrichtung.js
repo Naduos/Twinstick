@@ -65,6 +65,11 @@ export function wandDazwischen(z, a, b) {
   return false;
 }
 
+const erreicht = (z, e, p, dazu) => (p.x - e.x) ** 2 + (p.y - e.y) ** 2 <= (e.radius + dazu) ** 2 && !wandDazwischen(z, e, p);
+
+// Alle, die eine Explosion { x, y, radius, nurGegner } gerade treffen würde
+export const werImKreis = (z, e) => (e.nurGegner ? z.gegner : [...z.spieler, ...z.gegner]).filter((o) => !o.tot && erreicht(z, e, o, o.radius));
+
 // Schaden einer Explosion { x, y, radius, schaden, von, nurGegner }: überall im Kreis gleich, an Spielern und Gegnern.
 // brennen: { schaden, dauer } oder { anteil, dauer } zündet alle Getroffenen an, frost: { anteil, dauer } macht sie langsamer. Beides freiwillig.
 // mal: (ziel) => Zahl, mit der Schaden und Feuer dieses Ziels malgenommen wird, freiwillig.
@@ -72,8 +77,7 @@ export function wandDazwischen(z, a, b) {
 // nurGegner: true verschont die Spieler, so ist es bei ihren eigenen Waffen.
 // Zerstörbare Einrichtung geht immer ganz kaputt. Nur Wände schützen. Gibt alle Getroffenen zurück.
 export function explosionsschaden(z, e) {
-  const trifft = (p, dazu) => (p.x - e.x) ** 2 + (p.y - e.y) ** 2 <= (e.radius + dazu) ** 2 && !wandDazwischen(z, e, p);
-  const imKreis = (e.nurGegner ? z.gegner : [...z.spieler, ...z.gegner]).filter((o) => !o.tot && trifft(o, o.radius)), getroffen = [];
+  const imKreis = werImKreis(z, e), getroffen = [];
   const mehr = 1 + (e.gedraenge ?? 0) * Math.max(0, imKreis.length - 1);
   for (const o of imKreis) {
     if (o.tot) continue;
@@ -82,7 +86,7 @@ export function explosionsschaden(z, e) {
     if (e.frost && zaehlt) friereEin(z, o, e.frost);
     getroffen.push(o);
   }
-  for (const d of z.einrichtung) if (d.rest !== null && trifft(naechsterPunkt(d, e.x, e.y), 0)) zerstoere(z, d, e.von);
+  for (const d of z.einrichtung) if (d.rest !== null && erreicht(z, e, naechsterPunkt(d, e.x, e.y), 0)) zerstoere(z, d, e.von);
   return getroffen;
 }
 

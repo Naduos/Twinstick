@@ -40,6 +40,7 @@
 | `bossBesiegt` | `sorte, x, y, von, letzter` | alle Teile eines Bosses sind besiegt. `letzter`: damit ist der Run gewonnen |
 | `geraeusch` | `name, x, y, hoehe, wer` | selbst auslösen: spielt ein Geräusch, nur `name` ist Pflicht |
 | `blitz` | `x, y` | ein Kettenblitz ist übergesprungen |
+| `zeitSteht`, `zeitLaeuft` | `von, dauer` | ein Zeitstopp beginnt oder ist vorbei |
 | `neueVerbesserung` | `spieler, sorte` | ein Spieler hat eine Verbesserungskarte bekommen |
 
 ## Besondere Geschosse, Schild und Brennen
@@ -50,6 +51,7 @@
 |---|---|
 | `explosion: { radius, schaden }` | explodiert beim Aufprall und am Ende der Reichweite. Bei Spielern verletzt das nur Gegner |
 | `explosion` mit `dazu`, `gedraenge`, `zieht`, `beben`, `bomben` | zweiter Knall, mehr Schaden pro Getroffenem, Sog zur Mitte, Nachbeben, kleine Bomben. Genaueres oben in `geschosse.js`, gerechnet in `folgeknall.js` |
+| `explosion` mit `flaeche: { dauer, nachladen }` | statt zu explodieren bleibt eine Fläche liegen, die dauernd Schaden macht, in 3 Sekunden zusammen doppelt so viel. Sie steht in `z.flaechen`, alles dazu in `flaechen.js` |
 | `bogen: true` | fliegt über jede Einrichtung, aber nicht über Gegner und Wände. Braucht `reichweite` |
 | `durchschlag: 2` | fliegt durch 2 Gegner hindurch. Mit `explosion` knallt es bei jedem, am selben Gegner zählt nur die erste voll, jede weitere 25 % |
 | `abprallen: 3` | prallt 3 Mal von Wänden ab, nicht von Einrichtung |
@@ -71,11 +73,19 @@
 - Frost wirkt nur auf Gegner mit `friert: true` in `neuerGegner(...)`. Ihr Bereich rechnet beim Fahren selbst `tempo * tempofaktor(z, g)` aus `wirkungen.js`. Bosse haben `friert` nicht. Mit `eis: false` bremst `friereEin(...)` nur und zeigt keinen Raureif.
 - `explodiere(z, { x, y, radius, schaden, von, nurGegner })` aus `einrichtung.js` macht eine Explosion mit Bild. Bei Waffen der Spieler immer `nurGegner: true`.
 
+## Zeitstopp
+
+`haltZeitAn(z, s, dauer)` aus `zeitstopp.js` hält die Welt an, nur die Spieler nicht. `z.schritt` steht dann, deshalb müssen Gegner, Bosse und Gefahren dafür nichts tun.
+
+- Weiter rechnen nur Systeme mit `imZeitstopp: true`. Was dort trotzdem ablaufen soll, bekommt jeden Schritt `rueckeVor(o, 'ab', 'bis')`, Tools `ladeImStopp(g)` aus `ladungen.js`.
+- Geschosse der Spieler hängen in der Luft und fliegen danach los. Anderen Schaden hebt der Bereich bis zum Ereignis `zeitLaeuft` auf.
+- Alles aus Systemen ohne `imZeitstopp` wird türkis und dunkel gemalt. Ein einzelner Eintrag in `zeichnen` bleibt mit `imZeitstopp: true` bunt.
+
 ## Gegenstände und Slots
 
 Alles dazu steht in `gegenstaende.js`, die Felder stehen oben in der Datei.
 
-- `gegenstand('raketenwerfer', { name, art, keywords, werte, besser, teile })` meldet eine Sorte an, Erweiterungen haben `mehr`, `dazu` und `zusammen` statt `werte`. Mit `gibt` bringen sie dem Gegenstand Keywords mit, `mal` rechnet einen Faktor ganz am Ende, und mit `einzeln: true` passen sie nur einmal in jeden Gegenstand.
+- `gegenstand('raketenwerfer', { name, art, keywords, werte, besser, teile })` meldet eine Sorte an, Erweiterungen haben `mehr`, `dazu` und `zusammen` statt `werte`. Mit `gibt` bringen sie dem Gegenstand Keywords mit, `mal` rechnet einen Faktor ganz am Ende, und mit `einzeln: true` passen sie nur einmal in jeden Gegenstand, mit `einzeln: ['panzerung']` gilt das nur für diese Sorten. `alleKeywords: true` heißt, der Gegenstand braucht alle ihre Keywords, und `nurFuer: ['schulter']` beschränkt sie auf eine Art.
 - `neuerGegenstand(z, sorte, seltenheit)` macht ein Stück davon. Es ist reines JSON, eingebaute Erweiterungen stehen in `erweiterungen`.
 - `werteVon(g)` rechnet die fertigen Werte mit Seltenheit und Erweiterungen aus. Waffen immer damit rechnen, nie mit den Grundwerten.
 - `s.slots` hat pro Spieler `standardwaffe`, `schulterL`, `schulterR` und `ruecken`, am Anfang alle `null`. Der Kern füllt sie nicht selbst.
@@ -85,6 +95,8 @@ Alles dazu steht in `gegenstaende.js`, die Felder stehen oben in der Datei.
 - `ladungen.js`: Tools mit mehreren Ladungen. `ladestand(z, g)` sagt, wie viele bereit sind.
 - `passtInSlot`, `passtHinein` und `freiePlaetze` prüfen nur. Ein- und Ausbauen gehört zu `roboter`.
 - `SELTENHEITEN` hat Name, Slots, Stärke und Farbe jeder Stufe.
+- Einzigartige Gegenstände haben `einzigartig: true` und gibt es nur in der Stufe `einzigartig`. `alleSorten`, `findbareSorten` und das Aufzählen von `SELTENHEITEN` lassen sie weg, damit sie nirgends aus Versehen auftauchen. `einzigartigeSorten(art)` nennt sie, `neuerGegenstand(z, sorte)` gibt ihnen von selbst die richtige Stufe.
+- Bilder von einzigartigen Gegenständen gehen durch `schimmer(bild, name)` aus `pixel/schimmer.js`. Schrift in der Farbreihe `tuerkis` schimmert von selbst.
 
 ## Tasten und Pause
 
