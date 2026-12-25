@@ -14,3 +14,4 @@
 - [x] Turretmode: Umbau dauert je 0,4 s auf und ab. Baut auf „Fünf einzigartige Gegenstände“ auf
 - [x] Tankmode statt Turretmode: im Modus halb so schnell fahren, mit eigenem Bild. Baut auf „Fünf einzigartige Gegenstände“ auf
 - [x] Infuser: der Roboter fährt damit schneller. Baut auf „Grundlage für den Infuser“ in `kern` auf
+- [ ] (in Arbeit) Umriss in Spielerfarbe im Koop. Baut auf „Tankmode statt Turretmode“ auf
