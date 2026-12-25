@@ -33,7 +33,9 @@ function ring(n, r, dunkel, art) {
 function maul(f, mx, my, r0, w, kipp) {
   const c = Math.cos(w), s = Math.sin(w);
   f.male((px, py) => {
-    const i = px - mx, j = py - my, a = (i * c + j * s) / kipp, e = j * c - i * s, t = Math.atan2(e, a), x = px + 200, y = py + 200;
+    const i = px - mx, j = py - my;
+    if (i * i + j * j > (r0 * 1.12) ** 2) return null;
+    const a = (i * c + j * s) / kipp, e = j * c - i * s, t = Math.atan2(e, a), x = px + 200, y = py + 200;
     const r = Math.hypot(a, e) / r0 / (1 + 0.045 * Math.sin(t * 12) + 0.02 * Math.sin(t * 5 + 1));
     if (r > 1) return r < 1 + 1.4 / r0 ? UMRISS : null;
     if (r > 0.86) {
@@ -50,7 +52,7 @@ function kopfbild(n, r, kipp) {
   return bild(`kopf/${n}/${r}/${kipp}`, g, g, (f) => {
     for (const e of [-1.05, -0.55, 0.55, 1.05, 0]) {
       const a = w + e * 1.25, lang = r * 0.36 + 12;
-      f.teil(110, [vieleck([[-16, -11], [6, -9], [lang, 0], [6, 9], [-16, 11]], F.wurm, 3), linie(-10, 0, r * 0.3 + 6, 0, 1.2, F.wurm, 5, FLACH)], -c * 4 + Math.cos(a) * r * 0.86, -s * 4 + Math.sin(a) * r * 0.86, a);
+      f.teil(66, [vieleck([[-16, -11], [6, -9], [lang, 0], [6, 9], [-16, 11]], F.wurm, 3), linie(-10, 0, r * 0.3 + 6, 0, 1.2, F.wurm, 5, FLACH)], -c * 4 + Math.cos(a) * r * 0.86, -s * 4 + Math.sin(a) * r * 0.86, a);
     }
     maul(f, c * 5, s * 5, r, w, kipp);
   });
@@ -87,16 +89,29 @@ function ringe(punkte) {
 }
 const breite = (b, hoch) => 2 * Math.round(((b.haelfte ? 44 : 37) + Math.min(5, hoch * 0.035)) / 2);
 
+// Solange die Insektenmutter kämpft, entsteht in jedem Bild eine der häufigen Ansichten, damit beim Wurm nichts ruckelt.
+const RUHIG = 38, SCHRAEG = 0.74;
+const vorrat = { kopf: 0, ring: 0 };
+export function legeVorratAn(_, z) {
+  const b = kampf(z);
+  if (!b || b.wurm || b.zustand === 'wartet') return;
+  if (z.schritt % 3 === 0 && vorrat.kopf < DREHUNGEN) { kopfbild(vorrat.kopf++, RUHIG + 3, SCHRAEG); return; }
+  const runde = Math.floor(vorrat.ring / DREHUNGEN), n = vorrat.ring % DREHUNGEN;
+  if (runde >= 3 + DUNKEL - 1) return;
+  vorrat.ring++;
+  if (runde < 3) ring(n, RUHIG, 0, runde); else ring(n, RUHIG, runde - 2, 0);
+}
+
 const inDerLuft = (b) => b.durchlaessig || b.zustand === 'zieht' || (b.kopf?.hoch ?? 0) > 62;
 function maleWurm(ctx, z, oben) {
   const b = kampf(z);
   if (!b?.wurm || (!b.koerper.length && !b.kopf) || inDerLuft(b) !== oben) return;
   const liste = b.koerper.length ? ringe(b.koerper) : [], imBoden = !b.kopf, zittert = b.zustand === 'stirbt' && z.schritt % 4 < 2 ? 3 : 0;
   const tiefe = (p) => { const weit = Math.min(p.bisLoch, imBoden ? p.s : Infinity) / PIXEL; return weit > 34 ? 0 : Math.min(DUNKEL, Math.floor((1 - weit / 34) * 6)); };
-  const stuecke = liste.map((p, i) => ({ p, f: ring(winkelNr(p.r, DREHUNGEN), breite(b, p.hoch), tiefe(p), i % 3) }));
+  const stuecke = liste.map((p, i) => ({ p, f: ring(winkelNr(p.r, DREHUNGEN), breite(b, p.hoch), tiefe(p), tiefe(p) ? 0 : i % 3) }));
   let kopf = null;
   if (b.kopf) {
-    const k = b.kopf, kipp = b.haelfte ? 0.56 : k.hoch > 50 ? 0.86 : 0.74;
+    const k = b.kopf, kipp = b.haelfte ? 0.56 : k.hoch > 50 ? 0.86 : SCHRAEG;
     kopf = { x: k.x, y: k.y - k.hoch * 0.6, hoch: k.hoch, f: kopfbild(winkelNr(b.blick, DREHUNGEN), breite(b, k.hoch) + 3, kipp) };
   }
   // Erst alle Schatten auf ein Blatt, damit sie sich nicht gegenseitig verdunkeln

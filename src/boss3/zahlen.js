@@ -1,10 +1,10 @@
 // Alle Zahlen zum Anpassen. Zeiten in Schritten, 60 sind eine Sekunde. Längen in Pixeln der Welt.
-export const LEBEN = 9000, LEBEN_ZU_ZWEIT = 1.6;
+export const LEBEN = 13500, LEBEN_ZU_ZWEIT = 1.6;
 export const PHASE_2 = 0.66, PHASE_3 = 0.33;
 
 // Die Insektenmutter ist nur der Anfang: Bei frisstBei ihrer Leben kommt der Wurm. Ihre Leben zählen nicht zu seinen.
 export const MUTTER = {
-  leben: 4500, frisstBei: 0.8, radius: 62, tempo: 2.7,
+  leben: 7500, frisstBei: 0.8, radius: 62, tempo: 2.7,
   klinge: { schaden: 30, ausholen: 26, dauer: 46, weit: 165, pause: 40 },
   saeure: { schaden: 15, ausholen: 24, dauer: 44, anzahl: 3, tempo: 6.6, radius: 11, pause: 70, bremst: 0.35, klebt: 60 },
 };

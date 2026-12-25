@@ -3,10 +3,11 @@ import { maleParasiten, maleSaeure, maleSchwaenze, maleSpritzer, maleSprungschat
 import { maleEcke, maleHaut, maleKammer } from './kammer.js';
 import { maleMutter } from './mutterbild.js';
 import { maleSchrift } from './schrift.js';
-import { maleFressen, maleLoecher, maleOben, maleUnten } from './wurmbild.js';
+import { maleFressen, maleLoecher, legeVorratAn, maleOben, maleUnten } from './wurmbild.js';
 
 export const bilder = [
   { ebene: 1, male: maleKammer },
+  { ebene: 1, male: legeVorratAn },
   { ebene: 2, male: maleEcke },
   { ebene: 3, male: maleWarnungen },
   { ebene: 4, male: maleLoecher },
