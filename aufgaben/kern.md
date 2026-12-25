@@ -43,3 +43,4 @@
 - [x] Feuer und Eis als Pixeleffekte statt fester Bilder: Lodernd und Raureif, auch für Spuren am Boden. Baut auf „Feuer stapelt“ auf
 - [x] Grundlage für den Sniper: Eine Erweiterung kann festlegen, dass sie nur einmal in einen Gegenstand passt, und einen Wert ganz am Ende malnehmen. Baut auf 3.0 auf
 - [x] Grundlage für neun neue Erweiterungen: Explosionen können nachbeben, kleine Bomben streuen, Gegner zur Mitte ziehen und mit jedem weiteren Getroffenen stärker werden, dazu Ladungen für Tools und weniger Schaden für Spieler. Baut auf der Vorbereitung für neue Erweiterungen und der Grundlage für den Strahl auf
+- [ ] Balance: Brennen kann ein Anteil vom Schaden des Treffers sein, und bei Durchschlag mit Explosion zählt am selben Gegner nur die erste voll. Schüsse mit starkem Zielsucher kreisen nicht mehr endlos um einen Gegner (in Arbeit). Baut auf „Feuer stapelt“ und „Grundlage für neun neue Erweiterungen“ auf
