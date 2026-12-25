@@ -2,32 +2,39 @@
 // oder schräge Wände mit ecken, gebaut mit eckwand() aus formen.js.
 // Einrichtung (siehe einrichtung.js) steht genauso im Weg wie eine Wand, Runde wie Eckige.
 const FELD = 256;
-const raster = new WeakMap();   // nur Zwischenspeicher, gehört nicht zum Spielzustand
+const FEIN = 64;                // für die Frage, ob an einer Stelle überhaupt etwas ist
+const raster = new WeakMap(), feinraster = new WeakMap();   // nur Zwischenspeicher, gehören nicht zum Spielzustand
 
-function rasterFuer(waende) {
-  let r = raster.get(waende);
+const feldnummer = (i, j) => (i + 4096) * 65536 + j + 4096;      // Zahlen findet eine Map viel schneller als Texte
+const KEINE = [];
+
+function rasterFuer(waende, speicher = raster, feld = FELD) {
+  let r = speicher.get(waende);
   if (r && r.anzahl === waende.length) return r.felder;
   r = { anzahl: waende.length, felder: new Map() };
   for (const w of waende) {
-    for (let i = Math.floor(w.x / FELD); i <= Math.floor((w.x + w.b) / FELD); i++) {
-      for (let j = Math.floor(w.y / FELD); j <= Math.floor((w.y + w.h) / FELD); j++) {
-        const k = `${i},${j}`;
-        if (!r.felder.has(k)) r.felder.set(k, []);
-        r.felder.get(k).push(w);
+    for (let i = Math.floor(w.x / feld); i <= Math.floor((w.x + w.b) / feld); i++) {
+      for (let j = Math.floor(w.y / feld); j <= Math.floor((w.y + w.h) / feld); j++) {
+        const k = feldnummer(i, j), da = r.felder.get(k);
+        if (da) da.push(w); else r.felder.set(k, [w]);
       }
     }
   }
-  raster.set(waende, r);
+  speicher.set(waende, r);
   return r.felder;
 }
 
-// Alle Wände in der Nähe. Für neue Wände immer ein neues Array in z.welt.waende setzen.
+// Alle Wände in der Nähe, jede einmal. Für neue Wände immer ein neues Array in z.welt.waende setzen.
+// Das Ergebnis nur lesen: Meistens reicht ein Feld, dann ist es die Liste aus dem Zwischenspeicher selbst.
 export function waendeNahe(waende, x, y, radius) {
   const felder = rasterFuer(waende);
+  const i0 = Math.floor((x - radius) / FELD), i1 = Math.floor((x + radius) / FELD);
+  const j0 = Math.floor((y - radius) / FELD), j1 = Math.floor((y + radius) / FELD);
+  if (i0 === i1 && j0 === j1) return felder.get(feldnummer(i0, j0)) ?? KEINE;
   const treffer = new Set();
-  for (let i = Math.floor((x - radius) / FELD); i <= Math.floor((x + radius) / FELD); i++) {
-    for (let j = Math.floor((y - radius) / FELD); j <= Math.floor((y + radius) / FELD); j++) {
-      for (const w of felder.get(`${i},${j}`) ?? []) treffer.add(w);
+  for (let i = i0; i <= i1; i++) {
+    for (let j = j0; j <= j1; j++) {
+      for (const w of felder.get(feldnummer(i, j)) ?? KEINE) treffer.add(w);
     }
   }
   return treffer;
@@ -89,11 +96,21 @@ export function kreisTrifftWand(x, y, radius, w) {
 export const kreiseTreffen = (a, b) =>
   (a.x - b.x) ** 2 + (a.y - b.y) ** 2 < (a.radius + b.radius) ** 2;
 
-// Nur Wände, ohne Einrichtung.
-export function inWand(z, x, y, radius) {
-  for (const w of waendeNahe(z.welt.waende, x, y, radius)) if (kreisTrifftWand(x, y, radius, w)) return true;
+// Berührt der Kreis irgendetwas davon? Hier ist die Reihenfolge egal, darum geht es ohne eigene Liste.
+function trifftEtwas(liste, x, y, radius) {
+  const felder = rasterFuer(liste, feinraster, FEIN);
+  const i1 = Math.floor((x + radius) / FEIN), j0 = Math.floor((y - radius) / FEIN), j1 = Math.floor((y + radius) / FEIN);
+  for (let i = Math.floor((x - radius) / FEIN); i <= i1; i++) {
+    for (let j = j0; j <= j1; j++) {
+      const da = felder.get(feldnummer(i, j));
+      if (da) for (const w of da) if (kreisTrifftWand(x, y, radius, w)) return true;
+    }
+  }
   return false;
 }
+
+// Nur Wände, ohne Einrichtung.
+export const inWand = (z, x, y, radius) => trifftEtwas(z.welt.waende, x, y, radius);
 
 // Richtung (Länge 1), in die die nächste Wand einen Kreis abprallen lässt, der sich in Richtung v bewegt.
 export function abprallrichtung(z, x, y, radius, v) {
@@ -116,8 +133,8 @@ export function abprallrichtung(z, x, y, radius, v) {
 // Wände und Einrichtung: Hier kommt niemand durch.
 export function imWeg(z, x, y, radius) {
   if (inWand(z, x, y, radius)) return true;
-  for (const w of einrichtungNahe(z, x, y, radius)) if (kreisTrifftWand(x, y, radius, w)) return true;
-  return false;
+  const dinge = hindernisse(z);
+  return dinge.length > 0 && trifftEtwas(dinge, x, y, radius);
 }
 
 // Das hohe Ding, das hier einen Schuss aufhält, oder null.

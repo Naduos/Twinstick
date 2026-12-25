@@ -17,10 +17,18 @@ function summe(text) {
   return `${(a >>> 0).toString(36)}.${(b >>> 0).toString(36)}`;
 }
 
-// Die Map ist der größte Teil und ändert sich im Level nicht, darum wird sie nur einmal gerechnet.
-const maps = new WeakMap();
+// Die Map ist der größte Teil und ändert sich im Level kaum, darum wird jeder Teil davon nur einmal gerechnet.
+// Türen und Bosse setzen in derselben Map neue Wände oder einen neuen bildrand. Darum zählt jeder Teil für sich.
+const teile = new WeakMap();
+function teilsumme(teil) {
+  if (teil === null || typeof teil !== 'object') return JSON.stringify(teil);
+  let t = teile.get(teil);
+  if (!t || t.anzahl !== teil.length) teile.set(teil, (t = { anzahl: teil.length, summe: summe(JSON.stringify(teil)) }));
+  return t.summe;
+}
+const weltsumme = (welt) => Object.entries(welt).map(([name, teil]) => `${name}:${teilsumme(teil)}`).join();
+
 export function pruefsumme(z) {
   const { welt, ...rest } = z;
-  if (welt && !maps.has(welt)) maps.set(welt, summe(JSON.stringify(welt)));
-  return `${welt ? maps.get(welt) : ''}/${summe(JSON.stringify(rest))}`;
+  return `${welt ? summe(weltsumme(welt)) : ''}/${summe(JSON.stringify(rest))}`;
 }

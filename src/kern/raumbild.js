@@ -2,7 +2,7 @@
 import { alleBiome, biomVon } from './biome.js';
 import { system } from './systeme.js';
 import { SICHT_B, SICHT_H } from './werte.js';
-import { PIXEL, leinwand } from './pixel/bilder.js';
+import { PIXEL, ausFarben } from './pixel/bilder.js';
 import { bodenstueck, lampenVon } from './pixel/boden.js';
 
 const STUECK = 96;                                   // Bildpunkte pro Seite
@@ -13,15 +13,7 @@ let welt = null, lampen = [], eigen = null;           // eigen: das Biom malt Bo
 const stuecke = new Map();
 
 function backe(i, j) {
-  const c = leinwand(STUECK, STUECK), ctx = c.getContext('2d');
-  const bild = ctx.createImageData(STUECK, STUECK), farben = new Uint32Array(bild.data.buffer);
-  const stueck = eigen ? eigen(welt, i * STUECK, j * STUECK, STUECK) : bodenstueck(welt, lampen, i * STUECK, j * STUECK, STUECK);
-  stueck.forEach((f, n) => {
-    const w = parseInt(f.slice(1), 16);
-    farben[n] = 0xff000000 | ((w & 255) << 16) | (w & 0xff00) | (w >> 16);
-  });
-  ctx.putImageData(bild, 0, 0);
-  return c;
+  return ausFarben(STUECK, STUECK, eigen ? eigen(welt, i * STUECK, j * STUECK, STUECK) : bodenstueck(welt, lampen, i * STUECK, j * STUECK, STUECK));
 }
 
 function hole(i, j) {
