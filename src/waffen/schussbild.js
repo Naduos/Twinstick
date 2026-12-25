@@ -5,8 +5,8 @@ import { geschossbild } from '../kern/geschossbild.js';
 const JA_NEIN = [false, true];
 const MAX_DICKE = 3;                  // dicker wird das Bild nicht, egal wie viele Mehr Schaden darin stecken
 
-const nameVon = ({ dicke, spitz, feuer, sucher, eis, blitz, splitter, sniper }) =>
-  `standard/${dicke}${spitz ? 's' : ''}${feuer ? 'f' : ''}${sucher ? 'z' : ''}${eis ? 'e' : ''}${blitz ? 'b' : ''}${splitter ? 'k' : ''}${sniper ? 'l' : ''}`;
+const nameVon = ({ dicke, spitz, feuer, sucher, eis, blitz, splitter, sniper, knall }) =>
+  `standard/${dicke}${spitz ? 's' : ''}${feuer ? 'f' : ''}${sucher ? 'z' : ''}${eis ? 'e' : ''}${blitz ? 'b' : ''}${splitter ? 'k' : ''}${sniper ? 'l' : ''}${knall ? 'x' : ''}`;
 
 function teile(a, farbe, r) {
   const d = r * (1 + a.dicke * 0.4), schweif = a.feuer ? 'feuer' : farbe;
@@ -40,12 +40,16 @@ function teile(a, farbe, r) {
     for (const x of [-4, -1]) liste.push({ form: 'linie', x, y: -d - 0.6, x2: x + 1.4, y2: d + 0.6, dick: 0.9, farbe: 'metall', ton: 1, flach: true });
     liste.push({ form: 'kasten', x: 1.6, y: 0, b: 1.6, h: d * 1.6, farbe: 'metall', ton: 5, flach: true });
   }
+  if (a.knall) {                      // ein glühender Sprengkopf
+    liste.push({ form: 'kreis', x: 1.5, r: d + 0.9, farbe: 'rot', ton: 3, flach: true });
+    liste.push({ form: 'kreis', x: 1.8, r: d * 0.6, farbe: 'feuer', ton: 5, flach: true });
+  }
   return liste;
 }
 
 for (let dicke = 0; dicke <= MAX_DICKE; dicke++) {
-  for (const spitz of JA_NEIN) for (const feuer of JA_NEIN) for (const sucher of JA_NEIN) for (const eis of JA_NEIN) for (const blitz of JA_NEIN) for (const splitter of JA_NEIN) for (const sniper of JA_NEIN) {
-    const a = { dicke, spitz, feuer, sucher, eis, blitz, splitter, sniper };
+  for (const spitz of JA_NEIN) for (const feuer of JA_NEIN) for (const sucher of JA_NEIN) for (const eis of JA_NEIN) for (const blitz of JA_NEIN) for (const splitter of JA_NEIN) for (const sniper of JA_NEIN) for (const knall of JA_NEIN) {
+    const a = { dicke, spitz, feuer, sucher, eis, blitz, splitter, sniper, knall };
     geschossbild(nameVon(a), { groesse: 30, umriss: false, teile: (farbe, r) => teile(a, farbe, r) });
   }
 }
@@ -56,5 +60,6 @@ export function aussehenVon(waffe) {
     dicke: Math.min(MAX_DICKE, zahl('mehrSchaden')), spitz: zahl('durchschlag') > 0,
     feuer: zahl('brennen') > 0, sucher: zahl('zielsucher') > 0,
     eis: zahl('frost') > 0, blitz: zahl('kettenblitz') > 0, splitter: zahl('splitter') > 0, sniper: zahl('sniper') > 0,
+    knall: zahl('explosiv') > 0,
   });
 }

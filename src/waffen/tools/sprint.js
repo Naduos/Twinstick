@@ -12,7 +12,7 @@ const TEMPO = 21;                     // Pixel pro Schritt, gut dreimal so schne
 gegenstand('sprint', {
   name: 'Sprint', art: 'schulter',
   keywords: ['schaden', 'cooldown'],
-  werte: { schaden: 25, schussrate: 1 / 4, strecke: 208, ...SCHADEN },
+  werte: { schaden: 25, schussrate: 1 / 4, strecke: 208, ladungen: 0, ...SCHADEN },
   besser: { schaden: 'mehr' },
   // 1 und 2: die Düsen feuern, 3: ausgeglüht
   animation(z, s, g) {

@@ -11,4 +11,4 @@
 - [x] Paket 6.2, Teil klang: Jedes Biom kann eigene Geräusche mitbringen. Baut auf 6.0 und 6.2 (kern) auf
 - [x] Geräusch für den Strahl. Baut auf 3.7 und der Grundlage für den Strahl auf
 - [x] Geräusch für die Schockwelle. Baut auf 3.7 auf
-- [ ] (in Arbeit) Kleine Bomben der Streubombe klingen wie Splitter. Baut auf „Grundlage für neun neue Erweiterungen“ in `kern` auf
+- [x] Kleine Bomben der Streubombe klingen wie Splitter. Baut auf „Grundlage für neun neue Erweiterungen“ in `kern` auf

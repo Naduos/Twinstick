@@ -2,13 +2,15 @@
 import { gegenstand, werteVon } from '../../kern/gegenstaende.js';
 import { PIXEL, figur, maleFigur, maleSchein } from '../../kern/pixel/bilder.js';
 import { maleText } from '../../kern/pixel/schrift.js';
+import { LEBEN, anteilFuer } from './leben.js';
+import { verlaengereSchilde } from './schildgenerator.js';
 
 const DAUER = 50;                     // Schritte, die man die Heilung sieht
 
 gegenstand('reparatur', {
   name: 'Reparatur', art: 'ruecken',
   keywords: ['leben'],
-  werte: { heilung: 20, gegner: 5 },   // so viel Heilung nach je so vielen getöteten Gegnern
+  werte: { heilung: 20, gegner: 5, ...LEBEN },   // so viel Heilung nach je so vielen getöteten Gegnern
   besser: { heilung: 'mehr' },
   // 1 und 2: der Greifarm schweißt
   animation(z, s) {
@@ -28,19 +30,26 @@ gegenstand('reparatur', {
   },
 });
 
+// Haben beide eine Reparatur mit Teilen, kommen zwei Heilungen zugleich und zählen im Bild zusammen.
+function heile(z, p, menge) {
+  if (menge <= 0) return;
+  p.leben = Math.min(p.maxLeben, p.leben + menge);
+  p.repariert = { ab: z.schritt, menge: menge + (p.repariert?.ab === z.schritt ? p.repariert.menge : 0) };
+}
+
 // von === ziel.id: Ein Explodierer hat sich selbst gesprengt, das zählt nicht.
 // ziel.anteil: Manche kleinen Gegner zählen nur zum Teil, bei 0.2 sind fünf davon wie einer.
 export function zaehleTote(z, { ziel, von }) {
   if (ziel.team !== 'gegner' || von === ziel.id) return;
+  verlaengereSchilde(z, ziel.anteil ?? 1);
   for (const s of z.spieler) {
     const g = s.slots.ruecken;
     if (s.tot || g?.sorte !== 'reparatur') continue;
     g.gezaehlt = Math.round(((g.gezaehlt ?? 0) + (ziel.anteil ?? 1)) * 100) / 100;
-    const w = werteVon(g), menge = Math.round(w.heilung);
+    const w = werteVon(g);
     if (g.gezaehlt < w.gegner) continue;
     g.gezaehlt = 0;
-    s.leben = Math.min(s.maxLeben, s.leben + menge);
-    s.repariert = { ab: z.schritt, menge };
+    for (const p of z.spieler) if (!p.tot) heile(z, p, Math.round(w.heilung * anteilFuer(w, s, p)));
   }
 }
 

@@ -26,6 +26,17 @@
 | Größe: Kreis von Explosionen, Breite des Strahls | Fläche | +30 % | +38 % | +45 % | +53 % |
 | Langzeit: Dauer des Schilds | Dauer | +40 % | +50 % | +60 % | +70 % |
 | Verstärkung: Panzerung, Reparatur, Schild | Leben | +40 % | +50 % | +60 % | +70 % |
+| Ladung, zusätzliche Ladungen für Schulter-Tools | Cooldown | 1 | 2 | 3 | 4 |
+| Ladung, angesparte Schüsse der Standardwaffe | Cooldown | 2 | 4 | 6 | 8 |
+| Gedränge, mehr Schaden pro weiterem Getroffenen | Fläche | 15 % | 19 % | 23 % | 26 % |
+| Explosiv, Explosion mit Kreis 100, Schaden | Projektil | 25 % | 31 % | 38 % | 44 % |
+| Nachbeben, Schaden | Explosion | 40 % | 50 % | 60 % | 70 % |
+| Streubombe, kleine Bomben, je 25 % Schaden | Explosion | 3 | 4 | 5 | 6 |
+| Implosion, Teil des Wegs zur Mitte | Explosion | 40 % | 50 % | 60 % | 70 % |
+| Nachladen, Sekunden pro besiegtem Gegner | Dauer | 1 | 1,25 | 1,5 | 1,75 |
+| Notfall: Schild und Reparatur | Leben | +80 % | +100 % | +120 % | +140 % |
+| Notfall: Panzerung, weniger Schaden | Leben | 25 % | 31 % | 38 % | 44 % |
+| Teilen, Anteil für den Mitspieler | Leben | 15 % | 25 % | 35 % | 45 % |
 
 - **Streuschuss** (`faecher.js`): Trifft ein Fächer denselben Gegner mehrmals, macht der erste Treffer vollen Schaden, jeder weitere 25 %, auch bei Explosionen. Mit Doppelschuss kommt der ganze Fächer zweimal, jeder zählt für sich. Von selbst zielt nur der mittlere Schuss leicht mit, mit eingebautem Zielsucher oder Sniper lenken alle.
 - **Brennen** stapelt: Jeder Treffer legt einen eigenen Stapel auf, der einzeln abläuft, auch Splitter und Blitz. Trifft ein Fächer denselben Gegner mehrmals, ist der erste Stapel voll, jeder weitere 25 %. Mehrere in einer Waffe zählen zusammen. Was den Schaden erhöht, erhöht auch das Feuer: Mehr Schaden, Sniper und mehrere Strahlen. Ein einzelner Strahl macht es nicht schwächer. Eine neue Erweiterung mit mehr `schaden` braucht denselben Anteil bei `feuerkraft`.
@@ -39,6 +50,27 @@
 - **Kettenblitz, Frost und Brennen** haben das Keyword Schaden und wirken immer, wenn der Gegenstand, in dem sie stecken, Schaden macht. Folgeschaden (Feuer, Blitze, Splitter) startet keine neuen Blitze.
 - **Frost** bremst nur das Fahren, nicht die Geschosse der Gegner, und wirkt nicht auf Bosse. Mehrere zählen zusammen, höchstens 70 %.
 - **Größe** wirkt auf alles mit dem Keyword `flaeche`. Eine neue Waffe mit Fläche braucht das Keyword, und ihr Wert muss in `groesse.js` unter `mehr` stehen.
+- **Ladung**: Ladungen eines Tools laden nacheinander, jede braucht den ganzen Cooldown (`kern/ladungen.js`). Die Standardwaffe spart in Feuerpausen im normalen Schusstakt an und feuert Angespartes dreimal so schnell ab. Punkte an den Schulterfeldern zeigen beides.
+- **Gedränge**: ohne Grenze, erhöht auch das Feuer. Jede Explosion und jeder Strahl zählt für sich, die Schockwelle zählt beim Auslösen alle im Kreis.
+- **Explosiv**: gibt die Keywords Explosion und Fläche. Es knallt bei Gegnern, Einrichtung und Wänden und zerstört Einrichtung im Kreis. Raketen und Granaten explodieren damit zweimal zugleich. Wird es ausgebaut, bleiben Nachbeben, Streubombe, Implosion und Gedränge stecken, wirken aber nicht.
+- **Nachbeben**: 0,5 s nach dem Knall, mehrere kommen nacheinander im Abstand von 0,5 s, jedes mit seiner Stärke.
+- **Streubombe**: Die Bomben landen gleichmäßig rundum am Rand der Explosion, ihr Kreis ist halb so groß.
+- **Implosion**: Zähe Gegner werden halb so weit gezogen, Bosse gar nicht, Angriffe laufen weiter. Mehrere addieren sich, höchstens bis zur Mitte.
+- Nachbeben und kleine Bomben ziehen auch, kleine Bomben beben auch nach. Beide geben Feuer und Frost weiter, lösen aber keine Splitter, Blitze oder neuen Bomben aus.
+- Bei Streuschuss und Strahl gilt auch für Explosionen, Beben und Bomben: Am selben Gegner zählt die erste voll, jede weitere 25 %.
+- **Nachladen**: verlängert beide Schilde ohne Grenze, Gegner beider Spieler zählen. Voller wird der Schild nicht. Kleine Gegner mit `anteil` zählen entsprechend weniger, Selbstsprengung zählt nicht.
+- **Notfall** (`tools/leben.js`): unter 35 % Leben, jeder Empfänger für sich. In der Panzerung höchstens 75 % weniger Schaden.
+- **Teilen**: Der Träger behält alles. Bei Panzerung und Reparatur egal wie weit weg, der Schild des Mitspielers wird stärker und reicht weiter nur bis 320. Allein gespielt kommt Teilen nicht als Fund vor.
+
+## Neue Waffe oder neues Tool mit Cooldown, Fläche, Explosion, Dauer oder Leben
+
+- Cooldown: `ladungen: 0` in `werte`. Den Rest macht `schulter.js`.
+- Fläche: `...FLAECHE` aus `treffer.js`, bei Geschossen macht der Kern den Rest. Sonst `gedraenge` selbst rechnen, siehe `tools/schockwelle.js`.
+- Explosion: `...EXPLOSION` aus `treffer.js` und die Explosion mit `explosionVon(...)` bauen. In `...PROJEKTIL` ist beides schon dabei.
+- Dauer: `nachladen: 0` und in `verlaengereSchilde(...)` mit verlängern, siehe `tools/schildgenerator.js`.
+- Leben: `...LEBEN` aus `tools/leben.js` und jede Wirkung mit `anteilFuer(...)` malnehmen.
+
+`tests/erweiterungen.test.mjs` prüft, dass die Werte für Cooldown, Fläche und Explosion da sind.
 
 ## Neue Waffe oder neues Tool mit Schaden
 
@@ -83,6 +115,8 @@ Jedes Tool hat eine eigene Datei in `tools/`, dazu eine Zeile in `tools/index.js
 |---|---|
 | `g.bereitAb` | ab diesem `z.schritt` ist das Schulter-Tool wieder bereit. Fehlt es, war es noch nie benutzt und ist bereit |
 | `g.benutztAm` | Schritt, in dem es zuletzt benutzt wurde |
+| `g.vollAb`, `g.ladezeit` | für mehrere Ladungen, am besten mit `ladestand(z, g)` aus `kern/ladungen.js` lesen |
+| `s.feuer.gespart` | angesparte Schüsse der Standardwaffe, höchstens `werteVon(g).vorrat` |
 | `g.gezaehlt` | Reparatur: getötete Gegner seit der letzten Heilung, fehlt am Anfang. Voll bei `werteVon(g).gegner` |
 
 Restzeit in Schritten: `Math.max(0, (g.bereitAb ?? 0) - z.schritt)`. Ganze Ladezeit: `g.bereitAb - g.benutztAm`. 60 Schritte sind eine Sekunde.

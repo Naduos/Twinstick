@@ -10,7 +10,7 @@ gegenstand('raketenwerfer', {
   keywords: ['projektil', 'schaden', 'cooldown', 'explosion', 'flaeche'],
   werte: {
     schaden: 60, schussrate: 1 / 4, tempo: 640, explosionsradius: 104,
-    ...SCHADEN, ...PROJEKTIL, strahlbreite: 15,
+    ...SCHADEN, ...PROJEKTIL, ladungen: 0, strahlbreite: 15,
   },
   besser: { schaden: 'mehr' },
   // 1 und 2: Rückstoß, 3: Rohr leer, 4: neue Rakete schiebt sich vor

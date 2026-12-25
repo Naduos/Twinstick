@@ -14,7 +14,7 @@ const AUFTRITT = { teleport: 'teleport', luke: 'luke', decke: 'landung' };
 const EIGENER_KLANG = ['rakete', 'granate', 'drohne', 'splitter'];          // alle anderen Geschosse der Spieler klingen wie die Standardwaffe
 
 // Strahlen von Raketen- und Granatwerfer klingen schwerer
-const klangVon = (g) => (g.strahl ? (g.explosion ? 'strahlSchwer' : 'strahl') : EIGENER_KLANG.includes(g.aussehen) ? g.aussehen : 'schuss');
+const klangVon = (g) => (g.aussehen === 'bombe' ? 'splitter' : g.strahl ? (g.explosion ? 'strahlSchwer' : 'strahl') : EIGENER_KLANG.includes(g.aussehen) ? g.aussehen : 'schuss');
 
 const knallName = (radius) => (radius < 117 ? 'knallKlein' : radius < 143 ? 'knallMittel' : 'knallGross');
 
