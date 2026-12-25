@@ -40,3 +40,4 @@
 - [x] Pixelbilder werden viel schneller gerechnet und sehen genau gleich aus, gegen kurzes Ruckeln bei großen Bildern
 - [x] Feuer stapelt: Jeder Treffer legt einen eigenen Stapel auf, der einzeln abläuft. Die Brandspur bleibt ein einziger Stapel. Baut auf der Vorarbeit für Paket 3.4 auf
 - [x] Weitere Treffer eines Fächers am selben Gegner legen nur 25 % Feuer auf, wie beim Schaden. Baut auf „Feuer stapelt“ auf
+- [x] Feuer und Eis als Pixeleffekte statt fester Bilder: Lodernd und Raureif, auch für Spuren am Boden. Baut auf „Feuer stapelt“ auf
