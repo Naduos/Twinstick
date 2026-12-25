@@ -70,11 +70,13 @@ export function arena() {
   };
 }
 
-export const schliesseHaut = (z) => { z.welt.waende = [...z.welt.waende, { ...HAUT, haut: true }]; };
+// Die Welt wird dabei neu angelegt statt verändert: Die Prüfsumme für online merkt sich jede Welt nur einmal.
+export const schliesseHaut = (z) => { z.welt = { ...z.welt, bildrand: BILD.kampf, waende: [...z.welt.waende, { ...HAUT, haut: true }] }; };
 
 export function oeffneEcke(z) {
-  z.welt.waende = [
+  const waende = [
     ...z.welt.waende.filter((w) => !w.ecke),
     { x: 0, y: 0, b: AUSGANG.x, h: 330 }, { x: AUSGANG.x, y: 0, b: 330 - AUSGANG.x, h: AUSGANG.y },
   ];
+  z.welt = { ...z.welt, waende };
 }

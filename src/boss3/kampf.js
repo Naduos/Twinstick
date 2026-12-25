@@ -3,7 +3,7 @@ import { UNVERWUNDBAR, boss } from '../kern/bosse.js';
 import { bebe } from '../kern/kamera.js';
 import { lebende, neueId, neuerGegner, verletze } from '../kern/schaden.js';
 import { zufall, zufallGanz } from '../kern/zufall.js';
-import { BILD, MITTE, TUNNEL, arena, hinein, oeffneEcke, platzBis, schliesseHaut } from './arena.js';
+import { MITTE, TUNNEL, arena, hinein, oeffneEcke, platzBis, schliesseHaut } from './arena.js';
 import { krach, lebt, mitteDerSpieler, abwechselnd, setzeKopf, staub, ton, verstecke } from './hilfen.js';
 import { brichAuf, raeumeKoerperWeg, rechneKoerper, verlasseLoecher } from './koerper.js';
 import { neueMutter, rechneMutter, rechneSaeure } from './mutter.js';
@@ -54,7 +54,6 @@ const ZUSTAENDE = {
     schliesseHaut(z);
     ton(z, 'haut', TUNNEL);
     ton(z, 'mutter', g);
-    z.welt.bildrand = BILD.kampf;
     if (globalThis.location?.hash === '#boss3') gibTestausruestung(z);
     b.mutter = neueMutter(z);
     wechsle(z, b, 'mutter');
