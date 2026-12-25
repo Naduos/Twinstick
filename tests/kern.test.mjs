@@ -92,20 +92,23 @@ const voraus = (z) => {
 const etwa = (ist, soll, spiel = 3) => ist.forEach((w, i) => assert.ok(Math.abs(w - soll[i]) <= spiel, `${ist} statt ${soll}`));
 const schraeg = Math.SQRT1_2;
 
-test('Kamera schwenkt um 17,5 % der Bildschirmgröße in die gemeinsame Laufrichtung voraus', () => {
-  etwa(voraus(laufe([fahr(1, 0), fahr(1, 0)], 120)), [224, 0]);
-  etwa(voraus(laufe([fahr(0, -1), fahr(0, -1)], 120)), [0, -126]);
-  etwa(voraus(laufe([fahr(-1, 0), null], 120)), [-224, 0]);                      // allein
-  const [x, y] = voraus(laufe([fahr(1, 0), fahr(schraeg, schraeg)], 60));        // genau 45 Grad
+const ziele = (x, y) => ({ ...LEER, zielen: { x, y } });
+
+test('Kamera schwenkt um 17,5 % der Bildschirmgröße in die gemeinsame Zielrichtung voraus', () => {
+  etwa(voraus(laufe([ziele(1, 0), ziele(1, 0)], 120)), [224, 0]);
+  etwa(voraus(laufe([ziele(0, -1), ziele(0, -1)], 120)), [0, -126]);
+  etwa(voraus(laufe([ziele(-1, 0), null], 120)), [-224, 0]);                      // allein
+  const [x, y] = voraus(laufe([ziele(1, 0), ziele(schraeg, schraeg)], 60));        // genau 45 Grad
   assert.ok(x > 150 && y > 30, `${x} ${y}`);
 });
 
-test('Kamera bleibt in der Mitte bei verschiedenen Richtungen oder wenn einer steht', () => {
-  for (const e of [[fahr(1, 0), fahr(0.6, 0.8)], [fahr(1, 0), fahr(-1, 0)], [fahr(1, 0), LEER]]) etwa(voraus(laufe(e, 60)), [0, 0], 0.01);
+test('Kamera bleibt in der Mitte bei verschiedenen Richtungen oder wenn einer nicht zielt', () => {
+  for (const e of [[ziele(1, 0), ziele(0.6, 0.8)], [ziele(1, 0), ziele(-1, 0)], [ziele(1, 0), LEER]]) etwa(voraus(laufe(e, 60)), [0, 0], 0.01);
+  etwa(voraus(laufe([fahr(1, 0), fahr(1, 0)], 60)), [0, 0], 0.01);                 // nur fahren schwenkt nicht
 });
 
-test('Der Schwenk ist weich, dauert etwa 1 Sekunde und geht im Stehen zurück', () => {
-  const e = [fahr(1, 0), fahr(1, 0)];
+test('Der Schwenk ist weich, dauert etwa 1 Sekunde und geht ohne Zielen zurück', () => {
+  const e = [ziele(1, 0), ziele(1, 0)];
   assert.ok(voraus(laufe(e, 6))[0] < 25);
   const nachEinerSekunde = voraus(laufe(e, 60))[0];
   assert.ok(nachEinerSekunde > 200 && nachEinerSekunde < 224, `${nachEinerSekunde}`);
@@ -115,16 +118,16 @@ test('Der Schwenk ist weich, dauert etwa 1 Sekunde und geht im Stehen zurück', 
 });
 
 test('Weit auseinander schwenkt die Kamera nur so weit, dass beide im Bild bleiben', () => {
-  const e = [fahr(1, 0), fahr(1, 0)];
+  const e = [ziele(1, 0), ziele(1, 0)];
   etwa(voraus(laufe(e, 120, 984)), [100, 0], 0.01);
   etwa(voraus(laufe(e, 120, SICHT_B - 2 * RAND)), [0, 0], 0.01);
 });
 
-test('Auch bei plötzlichen gemeinsamen Richtungswechseln bleiben alle im Bild', () => {
+test('Auch bei plötzlichen Richtungswechseln beim Fahren und Zielen bleiben alle im Bild', () => {
   const z = laufe([LEER, LEER], 1), q = neuerZufall(5);
   let e;
   for (let i = 0; i < 6000; i++) {
-    if (i % 50 === 0) { const r = stick(zufall(q) * 2 - 1, zufall(q) * 2 - 1); e = [fahr(r.x, r.y), i % 200 ? fahr(r.x, r.y) : fahr(-r.x, -r.y)]; }
+    if (i % 50 === 0) { const r = stick(zufall(q) * 2 - 1, zufall(q) * 2 - 1); const f = zufaellig(q), e2 = zufaellig(q); e = [{ ...f, zielen: r }, { ...(i % 100 ? f : e2), zielen: i % 200 ? r : { x: -r.x, y: -r.y } }]; }
     spielSchritt(z, e);
     for (const s of z.spieler) assert.ok(Math.abs(s.x - z.kamera.x) <= SICHT_B / 2 - s.radius && Math.abs(s.y - z.kamera.y) <= SICHT_H / 2 - s.radius, `${i}`);
   }
