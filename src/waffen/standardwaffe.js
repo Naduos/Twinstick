@@ -64,18 +64,20 @@ export function geschossWerte(w) {
   };
 }
 
-function gibSchussAb(z, s, w, waffe) {
-  const { richtung } = s.feuer;
+// Alles, was mit der Standardwaffe schießt, ist ein Schütze: der Roboter oder seine Drohne.
+// { f: Feuer wie bei neuesFeuer(), waffe, w: fertige Werte, x, y, ziel: Richtung, rohr: Abstand bis zum Rohrende }
+function gibSchussAb(z, s, { f, waffe, w, x, y, rohr }) {
+  const { richtung } = f;
   schiesseFaecher(z, w, {
     ...geschossWerte(w),
-    x: s.x + richtung.x * MUENDUNG, y: s.y + richtung.y * MUENDUNG, richtung,
+    x: x + richtung.x * rohr, y: y + richtung.y * rohr, richtung,
     team: 'spieler', farbe: FARBEN[s.platz], von: s.id, aussehen: aussehenVon(waffe),
   }, { vonSelbst: beschreibung(waffe).werte.verfolgen });
-  s.feuer.zuletzt = z.schritt;
+  f.zuletzt = z.schritt;
 }
 
-function beginneSalve(z, s, w) {
-  const f = s.feuer, schnell = f.gespart > 0, pause = 1 / (w.schussrate * TAKT * (schnell ? SPARTEMPO : 1));
+function beginneSalve(z, { f, w, ziel }) {
+  const schnell = f.gespart > 0, pause = 1 / (w.schussrate * TAKT * (schnell ? SPARTEMPO : 1));
   if (schnell) f.gespart--;
   // Bruchteile bleiben erhalten, damit jede Schussrate genau stimmt.
   const start = f.bereitAb !== null && z.schritt - f.bereitAb < 1 ? f.bereitAb : z.schritt;
@@ -84,13 +86,12 @@ function beginneSalve(z, s, w) {
   f.naechster = start;
   f.abstand = Math.min(w.strahl ? STRAHLABSTAND : SALVENABSTAND, pause / w.schuesse);
   const ab = (zufall(z.zufall) * 2 - 1) * w.streuung;
-  const x = s.ziel.x - s.ziel.y * ab, y = s.ziel.y + s.ziel.x * ab, l = Math.sqrt(x * x + y * y);
+  const x = ziel.x - ziel.y * ab, y = ziel.y + ziel.x * ab, l = Math.sqrt(x * x + y * y);
   f.richtung = { x: x / l, y: y / l };        // gilt für die ganze Salve, so liegt sie auf einer Linie
 }
 
 // In einer Feuerpause kommt im normalen Schusstakt je ein Schuss in den Vorrat. Doppelschuss und Fächer zählen als einer.
-function spare(z, s, w, feuern) {
-  const f = s.feuer;
+function spare(z, { f, w }, feuern) {
   f.gespart = Math.min(f.gespart, w.vorrat);
   if (feuern || f.rest || f.gespart >= w.vorrat) { f.spartAb = null; return; }
   const pause = 1 / (w.schussrate * TAKT);
@@ -100,21 +101,34 @@ function spare(z, s, w, feuern) {
   f.spartAb += pause;
 }
 
-// Schießt automatisch weiter, solange "feuern" an ist (rechter Stick ausgelenkt oder linke Maustaste).
-// Eine angefangene Salve wird noch fertig geschossen.
-export function feuereStandardwaffe(z, s, feuern) {
-  const f = s.feuer, waffe = s.slots.standardwaffe;
-  if (!waffe) { f.rest = 0; return; }
-  const w = werteVon(waffe), neu = feuern && (f.bereitAb === null || z.schritt >= f.bereitAb);
-  spare(z, s, w, feuern);
+// Schießt automatisch weiter, solange "feuern" an ist. Eine angefangene Salve wird noch fertig geschossen.
+function feuere(z, s, schuetze, feuern) {
+  const { f } = schuetze, neu = feuern && (f.bereitAb === null || z.schritt >= f.bereitAb);
+  spare(z, schuetze, feuern);
   if (!neu && !f.rest) return;
   const schiesseFaellige = () => {
     while (f.rest > 0 && z.schritt >= f.naechster) {
-      gibSchussAb(z, s, w, waffe);
+      gibSchussAb(z, s, schuetze);
       f.rest--;
       f.naechster += f.abstand;
     }
   };
   schiesseFaellige();
-  if (neu) { beginneSalve(z, s, w); schiesseFaellige(); }
+  if (neu) { beginneSalve(z, schuetze); schiesseFaellige(); }
+}
+
+// feuern: rechter Stick ausgelenkt oder linke Maustaste
+export function feuereStandardwaffe(z, s, feuern) {
+  const f = s.feuer, waffe = s.slots.standardwaffe;
+  if (!waffe) { f.rest = 0; return; }
+  feuere(z, s, { f, waffe, w: werteVon(waffe), x: s.x, y: s.y, ziel: s.ziel, rohr: MUENDUNG }, feuern);
+}
+
+// Die Drohne schießt mit der Standardwaffe ihres Spielers, samt allen Erweiterungen. s.drohne schreibt die Karte in ablauf:
+// { x, y, ziel: Richtung zum Gegner oder null, rohr, schaden, schussrate }, die letzten beiden als Anteil, 0.5 = halb so viel
+export function feuereDrohne(z, s) {
+  const d = s.drohne, f = s.drohnenfeuer, waffe = s.slots.standardwaffe;
+  if (!d || !waffe) { f.rest = 0; return; }
+  const w = werteVon(waffe);
+  feuere(z, s, { ...d, f, waffe, w: { ...w, schaden: w.schaden * d.schaden, schussrate: w.schussrate * d.schussrate } }, !!d.ziel);
 }

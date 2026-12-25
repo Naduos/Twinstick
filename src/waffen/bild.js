@@ -5,16 +5,22 @@ import { MUENDUNG } from './standardwaffe.js';
 
 const DAUER = 4;                      // Schritte
 
+function maleFeuer(ctx, z, farbe, { zuletzt }, x, y, richtung) {
+  const alter = z.schritt - zuletzt;
+  if (zuletzt === null || alter >= DAUER) return;
+  const l = alter < 2 ? 9 : 5;
+  maleSchein(ctx, x, y, 16, farbe, 0.5);
+  maleFigur(ctx, gedreht(`muendung/${farbe}/${l}`, 24, richtung, () => [
+    { form: 'vieleck', punkte: [[0, -2.6], [l * 0.5, -4], [l * 0.45, -1.6], [l + 1, 0], [l * 0.45, 1.6], [l * 0.5, 4], [0, 2.6]], farbe, ton: 4, flach: true },
+    { form: 'vieleck', punkte: [[-1, -1.6], [l * 0.7, 0], [-1, 1.6]], farbe, ton: 5, flach: true },
+  ], false), x, y);
+}
+
 export function maleMuendungsfeuer(ctx, z, bild) {
   for (const s of z.spieler) {
-    const { zuletzt } = s.feuer, alter = z.schritt - zuletzt;
-    if (s.tot || zuletzt === null || alter >= DAUER) continue;
-    const { x, y } = bild.pos(s), farbe = SPIELERREIHE[s.platz], l = alter < 2 ? 9 : 5;
-    const mx = x + s.ziel.x * MUENDUNG, my = y + s.ziel.y * MUENDUNG;
-    maleSchein(ctx, mx, my, 16, farbe, 0.5);
-    maleFigur(ctx, gedreht(`muendung/${farbe}/${l}`, 24, s.ziel, () => [
-      { form: 'vieleck', punkte: [[0, -2.6], [l * 0.5, -4], [l * 0.45, -1.6], [l + 1, 0], [l * 0.45, 1.6], [l * 0.5, 4], [0, 2.6]], farbe, ton: 4, flach: true },
-      { form: 'vieleck', punkte: [[-1, -1.6], [l * 0.7, 0], [-1, 1.6]], farbe, ton: 5, flach: true },
-    ], false), mx, my);
+    if (s.tot) continue;
+    const { x, y } = bild.pos(s), farbe = SPIELERREIHE[s.platz], d = s.drohne, r = s.drohnenfeuer.richtung;
+    maleFeuer(ctx, z, farbe, s.feuer, x + s.ziel.x * MUENDUNG, y + s.ziel.y * MUENDUNG, s.ziel);
+    if (d && r) maleFeuer(ctx, z, farbe, s.drohnenfeuer, x + d.x - s.x + r.x * d.rohr, y + d.y - s.y + r.y * d.rohr, r);
   }
 }

@@ -11,7 +11,7 @@ Andere Bereiche importieren hier nichts. Startmenü, Pausemenü und Endscreen ge
 |---|---|
 | Notfallkern | einmal pro Level oder Arena: Ein tödlicher Treffer lässt 25 Leben übrig, danach 2 Sekunden Schutz |
 | Brandspur | Feuer hinter dem Roboter, liegt 2 Sekunden, 10 Schaden pro Sekunde, nur an Gegnern |
-| Drohne | schießt 2 Mal pro Sekunde mit 5 Schaden auf den nächsten sichtbaren Gegner, bis 640 weit |
+| Drohne | schießt wie die Hauptwaffe ihres Spielers, mit allen Erweiterungen, aber halbem Schaden und halber Schussfrequenz. Zielt selbst auf den nächsten sichtbaren Gegner bis 640. Die Karte schreibt nur `s.drohne`, geschossen wird in `waffen` |
 | Speed-Boost | fährt 25 % schneller |
 
 ## Neue Karte

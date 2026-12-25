@@ -1,7 +1,7 @@
 import { system } from '../kern/systeme.js';
 import './erweiterungen/index.js';
 import { maleMuendungsfeuer } from './bild.js';
-import { erweiterePlaetze, feuereStandardwaffe, neueStandardwaffe, neuesFeuer } from './standardwaffe.js';
+import { erweiterePlaetze, feuereDrohne, feuereStandardwaffe, neueStandardwaffe, neuesFeuer } from './standardwaffe.js';
 import { maleStrahlen } from './strahlbild.js';
 import { beendeTools, maleFlammen, maleHeilung, maleImpulse, maleSchockwellen, maleSprint, maleSpuren, maleZielkreise, merkePanzertreffer, neueTools, pausiereTools, rechneTools, zaehleTote } from './tools/index.js';
 import { schalteWaffentestEin } from './waffentest.js';
@@ -13,18 +13,23 @@ system({
   neuerSpieler(z, s) {
     s.slots.standardwaffe = neueStandardwaffe(z);
     s.feuer = neuesFeuer();
+    s.drohnenfeuer = neuesFeuer();
+    s.drohne = null;
     neueTools(s);
   },
   bei: {
-    neueWelt(z) { z.spieler.forEach(beendeTools); erweiterePlaetze(z); },
+    neueWelt(z) { for (const s of z.spieler) { beendeTools(s); s.drohne = null; } erweiterePlaetze(z); },
     getroffen: merkePanzertreffer,
     gestorben: zaehleTote,
   },
   pause(z) { for (const s of z.spieler) pausiereTools(z, s); },
   schritt(z, eingaben) {
     for (const s of z.spieler) {
-      if (s.tot) s.feuer.rest = 0;
-      else feuereStandardwaffe(z, s, eingaben[s.platz].feuern);
+      if (s.tot) { s.feuer.rest = s.drohnenfeuer.rest = 0; s.drohne = null; }
+      else {
+        feuereStandardwaffe(z, s, eingaben[s.platz].feuern);
+        feuereDrohne(z, s);
+      }
       rechneTools(z, s, eingaben[s.platz]);
     }
   },
