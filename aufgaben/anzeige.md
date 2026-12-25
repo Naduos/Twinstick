@@ -13,3 +13,4 @@
 - [x] Entwicklermenü im Startmenü und Pausemenü, mit fertigen Ausrüstungen. Baut auf 4.2 und dem Teil in `kern` auf
 - [x] Umbau-Menü: zeigt die Fläche vorher und nachher und Keywords, die eine Erweiterung mitbringt. Baut auf 3.5 und der Grundlage für den Strahl auf
 - [x] Umbau-Menü zeigt den Umkreis der Schockwelle unter „Fläche“. Baut auf der Schockwelle in `waffen` auf
+- [ ] Erweiterungen, die nur einmal passen, lassen sich kein zweites Mal einbauen, nur ersetzen. Baut auf „Grundlage für den Sniper“ in `kern` auf (in Arbeit)
